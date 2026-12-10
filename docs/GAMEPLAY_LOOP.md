@@ -1,7 +1,7 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.18.0  
-> **Estado:** Decisiones fundacionales D-001 a D-043 registradas; primer ciclo industrial en especificación.  
+> **Versión:** 1.19.0  
+> **Estado:** Decisiones fundacionales D-001 a D-044 registradas; primer ciclo industrial en especificación.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización funcional.
 
@@ -158,9 +158,9 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 Este arco ya tiene una máquina inicial elegida, pero las recetas, la geometría de excavación, los valores de producción y la primera función del escáner siguen en especificación.
 
 
-### 6.1 Primer ciclo industrial — estado tras D-043
+### 6.1 Primer ciclo industrial — estado tras D-044
 
-**Decisión confirmada:** la primera máquina de extracción automatizada será una perforadora minera de combustión alimentada inicialmente con madera. Excava físicamente el terreno por etapas y guarda lo extraído en un buffer interno. Puede operar sin logística conectada y se detiene cuando se queda sin combustible, no encuentra un objetivo válido o llena su buffer. La geometría y los valores concretos aún no están aprobados.
+**Decisión confirmada:** la primera máquina de extracción automatizada será una perforadora minera de combustión alimentada inicialmente con madera. Se instala sobre una veta accesible desde arriba y excava físicamente en vertical descendente por etapas, formando un pozo de bloques agotados; guarda lo extraído en un buffer interno. Puede operar sin logística conectada y se detiene cuando se queda sin combustible, no encuentra un objetivo válido o llena su buffer. La dirección vertical está aprobada (D-044); el diámetro/huella y los valores concretos aún no están aprobados.
 
 **Precedentes estudiados:** la perforadora de combustión de Factorio trabaja sobre una pequeña huella mineral debajo de la máquina; Satisfactory sitúa sus mineros sobre nodos de recursos y conecta energía y cintas. Deepstar Foundry toma como referencia la claridad de colocación y el uso temprano de combustible, pero mantiene su regla propia: la máquina debe consumir reservas de bloques voxel y hacerlos desaparecer físicamente al agotarlos.
 - Factorio, perforadora de combustión: https://wiki.factorio.com/Burner_mining_drill
@@ -173,11 +173,13 @@ Este arco ya tiene una máquina inicial elegida, pero las recetas, la geometría
 - **Trabajar manualmente:** talar y extraer con los dos módulos iniciales; recoger materiales directamente en el inventario cuando haya espacio.
 - **Crear la primera transformación:** construir o disponer de una fundición que no dependa de metales que ella misma debe producir; alimentarla con madera y obtener lingotes.
 - **Fabricar la primera máquina:** utilizar la fabricación básica del robot para preparar lo que requiera la perforadora, evitando componentes intermedios que no tengan una función demostrada.
-- **Automatizar la extracción:** situar la perforadora en una veta accesible, cargar madera y dejar que extraiga bloques minerales por etapas.
+- **Automatizar la extracción:** situar la perforadora sobre una veta accesible desde arriba, cargar madera y dejar que perfore hacia abajo, agotando bloques minerales por etapas.
 - **Cerrar el circuito de salida:** retirar manualmente el mineral del buffer hasta que exista una solución logística posterior. El buffer lleno debe detener la máquina y mostrar el motivo.
 - **Repetir y ampliar:** usar el tiempo liberado de la extracción manual para explorar otras vetas, preparar nuevas ubicaciones y ampliar la producción.
 
 **Papel del cobre:** se funde desde el primer ciclo, pero no se fuerza dentro de la perforadora mecánica. Su primer uso debe materializar D-040 mediante sensores del escáner o componentes electrónicos de módulos del robot. La receta y la primera función del escáner todavía se deben concretar.
+
+**Geometría confirmada:** perforación vertical descendente (D-044). No se ha decidido todavía el diámetro del pozo ni si la máquina atraviesa roca estéril para alcanzar mineral.
 
 **Cierre del entregable:** el primer ciclo estará definido cuando la receta de la fundición no sea circular, se conozcan los materiales y pasos de fabricación de la perforadora, esté elegida su geometría de trabajo, y queden especificados entrada de combustible, extracción física, buffer, recogida manual y estados de bloqueo. Después podrá construirse un prototipo mínimo para comprobar el bucle en Android.
 
