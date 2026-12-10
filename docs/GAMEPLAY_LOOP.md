@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.27.0  
+> **Versión:** 1.28.0  
 > **Estado:** Decisiones fundacionales D-001 a D-047 registradas; primer ciclo industrial en especificación.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización funcional.
@@ -166,7 +166,7 @@ Esta propuesta permitiría experimentar una cadena temprana de perforadora → i
 
 
 
-**Alimentación de insertadores — recomendación R-008:** se propone que cada insertador tenga una reserva interna y una entrada de combustible separada del flujo de objetos. Al principio se recargaría manualmente; más adelante, otro insertador podría abastecerlo desde una cinta exclusiva de combustible. No consumiría combustible en reposo y se detendría de forma segura al agotarse, conservando cualquier objeto que lleve sujeto. Esta propuesta sigue pendiente de aprobación.
+**Alimentación de insertadores — decisión D-049:** cada insertador tiene reserva interna y una entrada de combustible separada del flujo de objetos. Al principio se recarga manualmente; más adelante, otro insertador puede abastecerlo desde una cinta exclusiva de combustible. No consume combustible en reposo y se detiene de forma segura al agotarse, conservando cualquier objeto que lleve sujeto. Capacidad, consumo y especificación física de la entrada siguen pendientes.
 
 ### 6.1 Primer ciclo industrial — estado tras D-047
 
