@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.5.0  
+> **Versión:** 1.6.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -580,63 +580,82 @@ La elección define el orden de progresión, pero no decide todavía los tipos d
 
 El orden aprobado permite que el jugador use materiales obtenidos con sus dos módulos iniciales para iniciar una industria sencilla. No debemos fijar aún que toda máquina funcione con combustible: la fuente energética será una propiedad de cada máquina y se decidirá cuando diseñemos su función.
 
-## 18. Siguiente decisión del gameplay loop: combustible inicial
+## 18. Combustible inicial — decisión registrada D-033
 
-La primera fundición necesita combustible. El robot comienza con un módulo de tala, por lo que la madera puede desempeñar un papel inicial importante. Debemos definir cómo se introduce el combustible en la progresión.
+El propietario eligió **C: madera al principio; otros combustibles se descubren después**.
 
-### Opción A — La madera es el único combustible inicial
+- La madera es el combustible disponible al comenzar la primera etapa industrial.
+- El módulo de tala inicial permite obtenerla desde el principio.
+- Otros combustibles, como el carbón, se descubren posteriormente mediante exploración y minería.
+- La llegada de nuevos combustibles debe ampliar las opciones y la escala industrial.
 
-El jugador tala árboles, recoge madera y la utiliza directamente en la fundición. Otros combustibles pueden no existir o quedar para etapas posteriores muy alejadas.
+Esta decisión conecta los dos módulos iniciales del robot con la primera fundición: el taladro obtiene minerales y el módulo de tala permite obtener el combustible inicial.
 
-**Ventajas**
-- Conecta directamente el módulo de tala con la primera fundición.
-- Es muy fácil de aprender.
-- Mantiene pocos recursos y recetas al comienzo.
+### Referencias y lecciones
 
-**Desventajas**
-- Puede hacer que la industria inicial dependa demasiado de los árboles.
-- No aprovecha desde temprano otros recursos geológicos como el carbón.
+- **Factorio:** permite utilizar madera directamente como combustible en hornos y máquinas iniciales. La extracción de madera puede alimentar la primera producción sin una etapa intermedia obligatoria. Fuente: https://wiki.factorio.com/Fuel
+- **Satisfactory:** permite utilizar madera como combustible y también transformarla en biomasa, que ofrece una forma refinada y más eficiente de aprovechar recursos orgánicos. Fuentes: https://satisfactory.wiki.gg/wiki/Wood ; https://satisfactory.wiki.gg/wiki/Biomass
+- **Lección para Deepstar Foundry:** el combustible puede tener tanto una función inmediata como una progresión industrial posterior. No debemos obligar a procesar la madera antes de que el jugador pueda producir sus primeros lingotes, salvo que esa transformación aporte una mecánica esencial.
 
-### Opción B — Madera y carbón disponibles desde el principio
+## 19. Siguiente decisión del gameplay loop: ¿cómo se utiliza la madera como combustible?
 
-El jugador puede alimentar la fundición con madera o carbón desde el comienzo. La madera se obtiene talando y el carbón mediante minería.
+La madera ya está elegida como combustible inicial. Falta definir si el jugador la introduce directamente en la fundición o si debe transformarla primero.
 
-**Ventajas**
-- Ofrece flexibilidad para abastecer la fábrica.
-- Conecta desde el inicio las dos actividades básicas del robot: tala y minería.
-- Permite comparar la conveniencia de distintos combustibles.
+### Opción A — Madera cruda directamente en la fundición
 
-**Desventajas**
-- Introduce dos cadenas de suministro antes de que el jugador domine la primera fundición.
-- Puede hacer que el tutorial inicial tenga demasiadas tareas paralelas.
-
-### Opción C — Madera al principio; otros combustibles se descubren después
-
-La madera es el combustible de arranque, obtenido con el módulo de tala. Más adelante, la exploración y la minería permiten descubrir carbón u otros combustibles, que amplían las opciones y pueden resultar más adecuados para operaciones industriales mayores.
+El jugador tala árboles y coloca la madera directamente en la ranura de combustible del horno.
 
 **Ventajas**
-- Da una función inmediata al módulo de tala.
-- Mantiene simple la primera cadena de producción.
-- Hace que descubrir carbón y otros combustibles sea una mejora útil de la industria.
-- Conecta exploración geológica, minería y expansión de la fábrica.
+- Es la forma más sencilla de empezar.
+- El módulo de tala tiene una utilidad inmediata y fácil de entender.
+- El jugador puede llegar a su primera fundición rápidamente.
+- Menos máquinas, recetas e interfaces al comienzo.
 
 **Desventajas**
-- Requiere equilibrar la disponibilidad y el consumo de madera para que talar no se convierta en una tarea repetitiva.
-- Debemos decidir cuándo y cómo se descubre el carbón.
+- La madera cruda puede consumir espacio de inventario y logística con rapidez si su eficiencia es baja.
+- La primera fase ofrece menos profundidad en la gestión de combustibles.
+
+### Opción B — Procesar la madera antes de utilizarla
+
+El jugador debe transformar la madera en biomasa, carbón vegetal u otro combustible mediante una máquina o una receta antes de alimentar la fundición.
+
+**Ventajas**
+- Introduce desde el inicio una cadena de producción de combustible.
+- Permite controlar mejor la densidad y eficiencia energética.
+- Da una función industrial inmediata al procesamiento de recursos orgánicos.
+
+**Desventajas**
+- Añade una etapa y posiblemente una máquina antes de que el jugador pueda fundir su primer mineral.
+- Puede retrasar innecesariamente la primera automatización.
+- Exige definir recetas y balance de combustible en una fase muy temprana.
+
+### Opción C — Madera directa al principio y combustibles procesados más adelante
+
+Al comienzo, el horno acepta madera cruda directamente. Más adelante, el jugador desbloquea máquinas o recetas para transformarla en un combustible procesado —por ejemplo, carbón vegetal, biomasa o un equivalente propio de Deepstar Foundry— que ocupa menos espacio logístico, ofrece mayor rendimiento o resulta más conveniente para fábricas grandes.
+
+**Ventajas**
+- El jugador puede fundir sus primeros minerales rápidamente.
+- La madera tiene utilidad inmediata.
+- El procesamiento de combustibles se convierte en una mejora industrial con sentido.
+- Crea una evolución natural desde abastecimiento manual a suministro automatizado y eficiente.
+
+**Desventajas**
+- Hay que diseñar una diferencia real entre madera cruda y combustible procesado.
+- El combustible refinado no debe ser una receta añadida sin beneficio tangible.
 
 ### Recomendación del equipo
 
-**Recomiendo C: madera como combustible inicial y otros combustibles desbloqueados mediante exploración y minería.**
+**Recomiendo C: madera directa al principio y combustibles procesados más adelante.**
 
-Encaja con los dos módulos iniciales: el taladro permite obtener mineral y el módulo de tala proporciona madera para poner en marcha la fundición. Después, encontrar carbón y otros recursos energéticos puede mejorar la autonomía y la escala industrial.
+Es la mejor combinación de accesibilidad inicial y profundidad industrial. El jugador puede usar la madera desde el primer momento y, cuando la fábrica crezca, invertir en procesamiento de combustible para mejorar el rendimiento y automatizar el abastecimiento.
 
-La recomendación no determina todavía si la madera se quema directamente o se procesa antes, ni fija la energía que aporta cada combustible.
+La decisión no define todavía las recetas, nombres, valores energéticos, máquinas de procesamiento ni si el primer combustible refinado será carbón vegetal, biomasa u otro material original.
 
 ### Decisión pendiente
 
-- **A:** madera como único combustible inicial.
-- **B:** madera y carbón disponibles desde el principio.
-- **C:** madera para empezar y combustibles adicionales descubiertos posteriormente.
+- **A:** madera cruda directamente en la fundición.
+- **B:** procesar la madera antes de utilizarla.
+- **C:** madera directa al principio y combustibles procesados más adelante.
 
 **Recomendación: C. Pendiente de elección del propietario.**
 
