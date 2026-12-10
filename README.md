@@ -14,8 +14,8 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 ## Estado del proyecto
 
 **Fase:** especificación del primer ciclo industrial.  
-**Versión del GDD:** 1.25.0.  
-**Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización. La primera máquina elegida es la perforadora minera de combustión (D-043), con perforación vertical descendente (D-044) y capacidad para atravesar roca normal (D-045); su receta, dimensiones y sistema de buffer mixto siguen en definición. El modelo geológico de vetas por tamaño y distancia está aprobado (D-046), y la prospección híbrida mediante indicios físicos y sensor progresivo también está aprobada (D-047). Siguen pendientes sus parámetros y detalles funcionales, además de la receta y geometría de la perforadora. Se ha registrado R-007 como propuesta pendiente para disponer de hornos de piedra, cintas e insertadores de combustión desde el inicio. No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.
+**Versión del GDD:** 1.26.0.  
+**Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización. La primera máquina elegida es la perforadora minera de combustión (D-043), con perforación vertical descendente (D-044) y capacidad para atravesar roca normal (D-045); su receta, dimensiones y sistema de buffer mixto siguen en definición. El modelo geológico de vetas por tamaño y distancia está aprobado (D-046), y la prospección híbrida mediante indicios físicos y sensor progresivo también está aprobada (D-047). Siguen pendientes sus parámetros y detalles funcionales, además de la receta y geometría de la perforadora. Se ha registrado R-007 como propuesta pendiente para disponer de hornos de piedra, cintas e insertadores de combustión desde el inicio; D-048 ya confirma que las cintas básicas no consumen energía. No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.
 
 ## Regla central de desarrollo
 
