@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.26.0  
+> **Versión:** 1.27.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -545,6 +545,31 @@ Referencias:
 
 ---
 
+### 7.18 Alimentación de los insertadores de combustión — recomendación R-008
+
+El insertador inicial funciona con combustible, por lo que la fábrica necesita una forma clara de suministrarlo. Se estudiaron tres alternativas:
+
+1. **Recarga manual permanente:** el jugador abre cada insertador y carga su reserva interna a mano. Es sencilla, pero convierte el crecimiento de la fábrica en una tarea repetitiva y no aprovecha la automatización que el propio juego ofrece.
+2. **Autoabastecimiento desde el flujo normal:** cuando se queda sin combustible, el insertador toma un objeto combustible del mismo punto por donde recoge los productos. Es cómodo y tiene un precedente en Factorio, pero puede consumir por error materiales que el jugador pretendía transportar. Además, un insertador que retira lingotes de un horno no encontrará combustible en la salida del horno.
+3. **Reserva interna con entrada de combustible separada — recomendada:** cada insertador tiene una reserva interna y una entrada de combustible independiente de la pinza que mueve productos. Al principio el jugador puede cargarlo manualmente desde su inventario. Después, otro insertador puede introducir combustible en esa entrada desde una cinta dedicada. Esto permite automatizar el abastecimiento sin que los insertadores consuman objetos del flujo principal.
+
+**Comportamiento energético recomendado:** el insertador no consume combustible mientras está inactivo. La reserva se utiliza para realizar los movimientos de trabajo. Si se agota, el brazo se detiene y muestra un estado de falta de combustible; no debe perder ni destruir el objeto que tenga sujeto. La capacidad de la reserva, los tipos de combustible aceptados y el coste de energía por ciclo se ajustarán durante el balance.
+
+**Arranque de la automatización de combustible:** al comienzo, el jugador carga manualmente los insertadores que coloca. Cuando quiera automatizar el suministro, construye una línea específica de madera (y otros combustibles cuando estén disponibles) y un insertador de combustión abastece la entrada de combustible de los demás. El primer insertador de esa cadena se carga manualmente para evitar una dependencia circular. Un insertador que descarga lingotes del horno también recibe combustible por su entrada separada, no desde los lingotes.
+
+**Relación con D-048:** las cintas básicas no consumen energía ni combustible. La línea dedicada de combustible transporta objetos combustibles, pero la cinta no los quema; cada insertador los consume únicamente al incorporarlos a su reserva interna y usarlos para trabajar.
+
+**Precedente investigado:** en Factorio, el insertador de combustión no consume combustible cuando está inactivo y puede obtener combustible desde su punto de entrada. Sin embargo, esta conducta puede apropiarse de objetos del flujo de materiales y no permite obtener combustible desde el inventario de combustible de un horno. Deepstar Foundry puede conservar la eficiencia de uso de combustible en reposo sin copiar esas limitaciones: una entrada diferenciada evita la sustracción accidental y funciona también al descargar productos metálicos.
+
+Referencias:
+- Factorio — Burner inserter: https://wiki.factorio.com/Burner_inserter
+- Factorio — Inserters: https://wiki.factorio.com/Inserters
+- Factorio — Burner devices: https://wiki.factorio.com/Burner_devices
+
+**Estado:** R-008 es una recomendación del equipo; pendiente de aprobación. No se han fijado capacidad de combustible, consumos, interfaz, tamaño de la entrada ni velocidades.
+
+---
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -646,6 +671,11 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.27.0 — 10 de diciembre de 2026
+
+- Se incorpora R-008 como recomendación pendiente para los insertadores: reserva interna, entrada de combustible independiente y recarga manual al principio con abastecimiento automático posterior.
+- Se documentan los riesgos del autoabastecimiento desde el flujo normal y la necesidad de alimentar por separado los insertadores que descargan productos de hornos.
 
 ### Revisión 1.26.0 — 10 de diciembre de 2026
 
