@@ -157,6 +157,41 @@ Referencias:
 
 ## 4. Conexiones físicas y colocación
 
+D-051 ha aprobado el modelo híbrido, pero todavía debe definirse la geometría de los puertos directos. Esta cuestión se registra como R-011.
+
+### 4.1 Geometría de puertos — alternativas R-011
+
+**A. Puertos fijos y específicos por máquina**
+- Cada familia de máquinas define posiciones de entrada y salida en su huella física.
+- Los puertos tienen dirección y función explícitas: entrada de materiales, salida de producto, combustible u otra función justificada.
+- Las cintas se conectan mediante puntos de ajuste (snap) a esos puertos; la orientación de la máquina rota el conjunto de puertos.
+- La interfaz muestra de forma persistente dónde están los puertos y si aceptan o entregan objetos.
+- Los insertadores pueden utilizar zonas de acceso físico distintas siempre que no colisionen con cintas u otros elementos.
+
+Ventajas: lectura clara, detección de conexiones incorrectas, coherencia con D-051 y menos ambigüedad para controles táctiles. Inconvenientes: reduce la libertad de conectar cualquier cara y exige diseñar los puertos de cada modelo de máquina.
+
+**B. Cualquier lado compatible**
+- La cinta puede conectarse a una cara libre de la máquina según su dirección.
+- La dirección del movimiento determina si el lado funciona como entrada o salida, siempre que la máquina acepte esa operación.
+
+Ventajas: gran flexibilidad y pocas restricciones de colocación. Inconvenientes: puede volver ambiguo el significado de cada lado, sobre todo cuando una máquina necesita separar materiales, productos y combustible; también complica mostrar al jugador qué materiales admite cada punto.
+
+**C. Conectores modulares colocables**
+- El jugador fabrica y coloca conectores o adaptadores en las caras de la máquina.
+- Los conectores definen la función y orientación del puerto.
+
+Ventajas: personalización y extensibilidad. Inconvenientes: añade piezas, recetas, costes y pasos de colocación a una infraestructura que ya tiene cintas, insertadores y divisores.
+
+**Recomendación del equipo: A.** Los puertos deben estar definidos por el diseño de cada máquina, ser visibles y permitir conexiones mediante ajuste físico. La posición y el número variarán por máquina, pero las reglas de conexión serán uniformes. Los insertadores aportan flexibilidad de transferencia alrededor de la máquina, de modo que no hace falta hacer que cualquier cara acepte una cinta directamente.
+
+Como precedente, Satisfactory emplea puertos integrados con indicadores visuales diferentes para entradas y salidas; sus guías advierten que una conexión entre dos puertos del mismo tipo produce errores. Mindustry muestra un sistema más flexible donde la dirección de la cinta y la capacidad del bloque vecino determinan si un artículo puede entrar o salir. Deepstar Foundry debería priorizar la legibilidad explícita del primer modelo y mantener la flexibilidad en los insertadores.
+
+Referencias:
+- Satisfactory — Conveyor ports and belt connections: https://satisfactory.wiki.gg/wiki/Belts
+- Satisfactory — Tutorial / How to play (port indicators and alignment): https://satisfactory.wiki.gg/wiki/Guide
+- Mindustry — Conveyor and building input/output behavior: https://mindustryv4.github.io/wiki/Beginner%20Tutorials/Basics/
+
+
 La red debe ser construible en primera persona y también comprensible desde el mapa estratégico conforme evolucione el escáner.
 
 Requisitos de legibilidad:
@@ -282,6 +317,7 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 ## 11. Decisiones abiertas prioritarias
 
 - Arbitraje entre transferencias simultáneas por puertos directos e insertadores, geometría de acceso y límites de caudal según D-051.
+- Geometría de los puertos fijos por máquina frente a conexión en cualquier lado o conectores modulares (R-011).
 - Retícula, dimensiones y geometría física de conexiones.
 - Alcance, capacidad, lado de recogida y entrega de insertadores, y selección del carril de origen/destino.
 - Número de puertos, huella y reglas combinadas de filtros/prioridades del divisor, incluyendo la interacción con los dos carriles aprobados en D-050.
