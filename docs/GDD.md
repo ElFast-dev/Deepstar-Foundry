@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.6.0  
+> **Versión:** 0.7.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -154,6 +154,14 @@ En Minecraft, los bloques minerales pueden producir cantidades diferentes al rom
 
 Para Deepstar Foundry queda pendiente decidir si las reservas agregadas se expresan en unidades abstractas, kilogramos o toneladas dentro de la interfaz. No se fijan todavía cantidades, tasas, pureza ni agotamiento definitivo.
 
+#### Reserva interna de cada bloque mineral — pendiente
+
+Se está evaluando que cada bloque de mineral tenga una reserva interna propia (por ejemplo, 100 unidades ilustrativas). En ese modelo, el bloque no desaparece necesariamente al primer golpe: conserva el mineral restante y puede mostrar desgaste conforme se extrae. Cuando su reserva llega a cero, la celda debe reflejar el agotamiento convirtiéndose en roca normal o quedando excavada, según el comportamiento elegido.
+
+Todavía no está decidido cuánto extrae el jugador por acción, si la extracción manual será por golpes o por una acción continua, ni cuánto más rápido será el trabajo de una perforadora. El ejemplo de 100 unidades no es un valor de balance aprobado. Evitaremos que el jugador tenga que repetir una cantidad excesiva de golpes: las herramientas pueden extraer lotes por acción y las máquinas pueden trabajar continuamente a una tasa superior.
+
+La diferencia entre jugador y perforadora se puede expresar como cantidad extraída por acción o por segundo, además del número de bloques que la máquina puede trabajar simultáneamente.
+
 Fuentes de referencia:
 - Minecraft — https://minecraft.wiki/w/Ores
 - Minecraft — https://minecraft.wiki/w/Iron_vein
@@ -228,6 +236,8 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Automatización de minería y construcción.
 - Reglas de colocación, alineación, anclaje, colisión y ocupación de máquinas y construcciones sobre el terreno de un metro.
 - Unidad de presentación de las reservas minerales (unidades abstractas, kg o toneladas).
+- Si cada bloque mineral tiene una reserva interna que se agota gradualmente o entrega un lote al romperse.
+- Cuánto extrae manualmente el jugador por acción y cuánto extraen las máquinas por segundo.
 - Tasas y límites de extracción industrial, agotamiento y representación de las reservas.
 - Escala del planeta y dimensiones del mundo.
 - Estilo artístico, interfaz definitiva y dirección sonora.
