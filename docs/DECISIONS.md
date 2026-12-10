@@ -20,6 +20,13 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-012 | El GDD formará parte del repositorio desde su inicio. | Confirmada. |
 | D-013 | El propietario no quiere trabajar con código; el asistente se encarga del trabajo técnico dentro de las herramientas y permisos disponibles. | Confirmada como forma de colaboración. |
 | D-014 | No se deben abrir trabajos secundarios por ideas nuevas antes de cerrar el entregable activo. | Confirmada. |
+| D-015 | Las decisiones importantes se tomarán mediante opciones investigadas y comparadas; el asistente recomendará una y el propietario elegirá. | Confirmada. |
+
+## Protocolo de decisiones compartidas
+
+Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
+
+La investigación será profunda cuando el impacto lo justifique, pero se limitará a la decisión activa para evitar desviaciones. Normalmente se tratará una decisión principal por turno. Las decisiones aceptadas se registrarán aquí y se reflejarán en el GDD cuando afecten al diseño.
 
 ## Recomendaciones pendientes de aprobación
 
