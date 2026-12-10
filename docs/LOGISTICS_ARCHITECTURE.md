@@ -3,7 +3,7 @@
 **Estado:** documento de arquitectura en elaboración.
 **Fecha:** 10 de diciembre de 2026.
 **Alcance:** visión del sistema logístico previsto para el juego completo. No determina qué elementos pertenecen a una versión concreta.
-**Decisiones relacionadas:** D-022, D-048, D-049, D-050.
+**Decisiones relacionadas:** D-022, D-048, D-049, D-050, D-051.
 **Requisitos relacionados:** R-007, R-009.
 
 ---
@@ -103,7 +103,57 @@ D-022 establece buffers internos en máquinas. La arquitectura completa necesita
 - detenerse de forma comprensible cuando la entrada o salida se bloquea;
 - evitar que un insertador retire materiales que la máquina aún necesita.
 
-**Punto de arquitectura pendiente:** decidir si las cintas se conectan directamente a puertos de máquinas, si los insertadores son obligatorios para toda transferencia, o si se permite un modelo híbrido con puertos directos y acceso por insertador. Factorio utiliza insertadores entre cintas e inventarios; Satisfactory conecta cintas directamente a puertos de máquinas. No se ha elegido todavía el modelo de Deepstar Foundry.
+**Modelo aprobado — D-051: conexión híbrida.** Las máquinas tendrán puertos físicos/lógicos explícitos de entrada y salida para conexión directa de cintas. También podrán recibir y entregar objetos mediante insertadores cuando exista acceso físico y la configuración lo permita. Los dos mecanismos accederán a los mismos buffers lógicos; no crearán inventarios paralelos.
+
+#### 3.4.1 Inventarios lógicos compartidos
+
+La máquina mantiene inventarios lógicos por función, no por método de transferencia:
+
+- **Entrada de materiales:** contiene los ingredientes que acepta la receta activa o las recetas que la máquina puede procesar.
+- **Entrada de combustible:** separada del inventario de ingredientes en máquinas de combustión, con las reglas de combustible propias de cada máquina.
+- **Salida de productos:** contiene los objetos terminados disponibles para retirar.
+- **Salida secundaria/by-products:** solo cuando una receta o máquina genere varios productos y sea necesario distinguirlos.
+
+Un puerto directo y un insertador que acceden a la entrada de materiales interactúan con el mismo inventario de entrada. Lo mismo se aplica a la salida de productos. Cambiar el método de transferencia no duplica, reinicia ni oculta el contenido.
+
+#### 3.4.2 Transferencia directa
+
+- Un puerto de entrada recibe objetos de una cinta conectada y los incorpora al inventario válido si el artículo está aceptado y existe espacio.
+- Un puerto de salida coloca en su cinta conectada objetos presentes en el inventario de salida.
+- La dirección del puerto es explícita: entrada o salida. No se usarán puertos bidireccionales ambiguos por defecto.
+- Los puertos de combustible, cuando existan, estarán identificados y separados de los puertos de ingredientes.
+- La conexión directa evita el ciclo de movimiento del brazo y se diseña como una ruta de mayor caudal que un insertador básico; el caudal real queda pendiente de balance.
+- Si la cinta se bloquea, no desaparecen los artículos; permanecen en el inventario de salida y, al llenarse, la máquina detiene la producción conforme a D-022.
+
+#### 3.4.3 Transferencia mediante insertadores
+
+- Los insertadores pueden introducir artículos aceptados en el inventario lógico de entrada y retirar productos del inventario lógico de salida.
+- Deben respetar filtros, límites de capacidad, materiales admitidos y estados de bloqueo de la máquina.
+- Pueden utilizarse para transferencias selectivas, entre cintas, entre almacenes y máquinas, y cuando una conexión directa no resulte conveniente.
+- Un insertador no debe recoger materiales de ingredientes que la máquina aún necesita ni retirar un producto que no esté disponible en su salida.
+- D-049 sigue rigiendo el combustible y la reserva interna del insertador.
+
+#### 3.4.4 Uso conjunto y conflictos
+
+D-051 permite que ambos métodos accedan a los mismos buffers. No significa que una misma conexión física pueda ser ocupada por una cinta y un insertador al mismo tiempo. El espacio de colocación, los puntos de acceso y las zonas de brazo deberán validarse.
+
+Si varios medios intentan acceder al mismo inventario:
+- la transferencia debe ser atómica: un objeto pasa una sola vez de un inventario a otro;
+- nunca se puede introducir más de lo que admite la capacidad;
+- nunca se puede retirar un artículo reservado o ya retirado por otra transferencia;
+- la máquina debe poder mostrar qué puerto o insertador está bloqueado y por qué.
+
+Quedan por definir el arbitraje entre múltiples solicitudes concurrentes (puertos directos y varios insertadores), la prioridad o reparto justo, los límites de caudal y cuándo puede usarse cada lado de una máquina. Se recomienda un arbitraje determinista y justo para evitar que un origen monopolice el buffer, pero esta regla aún requiere especificación.
+
+#### 3.4.5 Referentes y diferencias
+
+Factorio utiliza insertadores para transferir artículos entre cintas, máquinas y almacenamientos. Su documentación describe límites de inserción en los inventarios de máquinas para evitar sobrellenado y preservar el flujo a otros destinos. Satisfactory utiliza puertos directos: las cintas empujan objetos al inventario de entrada y extraen del de salida; el flujo se detiene cuando el destino no acepta artículos o está lleno. Deepstar Foundry combina ambos enfoques, con buffers lógicos compartidos y reglas de transferencia comunes.
+
+Referencias:
+- Factorio — Inserters: https://wiki.factorio.com/Inserters
+- Satisfactory — Conveyor Belts: https://satisfactory.wiki.gg/wiki/Belts
+- Satisfactory — Production line: https://satisfactory.wiki.gg/wiki/Production_line
+
 
 ## 4. Conexiones físicas y colocación
 
@@ -228,7 +278,7 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 
 ## 11. Decisiones abiertas prioritarias
 
-- Conexión directa de cintas a máquinas frente a transferencia obligatoria mediante insertadores.
+- Arbitraje entre transferencias simultáneas por puertos directos e insertadores, geometría de acceso y límites de caudal según D-051.
 - Retícula, dimensiones y geometría física de conexiones.
 - Alcance, capacidad, lado de recogida y entrega de insertadores, y selección del carril de origen/destino.
 - Número de puertos, huella y reglas combinadas de filtros/prioridades del divisor, incluyendo la interacción con los dos carriles aprobados en D-050.
