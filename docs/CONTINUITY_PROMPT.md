@@ -40,7 +40,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/WORKFLOW.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/LOGISTICS_ARCHITECTURE.md
 
-**Estado real:** todavía no hay motor gráfico elegido, prototipo jugable ni código fuente de producción. No se han validado el rendimiento ni el terreno voxel en Android. El entregable activo es comparar los motores y crear una prueba técnica temprana. D-054 está registrada y D-055 confirma un método de desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades implementadas.
+**Estado real:** todavía no hay motor gráfico elegido, prototipo jugable ni código fuente de producción. No se han validado el rendimiento ni el terreno voxel en Android. El motor base del primer prototipo está aprobado por D-056: Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS + URP queda como respaldo. El entregable activo es crear el proyecto, integrar el plugin y obtener una primera ejecución Android ARM64. D-054 está registrada y D-055 confirma el desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades implementadas.
 
 Al iniciar el nuevo chat, consulta primero los seis documentos anteriores en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -297,79 +297,80 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 ## 10. Preguntas y trabajo pendiente
 
-El proyecto no debe quedar paralizado mientras se resuelven todas las preguntas de diseño. Las preguntas que afecten a la arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
+El proyecto no debe quedar paralizado mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: motor y primera prueba técnica
+### Entregable activo: primer prototipo Godot para Android
 
-- Comparar Godot, Unity y Unreal según el terreno voxel cúbico editable, Android, rendimiento, streaming, persistencia, herramientas y riesgos de dependencias.
-- Evaluar Voxel Tools para Godot frente a una solución voxel propia u otra opción viable.
-- Probar cámara y movimiento en primera persona, escala del robot de 2 metros y controles táctiles.
-- Generar chunks voxel cúbicos, excavar al menos un bloque, actualizar malla/colisión y guardar/cargar la modificación.
-- Ejecutar y medir una build en un dispositivo Android real. No afirmar rendimiento satisfactorio sin esa prueba.
+- Crear proyecto con Godot 4.7.2-stable oficial.
+- Integrar Voxel Tools GDExtension fijado al tag `v1.7x`.
+- Confirmar carga de clases y bibliotecas nativas en el editor.
+- Crear y ejecutar exportación Android ARM64.
+- Crear personaje provisional de 2 metros y cámara en primera persona.
+- Crear terreno de bloques cúbicos con VoxelTerrain + VoxelMesherBlocky.
+- Probar chunks, colisiones, excavación, guardado/carga y streaming.
+- Probar coordenadas globales grandes con enteros y posiciones locales mediante origin shifting.
+- Medir CPU, GPU, memoria, tiempos de generación, estabilidad y temperatura en un Android representativo.
+
+La secuencia de validación, los riesgos y las fuentes se encuentran en `docs/ENGINE_EVALUATION.md`.
 
 ### Después de la validación inicial
 
-- Integrar mundo y personaje en una pequeña experiencia jugable.
+- Integrar mundo y personaje en una pequeña experiencia explorable.
 - Probar extracción manual, inventario y primeras interacciones.
-- Incorporar gradualmente la cadena industrial inicial y las reglas logísticas ya aprobadas.
-- Continuar cerrando las reglas de puertos, divisores, insertadores, buffers y transporte tridimensional a medida que sean necesarias para integrar la cadena.
+- Incorporar gradualmente la cadena industrial inicial y las reglas logísticas aprobadas.
+- Reanudar la arquitectura de puertos, divisores, insertadores, buffers y transporte tridimensional conforme la integración de la cadena lo requiera.
 
-Los sistemas completos de supervivencia, combate, multijugador, electricidad, fluidos, vehículos, progresión tecnológica, mapa y objetivos finales siguen formando parte del mapa global de diseño. No deben convertirse en requisitos para empezar el prototipo del personaje y el mundo.
+Los sistemas completos de supervivencia, combate, multijugador, electricidad, fluidos, vehículos, progresión tecnológica, mapa y objetivos finales siguen en el mapa global. No son requisitos para construir el primer prototipo del personaje y el mundo.
 
-### Tecnología
+### Tecnología aprobada para el primer prototipo
 
-- Motor pendiente de decisión; la recomendación actual debe surgir de la comparación técnica y la prueba en Android.
-- Evaluar Godot 4.7.x estable + Voxel Tools frente a Unity 6.7 LTS + terreno voxel propio; Unreal 5.9 se mantiene como alternativa de comparación, pero tiene riesgos importantes para el objetivo actual.
-- No construir un motor propio salvo que las pruebas demuestren que los motores existentes no satisfacen los requisitos esenciales.
-- Mantener simulación del mundo y representación gráfica separadas para permitir optimización y futuras vistas.
+- Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension `v1.7x` (D-056).
+- Unity 6.7 LTS + URP como alternativa de respaldo.
+- GDScript como lenguaje inicial; generación de voxels por CPU; renderizador Mobile como primera configuración y Compatibility como alternativa que debe medirse.
+- No actualizar dependencias automáticamente ni usar builds de desarrollo sin una prueba de regresión.
 
 ## 11. ¿Cuándo comienza el desarrollo?
 
-El propietario ha señalado que el proyecto no puede quedar atrapado en una etapa interminable de diseño. La respuesta correcta distingue entre empezar a construir prototipos y comenzar la producción a gran escala.
+El desarrollo técnico ya tiene una base aprobada. No debe esperarse a terminar el diseño de todos los sistemas.
 
-**El desarrollo técnico debe comenzar ahora con la selección del motor y una prueba de viabilidad.** No hay que esperar a que el diseño completo del videojuego esté terminado.
+### Hito 1 — Proyecto y plugin
 
-### Hito 1 — Selección del motor
+Crear el proyecto con Godot 4.7.2-stable e integrar Voxel Tools GDExtension `v1.7x`. Comprobar que las bibliotecas nativas cargan en escritorio y que el proyecto puede exportarse para Android ARM64.
 
-Comparar las alternativas más viables para Android y voxel cúbico editable. La decisión se basará en evidencia, compatibilidad de plugins y una prueba de exportación; no en popularidad. El candidato recomendado inicialmente es Godot con Voxel Tools, con Unity como alternativa de respaldo que debe considerarse seriamente.
+### Hito 2 — Personaje y terreno
 
-### Hito 2 — Primer prototipo técnico en Android
+Construir un robot provisional de 2 metros, cámara en primera persona y un terreno cúbico pequeño generado por chunks. Probar colisiones, movimiento, excavación de un bloque y actualización de la malla.
 
-Demostrar:
-- movimiento en primera persona y cámara táctil;
-- personaje provisional a escala de 2 metros;
-- terreno voxel cúbico dividido en chunks;
-- excavación y actualización de geometría/colisión;
-- guardado y carga de una modificación;
-- streaming básico de regiones;
-- mediciones de CPU, GPU, memoria, temperatura y estabilidad en Android.
+### Hito 3 — Persistencia y mundo extenso
 
-### Hito 3 — Primer prototipo jugable
+Guardar las ediciones, descargar y volver a cargar regiones y demostrar que los cambios persisten. Validar coordenadas globales enteras y desplazamiento del origen antes de acercarse a distancias en las que la precisión de coma flotante simple sea insuficiente.
 
-Integrar el personaje con un pequeño entorno explorable y recursos extraíbles. Evaluar el control, la escala, la lectura visual, la sensación de movimiento y la diversión. El robot puede comenzar con un modelo provisional; el diseño artístico definitivo puede evolucionar después.
+### Hito 4 — Primera experiencia jugable
 
-### Hito 4 — Primera experiencia industrial integrada
+Integrar el personaje con un entorno explorable, recursos extraíbles, recogida e inventario. Evaluar controles, escala, lectura visual y diversión.
 
-Añadir fabricación básica, primera fundición y logística de forma que el jugador pueda realizar un ciclo sencillo y automatizar una parte de él. La primera versión jugable se delimitará a partir de lo aprendido y de la visión global, no a partir de una lista arbitraria.
+### Hito 5 — Primera cadena industrial
 
-### Hito 5 — Producción incremental
+Añadir fabricación básica, fundición, perforadora y logística en una sección integrada que demuestre el núcleo industrial.
 
-Expandir el mundo, sistemas, recursos y progresión en entregas verificables. Cada etapa debe ser jugable, probarse y no introducir sistemas incompatibles con la visión del juego.
+### Hito 6 — Producción incremental
 
-**No existe una fecha de calendario fiable para la publicación**, pero ya no es correcto decir que debemos esperar a terminar todos los diseños. El siguiente paso de desarrollo es la selección técnica del motor y su prototipo. Aún no se ha creado ese prototipo ni se debe afirmar que el juego está programado.
+Ampliar mundo, sistemas y progresión mediante entregas jugables verificables. Si la base técnica no supera las pruebas, cambiar de integración voxel o motor antes de acumular contenido dependiente.
+
+**Estado real:** D-056 está aprobada y la evaluación técnica está documentada; todavía no se ha creado ni ejecutado el proyecto Godot, no existe un APK ni se ha probado en teléfono. No afirmar que el prototipo está funcionando hasta superar esas pruebas.
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta en GitHub `README.md`, `GDD.md`, `DECISIONS.md`, `GAMEPLAY_LOOP.md`, `WORKFLOW.md` y `LOGISTICS_ARCHITECTURE.md`.
-2. Verifica D-048 a D-055; D-054 debe reflejar el arbitraje rotativo inteligente y D-055 el desarrollo iterativo.
-3. Comprueba que no haya textos que vuelvan a exigir completar todo el diseño antes de construir prototipos.
-4. Reconoce como entregable activo la comparación y selección del motor, seguida de la primera prueba técnica para Android.
-5. Compara Godot 4.7.x estable con Voxel Tools, Unity 6.7 LTS con solución voxel propia y Unreal 5.9; analiza riesgos y recomienda una ruta.
-6. Define una prueba pequeña con criterios de cierre: personaje en primera persona, terreno voxel cúbico editable, chunks, guardado/carga y exportación/ejecución Android.
-7. Presenta una recomendación clara al propietario antes de comprometer el motor. Tras su aprobación, crea el proyecto y el prototipo en el repositorio.
-8. Mantén la arquitectura logística como trabajo pendiente que se reanudará después de validar la base técnica; no reabras D-048 a D-054.
+1. Consulta los documentos principales en GitHub, incluyendo `docs/ENGINE_EVALUATION.md`.
+2. Verifica D-048 a D-056: D-054 arbitraje rotativo; D-055 desarrollo iterativo; D-056 Godot 4.7.2 + Voxel Tools 1.7 GDExtension como base del primer prototipo.
+3. Reconoce Unity 6.7 LTS + URP como alternativa de respaldo, no como motor seleccionado.
+4. El entregable activo no es volver a comparar motores ni escribir más diseño general: es crear el proyecto inicial, integrar exactamente el plugin `v1.7x` y comprobar carga/exportación Android ARM64.
+5. Después construir personaje provisional, terreno blocky por chunks, excavación, colisión, persistencia, streaming y prueba de coordenadas grandes.
+6. No afirmar que existe una build o que el rendimiento está validado hasta ejecutarlo en Android real.
+7. Mantener las decisiones del propietario y resolver detalles técnicos pequeños y reversibles de forma autónoma.
+8. Reanudar la arquitectura logística después de la primera validación del mundo/personaje, sin reabrir D-048 a D-056.
 
-No vuelvas a explicar desde cero qué es Deepstar Foundry. No vuelvas a preguntar decisiones ya aprobadas. No pidas al propietario que programe. No añadas sistemas secundarios ni investigues indefinidamente cuando una prueba pequeña pueda resolver la incertidumbre.
+No vuelvas a explicar desde cero qué es Deepstar Foundry. No pidas al propietario que programe. No vuelvas a preguntar decisiones ya aprobadas. No permitas que la documentación sustituya la construcción del videojuego.
 
 ## REGLA FINAL
 
