@@ -1,0 +1,25 @@
+# Deepstar Foundry
+
+**Deepstar Foundry** es un proyecto de videojuego Android de exploración en primera persona, construcción voxel y automatización industrial.
+
+El jugador explora y modifica un mundo tridimensional, construye fábricas y desarrolla un escáner que desbloquea progresivamente una vista estratégica del mismo mundo. La visión a largo plazo incluye un planeta con profundidades explorables, dos objetivos finales independientes y la posibilidad de ampliar el universo con un sistema solar después de la versión 1.0.0.
+
+## Documentación principal
+
+- [Game Design Document (GDD)](docs/GDD.md) — visión, pilares, mundo, sistemas, progresión y alcance.
+- [Registro de decisiones](docs/DECISIONS.md) — acuerdos confirmados y decisiones pendientes.
+- [Reglas de trabajo](docs/WORKFLOW.md) — cómo mantenemos el foco y cerramos cada entregable.
+
+## Estado del proyecto
+
+**Fase:** definición del juego y validación de decisiones fundacionales.  
+**Versión del GDD:** 0.1.0.  
+**No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.**
+
+## Regla central de desarrollo
+
+Trabajamos con un único entregable activo. Se termina, se comprueba y se documenta antes de abrir trabajo nuevo. Las ideas que aparezcan durante el trabajo se registran en el backlog y no desplazan la prioridad activa, salvo que sean necesarias para desbloquearla.
+
+## Plataforma
+
+Android es la plataforma de lanzamiento definida. El diseño del juego no se reducirá artificialmente por esa decisión; la viabilidad y el rendimiento se comprobarán mediante prototipos y pruebas en dispositivos reales.
