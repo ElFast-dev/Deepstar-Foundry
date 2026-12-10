@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.3.0  
+> **Versión:** 1.4.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -548,17 +548,81 @@ El propietario eligió la **opción B: gestión desde un menú en cualquier luga
 
 Esta decisión reduce las interrupciones del ciclo de exploración y construcción y evita exigir una estación especializada solo para reorganizar el equipamiento. El menú no crea módulos: el jugador debe haber conseguido previamente el módulo que quiere instalar.
 
-### Siguiente decisión: capacidad minera al comenzar la partida
+### Decisión registrada — D-030: módulo inicial de minería
 
-La cinemática inicial termina cuando el robot sale de la cápsula y el jugador toma el control. Para que el primer tramo del gameplay loop sea jugable, debemos definir si el robot ya dispone de un módulo que le permita extraer hierro o si debe conseguirlo primero.
+El propietario eligió **A: módulo básico de taladro preinstalado**.
 
-- **A. Módulo de taladro básico preinstalado.** El robot puede comenzar a extraer hierro desde el primer momento. Más adelante podrá conseguir módulos mejores y especializaciones.
-- **B. Sin módulo de minería inicial.** El robot comienza con las manos humanoides básicas y debe encontrar o fabricar su primer módulo antes de poder minar hierro.
-- **C. Módulo básico dentro de la cápsula.** El jugador debe recuperarlo del equipo de aterrizaje e instalarlo desde el menú antes de comenzar la minería.
+Al terminar la cinemática de aterrizaje, el robot sale de la cápsula con un módulo básico de taladro instalado en una mano. Cuando el jugador toma el control, puede empezar a minar hierro inmediatamente. No hay que fabricar, encontrar ni instalar una herramienta minera antes de la primera extracción.
 
-**Recomendación: A.** Permite que el jugador aprenda el mundo y la minería sin un bloqueo inicial, presenta desde el principio la identidad del robot modular y deja que la progresión posterior mejore o amplíe una capacidad que ya conoce. La opción C también es viable, pero añade un paso inicial que debe tener una función clara.
+Esta decisión permite presentar la minería y el sistema modular desde el comienzo, sin bloquear el primer tramo del gameplay loop.
 
+## 17. Siguiente decisión del gameplay loop: energía del primer proceso de fundición
 
-## 17. Decisiones para una etapa posterior
+La progresión de procesamiento ya está definida como progresiva (D-027): el jugador comienza con una transformación simple, como fundir mineral para obtener lingotes. Falta decidir qué necesita la primera fundición para funcionar.
 
-Una vez cerrado el diseño de la minería y el ciclo inicial, podremos decidir desde qué situación empieza el jugador (por ejemplo, aparecer con herramientas básicas, llegar en una cápsula recuperable o comenzar en un pequeño puesto de investigación). Esa decisión se mantiene fuera del trabajo activo para no desviar el diseño actual.
+### Investigación y precedentes
+
+- **Factorio:** su guía inicial presenta una perforadora de minería y un horno de piedra que funcionan con combustible. La guía explica que ambos pueden alimentarse con madera o carbón. Es un comienzo comprensible porque la primera cadena industrial no exige construir una red eléctrica. Fuente: https://wiki.factorio.com/Quick_Start_Guide
+- **Satisfactory:** el fundidor básico consume electricidad y se integra en una red energética. La energía se produce mediante generadores, como el quemador de biomasa, y se distribuye por conexiones eléctricas. Este modelo introduce pronto el diseño de una red energética. Fuentes: https://satisfactory.wiki.gg/wiki/Smelter ; https://satisfactory.wiki.gg/wiki/Power
+
+### Opción A — Primera fundición con combustible
+
+El primer horno funciona quemando un recurso combustible. El jugador debe introducir combustible y mineral; más adelante pueden desbloquearse hornos eléctricos y redes de energía.
+
+**Ventajas**
+- Permite construir la primera cadena de producción sin tener que diseñar toda una red eléctrica.
+- Hace visible el consumo de combustible y la necesidad de abastecer máquinas.
+- Es un comienzo sencillo y probado en juegos de automatización.
+
+**Desventajas**
+- Introduce logística de combustible desde el principio.
+- Puede hacer que el jugador gestione inventarios de combustible además del mineral.
+- Debemos decidir qué recursos del mundo pueden servir como combustible.
+
+### Opción B — Primera fundición eléctrica
+
+El primer horno necesita electricidad. Antes de fundir automáticamente, el jugador debe construir un generador y conectar la fundición a una red energética.
+
+**Ventajas**
+- Introduce desde el inicio un sistema industrial unificado de energía.
+- Evita que cada máquina tenga su propio inventario de combustible.
+- Prepara al jugador para fábricas eléctricas y redes de distribución.
+
+**Desventajas**
+- Añade varios pasos antes de la primera fundición automatizada.
+- Obliga a diseñar generadores, cables, conexiones, consumo y falta de energía desde el principio.
+- Puede retrasar el primer logro industrial.
+
+### Opción C — Combustible al principio y electricidad más adelante
+
+La primera fundición utiliza un combustible sencillo. Cuando el jugador investiga y amplía la fábrica, desbloquea generadores y máquinas eléctricas que pueden sustituir progresivamente los procesos iniciales.
+
+**Ventajas**
+- Conserva un comienzo accesible y con una primera cadena industrial rápida.
+- Introduce la energía eléctrica cuando el jugador ya comprende la producción.
+- Permite una transición tecnológica: máquinas básicas con combustible y fábricas avanzadas con redes eléctricas.
+- Deja margen para que la electricidad aporte nuevas decisiones y automatización.
+
+**Desventajas**
+- Durante un tiempo pueden coexistir dos formas de alimentar máquinas.
+- Necesitamos diseñar la transición para que el combustible no se vuelva una tarea repetitiva ni la maquinaria inicial quede obsoleta demasiado pronto.
+
+### Recomendación del equipo
+
+**Recomiendo C: combustible al principio y electricidad más adelante.**
+
+Encaja con el procesamiento progresivo: primero el jugador aprende a extraer, alimentar una fundición y producir lingotes; después puede desarrollar una red eléctrica y automatizar una industria más avanzada. La decisión no obliga a que todas las máquinas futuras utilicen electricidad: cada máquina podrá tener una fuente de energía adecuada a su función.
+
+No he fijado qué material sirve de combustible, cómo se genera la electricidad, si existe almacenamiento energético ni cómo se distribuye. Esos temas se decidirán por separado cuando sean necesarios.
+
+### Decisión pendiente
+
+- **A:** comenzar con una fundición alimentada por combustible.
+- **B:** comenzar directamente con fundición eléctrica y red de energía.
+- **C:** combustible en la primera etapa y electricidad como progresión posterior.
+
+**Recomendación: C. Pendiente de elección del propietario.**
+
+## 18. Decisiones para una etapa posterior
+
+Más adelante definiremos el catálogo de módulos, las partes corporales compatibles, las mejoras, la red eléctrica completa y las reglas detalladas de energía. Esos sistemas no deben interrumpir el cierre del primer ciclo de extracción, fundición, fabricación y automatización.
