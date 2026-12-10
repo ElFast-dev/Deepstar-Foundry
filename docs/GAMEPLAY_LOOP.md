@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.6.0  
+> **Versión:** 0.7.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -315,11 +315,11 @@ Fuentes:
 - https://voxel-tools.readthedocs.io/en/latest/api/VoxelTool/
 - https://voxel-tools.readthedocs.io/en/latest/api/VoxelTerrain/
 
-**Pendiente de elección del propietario: A, B o C.**
+**Decisión tomada: C — excavación física por etapas.** El propietario la aprobó y queda registrada como D-020 en `docs/DECISIONS.md`. La máquina modifica el terreno en operaciones agrupadas; el rendimiento real deberá comprobarse con prototipos Android.
 
-## 12. Siguiente decisión de diseño: situación inicial del jugador
+## 11. Siguiente decisión del gameplay loop: situación inicial del jugador
 
-El modelo de progresión híbrida está elegido, pero todavía debemos decidir desde qué situación comienza el jugador. Esta decisión afecta al tono, al primer objetivo, al tutorial y a cómo se presenta la primera automatización.
+El modelo de progresión híbrida, la minería combinada y la excavación industrial física por etapas ya están elegidos. Ahora debemos decidir desde qué situación comienza el jugador. Esta decisión afecta al tono, al primer objetivo, al tutorial y a cómo se presenta la primera automatización.
 
 ### Hallazgos comparativos
 
@@ -360,6 +360,12 @@ Recomiendo **B: cápsula o módulo de aterrizaje recuperable**. Da un comienzo r
 
 Esta es una recomendación pendiente de elección del propietario.
 
+### Recomendación del equipo
+
+Recomendamos B: cápsula o módulo de aterrizaje recuperable. Es una entrada natural a la fantasía de exploración y construcción: el jugador llega sin una fábrica resuelta, pero con un pequeño conjunto de herramientas y materiales que permiten comenzar a actuar. La cápsula puede servir como primer punto seguro, almacenamiento inicial y objetivo de reparación o recuperación, sin convertirse en una base industrial gratuita.
+
+La recomendación no decide la historia del personaje, quién lo envió ni si existe una narrativa extensa. Tampoco significa que la cápsula tenga que ser el hogar permanente del jugador.
+
 ### Decisión pendiente
 
-Elegir A, B o C para la situación inicial. No se define todavía por qué el personaje está en el planeta, quién lo envió ni si hay una historia narrativa extensa.
+Elegir A, B o C para la situación inicial. La siguiente fase deberá concretar el primer objetivo jugable y el conjunto exacto de herramientas/materiales iniciales, una vez aprobada la situación de partida.
