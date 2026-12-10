@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.8.0  
+> **Versión:** 0.9.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -392,14 +392,91 @@ Ejemplo puramente ilustrativo:
 
 Los números, las velocidades, la herramienta y la apariencia no están definidos. Primero elegimos el modelo; después diseñaremos cantidades y balance cuando tengamos un prototipo que permita probar la sensación de minería.
 
+### Decisión registrada — D-021
+
+El propietario eligió **C: reserva interna por bloque con extracción manual por ciclos/lotes y extracción industrial continua a mayor tasa**.
+
+También confirmó la regla de agotamiento permanente:
+- Cada bloque mineral mantiene su reserva propia.
+- El jugador extrae una cantidad por ciclo de minería; no está limitado a una unidad por golpe.
+- Las máquinas extraen continuamente a una tasa superior.
+- Al llegar a cero, el bloque desaparece y deja un espacio excavado (aire).
+- El bloque agotado no reaparece ni regenera recursos en esa posición.
+- La modificación queda guardada y se conserva aunque se descargue y vuelva a cargar la región del mundo.
+
+El valor de 100 unidades por bloque sigue siendo un ejemplo conceptual. Las reservas, lotes manuales y tasas industriales deberán balancearse más adelante.
+
+## 12. Siguiente decisión del gameplay loop: salida y transporte del mineral
+
+Una vez extraído el mineral, debe llegar desde el jugador o la máquina minera hasta el procesamiento. Esta conexión es esencial: sin ella, el ciclo de minería no llega a convertirse en una cadena industrial.
+
+### Investigación y precedentes
+
+- **Factorio:** las perforadoras colocan sus recursos en la casilla de salida, que puede estar cubierta por una cinta transportadora, una máquina o un cofre. La perforadora también tiene un área de minería que puede cubrir varios tiles. Fuente: https://wiki.factorio.com/Electric_mining_drill
+- **Satisfactory:** los mineros extraen del nodo y entregan el resultado a una cinta transportadora conectada. La tasa depende del tipo de minero y de la pureza del nodo. Fuente: https://satisfactory.wiki.gg/wiki/Miner
+- **Lección para Deepstar Foundry:** la salida de una máquina debe ser visible y comprensible, pero no conviene obligar al jugador a conectar logística avanzada antes de que haya aprendido a extraer y procesar.
+
+### Opción A — Almacenamiento interno y descarga manual
+
+La máquina acumula el mineral en un depósito propio. El jugador debe acercarse y retirar los recursos para transportarlos o almacenarlos.
+
+**Ventajas**
+- Es muy sencillo de entender y construir.
+- Funciona para la primera máquina de extracción.
+- Puede reforzar una etapa inicial de progresión manual.
+
+**Desventajas**
+- La producción se detiene cuando el depósito interno se llena.
+- Obliga al jugador a realizar viajes y descargas.
+- No permite una cadena industrial plenamente automática sin añadir otro sistema.
+
+### Opción B — Salida directa a cintas transportadoras
+
+La máquina expulsa los recursos directamente a una cinta conectada. Si no hay una cinta o el transporte está bloqueado, la máquina se detiene o acumula una cantidad mínima.
+
+**Ventajas**
+- La automatización es clara y visible.
+- Facilita conectar minas con fundiciones y almacenes.
+- Hace que la logística sea una parte importante de la fábrica.
+
+**Desventajas**
+- Puede exigir infraestructura de transporte desde el primer momento.
+- Un bloqueo de la cinta puede detener la producción inmediatamente.
+- Ofrece menos flexibilidad cuando el jugador aún está construyendo una instalación pequeña.
+
+### Opción C — Depósito interno más salida logística
+
+La máquina dispone de un pequeño buffer interno. Puede trabajar aunque todavía no tenga una cinta conectada, siempre que tenga espacio en su buffer. Cuando se conecta una cinta, tubería o sistema logístico compatible, transfiere automáticamente el contenido.
+
+Si el buffer se llena porque la salida está bloqueada o no existe transporte, la máquina se detiene de forma visible e informa del motivo.
+
+**Ventajas**
+- Permite empezar con instalaciones sencillas y evolucionar hacia automatización completa.
+- Evita perder producción por no haber conectado la logística en el mismo momento de construir la máquina.
+- Hace legibles los bloqueos y permite al jugador resolverlos.
+- Facilita integrar la minería, el procesamiento y el almacenamiento en una misma red.
+
+**Desventajas**
+- Requiere una interfaz para mostrar el contenido y el estado del buffer.
+- Hay que definir capacidad, velocidad de transferencia y compatibilidad de conexiones.
+- Puede añadir reglas si cada máquina tiene demasiados tipos de salida diferentes.
+
+### Recomendación del equipo
+
+**Recomiendo C: depósito interno más salida logística.**
+
+Permite que el juego empiece con máquinas simples y que el jugador automatice progresivamente el transporte sin cambiar las reglas fundamentales de producción. También evita que una máquina pierda recursos cuando el jugador todavía está construyendo la fábrica.
+
+Esta recomendación no decide todavía si las cintas deben ser el único medio de transporte, si existirán tuberías, vehículos, drones, contenedores o conexiones directas entre máquinas. Esas posibilidades se evaluarán cuando la logística sea el siguiente entregable activo.
+
 ### Decisión pendiente
 
-- **A:** romper el bloque y recibir un lote de mineral.
-- **B:** cada golpe extrae una unidad y el bloque permanece hasta agotarse.
-- **C:** cada bloque tiene reserva, pero la extracción manual se realiza por lotes/ciclos y la máquina trabaja a una tasa mayor.
+- **A:** depósito propio y descarga manual.
+- **B:** salida directa a cintas transportadoras.
+- **C:** buffer interno y salida automática cuando se conecte un sistema logístico.
 
 **Recomendación: C. Pendiente de elección del propietario.**
 
-## 12. Decisiones para una etapa posterior
+## 13. Decisiones para una etapa posterior
 
 Una vez cerrado el diseño de la minería y el ciclo inicial, podremos decidir desde qué situación empieza el jugador (por ejemplo, aparecer con herramientas básicas, llegar en una cápsula recuperable o comenzar en un pequeño puesto de investigación). Esa decisión se mantiene fuera del trabajo activo para no desviar el diseño actual.
