@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.30.0  
+> **Versión:** 1.31.0  
 > **Estado:** decisiones fundacionales y requisitos funcionales en documentación; arquitectura integral de sistemas en definición antes de delimitar versiones.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir los sistemas previstos para el juego completo y sus interacciones antes de decidir el alcance de las primeras versiones.
@@ -166,7 +166,7 @@ Esta propuesta permitiría experimentar una cadena temprana de perforadora → i
 
 
 
-**Arquitectura logística global:** consultar [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md). La decisión más inmediata es R-010: modelo de uno o dos carriles por cinta.
+**Arquitectura logística global:** consultar [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md). D-050 confirma dos carriles independientes por cinta; las reglas de transferencia, equilibrio y selección de carril siguen desarrollándose en el documento de arquitectura logística.
 
 **Divisor de cintas — requisito R-009:** deberá dividir una cinta en dos, unir dos en una y equilibrar el flujo 1:1. Debe ofrecer filtros y prioridades de entrada/salida. Su configuración exacta, comportamiento ante bloqueos, relación entre filtro y prioridad, carriles y capacidad se resolverán como parte de la arquitectura logística completa; no se ha asignado a una versión.
 
