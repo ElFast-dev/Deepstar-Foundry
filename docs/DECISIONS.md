@@ -57,7 +57,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
   
 | D-040 | El cobre tendrá dos usos tempranos antes de la red eléctrica: sensores/sistemas de percepción del escáner y componentes electrónicos internos para fabricar o mejorar módulos del robot. Más adelante esta rama crece hacia cableado, circuitos, motores y redes eléctricas. | Confirmada por el propietario. Los componentes y recetas específicas quedan pendientes. |
 | D-041 | El mundo es finito, con un límite horizontal a unos 30.000.000 de bloques del centro. El origen es (0,0,0); X positivo este y negativo oeste; Y es altura; Z positivo sur y negativo norte. El nivel del mar es Y=63. El jugador comienza dentro de un radio de 1.000 bloques del origen. | Confirmada por el propietario. La forma circular de la frontera se concreta en D-042; los límites verticales siguen pendientes. El radio de inicio se interpreta provisionalmente como horizontal en X/Z, con Y ajustada al terreno. |
-| D-042 | La frontera horizontal del mundo es circular, centrada en el origen X=0, Z=0, con un radio aproximado de 30.000.000 de bloques medido en el plano X/Z. La altura Y no interviene en el cálculo de la distancia horizontal; los límites verticales son independientes. | Confirmada por el propietario (opción B). | 
+| D-042 | La frontera horizontal del mundo es circular, centrada en el origen X=0, Z=0, con un radio aproximado de 30.000.000 de bloques medido en el plano X/Z. La altura Y no interviene en el cálculo de la distancia horizontal; los límites verticales son independientes. | Confirmada por el propietario (opción B). |
+| D-043 | La primera máquina de extracción automatizada será una **perforadora minera de combustión** (opción A): máquina fija alimentada inicialmente con madera, sin conexión eléctrica obligatoria, que excava físicamente el terreno por etapas y deposita el mineral extraído en un buffer interno. Puede trabajar sin una red logística conectada; al llenarse su buffer se detiene y comunica el bloqueo. | Confirmada por el propietario; 10 de diciembre de 2026. La receta de construcción, geometría de excavación, colocación, alcance, capacidad, consumo y tasa de extracción siguen pendientes de especificación y balance. | 
 
 ## Protocolo de decisiones compartidas
 
@@ -101,7 +102,8 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 
 - ¿Qué valores de reserva inicial, unidades de presentación y tasas de extracción tendrá cada bloque, herramienta y máquina?
 - ¿Cómo se representará visualmente el desgaste y agotamiento de los bloques minerales?
-- ¿Qué alcance, capacidad y patrón de excavación tendrá cada tipo de perforadora?
+- ¿Cómo se coloca y orienta la primera perforadora D-043: perforación vertical descendente o perforación horizontal desde una cara de veta expuesta?
+- ¿Qué alcance, huella de trabajo, capacidad de buffer, consumo de madera y tasa de extracción tendrá la primera perforadora?
 
 ## Cómo modificar este registro
 
