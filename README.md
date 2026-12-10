@@ -12,9 +12,9 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** definición del juego y validación de decisiones fundacionales.  
-**Versión del GDD:** 1.16.0.  
-**No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.**
+**Fase:** especificación del primer ciclo industrial.  
+**Versión del GDD:** 1.17.0.  
+**Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización. No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.
 
 ## Regla central de desarrollo
 
