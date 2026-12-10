@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.3.0  
+> **Versión:** 0.4.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -74,16 +74,16 @@ El jugador comienza en un planeta con un terreno tridimensional voxel que puede 
 
 #### Escala base del voxel — decisión aprobada
 
-El propietario ha aprobado que un bloque completo del terreno represente un cubo de **1 × 1 × 1 metro (1 m³)**. Esta es la unidad base para excavar y modificar el terreno voxel.
+El propietario ha aprobado el modelo B: cada bloque completo del **terreno** representa un cubo de **1 × 1 × 1 metro (1 m³)**, mientras que las máquinas y objetos pueden tener dimensiones propias, incluidas dimensiones submétricas.
 
-Es importante distinguir entre:
-- **Voxel del terreno:** la unidad cúbica que se puede excavar, colocar o modificar.
-- **Cuadrícula de construcción:** las posiciones o celdas que ocupan máquinas e instalaciones.
-- **Geometría de los objetos:** la forma visible y física de máquinas, cintas, tuberías, puertas, cables y accesorios.
+Distinguimos tres conceptos:
+- **Voxel del terreno:** cubo de un metro que se excava, coloca o modifica.
+- **Cuadrícula de construcción:** referencia para ubicar y alinear instalaciones; sus reglas precisas todavía deben definirse.
+- **Geometría de los objetos:** máquinas, cintas, tuberías, puertas, cables y accesorios pueden medir menos de un metro y no necesitan llenar un bloque completo.
 
-Las máquinas, cintas transportadoras, tuberías, cables, puertas y demás objetos podrán tener geometría y dimensiones submétricas cuando sea necesario. No estarán obligados a medir un metro ni a ocupar exclusivamente cubos completos. Esto no implica que el terreno voxel se subdivida: la resolución base del terreno sigue siendo de un metro.
+Esta decisión conserva una escala clara para el terreno sin obligar a que toda la maquinaria tenga proporciones cúbicas. No significa que todos los objetos tengan colocación libre: las reglas de anclaje, alineación, colisión y ocupación se definirán aparte.
 
-La cuadrícula de colocación, las reglas de colisión y las dimensiones concretas de cada categoría de objeto se definirán más adelante.
+El metro es la resolución base del terreno; no impide que los modelos, componentes, efectos y detalles visuales utilicen geometría más fina.
 
 ### 6.2 Representación desde el espacio
 
@@ -192,8 +192,8 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Combustibles y consumo de máquinas.
 - Vehículos y transporte de jugadores.
 - Automatización de minería y construcción.
-- Cuadrícula, libertad de colocación y reglas de altura.
-- Reglas de colocación, colisión y ajuste a cuadrícula para objetos y máquinas submétricos sobre terreno de un metro.
+- Reglas de colocación, alineación, anclaje, colisión y ocupación de máquinas y construcciones sobre el terreno de un metro.
+- Distribución de minerales y método de extracción: bloques/vetas, yacimientos definidos o combinación.
 - Escala del planeta y dimensiones del mundo.
 - Estilo artístico, interfaz definitiva y dirección sonora.
 - Modelo comercial, precio y monetización.
