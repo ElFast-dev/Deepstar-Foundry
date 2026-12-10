@@ -8,6 +8,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 - [Game Design Document (GDD)](docs/GDD.md) — visión, pilares, mundo, sistemas, progresión y alcance.
 - [Registro de decisiones](docs/DECISIONS.md) — acuerdos confirmados y decisiones pendientes.
+- [Gameplay loop](docs/GAMEPLAY_LOOP.md) — progresión general y primer ciclo industrial.
 - [Reglas de trabajo](docs/WORKFLOW.md) — cómo mantenemos el foco y cerramos cada entregable.
 
 ## Estado del proyecto
