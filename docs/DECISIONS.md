@@ -27,6 +27,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 
 | D-019 | Las vetas voxel contienen reservas agregadas grandes; al extraer manualmente un bloque mineral se obtiene una o varias unidades de mineral, mientras que las máquinas extraen recursos de la veta a una tasa de producción. La unidad de masa o presentación de las reservas (unidades abstractas, kg o toneladas) sigue pendiente. | Confirmada como aclaración del modelo combinado por el propietario; 10 de diciembre de 2026. |
 
+| D-020 | La minería industrial excava físicamente el terreno voxel por etapas, agrupando modificaciones para evitar actualizaciones costosas por cada fragmento individual. | Confirmada por el propietario; 10 de diciembre de 2026. El rendimiento debe validarse con prototipos en Android. |
+
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
