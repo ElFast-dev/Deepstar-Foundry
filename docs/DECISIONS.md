@@ -111,7 +111,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Cómo se representará visualmente el desgaste y agotamiento de los bloques minerales?
 - ¿Qué área o diámetro de terreno abarcará la perforadora vertical D-044 y cómo se representa el borde del pozo?
 - ¿Cómo se conectarán desde el principio la perforadora, las cintas, los insertadores y los hornos de piedra en una cadena industrial mínima?
-- ¿Las cintas transportadoras básicas funcionarán sin red eléctrica o necesitarán algún accionamiento mecánico/combustible?
+- ¿Qué velocidad, capacidad y coste de fabricación tendrá la cinta transportadora básica aprobada en D-048?
 - ¿Cómo se abastecerán de combustible los insertadores de combustión y cuándo consumirán combustible?
 - ¿Cómo se separarán la piedra de cobertura y las distintas menas cuando salgan mezcladas del buffer de la perforadora?
 - ¿Qué umbrales numéricos de reserva total definirán las vetas pequeñas, medianas y grandes?
