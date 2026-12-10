@@ -77,7 +77,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 | R-002 | Prototipar Voxel Tools y compararlo con una implementación voxel propia. | Validar edición del terreno, rendimiento, guardado y compatibilidad Android antes de adoptar una dependencia. |
 | R-003 | Separar simulación del mundo y representación gráfica. | Mantener coherencia entre primera persona y mapa y permitir optimización. |
 | R-004 | Preparar la arquitectura para mundos/regiones adicionales sin desarrollar el sistema solar antes de 1.0.0. | Mantener opciones futuras sin ampliar el alcance activo. |
-| R-005 | Usar depósitos voxel tridimensionales clasificados por reserva total y aplicar una progresión probabilística de riqueza por distancia, manteniendo el afloramiento visible independiente de la reserva real. | **Aprobada y convertida en D-046** el 10 de diciembre de 2026. |
+| R-006 | Utilizar un descubrimiento geológico híbrido: indicios físicos visibles desde el inicio y un primer sensor de prospección de cobre que indique dirección/zona probable y fuerza aproximada de una anomalía, sin revelar todavía coordenadas exactas, profundidad ni reserva. Las mejoras posteriores del escáner podrán añadir información progresivamente más precisa y una representación en el mapa. | Permite encontrar objetivos enterrados para la perforadora sin eliminar la exploración ni revelar toda la geología demasiado pronto. **Pendiente de aprobación del propietario.** |
 
 
 ## Preguntas abiertas
@@ -111,6 +111,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué intensidad tendrá el gradiente de riqueza por distancia y cómo variará por tipo de mineral?
 - ¿Cómo variarán la forma, densidad de mena, profundidad y frecuencia de depósitos entre regiones geológicas?
 - ¿Cómo debe organizarse el buffer para almacenar piedra de sobrecarga y distintos minerales sin que un material secundario bloquee injustamente la extracción?
+- ¿Cómo se presentan los indicios geológicos y cómo se localizan depósitos enterrados antes de disponer de capacidades avanzadas del escáner?
 - ¿Qué alcance, huella de trabajo, capacidad de buffer, consumo de madera y tasa de extracción tendrá la primera perforadora?
 
 ## Cómo modificar este registro
