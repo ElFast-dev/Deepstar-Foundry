@@ -95,7 +95,6 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Cómo se divide un lote minado cuando solo cabe una parte en el inventario?
 - ¿Qué recetas, máquinas y ventajas concretas tendrán los combustibles procesados que se desbloquean después de la etapa inicial?
 - ¿Cuáles de los recursos avanzados candidatos de D-037 se incluirán finalmente en la versión 1.0.0 y qué función justifica cada uno?
-- ¿Qué función concreta tendrá el cobre en la etapa inicial, antes de desbloquear la red eléctrica?
 - ¿Qué recursos avanzados, depósitos especiales o materiales requerirán módulos de picar adicionales o mejoras especializadas?
 - ¿Qué componentes básicos podrá fabricar manualmente el robot una vez definida la base de recursos y sus funciones?
 
