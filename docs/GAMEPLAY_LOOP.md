@@ -158,7 +158,7 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 Este arco ya tiene elegidas la máquina inicial, su orientación vertical y la capacidad de atravesar roca común. Las recetas, la huella, la profundidad máxima, la gestión del buffer mixto, los valores de producción y la primera función del escáner siguen en especificación. El modelo de tamaño y riqueza de las vetas ya está aprobado por D-046; faltan sus parámetros numéricos.
 
 
-### 6.1 Primer ciclo industrial — estado tras D-045
+### 6.1 Primer ciclo industrial — estado tras D-047
 
 **Decisión confirmada:** la primera máquina de extracción automatizada será una perforadora minera de combustión alimentada inicialmente con madera. Se instala sobre la vertical de una zona geológica objetivo, aunque la mena esté enterrada bajo roca normal, y excava físicamente en vertical descendente por etapas; guarda piedra y menas en un buffer interno. Puede operar sin logística conectada y se detiene cuando se queda sin combustible, no encuentra un objetivo válido o llena su buffer. La dirección vertical está aprobada (D-044). También puede perforar roca normal y producir piedra antes de alcanzar mena (D-045); el diámetro/huella, profundidad máxima y organización del buffer mixto siguen pendientes.
 
@@ -744,20 +744,20 @@ Por tanto, la progresión no consiste en “desbloquear que exista carbón”; c
 
 - Distribución concreta de los depósitos por bioma, región y profundidad.
 - Composición y tamaño de las vetas iniciales y remotas.
-- Primer uso industrial del cobre antes de la electricidad.
-- Qué tipos de escáner revelan depósitos, con qué alcance y precisión.
+- Recetas concretas de componentes de cobre para el sensor y los módulos del robot.
+- Alcance, resolución, interfaz y precisión cuantitativa del sensor inicial y de las mejoras del escáner.
 - Cuáles de los recursos candidatos avanzados entrarán realmente en 1.0.0.
-- Cómo se presentan indicios geológicos a simple vista para que el jugador también pueda descubrir recursos sin depender siempre del escáner.
+- Qué formas visuales concretas tendrán los indicios geológicos y cómo variarán por región/mineral, manteniendo su función de pista y no de localizador exacto.
 
 ### 21.7 Primer uso del cobre antes de la electricidad — decisión D-040
 
 El propietario eligió **C: utilizar el cobre tanto en el escáner/sensores como en los módulos del robot**.
 
-- El cobre interviene tempranamente en sistemas de percepción y sensores del escáner.
+- El cobre interviene tempranamente en los componentes electrónicos del sensor de prospección del escáner (D-047).
 - También interviene en componentes electrónicos internos que permiten fabricar o mejorar módulos corporales.
 - Cuando se desbloquee la industria eléctrica, la misma rama de materiales y tecnologías podrá ampliarse a cables, circuitos, motores y redes eléctricas.
 
-Esto da al cobre una función propia antes de que existan generadores o redes eléctricas. No se aprueban todavía placas, cable, bobinas, circuitos ni recetas: primero deberán definirse las funciones concretas del escáner y de los módulos que requieren esos componentes.
+Esto da al cobre una función propia antes de que existan generadores o redes eléctricas. La función inicial del sensor está aprobada en D-047; no se aprueban todavía placas, cable, bobinas, circuitos ni recetas concretas. Cada componente deberá corresponder a una función definida del sensor o de los módulos.
 
 ## 22. Mundo finito, dimensiones y coordenadas — decisión D-041
 
