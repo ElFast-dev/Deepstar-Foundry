@@ -48,7 +48,7 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 
 | D-033 | La madera será el combustible disponible al inicio. Otros combustibles, como el carbón, se descubrirán más adelante mediante exploración y minería. | Confirmada por el propietario. |
 | D-034 | La madera cruda puede introducirse directamente en la primera fundición. Más adelante se desbloquearán procesos y máquinas para convertir madera en combustibles preparados, que deberán aportar una ventaja industrial tangible. | Confirmada por el propietario. Recetas, máquinas y beneficio exacto quedan pendientes. |
-| D-035 | El robot puede fabricar componentes básicos desde su menú con materiales de su inventario. La fabricación industrial avanzada, continua y a gran escala corresponde a máquinas. No se requiere una estación física obligatoria para las primeras recetas. | Confirmada por el propietario. Catálogo, límites, tiempos y primer componente quedan pendientes. |
+| D-035 | Opción C aprobada: el robot fabrica componentes básicos desde su menú con materiales de su inventario; las máquinas se encargan de la fabricación avanzada, continua y a gran escala. No se requiere una estación física obligatoria para las primeras recetas. | Confirmada por el propietario. Catálogo, límites, tiempos y primer componente quedan pendientes. |
 
 ## Protocolo de decisiones compartidas
 
