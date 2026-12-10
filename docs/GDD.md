@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.31.0  
+> **Versión:** 1.32.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -608,6 +608,29 @@ Se ha creado `docs/LOGISTICS_ARCHITECTURE.md` para definir el sistema logístico
 
 Todas las cintas transportadoras tendrán dos carriles longitudinales independientes. Cada carril podrá transportar objetos del mismo tipo o de tipos distintos. Esto permite llevar dos flujos de materiales por una misma cinta o dedicar ambos carriles al mismo material. Los divisores, insertadores y conexiones deberán respetar esta arquitectura. La decisión no fija todavía velocidad, capacidad, espaciado, orientación física de los carriles ni reglas de cambio de carril en curvas, uniones o divisores; estos detalles se especifican en `docs/LOGISTICS_ARCHITECTURE.md`.
 
+### 7.22 Conexión híbrida de cintas y máquinas — decisión D-051
+
+El propietario ha elegido la opción C: **arquitectura logística híbrida**. Las máquinas dispondrán de puertos físicos/lógicos explícitos de entrada y salida para conectar cintas directamente y, cuando la posición y el acceso lo permitan, también podrán recibir y entregar artículos mediante insertadores.
+
+**Regla central:** los puertos directos y los insertadores acceden a los mismos buffers/inventarios lógicos de la máquina. No existen inventarios paralelos por método de transferencia. Así, una máquina puede recibir parte de sus ingredientes por una cinta conectada directamente y otros mediante insertadores, siempre que sus puertos, capacidad y geometría lo permitan.
+
+Los puertos directos son la vía de mayor caudal prevista porque no requieren un ciclo mecánico de brazo; los insertadores mantienen utilidad para transferencias cortas y selectivas entre cintas, máquinas y almacenamientos. Esta distinción es funcional, no un valor numérico de velocidad ya balanceado.
+
+Reglas de integridad:
+- Cada puerto tendrá una dirección explícita (entrada o salida) y una función definida; el combustible se manejará mediante una entrada separada cuando la máquina lo requiera.
+- Los artículos recibidos deben ser compatibles con la receta, el inventario y el estado de la máquina.
+- Las transferencias directas e indirectas deben actualizar el mismo inventario de forma atómica.
+- Ningún objeto se duplica, desaparece, se sobrescribe ni excede la capacidad del inventario.
+- Los insertadores no pueden retirar ingredientes que la máquina necesita como insumos; solo acceden a lo que esté disponible en el inventario lógico correspondiente.
+- Los bloqueos se reflejan en la máquina/puerto y se propagan sin pérdida de objetos; el buffer lleno detiene la producción conforme a D-022.
+- Una cinta conectada a un puerto no ocupa automáticamente todas las zonas físicas en las que podría trabajar un insertador; las colisiones y zonas de acceso se validan por separado.
+
+Las reglas de arbitraje cuando varios puertos e insertadores acceden al mismo buffer, la geometría y número de puertos, los límites de transferencia, el caudal y la configuración exacta permanecen pendientes y se desarrollan en `docs/LOGISTICS_ARCHITECTURE.md`.
+
+Referentes:
+- Factorio utiliza insertadores para transferir objetos entre cintas, máquinas y almacenes, y aplica límites de inserción para evitar sobrellenar inventarios: https://wiki.factorio.com/Inserters
+- Satisfactory utiliza puertos directos: las cintas introducen objetos en inventarios de entrada o retiran productos de inventarios de salida, deteniéndose si el destino está lleno o no acepta el artículo: https://satisfactory.wiki.gg/wiki/Belts
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -709,6 +732,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.32.0 — 10 de diciembre de 2026
+
+- Se registra D-051: máquinas con puertos directos y transferencia mediante insertadores sobre los mismos buffers lógicos.
+- Se documentan reglas de compatibilidad, capacidad, transferencias atómicas, puertos separados para combustible y resolución pendiente de concurrencia.
+- Se amplía la arquitectura logística con una sección específica de conexiones híbridas.
 
 ### Revisión 1.31.0 — 10 de diciembre de 2026
 
