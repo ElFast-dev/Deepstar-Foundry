@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.15.0  
+> **Versión:** 1.16.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -303,10 +303,10 @@ El mundo del planeta principal es **finito**, aunque lo bastante grande como par
 
 #### Dimensiones horizontales
 
-- El borde se encuentra aproximadamente a **30.000.000 de bloques desde el centro en cada dirección horizontal**.
-- Dado que cada bloque de terreno representa 1 × 1 × 1 metro, la distancia nominal al borde es de unos 30.000 km por dirección.
-- El límite horizontal exacto, la forma geométrica del borde (cuadrada alineada con los ejes o circular) y el tratamiento visual/físico de la frontera todavía deben concretarse.
-- Los límites verticales mínimo y máximo de Y tampoco se han definido.
+- El límite horizontal es una **circunferencia centrada en el origen X=0, Z=0**, con un radio aproximado de **30.000.000 de bloques (30.000 km)**.
+- La frontera se determina por la distancia horizontal al origen en el plano X/Z. La altura Y no modifica la distancia horizontal; los límites verticales son independientes y todavía deben definirse.
+- Un punto pertenece al mundo si su distancia horizontal al origen no supera el radio establecido. Por tanto, el borde no forma un cuadrado: las posiciones diagonales alcanzan el límite cuando su distancia radial total llega a 30.000.000 de bloques.
+- El tratamiento visual y físico de la frontera todavía debe concretarse.
 
 #### Origen y ejes
 
@@ -325,6 +325,12 @@ Ejemplo aprobado: **X=100, Y=70, Z=-200** significa 100 bloques al este del orig
 #### Zona de inicio
 
 El jugador comienza dentro de un radio de **1.000 bloques alrededor del origen (0, 0, 0)**. Para el diseño inicial se interpreta como un radio horizontal medido en el plano X/Z; la coordenada Y del punto de aparición corresponde a la altura válida del terreno donde se coloca al robot. La zona inicial deberá proporcionar acceso razonable a los recursos básicos y permitir que el jugador aprenda el ciclo industrial.
+
+#### Forma de la frontera horizontal — decisión D-042
+
+El propietario ha elegido la **opción B: frontera circular**. El mundo tiene un límite horizontal circular centrado en el origen, con un radio aproximado de 30.000.000 de bloques en el plano X/Z. La distancia se mide desde (X=0, Z=0), independientemente de la altura Y. No se utiliza un límite cuadrado alineado con los ejes ni una esfera tridimensional.
+
+Los límites verticales mínimo y máximo de Y quedan fuera de esta decisión y deben definirse por separado.
 
 #### Implicaciones técnicas para Android
 
