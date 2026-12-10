@@ -41,7 +41,7 @@ La cápsula representa la escala de prueba del robot de 2 metros; no es su model
 
 El smoke test de CI verifica que la extensión registra las clases necesarias. La escena también debe abrirse y ejecutarse en el editor para validar generación, colisiones, excavación y persistencia.
 
-La exportación y la ejecución Android ARM64 se comprobarán por separado. No se considera validado el rendimiento móvil hasta ejecutar las pruebas en dispositivos reales.
+GitHub Actions tiene dos comprobaciones: carga de las clases nativas en Linux y exportación de un APK Android ARM64 de depuración. El APK generado se publica como artefacto de CI durante 14 días. Una exportación correcta confirma el empaquetado, no el rendimiento ni la ejecución real en un teléfono; esas dos cosas requieren pruebas físicas.
 
 ## Estado
 
