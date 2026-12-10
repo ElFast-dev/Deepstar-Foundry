@@ -1,0 +1,204 @@
+# Deepstar Foundry — Game Design Document
+
+> **Versión:** 0.1.0  
+> **Estado:** Documento fundacional en desarrollo  
+> **Plataforma de lanzamiento:** Android  
+> **Nombre del proyecto:** Deepstar Foundry  
+> **Última actualización:** 10 de diciembre de 2026
+
+## 1. Visión del juego
+
+**Deepstar Foundry** es un juego de exploración, construcción voxel y automatización industrial en primera persona. El jugador comienza explorando y trabajando manualmente en un mundo tridimensional modificable; descubre recursos, construye instalaciones, investiga tecnologías y desarrolla una infraestructura industrial cada vez más compleja.
+
+Una tecnología construida por el propio jugador —el **escáner**— abre progresivamente una segunda forma de interactuar con el mismo mundo: un mapa con perspectiva estratégica que evoluciona desde la observación hasta la gestión y, finalmente, la construcción y el control remoto de instalaciones.
+
+La experiencia se inspira en la libertad de exploración y construcción de Minecraft y en la profundidad logística e industrial de Factorio, pero debe desarrollar reglas, identidad, progresión y soluciones propias. Estas referencias describen aspiraciones de diseño; no son especificaciones para copiar sistemas o contenido.
+
+## 2. Fantasía y experiencia del jugador
+
+El jugador pasa de ser una persona que explora, extrae y fabrica manualmente a convertirse en el ingeniero que diseña, conecta y administra una infraestructura industrial capaz de transformar el planeta.
+
+La experiencia debe combinar:
+- La cercanía e inmersión de recorrer el mundo en primera persona.
+- La satisfacción de modificar el terreno y construir en él.
+- La planificación espacial y logística de una fábrica.
+- La progresión mediante descubrimientos, investigación y nuevas capacidades.
+- La posibilidad de seguir jugando después de completar los objetivos finales.
+
+## 3. Pilares de diseño
+
+1. **Un mismo mundo, dos escalas de interacción.** La vista en primera persona y el mapa estratégico representan el mismo estado del mundo y de sus instalaciones.
+2. **Automatización con profundidad.** Las cadenas de producción y logística deben permitir que el jugador construya sistemas interconectados; su complejidad concreta se definirá mediante diseño y pruebas.
+3. **Construcción y exploración voxel.** El terreno es tridimensional y modificable. La construcción debe sentirse integrada en el mundo.
+4. **Progresión significativa.** La tecnología amplía lo que el jugador puede hacer; el escáner es un ejemplo central de esa progresión.
+5. **Identidad propia.** Las reglas del juego se decidirán para Deepstar Foundry. No se añadirán mecánicas solo porque sean habituales en el género.
+6. **Diseño Android desde el principio.** Los controles, la interfaz, el rendimiento, el consumo energético y la memoria se consideran requisitos de diseño iniciales, no una adaptación tardía.
+7. **Continuidad del mundo.** Los logros finales no bloquean la partida ni impiden continuar construyendo y explorando.
+
+## 4. Género, cámara y plataforma
+
+- **Género provisional:** exploración, construcción voxel, automatización y gestión industrial.
+- **Cámara principal:** primera persona.
+- **Vista estratégica:** mapa con perspectiva superior, accesible mediante el escáner.
+- **Plataforma de lanzamiento definida:** Android.
+- **Otras plataformas:** no forman parte del objetivo de lanzamiento definido actualmente.
+
+Que Android sea la única plataforma objetivo no limita la ambición creativa. Sí exige que la tecnología se diseñe y mida teniendo en cuenta las limitaciones reales de CPU, GPU, memoria, temperatura, batería y controles táctiles.
+
+## 5. El escáner y el mapa
+
+### 5.1 Concepto aprobado
+
+El escáner es una tecnología construida por el jugador y conectada al mapa. Sus capacidades se desbloquean progresivamente. La dirección aprobada es la opción **D**: comenzar con funciones limitadas y evolucionar hasta habilitar las capacidades avanzadas.
+
+### 5.2 Evolución conceptual propuesta
+
+La siguiente secuencia es una propuesta de diseño que todavía debe concretarse:
+1. **Descubrimiento:** revelar información del entorno dentro de un alcance determinado.
+2. **Lectura:** consultar terreno, recursos e instalaciones conocidas.
+3. **Supervisión:** inspeccionar máquinas, estados y datos de producción.
+4. **Gestión:** administrar determinados elementos y sistemas desde el mapa.
+5. **Planificación y control remoto:** diseñar o ejecutar construcciones y órdenes a distancia, sujeto a alcance, cobertura o mejoras que definiremos.
+
+No se consideran aprobados todavía los detalles de cobertura, costes, alcance, interfaz, restricciones ni árbol tecnológico.
+
+### 5.3 Regla de consistencia
+
+La vista estratégica no debe ser un segundo mundo independiente. Debe consultar y modificar, cuando esté desbloqueado, los mismos datos persistentes que utiliza la experiencia en primera persona. Una máquina debe mantener su estado y producción independientemente de la cámara activa.
+
+## 6. Mundo y planeta
+
+### 6.1 Mundo jugable
+
+El jugador comienza en un planeta con un terreno tridimensional voxel que puede explorar y modificar. La representación jugable desde la superficie y el subsuelo no necesita utilizar una geometría esférica completa.
+
+### 6.2 Representación desde el espacio
+
+Al salir al espacio, el planeta debe poder verse como un cuerpo esférico. La representación exterior y el mundo jugable deben pertenecer al mismo planeta y compartir una identidad y datos coherentes —por ejemplo, semilla, regiones, biomas, recursos, exploración y cambios relevantes— aunque no tengan que ser una única malla geométrica.
+
+Esta es una dirección conceptual aprobada por el propietario; la solución técnica concreta queda pendiente de investigación y prototipado.
+
+### 6.3 Profundidades
+
+La exploración debe poder avanzar bajo la superficie hasta alcanzar el centro del planeta. La organización de capas, biomas, recursos, peligros, temperatura y reglas geológicas está pendiente de diseño.
+
+### 6.4 Sistema solar futuro
+
+A futuro, el universo podrá ampliarse con un sistema solar y otros planetas. Cada planeta podrá tener una identidad, recursos y regiones jugables propias.
+
+El sistema solar **no es un requisito para la versión 1.0.0**. La arquitectura debe evitar bloquear esa ampliación futura, pero no se debe desarrollar contenido planetario adicional antes de completar el alcance comprometido para 1.0.0, salvo que una decisión técnica imprescindible lo justifique.
+
+## 7. Progresión y ciclo principal
+
+### 7.1 Ciclo de juego provisional
+
+La hipótesis inicial del ciclo principal es:
+
+Explorar → recolectar → procesar → fabricar → construir → automatizar → investigar → expandirse → explorar nuevas zonas.
+
+Este ciclo es una base para discusión y pruebas, no una lista cerrada de mecánicas.
+
+### 7.2 Progresión tecnológica
+
+La investigación debe desbloquear capacidades, equipos, máquinas y mejoras que amplíen las opciones del jugador. El árbol tecnológico, sus recursos y sus requisitos están pendientes de diseño.
+
+El escáner debe integrarse en esta progresión y convertirse gradualmente en una herramienta de conocimiento, supervisión, gestión y control.
+
+## 8. Objetivos finales de la versión 1.0.0
+
+La versión 1.0.0 debe incluir dos rutas finales:
+
+### 8.1 Ruta espacial: lanzar un cohete
+
+El jugador desarrolla la infraestructura y tecnología necesarias para construir y lanzar un cohete al espacio.
+
+Los requisitos, etapas de fabricación, escala del cohete, secuencia de lanzamiento y contenido posterior están pendientes de diseño.
+
+### 8.2 Ruta subterránea: alcanzar el núcleo
+
+El jugador desarrolla la tecnología y la infraestructura necesarias para atravesar las profundidades y llegar al centro del planeta.
+
+Las capas, obstáculos, recursos, maquinaria y condiciones específicas están pendientes de diseño.
+
+### 8.3 Finales independientes y continuación
+
+- Cada ruta final debe poder completarse independientemente.
+- El jugador puede completar una ruta y continuar la misma partida.
+- El jugador puede completar la otra ruta después.
+- Completar ambos objetivos también debe ser posible.
+- Los finales no deben borrar el mundo ni bloquear la construcción, exploración o automatización posterior.
+
+La estructura narrativa, las escenas y las recompensas por completar una o ambas rutas se definirán más adelante.
+
+## 9. Alcance y criterio de la versión 1.0.0
+
+La versión 1.0.0 debe ser un juego completo, no solamente una demostración técnica. Como mínimo, el alcance funcional deberá cubrir:
+- Inicio y progresión jugable coherentes.
+- Exploración y modificación del terreno.
+- Construcción.
+- Recolección, procesamiento y fabricación.
+- Automatización industrial y logística.
+- Investigación y progresión tecnológica.
+- Escáner y mapa con evolución funcional.
+- Guardado y carga persistentes.
+- Ruta de lanzamiento del cohete.
+- Ruta para alcanzar el núcleo.
+- Continuación de la partida después de completar uno o ambos finales.
+- Rendimiento, controles y estabilidad adecuados para los dispositivos Android objetivo que se definan mediante pruebas.
+
+La lista exacta de contenido, cantidades, balance y criterios de aceptación se desarrollará antes de comprometer cada hito.
+
+## 10. Principios técnicos preliminares
+
+Estas son hipótesis de arquitectura que deben validarse; no representan una decisión definitiva de motor:
+- Separar los datos y la simulación del mundo de su representación gráfica.
+- Dividir el mundo en regiones o fragmentos que puedan cargarse y descargarse.
+- Persistir los cambios del terreno y las instalaciones.
+- Evitar actualizar continuamente máquinas y sistemas que no necesitan trabajo.
+- Usar niveles de detalle y representaciones simplificadas para objetos lejanos.
+- Diseñar desde el inicio para memoria, rendimiento, temperatura, batería y controles táctiles de Android.
+- Medir en dispositivos reales y establecer objetivos de rendimiento antes de ampliar la escala.
+- Mantener una arquitectura extensible para el futuro sistema solar sin implementar prematuramente ese contenido.
+
+## 11. Decisiones todavía abiertas
+
+No se debe asumir que las siguientes características existen hasta que se decidan:
+- Enemigos, combate y amenazas.
+- Hambre, sed, oxígeno o supervivencia.
+- Multijugador o juego exclusivamente individual.
+- Electricidad, redes eléctricas y distribución de energía.
+- Líquidos, gases y fluidos.
+- Combustibles y consumo de máquinas.
+- Vehículos y transporte de jugadores.
+- Automatización de minería y construcción.
+- Cuadrícula, libertad de colocación y reglas de altura.
+- Escala del planeta y dimensiones del mundo.
+- Estilo artístico, interfaz definitiva y dirección sonora.
+- Modelo comercial, precio y monetización.
+- Lista de dispositivos Android mínimos y objetivo de rendimiento.
+
+Estas decisiones se tomarán cuando sean relevantes para el siguiente entregable, evitando abrir discusiones prematuras.
+
+## 12. Referencias de investigación
+
+Los siguientes juegos son referencias para estudiar decisiones de diseño, fortalezas, limitaciones y oportunidades de diferenciación:
+- Minecraft — exploración, mundo de bloques y construcción.
+- Factorio — automatización, logística y planificación industrial.
+- Orebound — combinación de mundo voxel y automatización en primera persona.
+- Techtonica — exploración y fábricas en primera persona.
+- Satisfactory — construcción industrial y exploración planetaria.
+- Factorio: Space Age — expansión de sistemas industriales hacia otros mundos.
+
+El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
+
+## 13. Control de cambios del GDD
+
+Este documento evoluciona con el proyecto. Las decisiones aprobadas deben registrarse en `docs/DECISIONS.md`. Las ideas no aprobadas deben identificarse como propuestas o preguntas abiertas.
+
+Cada revisión importante debe indicar:
+- Qué cambió.
+- Por qué cambió.
+- Qué decisión o evidencia lo respalda.
+- Qué partes del diseño se ven afectadas.
+
+No se debe presentar una hipótesis como una característica definitiva.
