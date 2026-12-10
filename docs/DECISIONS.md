@@ -82,6 +82,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 | R-004 | Preparar la arquitectura para mundos/regiones adicionales sin desarrollar el sistema solar antes de 1.0.0. | Mantener opciones futuras sin ampliar el alcance activo. |
 | R-007 | Incorporar desde el inicio del juego un catálogo de fabricación manual compuesto por la perforadora minera de combustión (el jugador podrá fabricar varias según sus recursos), el horno de piedra, la cinta transportadora básica y el insertador de combustión como único modelo inicial de insertador. Este último tendrá dirección fija, tomará objetos por detrás y los colocará delante, transfiriéndolos entre cintas, máquinas y almacenamientos; será el modelo más lento y utilizará combustible. Las recetas estarán disponibles desde el comienzo, aunque su fabricación dependerá de reunir los ingredientes. Las cintas básicas sin consumo energético quedan resueltas por D-048. La integración de la cadena y la clasificación de salidas mixtas siguen pendientes; el sistema de combustible del insertador se desarrolla en R-008. | Propuesta del propietario presentada el 10 de diciembre de 2026; integración global pendiente de cerrar y aprobar. |
 | R-008 | Reserva interna y entrada independiente de combustible para insertadores de combustión; recarga manual inicial y abastecimiento automático posterior desde una cinta dedicada. | **Aprobada y convertida en D-049** el 10 de diciembre de 2026. |
+| R-009 | Incorporar un **divisor de cintas** como dispositivo logístico capaz de dividir una cinta en dos salidas, combinar dos cintas en una y repartir el flujo equitativamente en relación 1:1. Debe contemplar filtros de materiales y prioridades de entrada y salida. La geometría de puertos, la interacción entre filtro y prioridad, el comportamiento ante salidas bloqueadas, las reglas de carriles y el rendimiento deben definirse dentro de la arquitectura logística completa. | Requisito funcional aportado por el propietario el 10 de diciembre de 2026; integración y reglas detalladas pendientes. No determina todavía la versión en la que se implementará. |
 
 
 
@@ -117,7 +118,12 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué capacidad tendrá la reserva interna de los insertadores y qué combustibles aceptarán en cada etapa?
 - ¿Qué consumo de combustible tendrá cada movimiento y qué velocidad de trabajo tendrá el insertador básico?
 - ¿Qué forma física e interfaz tendrá la entrada independiente de combustible y cómo se conectará al sistema de abastecimiento?
-- ¿Cómo se separarán la piedra de cobertura y las distintas menas cuando salgan mezcladas del buffer de la perforadora?
+- ¿Cómo se separarán la piedra de cobertura y las distintas menas cuando salgan mezcladas del buffer de la perforadora usando insertadores, divisores, filtros u otros elementos de la logística completa?
+- ¿Qué geometría y número de entradas/salidas tendrá el divisor y cómo se conectará físicamente a las cintas?
+- ¿Cómo se combinarán los modos de reparto 1:1, prioridad de salida y filtrado sin crear órdenes contradictorias?
+- ¿Qué ocurrirá con los objetos si la salida asignada por un filtro está bloqueada: esperar, detener el flujo o disponer de una ruta de desbordamiento?
+- ¿Cómo se conservarán o reorganizarán los carriles de una cinta al dividir, unir o filtrar materiales?
+- ¿Qué capacidad de procesamiento tendrá un divisor respecto a las velocidades de las cintas y cómo se evitarán cuellos de botella?
 - ¿Qué umbrales numéricos de reserva total definirán las vetas pequeñas, medianas y grandes?
 - ¿Qué intensidad tendrá el gradiente de riqueza por distancia y cómo variará por tipo de mineral?
 - ¿Cómo variarán la forma, densidad de mena, profundidad y frecuencia de depósitos entre regiones geológicas?
@@ -125,6 +131,10 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué indicios geológicos visuales concretos distinguirán regiones y posibles zonas mineralizadas sin revelar directamente la ubicación de cada veta?
 - ¿Qué diseño físico, alcance, interfaz y precisión tendrá el primer sensor de prospección aprobado en D-047, y cómo mejorará con las siguientes etapas del escáner?
 - ¿Qué alcance, huella de trabajo, capacidad de buffer, consumo de madera y tasa de extracción tendrá la primera perforadora?
+
+## Nota de planificación integral
+
+La arquitectura y las interacciones de los sistemas previstos para el juego completo deben definirse antes de decidir qué sistemas entrarán en cada versión. Las propuestas de contenido inicial, como R-007, no constituyen todavía una selección definitiva de alcance por versión.
 
 ## Cómo modificar este registro
 
