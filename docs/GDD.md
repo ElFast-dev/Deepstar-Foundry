@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.4.0  
+> **Versión:** 0.5.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -118,6 +118,20 @@ No todas las tecnologías tendrán que seguir la misma receta o estructura de re
 Explorar → descubrir → extraer → procesar y fabricar → construir → automatizar → investigar → ampliar capacidades → explorar más lejos o más profundo → repetir a mayor escala.
 
 Este ciclo es el modelo principal aprobado; los recursos, recetas, cantidades, tiempos, tutorial y misiones todavía deben diseñarse y probarse.
+
+### 7.4 Distribución y extracción de minerales
+
+El propietario ha aprobado el modelo combinado (D-018):
+
+- Los minerales aparecen físicamente en el terreno voxel como bloques y vetas.
+- El jugador puede excavar y recoger mineral manualmente.
+- Las concentraciones adecuadas pueden explotarse mediante maquinaria industrial.
+- La extracción manual y la industrial son etapas conectadas de una misma economía de recursos, no sistemas separados.
+- El escáner podrá ayudar a localizar y analizar vetas conocidas, y a planificar futuras instalaciones mineras.
+
+La intención de diseño es que la minería manual permita explorar, obtener materiales iniciales y recoger muestras; la maquinaria permitirá mantener una producción continua y ampliar la escala industrial.
+
+Siguen pendientes las reservas y su agotamiento, el comportamiento físico de las máquinas mineras, las tasas de extracción, la pureza y las reglas de colocación. La decisión D-018 no implica todavía que una máquina deba excavar automáticamente cada bloque de forma individual.
 
 ### 7.3 Progresión tecnológica
 
