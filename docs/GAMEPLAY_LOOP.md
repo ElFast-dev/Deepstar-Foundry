@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.9.0  
+> **Versión:** 1.10.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -637,62 +637,134 @@ La decisión no determina todavía:
 - Qué recetas quedan reservadas exclusivamente a máquinas.
 - El primer componente fabricable y su función dentro de la progresión.
 
-## 21. Siguiente decisión del gameplay loop: ¿cuál debe ser el primer componente fabricado?
+## 21. Base de recursos del planeta principal: hierro y cobre como metales principales — D-036
 
-Tras obtener los primeros lingotes, el jugador necesita fabricar algo que permita construir la primera infraestructura industrial. El primer componente debe ser útil, fácil de entender y servir como puente entre la fundición y la automatización.
+El propietario ha definido que **hierro y cobre serán los dos metales principales** del planeta y de la progresión industrial. Esta decisión no equivale a aprobar ya placas, barras o engranajes: primero debemos diseñar los recursos naturales, sus funciones, las etapas de descubrimiento y las cadenas de transformación.
 
-### Opción A — Placas de hierro
+### 21.1 Qué aprendemos de los referentes
 
-El primer producto manual es una placa de hierro obtenida a partir de lingotes. Las placas se utilizan como material básico de construcción para estructuras y máquinas iniciales.
+- **Factorio:** su guía inicial recomienda que el área de aparición tenga hierro, cobre, piedra y carbón a una distancia razonable; el agua es conveniente para la energía de vapor. El hierro domina parte del arranque, pero el cobre se vuelve cada vez más importante al avanzar hacia electricidad y electrónica. La guía también distingue la frecuencia, tamaño y riqueza de los depósitos, por lo que no todos los mapas tienen que ofrecer recursos idénticos en idéntica cantidad. Fuente: https://wiki.factorio.com/Quick_Start_Guide
+- **Satisfactory:** separa hierro, cobre y caliza en cadenas con papeles diferentes. La progresión incorpora barras, placas, cables, hormigón y otros materiales mediante hitos, y el escáner va habilitando la localización de nuevos recursos. Fuentes: https://satisfactory.wiki.gg/wiki/Progression ; https://satisfactory.wiki.gg/wiki/Resource_Scanner
+- **Realidad material:** el hierro es la base de muchos materiales estructurales; el cobre destaca por su conductividad y por su uso en cableado, generación eléctrica, electrónica y maquinaria. La caliza se utiliza para cemento, y la sílice para vidrio. Fuentes: https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/ ; https://www.usgs.gov/programs/mineral-resources-program/do-we-take-minerals-granted
+- **Coherencia planetaria:** los planetas rocosos pueden tener corteza de silicatos y estructuras internas con hierro y otros metales. Esto permite que la geología ficticia del planeta sea reconocible sin convertir el juego en un simulador geológico. Fuente: https://www.planetary.org/articles/what-are-planets-made-of
+
+### 21.2 Roles propuestos para los dos metales principales
+
+| Metal | Rol industrial propuesto | Por qué debe tener identidad propia |
+|---|---|---|
+| Hierro | Estructuras, soportes, maquinaria, mecanismos y aleaciones resistentes. | Es la base física de la expansión y de la construcción industrial. |
+| Cobre | Conductores, bobinas, sensores, componentes del escáner, electrónica y futuros sistemas eléctricos. | Abre una rama tecnológica distinta de la fabricación mecánica. |
+
+**Coherencia importante:** aunque la red eléctrica se desbloquee más adelante, el cobre debería tener un uso temprano. Una posibilidad es que intervenga en el escáner, sensores o módulos del robot, sin exigir que la primera fundición o las primeras máquinas ya funcionen con electricidad. Esta función temprana es una propuesta, no una receta aprobada.
+
+### 21.3 Separar recursos naturales, materiales procesados y componentes
+
+No debemos tratar todos los nombres como si fueran lo mismo:
+
+1. **Recursos naturales:** mena de hierro, mena de cobre, madera, roca, carbón, caliza, cuarzo, agua, etc.
+2. **Materiales procesados:** lingotes de hierro y cobre, cemento/concreto, vidrio, combustibles preparados o aleaciones.
+3. **Componentes fabricados:** placas, barras, cables, engranajes, carcasas, sensores, motores y circuitos.
+
+El primer catálogo de componentes debe derivarse de las máquinas y sistemas que realmente vamos a construir. Por eso, la decisión anterior de elegir inmediatamente placas o barras queda aparcada hasta que cerremos la arquitectura de recursos.
+
+### 21.4 Tres propuestas para los recursos complementarios del planeta
+
+El hierro y el cobre están aprobados en las tres alternativas. La elección se refiere a qué otros recursos naturales forman parte de la base industrial del planeta y cuándo se descubren.
+
+#### Opción A — Catálogo inicial muy reducido
+
+**Disponibles durante el arranque:**
+- Mena de hierro.
+- Mena de cobre.
+- Madera.
+- Roca/piedra común.
+
+**Posteriormente:** carbón y otros minerales se incorporan cuando se necesiten.
 
 **Ventajas**
-- Es un componente intuitivo y versátil.
-- Puede funcionar como material base de muchas recetas.
-- Hace que el lingote tenga una transformación industrial clara.
+- El comienzo resulta fácil de comprender.
+- Hay pocas materias primas que aprender y organizar.
+- Permite probar muy pronto la primera cadena de producción.
 
 **Desventajas**
-- Si la fundición ya produce lingotes, convertirlos en placas puede sentirse como un paso artificial si no existe una razón mecánica o de construcción para ello.
-- Debemos decidir si las placas son un objeto físico, una forma de material o un recurso de receta.
+- La piedra tendría que cubrir demasiadas funciones de construcción.
+- La progresión puede quedarse corta si no introducimos recursos de apoyo pronto.
+- El cobre necesita una función temprana muy bien diseñada para no quedar almacenado sin uso.
 
-### Opción B — Piezas mecánicas sencillas
+#### Opción B — Catálogo equilibrado con descubrimiento progresivo
 
-El primer componente es una pieza como una barra, soporte o engranaje simple fabricado a partir de lingotes.
+**Recursos de arranque:**
+- Mena de hierro.
+- Mena de cobre.
+- Madera.
+- Roca/piedra común.
+
+**Primera expansión industrial:**
+- Carbón: combustible adicional y fuente de carbono para procesos metalúrgicos posteriores.
+- Caliza: materia prima para cemento/concreto y construcción industrial.
+- Agua: recurso ambiental que puede alimentar lavado, refrigeración u otros procesos cuando se introduzcan fluidos.
+
+**Progresión intermedia:**
+- Cuarzo/sílice: vidrio, óptica y componentes de sensores.
+- Azufre: rama de química y materiales especializados.
+
+**Progresión avanzada o según necesidades del final:**
+- Hidrocarburos/petróleo: polímeros, lubricantes y combustibles procesados.
+- Bauxita/aluminio: estructuras ligeras y maquinaria avanzada.
+- Níquel u otros metales especiales: aleaciones y componentes de alta tecnología, solo si una cadena concreta los justifica.
 
 **Ventajas**
-- Comunica inmediatamente que el jugador está pasando de recolectar recursos a fabricar maquinaria.
-- Puede ser ingrediente de máquinas, cintas transportadoras y mecanismos.
-- Da identidad industrial al primer desbloqueo.
+- Mantiene hierro y cobre como metales centrales.
+- Cada recurso de apoyo tiene una función distinta.
+- La exploración descubre nuevas materias primas a medida que el jugador necesita ampliar su industria.
+- La madera permite el combustible inicial; el carbón ofrece una evolución energética y metalúrgica.
+- La caliza, el cuarzo y los recursos químicos permiten progresión de construcción, sensores y procesos avanzados.
+- No hace falta presentar todo el catálogo al jugador desde el principio.
 
 **Desventajas**
-- Una pieza mecánica puede requerir una receta más compleja de lo necesario para la primera fabricación.
-- Hay que elegir una pieza concreta y justificar su uso inmediato.
+- Requiere planificar cuidadosamente cuándo aparece cada recurso.
+- Debemos evitar que un material tenga una única receta inútil o que haya recursos redundantes.
+- La presencia de cada recurso debe justificarse en la geología, la progresión o los objetivos finales.
 
-### Opción C — Un conjunto de componentes básicos
+#### Opción C — Catálogo industrial amplio desde el comienzo
 
-El robot puede fabricar desde el principio dos o tres componentes básicos, por ejemplo placas y barras de hierro. Las primeras construcciones combinan estos componentes con otros recursos.
+El jugador puede encontrar hierro, cobre, carbón, caliza, cuarzo, azufre, hidrocarburos y otros minerales desde las primeras etapas.
 
 **Ventajas**
-- Permite que el jugador descubra distintas transformaciones del hierro desde el principio.
-- Da flexibilidad para diseñar las primeras recetas de construcción.
-- Evita que una única pieza artificial se convierta en cuello de botella.
+- Mucha libertad de exploración y planificación desde el principio.
+- El mundo parece rico en posibilidades desde la primera partida.
+- Los jugadores pueden diseñar fábricas muy distintas.
 
 **Desventajas**
-- Introduce más recetas e información en el tutorial inicial.
-- Puede ampliar demasiado pronto el catálogo de fabricación.
+- Sobrecarga de recursos, recetas e información desde los primeros minutos.
+- Hace más difícil enseñar el ciclo principal.
+- Reduce el impacto de descubrir nuevos materiales.
+- Es probable que muchos recursos no tengan utilidad inmediata y se acumulen sin propósito.
 
-### Recomendación del equipo
+### 21.5 Recomendación del equipo
 
-**Recomiendo C, con un alcance muy controlado: comenzar únicamente con dos componentes básicos, no con un catálogo amplio.**
+**Recomiendo B: catálogo equilibrado con descubrimiento progresivo.**
 
-Placas y barras de hierro son candidatos sólidos: las placas pueden servir como material plano para carcasas, suelos y estructuras; las barras pueden funcionar como elementos de soporte, ejes o uniones. Son funciones de diseño propuestas, no recetas ni usos definitivos. La primera construcción que necesite cada componente se definirá después de aprobar el conjunto inicial.
+Es el punto medio más coherente para Deepstar Foundry. Define dos metales centrales, conserva la madera y la roca como recursos básicos, y reserva recursos como carbón, caliza, cuarzo, azufre, hidrocarburos y bauxita para cuando el gameplay necesite nuevas funciones industriales.
+
+No propongo que todos esos recursos sean obligatorios en la versión 1.0.0. Cada uno tendrá que superar una pregunta: ¿qué nueva posibilidad abre y qué cadena justifica que exista? Si no aporta una función clara, no lo añadiremos.
+
+### 21.6 Condiciones que debemos resolver después de elegir la base de recursos
+
+- Confirmar qué recursos estarán disponibles cerca de la cápsula y cuáles se descubrirán en zonas nuevas o capas profundas.
+- Definir si el módulo básico de picar permite extraer desde el inicio tanto hierro como cobre. El diseño actual garantiza la minería de hierro; el acceso inicial al cobre aún debe confirmarse.
+- Definir el primer uso industrial del cobre antes de la red eléctrica.
+- Decidir qué recursos se representan como bloques/vetas y cuáles como fluidos o depósitos distintos.
+- Diseñar las primeras cadenas de procesamiento a partir de las necesidades reales de máquinas, módulos y construcciones.
+- Solo después elegir componentes como placas, barras, cables o engranajes y asignarles recetas.
 
 ### Decisión pendiente
 
-- **A:** placas de hierro como primer componente.
-- **B:** una pieza mecánica sencilla como primer componente.
-- **C:** dos componentes básicos desde el inicio, elegidos por su utilidad en las primeras construcciones.
+- **A:** catálogo inicial reducido: hierro, cobre, madera y piedra.
+- **B:** catálogo equilibrado: los cuatro anteriores, más carbón, caliza y agua en la primera expansión; cuarzo, azufre y recursos avanzados más adelante.
+- **C:** catálogo amplio de minerales y recursos disponible desde las primeras etapas.
 
-**Recomendación: C. Pendiente de elección del propietario.**
+**Recomendación: B. Pendiente de elección del propietario.**
 
 ## 22. Decisiones para una etapa posterior
 
