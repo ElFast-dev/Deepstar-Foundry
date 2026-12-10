@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.5.0  
+> **Versión:** 1.6.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -213,11 +213,17 @@ Fuentes técnicas de referencia:
 
 Godot permite usar jerarquías esqueléticas y adjuntar objetos a huesos, por lo que una animación que transforme la mano en taladro es técnicamente viable si finalmente se elige ese motor. Esto no constituye todavía una decisión de motor.
 
-### 7.10 Progresión de energía — decisión D-031
+### 7.10 Progresión de energía — decisiones D-031 y D-033
 
-La primera etapa industrial utiliza máquinas alimentadas por combustible. La primera fundición no requiere que el jugador construya una red eléctrica antes de obtener sus primeros lingotes. Más adelante, la investigación desbloquea generadores, redes eléctricas y maquinaria eléctrica.
+La primera etapa industrial utiliza máquinas alimentadas por combustible. La primera fundición no requiere que el jugador construya una red eléctrica antes de obtener sus primeros lingotes. Más adelante, la investigación desbloquea generadores, redes eléctricas y maquinaria eléctrica (D-031).
 
-Esta decisión fija el orden de progresión, no el sistema energético completo. Siguen pendientes los combustibles concretos, la eficiencia, el almacenamiento, la distribución eléctrica, los conectores, la capacidad de generación y qué máquinas admitirán cada fuente de energía.
+La madera será el combustible disponible al principio. El robot puede obtenerla utilizando su módulo de tala. Otros combustibles, como el carbón, se descubrirán más adelante mediante la exploración y la minería, ampliando las opciones energéticas y la escala industrial (D-033).
+
+Esta decisión fija el orden de progresión, no el sistema energético completo. Siguen pendientes los combustibles concretos posteriores, su eficiencia, la transformación de la madera en combustibles procesados, el almacenamiento, la distribución eléctrica, los conectores, la capacidad de generación y qué máquinas admitirán cada fuente de energía.
+
+### 7.11 Tratamiento de la madera como combustible — pendiente de decisión
+
+La madera es el combustible inicial, pero todavía debe decidirse si se introduce directamente en la fundición o si necesita procesarse antes. También queda abierta la posibilidad de que la madera cruda sirva al principio y que más adelante se convierta en carbón vegetal, biomasa u otro combustible más eficiente.
 
 ### 7.9 Gestión e instalación de módulos — decisión D-029
 
@@ -291,7 +297,8 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Multijugador o juego exclusivamente individual.
 - Electricidad, redes eléctricas y distribución de energía.
 - Líquidos, gases y fluidos.
-- Tipos de combustible iniciales y progresión hacia combustibles adicionales.
+- Transformación o uso directo de la madera como combustible inicial.
+- Tipos de combustibles posteriores, cómo se descubren y progresión entre ellos.
 - Consumo energético de las máquinas, generadores y red eléctrica.
 - Vehículos y transporte de jugadores.
 - Automatización de minería y construcción.
