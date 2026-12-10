@@ -2,13 +2,21 @@
 
 Estas reglas mantienen el proyecto enfocado, hacen que las decisiones sean compartidas y evitan que la planificación, las ideas nuevas o las tareas paralelas impidan terminar trabajo real.
 
-## 1. Un único entregable activo
+## 1. Diseñar el juego completo antes de delimitar sus versiones
+
+Antes de decidir qué incluirá la primera versión jugable, el acceso anticipado o cualquier otra entrega, definiremos la visión completa de Deepstar Foundry a nivel de sistemas. Esto incluye los sistemas que formarán parte del juego previsto, cómo funcionan, cómo se conectan entre sí, qué dependencias tienen, qué límites comparten y cómo evolucionan durante la progresión.
+
+No significa fijar desde ahora cada receta, cifra de balance, animación o detalle de contenido. Sí significa no dejar sin diseñar una pieza estructural cuya ausencia pueda cambiar la arquitectura, romper una cadena de juego o forzar una sustitución más adelante. Las cuestiones de implementación y balance podrán concretarse mediante prototipos cuando exista una arquitectura coherente.
+
+La selección de versiones se realizará después de tener ese mapa integral. Cada versión será una etapa de entrega de la misma visión, no un juego distinto ni una excusa para posponer indefinidamente sistemas cuya interacción debe conocerse desde el principio. El alcance de una primera versión podrá ser reducido, pero debe constituir una experiencia coherente y respetar la arquitectura prevista para el juego completo.
+
+## 2. Un único entregable activo
 
 En cada momento habrá un entregable principal claramente definido. No se empezará otro entregable principal hasta que el actual esté terminado, comprobado y documentado, salvo que exista un bloqueo real que impida continuar.
 
-Antes de empezar, se establecerán el objetivo, el alcance, el resultado verificable y los criterios de aceptación. No hace falta planificar cada detalle futuro; sí hace falta saber qué significa terminar el trabajo actual.
+Antes de empezar, se establecerán el objetivo, el alcance, el resultado verificable y los criterios de aceptación. El entregable activo actual es definir la arquitectura integral de los sistemas y sus interacciones; la selección de las primeras versiones vendrá después.
 
-## 2. Método de decisiones compartidas
+## 3. Método de decisiones compartidas
 
 La forma normal de tomar decisiones de diseño y dirección será:
 
@@ -22,28 +30,28 @@ La forma normal de tomar decisiones de diseño y dirección será:
 
 La presentación de opciones debe ser comprensible para alguien que no programa. Los detalles técnicos se traducirán a consecuencias prácticas para el juego.
 
-### 2.1 Responsabilidades
+### 3.1 Responsabilidades
 
 - **Propietario:** aporta la visión, decide la dirección creativa y estratégica, elige entre las alternativas y evalúa el resultado.
 - **Asistente:** investiga, detecta alternativas, analiza riesgos y consecuencias, recomienda una opción, realiza el trabajo técnico y comprueba lo que pueda comprobarse.
 
 El asistente no debe trasladar al propietario decisiones técnicas pequeñas que pueda resolver profesionalmente. Tampoco debe tomar por su cuenta decisiones creativas importantes que corresponden al propietario.
 
-### 2.2 Cuándo preguntar y cuándo actuar
+### 3.2 Cuándo preguntar y cuándo actuar
 
 Se consultará al propietario para decisiones creativas importantes, cambios considerables de alcance, compromisos económicos, publicación en su nombre, acciones irreversibles o riesgos significativos.
 
 Los detalles técnicos reversibles y de bajo riesgo se resolverán con autonomía y se comunicarán en el informe. No se pedirá aprobación para cada pequeño ajuste.
 
-### 2.3 Una decisión principal cada vez
+### 3.3 Una decisión principal cada vez
 
 Para no dispersarnos, normalmente se presentará una sola decisión importante por turno. Se podrán agrupar varias únicamente cuando estén directamente relacionadas y elegirlas por separado produzca contradicciones o trabajo repetido.
 
 Si el propietario no está convencido por ninguna opción, se reformulará el problema y se investigarán alternativas mejores. No se forzará una elección.
 
-## 3. Profundidad de investigación sin desviaciones
+## 4. Profundidad de investigación sin desviaciones
 
-Investigar a fondo significa reunir evidencia suficiente para decidir bien sobre el asunto activo; no significa abrir todas las cuestiones relacionadas con el juego.
+Investigar a fondo significa reunir evidencia suficiente para decidir bien sobre el asunto activo. Durante el diseño integral sí se deben abrir y conectar todas las cuestiones que puedan alterar la arquitectura o la coherencia del juego; se evitarán únicamente las digresiones que no aporten a esa visión.
 
 La profundidad será proporcional al impacto:
 - **Alta:** decisiones difíciles de revertir o que afectan arquitectura, alcance, rendimiento, seguridad, costes o identidad del juego. Requieren investigación y comparación cuidadosas.
@@ -52,17 +60,17 @@ La profundidad será proporcional al impacto:
 
 La investigación debe terminar cuando existan opciones viables, sus principales consecuencias estén claras y haya evidencia suficiente para recomendar. Si queda incertidumbre importante, se debe proponer una prueba concreta en lugar de especular indefinidamente.
 
-## 4. Regla contra las desviaciones
+## 5. Regla contra las desviaciones
 
-Cuando aparezca una idea nueva durante una tarea:
-1. Se registra en el backlog o en las preguntas abiertas.
-2. Se comprueba si es imprescindible para completar el entregable activo.
-3. Si no lo es, no interrumpe el trabajo.
-4. Se revisa cuando el entregable actual esté cerrado o durante una revisión de alcance acordada.
+Cuando aparezca una idea o sistema nuevo:
+1. Se registra en el mapa global de sistemas, el backlog o las preguntas abiertas.
+2. Se comprueba si afecta a dependencias, interfaces, progresión o arquitectura de un sistema que se está definiendo.
+3. Si existe una dependencia real, se incorpora al análisis del diseño integral aunque su implementación vaya en una versión posterior.
+4. Si no tiene relación estructural con el entregable activo, se aparca sin desplazarlo.
 
 No se abrirán investigaciones amplias, prototipos ni documentos secundarios por simple curiosidad mientras haya un entregable activo que terminar.
 
-## 5. Cuándo se considera terminado
+## 6. Cuándo se considera terminado
 
 Un entregable solo se cierra cuando:
 - Cumple sus criterios de aceptación.
@@ -73,7 +81,7 @@ Un entregable solo se cierra cuando:
 
 No se marcará como implementado o probado algo que solamente se haya propuesto o descrito.
 
-## 6. Registro de decisiones
+## 7. Registro de decisiones
 
 Las decisiones importantes se guardarán en `docs/DECISIONS.md` y, cuando afecten al diseño del juego, también se reflejarán en el GDD.
 
@@ -87,7 +95,7 @@ Cada registro debe identificar:
 
 Las recomendaciones todavía no aprobadas deben mantenerse como propuestas. Una decisión aceptada no se cambiará silenciosamente: si nueva evidencia exige revisarla, se documentará el cambio y su motivo.
 
-## 7. Comunicación e informes
+## 8. Comunicación e informes
 
 Los informes deben centrarse en:
 - Qué se terminó.
@@ -100,11 +108,11 @@ Cuando se solicite una decisión, la respuesta debe terminar con una pregunta cl
 
 No se enviarán listas de tareas técnicas para que el propietario programe. El propietario decide la dirección y evalúa la experiencia; el asistente realiza el trabajo técnico posible.
 
-## 8. Progreso pequeño pero completo
+## 9. Progreso pequeño pero completo
 
 Si un entregable grande debe dividirse, cada parte debe tener un resultado útil y criterios de cierre propios. No se abrirán múltiples partes a la vez sin necesidad.
 
-## 9. Registro del estado
+## 10. Registro del estado
 
 El GDD, el registro de decisiones y el roadmap deben reflejar el estado real. La documentación debe ser breve y útil, no una actividad paralela que sustituya la construcción del juego.
 
