@@ -1,7 +1,7 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.21.0  
-> **Estado:** Decisiones fundacionales D-001 a D-045 registradas; primer ciclo industrial en especificación.  
+> **Versión:** 1.22.0  
+> **Estado:** Decisiones fundacionales D-001 a D-046 registradas; primer ciclo industrial en especificación.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización funcional.
 
@@ -155,7 +155,7 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 8. Utiliza los primeros lingotes de cobre en la rama de sensores del escáner o de los módulos del robot, de acuerdo con D-040; su receta y función inicial siguen pendientes.
 9. Repite y amplía la extracción, liberando tiempo de la minería manual para explorar y preparar nuevas instalaciones.
 
-Este arco ya tiene elegidas la máquina inicial, su orientación vertical y la capacidad de atravesar roca común. Las recetas, la huella, la profundidad máxima, la gestión del buffer mixto, los valores de producción y la primera función del escáner siguen en especificación.
+Este arco ya tiene elegidas la máquina inicial, su orientación vertical y la capacidad de atravesar roca común. Las recetas, la huella, la profundidad máxima, la gestión del buffer mixto, los valores de producción y la primera función del escáner siguen en especificación. El modelo de tamaño y riqueza de las vetas ya está aprobado por D-046; faltan sus parámetros numéricos.
 
 
 ### 6.1 Primer ciclo industrial — estado tras D-045
@@ -183,7 +183,7 @@ Este arco ya tiene elegidas la máquina inicial, su orientación vertical y la c
 
 **Geometría confirmada:** perforación vertical descendente (D-044). No se han decidido todavía el diámetro del pozo, la profundidad máxima ni la organización del buffer mixto.
 
-**Generación de vetas:** se está evaluando R-005, una propuesta pendiente de aprobación: clasificar depósitos pequeños/medianos/grandes por su reserva total y aumentar gradualmente la probabilidad de grandes reservas a mayor distancia, sin hacer que cada veta remota sea siempre mayor que la anterior.
+**Generación de vetas — D-046:** los depósitos pequeños, medianos y grandes se clasifican por su reserva total recuperable. El afloramiento visible es una pista independiente. La reserva total esperada y la probabilidad de depósitos grandes aumentan gradualmente con la distancia desde el punto de aparición, pero cada veta conserva variación individual. Frecuencia, volumen del cuerpo y reserva por bloque se generan como parámetros separados y deterministas por semilla/coordenadas.
 
 **Cierre del entregable:** el primer ciclo estará definido cuando la receta de la fundición no sea circular, se conozcan los materiales y pasos de fabricación de la perforadora, esté elegida su geometría de trabajo, y queden especificados entrada de combustible, extracción física, buffer, recogida manual y estados de bloqueo. Después podrá construirse un prototipo mínimo para comprobar el bucle en Android.
 
