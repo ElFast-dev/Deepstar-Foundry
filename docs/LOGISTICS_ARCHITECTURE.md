@@ -3,8 +3,8 @@
 **Estado:** documento de arquitectura en elaboración.
 **Fecha:** 10 de diciembre de 2026.
 **Alcance:** visión del sistema logístico previsto para el juego completo. No determina qué elementos pertenecen a una versión concreta.
-**Decisiones relacionadas:** D-022, D-048, D-049.
-**Requisitos relacionados:** R-007, R-009, R-010.
+**Decisiones relacionadas:** D-022, D-048, D-049, D-050.
+**Requisitos relacionados:** R-007, R-009.
 
 ---
 
@@ -27,7 +27,7 @@ Principios:
 
 - **Cinta transportadora:** ruta direccional que mueve artículos a lo largo de una trayectoria.
 - **Segmento:** pieza construible de una cinta; varios segmentos conectados forman una ruta.
-- **Carril:** una de las vías longitudinales disponibles dentro de una cinta, si se aprueba el modelo de dos carriles.
+- **Carril:** una de las dos vías longitudinales independientes que componen cada cinta, según D-050.
 - **Puerto:** punto físico y lógico por el que una máquina o dispositivo acepta o entrega artículos.
 - **Insertador:** brazo de transferencia de corto alcance, con orientación fija; recoge por detrás y deposita delante.
 - **Divisor:** dispositivo logístico con entradas y salidas que divide, combina, equilibra, filtra o prioriza flujos.
@@ -135,26 +135,34 @@ Sistemas que deben evaluarse:
 
 No está decidido qué sistemas se incluyen en la arquitectura final. El transporte subterráneo es especialmente relevante para fábricas excavadas, pero debe evaluarse junto al coste de excavación y a la lectura visual en primera persona.
 
-## 6. Carriles y transporte mixto
+## 6. Dos carriles independientes y transporte mixto — decisión D-050
 
-R-010 abre la decisión entre cintas de un carril y cintas de dos carriles.
+**Decisión aprobada:** cada cinta transportadora de Deepstar Foundry tendrá dos carriles longitudinales independientes. La selección B fue confirmada por el propietario el 10 de diciembre de 2026 y se registra como D-050.
 
-**Alternativa de un carril:**
-- una única fila de artículos;
-- cada material comparte la misma ruta;
-- requiere más líneas paralelas para transportar flujos diferentes;
-- simplifica la selección, el equilibrio y la simulación.
+El alcance aprobado establece:
 
-**Alternativa de dos carriles:**
-- dos vías longitudinales independientes;
-- permite transportar el mismo material por ambas o dos materiales distintos en una cinta;
-- los divisores y filtros pueden separar flujos mezclados;
-- aumenta la capacidad potencial sin duplicar todo el trazado;
-- exige definir colocación por carril, equilibrio, preservación de carril al pasar por divisores y cómo los insertadores eligen dónde depositar.
+- cada segmento de cinta dispone de dos carriles;
+- cada carril puede transportar artículos del mismo tipo o de tipos distintos;
+- se pueden usar ambos carriles para aumentar el caudal de un material;
+- se puede transportar más de un material por una misma cinta;
+- divisores, insertadores y conexiones deberán considerar los dos carriles;
+- un carril no se considera una cinta física separada: ambos forman parte de la misma pieza logística y comparten su infraestructura.
 
-Factorio usa dos carriles por cinta, permite transportar dos materiales distintos y mantener la identidad del carril al atravesar un divisor. También advierte que los insertadores pueden desequilibrar el flujo entre carriles. Satisfactory presenta un flujo único por cinta y resuelve la clasificación con líneas y divisores.
+**Consecuencias que sí se derivan de D-050:** la arquitectura debe identificar a qué carril pertenece cada artículo; la ocupación de un carril no debe confundirse con la del otro; y las herramientas de clasificación tendrán que poder operar con flujos que llegan por cualquiera de los dos carriles.
 
-**Recomendación provisional:** dos carriles, porque el sistema de Deepstar Foundry ya prevé cintas mixtas, divisores con filtros y prioridades, y cadenas de clasificación de piedra, hierro y cobre. La recomendación queda pendiente de aprobación del propietario.
+**Detalles que siguen abiertos y no deben darse por decididos:**
+
+- velocidad, capacidad máxima, espaciado y reglas de adelantamiento;
+- orientación física estable de los carriles (izquierdo/derecho respecto al sentido de avance);
+- si un artículo conserva siempre su carril al atravesar curvas, pendientes, uniones y divisores;
+- cómo puede un insertador elegir el carril de depósito y si puede recoger desde uno específico;
+- cómo se computará el equilibrio 1:1 de un divisor cuando ambos carriles transporten materiales distintos;
+- si un divisor filtra por tipo de artículo, por carril o por ambas condiciones;
+- cómo se comportan los carriles cuando solo uno tiene artículos o cuando una salida está bloqueada.
+
+Factorio sirve como precedente de transporte por dos carriles y de conservación de la identidad del carril a través de ciertos divisores; también muestra que los insertadores pueden desequilibrar la distribución. No se copiarán sus reglas sin evaluar su claridad y coste de simulación en Deepstar Foundry. Satisfactory aporta el contrapunto de flujo único por cinta y conexiones directas a máquinas.
+
+La elección D-050 está cerrada. La semántica detallada de las operaciones sobre carriles continúa en diseño.
 
 ## 7. Bloqueos, capacidad y conservación de artículos
 
@@ -220,11 +228,10 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 
 ## 11. Decisiones abiertas prioritarias
 
-- R-010: uno o dos carriles por cinta.
 - Conexión directa de cintas a máquinas frente a transferencia obligatoria mediante insertadores.
 - Retícula, dimensiones y geometría física de conexiones.
-- Alcance, capacidad, lado de recogida y entrega de insertadores.
-- Número de puertos, huella y reglas combinadas de filtros/prioridades del divisor.
+- Alcance, capacidad, lado de recogida y entrega de insertadores, y selección del carril de origen/destino.
+- Número de puertos, huella y reglas combinadas de filtros/prioridades del divisor, incluyendo la interacción con los dos carriles aprobados en D-050.
 - Semántica exacta de bloqueo, buffers y presión hacia atrás.
 - Transporte vertical, inclinado y subterráneo.
 - Velocidades, capacidades y progresión de versiones de cintas.
