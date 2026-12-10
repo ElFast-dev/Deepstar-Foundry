@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.3.0  
+> **Versión:** 0.4.0  
 > **Estado:** Modelo de progresión híbrida elegido por el propietario; detalle del ciclo y primer arco aún en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
