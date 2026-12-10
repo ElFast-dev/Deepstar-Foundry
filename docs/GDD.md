@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.30.0  
+> **Versión:** 1.31.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -600,7 +600,13 @@ El divisor debe contemplar:
 
 ### 7.20 Arquitectura integral de transporte
 
-Se ha creado `docs/LOGISTICS_ARCHITECTURE.md` para definir el sistema logístico del juego completo antes de delimitar sus versiones. El documento reúne cintas, insertadores, divisores, buffers, interfaces de máquinas y almacenes, conexiones físicas, transporte tridimensional, reglas de bloqueo, persistencia, rendimiento Android y pruebas de aceptación. La elección del número de carriles por cinta queda registrada como R-010, con recomendación provisional de dos carriles.
+Se ha creado `docs/LOGISTICS_ARCHITECTURE.md` para definir el sistema logístico del juego completo antes de delimitar sus versiones. El documento reúne cintas, insertadores, divisores, buffers, interfaces de máquinas y almacenes, conexiones físicas, transporte tridimensional, reglas de bloqueo, persistencia, rendimiento Android y pruebas de aceptación. La elección de dos carriles longitudinales independientes por cinta está aprobada en D-050; la geometría y las reglas detalladas de transferencia entre carriles siguen pendientes.
+
+
+
+### 7.21 Cintas de dos carriles independientes — decisión D-050
+
+Todas las cintas transportadoras tendrán dos carriles longitudinales independientes. Cada carril podrá transportar objetos del mismo tipo o de tipos distintos. Esto permite llevar dos flujos de materiales por una misma cinta o dedicar ambos carriles al mismo material. Los divisores, insertadores y conexiones deberán respetar esta arquitectura. La decisión no fija todavía velocidad, capacidad, espaciado, orientación física de los carriles ni reglas de cambio de carril en curvas, uniones o divisores; estos detalles se especifican en `docs/LOGISTICS_ARCHITECTURE.md`.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
@@ -703,6 +709,11 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.31.0 — 10 de diciembre de 2026
+
+- Se registra D-050: todas las cintas tendrán dos carriles longitudinales independientes.
+- Se cierra R-010 y se incorpora la decisión al GDD y a la arquitectura logística.
 
 ### Revisión 1.30.0 — 10 de diciembre de 2026
 
