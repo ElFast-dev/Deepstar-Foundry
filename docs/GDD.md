@@ -191,7 +191,7 @@ El procesamiento seguirá una curva progresiva:
 
 Esta decisión define la curva de complejidad. No aprueba todavía el catálogo de máquinas, los minerales concretos, las recetas, combustibles, consumos energéticos, tiempos ni cantidades.
 
-**Energía inicial — D-031:** la primera fundición utiliza combustible; la electricidad y las redes eléctricas se incorporan más adelante como progresión tecnológica. Todavía no está decidido qué combustibles estarán disponibles al principio ni cómo se producirán, almacenarán o distribuirán.
+**Energía inicial — D-031 y D-033:** la primera fundición utiliza combustible; la electricidad y las redes eléctricas se incorporan más adelante como progresión tecnológica. La madera es el combustible disponible al comienzo y otros combustibles, como el carbón, se descubren más adelante mediante exploración y minería. Sigue pendiente decidir si la madera se introduce directamente en la fundición o si se procesa antes.
 
 ### 7.8 Sistema modular del robot — decisión D-028
 
@@ -297,8 +297,8 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Multijugador o juego exclusivamente individual.
 - Electricidad, redes eléctricas y distribución de energía.
 - Líquidos, gases y fluidos.
-- Transformación o uso directo de la madera como combustible inicial.
-- Tipos de combustibles posteriores, cómo se descubren y progresión entre ellos.
+- Forma de usar la madera como combustible inicial: directamente o tras procesarla.
+- Tipos y propiedades de combustibles posteriores y posibles procesos para mejorarlos.
 - Consumo energético de las máquinas, generadores y red eléctrica.
 - Vehículos y transporte de jugadores.
 - Automatización de minería y construcción.
