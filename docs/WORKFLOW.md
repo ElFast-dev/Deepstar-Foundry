@@ -21,9 +21,11 @@ Las versiones se planificarán como etapas de una misma visión, pero el diseño
 
 En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
 
-**Entregable activo actual:** evaluar y seleccionar el motor gráfico mediante una comparación enfocada y una prueba técnica temprana para Android. La primera validación deberá demostrar que la combinación motor/tecnología puede ejecutar un personaje en primera persona sobre terreno voxel cúbico editable, cargar y descargar regiones y conservar una modificación del terreno al guardar y volver a cargar.
+**Entregable activo actual:** crear el proyecto inicial con Godot 4.7.2-stable y Voxel Tools GDExtension `v1.7x`, y obtener una primera exportación/ejecución Android ARM64. El motor candidato ya fue aprobado por D-056; no se reabre la comparación salvo que una prueba revele un bloqueo real.
 
-Después de esa prueba se avanzará hacia una primera experiencia jugable pequeña, integrando mundo, personaje, interacción y el ciclo industrial inicial. La arquitectura logística y los demás sistemas seguirán evolucionando, pero no deben bloquear el desarrollo del mundo y del personaje.
+La validación se divide en pasos verificables: carga de la extensión, APK Android ARM64, personaje provisional de 2 metros en primera persona, terreno cúbico por chunks, excavación, colisión, guardado/carga, streaming y prueba de coordenadas lejanas mediante origen desplazable. Los criterios y riesgos están en `docs/ENGINE_EVALUATION.md`.
+
+Después se integrará una experiencia jugable pequeña y se ampliará hacia el primer ciclo industrial. La arquitectura logística y los demás sistemas seguirán evolucionando, pero no deben bloquear el desarrollo del mundo y del personaje.
 
 ## 3. Método de decisiones compartidas
 
