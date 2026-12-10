@@ -1,7 +1,7 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.5.0  
-> **Estado:** Modelo de progresión híbrida elegido por el propietario; detalle del ciclo y primer arco aún en desarrollo.  
+> **Versión:** 0.6.0  
+> **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
 
@@ -258,9 +258,51 @@ Esta recomendación no decide todavía:
 - **B:** prioriza yacimientos claros y automatización directa.
 - **C:** combina descubrimiento geológico y explotación industrial.
 
-**Recomendación: C. Pendiente de elección del propietario.**
+**Decisión tomada: C — modelo combinado.** El propietario aprobó esta opción; queda registrada como D-018 en `docs/DECISIONS.md` y reflejada en el GDD.
 
-## 11. Siguiente decisión de diseño: situación inicial del jugador
+### Consecuencias para el ciclo principal
+
+La minería debe cumplir dos funciones complementarias:
+
+1. **Exploración y obtención manual:** el jugador descubre vetas, excava, obtiene recursos iniciales y recoge muestras para comprender qué ha encontrado.
+2. **Explotación industrial:** el jugador convierte un hallazgo geológico adecuado en una fuente de producción mediante maquinaria, transporte y procesamiento.
+
+La progresión resultante es: detectar indicios → investigar el terreno → descubrir una veta → extraer una muestra o cantidad inicial → evaluar su utilidad → instalar una explotación → transportar y procesar el mineral → utilizar la producción para ampliar la industria y desbloquear nuevas capacidades.
+
+No todos los descubrimientos tienen que justificar una mina. Una veta pequeña o rara puede ser valiosa por sus muestras o por una receta concreta; una concentración abundante puede justificar una instalación permanente.
+
+### Siguiente decisión: cómo interactúa la minería industrial con el terreno voxel
+
+La decisión combinada define que existen vetas físicas y maquinaria industrial, pero todavía debemos decidir qué ocurre visualmente y mecánicamente cuando una máquina trabaja una veta. Esta cuestión afecta al atractivo de la minería, a la lectura del mundo y al rendimiento en Android.
+
+**Opción A — Excavación física bloque a bloque**
+
+La máquina rompe y retira físicamente los voxels que contienen mineral. El terreno cambia de forma visible y la excavación genera un túnel o una cavidad real.
+
+- Ventajas: máxima coherencia con el mundo voxel; la mina deja una huella permanente; el jugador entiende exactamente qué está extrayendo.
+- Desventajas: puede exigir muchas modificaciones del terreno, cálculos de colisión, actualización de mallas y guardado; múltiples máquinas podrían ser costosas en dispositivos móviles.
+
+**Opción B — Extracción abstracta desde el depósito**
+
+La máquina se conecta a una veta o zona mineral y produce recursos sin retirar visiblemente los bloques del terreno. La reserva puede disminuir internamente.
+
+- Ventajas: simulación más sencilla y predecible; menor coste de modificación del terreno; facilita escalar la cantidad de máquinas.
+- Desventajas: la máquina puede parecer desconectada del mundo físico; el depósito no muestra claramente qué parte se ha extraído; puede debilitar la fantasía de minería voxel.
+
+**Opción C — Excavación física por etapas, con simulación optimizada**
+
+La máquina trabaja una zona definida y el terreno muestra el avance de la excavación mediante cambios voxel reales, pero agrupados y actualizados por lotes. No es necesario recalcular el terreno después de cada pequeño fragmento: se pueden agrupar operaciones, limitar la frecuencia de actualización y representar el frente de excavación de forma eficiente.
+
+- Ventajas: mantiene una consecuencia física visible; permite que la mina transforme el mundo; ofrece margen para optimizar el coste en Android.
+- Desventajas: es más compleja que la extracción abstracta; requiere prototipos de rendimiento; habrá que definir límites de tamaño y ritmo de excavación.
+
+**Recomendación del equipo: C.** Es la opción que mejor conserva la identidad voxel sin exigir que cada fragmento extraído provoque una actualización costosa inmediata. La recomendación es conceptual, no una afirmación de rendimiento probado: habrá que validarla con un prototipo en dispositivos Android representativos.
+
+La decisión también debe considerar que el jugador pueda intervenir manualmente en una mina industrial: ampliar un túnel, retirar un bloque que obstruye una máquina o abrir acceso a una veta. No se decide todavía el diseño concreto de las máquinas ni sus controles.
+
+**Pendiente de elección del propietario: A, B o C.**
+
+## 12. Siguiente decisión de diseño: situación inicial del jugador
 
 El modelo de progresión híbrida está elegido, pero todavía debemos decidir desde qué situación comienza el jugador. Esta decisión afecta al tono, al primer objetivo, al tutorial y a cómo se presenta la primera automatización.
 
