@@ -13,7 +13,7 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-005 | El jugador podrá construir un escáner conectado a un mapa estratégico. | Confirmada. |
 | D-006 | Las funciones del escáner se desbloquearán progresivamente: desde revelar información hasta llegar a gestión y construcción/control remoto. | Confirmada como dirección de diseño; etapas y reglas pendientes. |
 | D-007 | El terreno jugable del planeta no necesita ser esférico, pero el planeta se verá esférico desde el espacio. | Confirmada como requisito conceptual; implementación pendiente. |
-| D-008 | La versión 1.0.0 tendrá una ruta final de lanzamiento de cohete y otra de llegada al núcleo del planeta. | Confirmada. |
+| D-008 | La versión 1.0.0 tendrá dos rutas finales: enviar recursos a Madre o rechazar el encargo, llegar al núcleo del planeta y construir una máquina para extraer su energía. | Confirmada; especificada por D-026. |
 | D-009 | Los dos finales serán independientes y se podrá continuar jugando después de completar uno o ambos. | Confirmada. |
 | D-010 | El sistema solar y los planetas adicionales son una ampliación futura, no un requisito de la versión 1.0.0. | Confirmada como prioridad de alcance. |
 | D-011 | El desarrollo y la documentación se mantendrán en el repositorio GitHub Deepstar-Foundry. | Confirmada. |
@@ -63,6 +63,8 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué estilo visual y sonoro tendrá?
 - ¿Qué dispositivos Android serán el mínimo objetivo?
 - ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
+- ¿Qué tecnología permitirá enviar recursos a Madre desde otra galaxia?
+- ¿Cómo se divide un lote minado cuando solo cabe una parte en el inventario?
 - ¿Qué tecnología permite enviar recursos a Madre a través de la distancia intergaláctica?
 - ¿Cómo se comporta el inventario cuando solo queda capacidad para una parte del lote extraído?
 
