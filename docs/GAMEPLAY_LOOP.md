@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.36.0  
+> **Versión:** 1.37.0  
 > **Estado:** decisiones fundacionales y requisitos funcionales en documentación; arquitectura integral de sistemas en definición antes de delimitar versiones.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir los sistemas previstos para el juego completo y sus interacciones antes de decidir el alcance de las primeras versiones.
@@ -166,7 +166,7 @@ Esta propuesta permitiría experimentar una cadena temprana de perforadora → i
 
 
 
-**Arquitectura logística global:** consultar [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md). D-050 confirma dos carriles independientes por cinta y D-051 establece conexiones híbridas: puertos directos de máquina e insertadores acceden a los mismos buffers lógicos. El arbitraje entre solicitudes simultáneas, la cantidad y ubicación exacta de los puertos fijos por máquina (D-052), y su relación con los dos carriles (R-012) y los detalles de carriles siguen desarrollándose en el documento de arquitectura logística.
+**Arquitectura logística global:** consultar [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md). D-050 confirma dos carriles independientes por cinta y D-051 establece conexiones híbridas: puertos directos de máquina e insertadores acceden a los mismos buffers lógicos. El arbitraje entre solicitudes simultáneas, la cantidad y ubicación exacta de los puertos fijos por máquina (D-052), y las políticas de admisión/salida de ambos carriles en cada puerto (D-053) siguen desarrollándose en el documento de arquitectura logística.
 
 **Divisor de cintas — requisito R-009:** deberá dividir una cinta en dos, unir dos en una y equilibrar el flujo 1:1. Debe ofrecer filtros y prioridades de entrada/salida. Su configuración exacta, comportamiento ante bloqueos, relación entre filtro y prioridad, carriles y capacidad se resolverán como parte de la arquitectura logística completa; no se ha asignado a una versión.
 
