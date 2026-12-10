@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.0.0  
+> **Versión:** 1.1.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -505,28 +505,72 @@ Las rutas son independientes. Completar una no bloquea la otra ni termina la par
 
 La salida de máquinas (D-022) está definida: buffer interno y transferencia automática al conectar logística compatible. La recogida manual (D-023) también está definida. El siguiente paso del ciclo es decidir cómo se convierte el mineral en material útil.
 
-### Opción A — Fundición sencilla desde el principio
+### Investigación y precedentes
 
-El mineral se introduce directamente en un horno y se transforma en lingotes o material refinado.
+- **Factorio:** el inicio enseña una cadena simple: una perforadora de combustible extrae mineral y lo entrega a un horno; el horno también necesita combustible. Más adelante, máquinas de ensamblaje, cintas e insertadores permiten cadenas de fabricación más complejas. Esto crea una entrada gradual a la automatización. Fuente: https://wiki.factorio.com/Crafting
+- **Satisfactory:** una línea básica es Miner → Smelter → Constructor → Storage. El horno convierte mineral de hierro en lingotes y una máquina de construcción transforma los lingotes en piezas. Los hitos posteriores desbloquean otras máquinas y procesos. Fuentes: https://satisfactory.wiki.gg/wiki/Tutorial:Production_line ; https://satisfactory.wiki.gg/wiki/Progression
+- **Lección para Deepstar Foundry:** debe haber una primera transformación fácil de comprender, pero las tecnologías avanzadas pueden introducir procesos especializados cuando aporten una razón jugable.
 
-**Ventajas:** muy fácil de comprender y permite llegar rápido a la primera fábrica.  
-**Desventajas:** puede limitar la profundidad industrial si todos los minerales siguen siempre la misma transformación simple.
+### Opción A — Fundición sencilla para casi todo
 
-### Opción B — Procesamiento industrial por varias etapas desde el comienzo
+El mineral se introduce directamente en un horno y se transforma en lingotes o material refinado. La mayoría de los recursos metálicos seguirían una estructura de una sola etapa.
 
-El mineral pasa por máquinas como trituradoras, separadoras y fundiciones antes de convertirse en material utilizable.
+**Ventajas**
+- Fácil de comprender.
+- Permite llegar rápidamente a la primera fábrica.
+- Menos máquinas y recetas que aprender al principio.
+- Reduce la complejidad inicial del tutorial y de la interfaz móvil.
 
-**Ventajas:** crea cadenas industriales profundas desde los primeros minutos.  
-**Desventajas:** aumenta mucho la complejidad inicial y puede retrasar la primera automatización.
+**Desventajas**
+- Puede limitar la identidad industrial si casi todos los minerales se procesan igual.
+- Deja menos espacio para diferencias entre recursos y cadenas especializadas.
+- La progresión de procesamiento puede sentirse plana.
+
+### Opción B — Procesamiento de varias etapas desde el comienzo
+
+El mineral pasa por trituradoras, separadoras, lavadoras, fundiciones u otras máquinas antes de convertirse en materiales utilizables.
+
+**Ventajas**
+- La industria tiene profundidad desde los primeros minutos.
+- Permite diferenciar minerales y crear cadenas logísticas variadas.
+- La distribución de máquinas y subproductos puede generar decisiones interesantes.
+
+**Desventajas**
+- Retrasa la primera automatización satisfactoria.
+- Exige más espacio, máquinas, recursos e interfaz desde el comienzo.
+- Puede abrumar a jugadores nuevos y complicar el arranque en controles táctiles.
 
 ### Opción C — Procesamiento progresivo
 
-Al principio se utiliza un proceso sencillo y comprensible, como una fundición básica. Más adelante aparecen minerales y tecnologías que requieren procesos adicionales, máquinas especializadas y cadenas de refinamiento más complejas.
+Al principio se utiliza una transformación sencilla y comprensible, como una fundición básica para convertir un mineral metálico en lingotes. Más adelante, determinados minerales, aleaciones y materiales avanzados necesitan procesos adicionales y máquinas especializadas.
 
-**Ventajas:** la primera automatización llega pronto y la profundidad industrial crece con la progresión.  
-**Desventajas:** requiere diseñar una curva de complejidad coherente y evitar que los procesos avanzados sean simples pasos añadidos sin propósito.
+No todos los materiales tienen que compartir el mismo tratamiento; cada proceso avanzado debe aportar una razón jugable para existir.
 
-**Recomendación: C.** Permite que el jugador entienda pronto cómo transformar mineral y, al mismo tiempo, deja espacio para cadenas industriales complejas. Pendiente de elección del propietario.
+**Ventajas**
+- La primera automatización llega pronto.
+- La profundidad industrial crece junto con el conocimiento y la tecnología del jugador.
+- Permite introducir cadenas complejas sin abrumar al principio.
+- Da espacio para minerales especiales, aleaciones y procesos distintos cuando la progresión lo justifique.
+
+**Desventajas**
+- Requiere diseñar bien cuándo aparece cada nuevo proceso.
+- Debemos evitar añadir etapas que solo aumenten el número de máquinas sin generar decisiones interesantes.
+
+### Recomendación del equipo
+
+**Recomiendo C: procesamiento progresivo.**
+
+Es el mejor equilibrio entre aprendizaje inicial y profundidad futura. El jugador debe poder construir una primera cadena reconocible —minería, fundición, fabricación y almacenamiento— sin necesitar una gran refinería desde el minuto uno. A medida que descubre nuevos materiales y tecnologías, aparecen procesos más especializados.
+
+Esta recomendación define la curva de complejidad, no el catálogo final de máquinas. Todavía no se han aprobado nombres, recetas, combustibles, consumo energético, tiempos ni cantidades.
+
+### Decisión pendiente
+
+- **A:** fundición sencilla para casi todos los minerales.
+- **B:** varias etapas de procesamiento desde el principio.
+- **C:** empezar sencillo e incorporar procesos especializados gradualmente.
+
+**Recomendación: C. Pendiente de elección del propietario.**
 
 ## 17. Decisiones para una etapa posterior
 
