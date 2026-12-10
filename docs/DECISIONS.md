@@ -22,6 +22,7 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-014 | No se deben abrir trabajos secundarios por ideas nuevas antes de cerrar el entregable activo. | Confirmada. |
 | D-015 | Las decisiones importantes se tomarán mediante opciones investigadas y comparadas; el asistente recomendará una y el propietario elegirá. | Confirmada. |
 | D-016 | La progresión de Deepstar Foundry será híbrida: la exploración aporta descubrimientos y la industria permite analizarlos, procesarlos y convertirlos en nuevas capacidades. | Confirmada por el propietario; 10 de diciembre de 2026. |
+| D-018 | La distribución y extracción de minerales seguirá un modelo combinado: minerales físicos en bloques y vetas voxel, extracción manual y explotación mediante maquinaria industrial. | Confirmada por el propietario; 10 de diciembre de 2026. |
 | D-017 | Cada bloque completo del terreno voxel representa 1 × 1 × 1 metro (1 m³). Los objetos industriales y elementos construibles pueden tener geometría y dimensiones submétricas; esto no subdivide automáticamente el terreno. | Confirmada por el propietario; 10 de diciembre de 2026. |
 
 ## Protocolo de decisiones compartidas
