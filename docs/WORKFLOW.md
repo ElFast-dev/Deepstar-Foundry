@@ -2,19 +2,28 @@
 
 Estas reglas mantienen el proyecto enfocado, hacen que las decisiones sean compartidas y evitan que la planificación, las ideas nuevas o las tareas paralelas impidan terminar trabajo real.
 
-## 1. Diseñar el juego completo antes de delimitar sus versiones
+## 1. Definir la visión global y desarrollar de forma incremental
 
-Antes de decidir qué incluirá la primera versión jugable, el acceso anticipado o cualquier otra entrega, definiremos la visión completa de Deepstar Foundry a nivel de sistemas. Esto incluye los sistemas que formarán parte del juego previsto, cómo funcionan, cómo se conectan entre sí, qué dependencias tienen, qué límites comparten y cómo evolucionan durante la progresión.
+Deepstar Foundry necesita una visión global coherente: pilares, experiencia central, sistemas principales, dependencias importantes y dirección de progresión. Ese mapa evita construir partes que se contradigan o que luego obliguen a rehacer la arquitectura.
 
-No significa fijar desde ahora cada receta, cifra de balance, animación o detalle de contenido. Sí significa no dejar sin diseñar una pieza estructural cuya ausencia pueda cambiar la arquitectura, romper una cadena de juego o forzar una sustitución más adelante. Las cuestiones de implementación y balance podrán concretarse mediante prototipos cuando exista una arquitectura coherente.
+**Pero no es necesario diseñar exhaustivamente el juego completo antes de empezar a construirlo.** No se deben cerrar todas las recetas, cifras, animaciones, comportamientos secundarios ni detalles de contenido por adelantado. Los prototipos son una herramienta principal de diseño: permiten descubrir si una idea funciona, si resulta divertida, si es viable en Android y si debe modificarse o descartarse.
 
-La selección de versiones se realizará después de tener ese mapa integral. Cada versión será una etapa de entrega de la misma visión, no un juego distinto ni una excusa para posponer indefinidamente sistemas cuya interacción debe conocerse desde el principio. El alcance de una primera versión podrá ser reducido, pero debe constituir una experiencia coherente y respetar la arquitectura prevista para el juego completo.
+Se trabajará en tres niveles:
+- **Visión global:** para qué existe cada sistema y cómo se relaciona con los demás.
+- **Prototipo:** probar cuanto antes las hipótesis técnicas y de jugabilidad que tengan mayor riesgo.
+- **Especificación de producción:** concretar las reglas y el contenido cuando la experiencia y la tecnología hayan sido comprobadas.
+
+La selección del motor y las primeras pruebas del mundo, del personaje y de la tecnología voxel deben ocurrir pronto. El GDD debe evolucionar a partir de lo que aprendamos construyendo el juego. La investigación documental no puede convertirse en una condición indefinida que impida generar una build.
+
+Las versiones se planificarán como etapas de una misma visión, pero el diseño detallado de los sistemas podrá continuar durante el desarrollo. Cada etapa debe conservar una experiencia coherente y producir algo que se pueda jugar, mostrar o medir.
 
 ## 2. Un único entregable activo
 
-En cada momento habrá un entregable principal claramente definido. No se empezará otro entregable principal hasta que el actual esté terminado, comprobado y documentado, salvo que exista un bloqueo real que impida continuar.
+En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
 
-Antes de empezar, se establecerán el objetivo, el alcance, el resultado verificable y los criterios de aceptación. El entregable activo actual es definir la arquitectura integral de los sistemas y sus interacciones; la selección de las primeras versiones vendrá después.
+**Entregable activo actual:** evaluar y seleccionar el motor gráfico mediante una comparación enfocada y una prueba técnica temprana para Android. La primera validación deberá demostrar que la combinación motor/tecnología puede ejecutar un personaje en primera persona sobre terreno voxel cúbico editable, cargar y descargar regiones y conservar una modificación del terreno al guardar y volver a cargar.
+
+Después de esa prueba se avanzará hacia una primera experiencia jugable pequeña, integrando mundo, personaje, interacción y el ciclo industrial inicial. La arquitectura logística y los demás sistemas seguirán evolucionando, pero no deben bloquear el desarrollo del mundo y del personaje.
 
 ## 3. Método de decisiones compartidas
 
@@ -58,7 +67,7 @@ La profundidad será proporcional al impacto:
 - **Media:** decisiones que afectan varias mecánicas o entregables. Requieren comparar alternativas pertinentes.
 - **Baja:** detalles reversibles y locales. Se resuelven sin investigación extensa.
 
-La investigación debe terminar cuando existan opciones viables, sus principales consecuencias estén claras y haya evidencia suficiente para recomendar. Si queda incertidumbre importante, se debe proponer una prueba concreta en lugar de especular indefinidamente.
+La investigación debe tener un límite y un resultado. Debe terminar cuando existan opciones viables, sus principales consecuencias estén claras y haya evidencia suficiente para recomendar. Si queda incertidumbre importante, se debe proponer una prueba concreta y acotada en lugar de seguir especulando. Ninguna investigación puede permanecer abierta indefinidamente: se fija una hipótesis, se prueba, se revisa el resultado y se decide si continuar, cambiar de enfoque o aparcarla.
 
 ## 5. Regla contra las desviaciones
 
