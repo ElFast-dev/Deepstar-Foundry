@@ -207,6 +207,12 @@ Fuentes técnicas de referencia:
 
 Godot permite usar jerarquías esqueléticas y adjuntar objetos a huesos, por lo que una animación que transforme la mano en taladro es técnicamente viable si finalmente se elige ese motor. Esto no constituye todavía una decisión de motor.
 
+### 7.9 Gestión e instalación de módulos — decisión D-029
+
+El jugador puede abrir un menú de gestión de módulos en cualquier lugar para instalar, retirar o cambiar los módulos corporales que tenga disponibles en el inventario. No necesita acudir a una estación física ni construir un taller para realizar estas operaciones.
+
+Esta gestión desde el menú no cambia el comportamiento funcional aprobado en D-028: una vez instalado, el módulo adecuado se despliega automáticamente cuando el robot realiza una tarea compatible y la extremidad vuelve a su forma normal al terminar. La interfaz, la organización de ranuras, las restricciones durante acciones en curso y el método para obtener o fabricar módulos quedan pendientes de diseño.
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
