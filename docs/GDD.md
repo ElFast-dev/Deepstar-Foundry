@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.2.0  
+> **Versión:** 0.3.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -72,18 +72,18 @@ La vista estratégica no debe ser un segundo mundo independiente. Debe consultar
 
 El jugador comienza en un planeta con un terreno tridimensional voxel que puede explorar y modificar. La representación jugable desde la superficie y el subsuelo no necesita utilizar una geometría esférica completa.
 
-#### Escala base del voxel — propuesta pendiente de aprobación
+#### Escala base del voxel — decisión aprobada
 
-La propuesta del propietario es que un bloque completo represente un cubo de **1 × 1 × 1 metro (1 m³)**, siguiendo la escala familiar de Minecraft. Esta escala todavía debe confirmarse en cuanto a sus reglas de construcción asociadas.
+El propietario ha aprobado que un bloque completo del terreno represente un cubo de **1 × 1 × 1 metro (1 m³)**. Esta es la unidad base para excavar y modificar el terreno voxel.
 
 Es importante distinguir entre:
 - **Voxel del terreno:** la unidad cúbica que se puede excavar, colocar o modificar.
 - **Cuadrícula de construcción:** las posiciones o celdas que ocupan máquinas e instalaciones.
 - **Geometría de los objetos:** la forma visible y física de máquinas, cintas, tuberías, puertas, cables y accesorios.
 
-La recomendación técnica inicial es mantener el terreno voxel en una resolución base de un metro, pero permitir que los modelos y componentes industriales tengan dimensiones menores o formas propias dentro de esa cuadrícula. Así, una cinta o una tubería no necesita medir un metro de ancho solo porque el terreno utilice bloques de un metro.
+Las máquinas, cintas transportadoras, tuberías, cables, puertas y demás objetos podrán tener geometría y dimensiones submétricas cuando sea necesario. No estarán obligados a medir un metro ni a ocupar exclusivamente cubos completos. Esto no implica que el terreno voxel se subdivida: la resolución base del terreno sigue siendo de un metro.
 
-Queda pendiente decidir si las estructuras deben ocupar exclusivamente celdas enteras, si podrán usar geometría submétrica o si el terreno mismo necesitará subdivisiones más pequeñas.
+La cuadrícula de colocación, las reglas de colisión y las dimensiones concretas de cada categoría de objeto se definirán más adelante.
 
 ### 6.2 Representación desde el espacio
 
@@ -193,7 +193,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Vehículos y transporte de jugadores.
 - Automatización de minería y construcción.
 - Cuadrícula, libertad de colocación y reglas de altura.
-- Confirmación de la escala base de un bloque de terreno (propuesta: 1 × 1 × 1 metro) y el uso de geometría submétrica para objetos.
+- Reglas de colocación, colisión y ajuste a cuadrícula para objetos y máquinas submétricos sobre terreno de un metro.
 - Escala del planeta y dimensiones del mundo.
 - Estilo artístico, interfaz definitiva y dirección sonora.
 - Modelo comercial, precio y monetización.
