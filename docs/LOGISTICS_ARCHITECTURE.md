@@ -50,7 +50,7 @@ La arquitectura debe permitir:
 - rutas que suban, bajen o atraviesen obstáculos, según el sistema tridimensional que se defina;
 - persistencia de artículos y de su posición en la cinta.
 
-La velocidad, capacidad lineal, espacio entre objetos y número de carriles aún no están fijados.
+D-050 establece dos carriles independientes por cinta. La velocidad, capacidad lineal, espacio entre objetos, orientación física y reglas detalladas de operación siguen pendientes.
 
 ### 3.2 Insertadores
 
@@ -265,7 +265,7 @@ No se ha elegido motor gráfico ni arquitectura de implementación definitiva.
 
 La arquitectura deberá superar, como mínimo, estas pruebas:
 
-1. Una cinta mueve artículos en su dirección y se detiene si el destino está bloqueado.
+1. Una cinta mueve artículos en sus dos carriles y se detiene si el destino está bloqueado.
 2. Un insertador recoge y deposita artículos correctamente con orientación fija.
 3. Un insertador sin combustible se detiene sin perder el objeto que lleva.
 4. Un divisor reparte artículos en proporción 1:1 cuando ambas salidas aceptan flujo.
@@ -275,6 +275,9 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 8. Los objetos sobreviven a un guardado/carga en mitad de una cinta.
 9. Una máquina se detiene cuando su buffer se llena y reanuda cuando puede descargar.
 10. Una fábrica con muchas cintas, insertadores y divisores mantiene un rendimiento aceptable en Android.
+11. Una máquina recibe artículos por un puerto directo y por un insertador en el mismo buffer lógico sin duplicar, perder ni exceder la capacidad.
+12. Un puerto directo y varios insertadores compiten por el mismo buffer mediante una regla de arbitraje determinista y verificable.
+13. Los puertos incompatibles rechazan artículos sin destruirlos y señalizan el motivo del bloqueo.
 
 ## 11. Decisiones abiertas prioritarias
 
