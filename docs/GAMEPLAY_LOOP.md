@@ -503,7 +503,7 @@ Las rutas son independientes. Completar una no bloquea la otra ni termina la par
 
 ## 16. Siguiente decisión del gameplay loop: primer procesamiento del mineral
 
-Una vez que el mineral sale de la máquina y llega a la fábrica, necesitamos definir cómo se convierte en material útil.
+La salida de máquinas (D-022) está definida: buffer interno y transferencia automática al conectar logística compatible. La recogida manual (D-023) también está definida. El siguiente paso del ciclo es decidir cómo se convierte el mineral en material útil.
 
 ### Opción A — Fundición sencilla desde el principio
 
