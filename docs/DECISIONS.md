@@ -41,6 +41,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 
 | D-029 | La instalación, retirada y cambio de módulos corporales se realiza desde un menú accesible en cualquier lugar, siempre que el módulo correspondiente esté en el inventario. No se requiere una estación física. Una vez instalado, el módulo se despliega automáticamente al realizar una tarea compatible. | Confirmada por el propietario; 10 de diciembre de 2026. |
 
+| D-030 | Al terminar la cinemática inicial y tomar el control, el robot ya tiene instalado un módulo básico de taladro en una mano y puede minar hierro desde el inicio; no necesita encontrar, fabricar ni instalar previamente su primera herramienta minera. | Confirmada por el propietario. |
+
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
