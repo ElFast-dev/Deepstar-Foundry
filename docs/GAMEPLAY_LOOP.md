@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.7.0  
+> **Versión:** 0.8.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -317,55 +317,89 @@ Fuentes:
 
 **Decisión tomada: C — excavación física por etapas.** El propietario la aprobó y queda registrada como D-020 en `docs/DECISIONS.md`. La máquina modifica el terreno en operaciones agrupadas; el rendimiento real deberá comprobarse con prototipos Android.
 
-## 11. Siguiente decisión del gameplay loop: situación inicial del jugador
+## 11. Siguiente decisión: reserva por bloque y extracción manual
 
-El modelo de progresión híbrida, la minería combinada y la excavación industrial física por etapas ya están elegidos. Ahora debemos decidir desde qué situación comienza el jugador. Esta decisión afecta al tono, al primer objetivo, al tutorial y a cómo se presenta la primera automatización.
+La minería combinada ya está aprobada: los minerales forman vetas de bloques voxel y pueden explotarse industrialmente. También está aprobada la excavación física industrial por etapas (D-020). Falta concretar qué ocurre con la cantidad de mineral que contiene cada bloque y cómo se extrae manualmente.
 
-### Hallazgos comparativos
+La duda planteada por el propietario es válida: si cada bloque almacena, por ejemplo, 100 unidades de hierro y cada golpe manual extrae solo 1, el bloque seguiría en el mundo hasta agotar sus 100 unidades. Una perforadora podría extraer más rápido. Es un modelo viable, pero 100 golpes por bloque podrían convertir la minería manual en una tarea repetitiva.
 
-- **Factorio:** el tutorial comienza con el jugador obteniendo recursos para fabricar y colocar una perforadora de combustible y un horno. La guía de inicio enfatiza que los recursos iniciales deben estar suficientemente cerca para que la primera logística no sea frustrante.
-  - https://wiki.factorio.com/Tutorial
-  - https://wiki.factorio.com/Tutorial%3AQuick_start_guide
-- **Satisfactory:** el onboarding utiliza una cápsula de aterrizaje, equipo inicial y una secuencia de objetivos que lleva al jugador a desmontar la cápsula, buscar mineral, construir el HUB y desbloquear progresivamente máquinas y herramientas.
-  - https://satisfactory.wiki.gg/wiki/Onboarding
-  - https://satisfactory.wiki.gg/wiki/Milestones
+### Investigación y precedentes
 
-### Opción A — Comenzar prácticamente desde cero
+- **Minecraft:** normalmente el bloque mineral se rompe y produce un lote de objetos. Por ejemplo, el hierro entrega una unidad de hierro en bruto y el cobre entrega entre 2 y 5 unidades antes de aplicar Fortuna. La extracción manual no deja el bloque mineral intacto con una reserva visible que disminuye por cada golpe. Fuentes: https://minecraft.wiki/w/Iron_Ore ; https://minecraft.wiki/w/Raw_Copper
+- **Factorio:** la extracción manual y las perforadoras tienen velocidades de producción diferentes. La producción se expresa como recursos por segundo en función de la velocidad de minería y del tiempo de extracción del recurso. Las perforadoras pueden operar sobre una zona y sumar la producción de varios tiles. Fuentes: https://wiki.factorio.com/Mining ; https://wiki.factorio.com/Drill
+- **Voxel Tools:** las ediciones individuales de voxeles son adecuadas para pequeños cambios, pero las ediciones grandes se benefician de operaciones por lotes para reducir el coste repetido de acceso y actualización del terreno. Fuente: https://voxel-tools.readthedocs.io/en/latest/performance/
 
-El jugador aparece en el planeta con muy pocas herramientas y debe recolectar materiales básicos antes de fabricar su primer equipo.
+### Opción A — El bloque entrega un lote y desaparece
 
-**Ventajas:** sensación fuerte de empezar desde abajo; aprendizaje orgánico; la primera máquina se siente como un logro.
+El jugador mantiene la acción de minar hasta romper el bloque. Al romperse, el bloque desaparece y entrega una o varias unidades de mineral. La reserva de una veta grande es la suma de los bloques minerales que la componen.
 
-**Desventajas:** puede alargar demasiado la fase manual; en móvil, repetir recolección inicial puede resultar tedioso; retrasa la promesa industrial del juego.
+**Ventajas**
+- Muy fácil de entender: romper bloque, recoger recursos.
+- Se parece a la experiencia familiar de Minecraft.
+- Evita almacenar y actualizar una reserva interna para cada bloque.
+- La perforadora puede excavar varios bloques en secuencia y ser más productiva por segundo.
 
-### Opción B — Llegar en una cápsula o módulo de aterrizaje recuperable
+**Desventajas**
+- El agotamiento no se representa gradualmente dentro de un mismo bloque.
+- El modelo de una reserva interna por bloque no existe; cada bloque es una unidad de extracción.
+- Si se quiere mostrar una veta con concentración variable, habrá que expresarlo mediante tipos de bloque o datos adicionales.
 
-El jugador comienza tras aterrizar en el planeta. Puede recuperar algunos materiales y herramientas del módulo, pero no recibe una fábrica funcional. Debe explorar alrededor, conseguir recursos adicionales, reparar o fabricar herramientas y construir la primera instalación.
+### Opción B — Cada bloque almacena una reserva y el jugador extrae 1 unidad por golpe
 
-**Ventajas:** ofrece una razón narrativa para estar allí; da un punto de partida físico; permite enseñar exploración, recolección y construcción; el módulo puede convertirse en el primer proyecto del jugador sin regalarle una fábrica.
+Cada bloque contiene una cantidad interna (por ejemplo, 100 unidades). Cada golpe extrae una unidad y el bloque permanece hasta que llega a cero. Una perforadora puede extraer más unidades por segundo y agotar bloques mucho más rápido.
 
-**Desventajas:** requiere una introducción narrativa y un módulo que no se convierta en una lista de tareas arbitrarias; hay que evitar que la recuperación de piezas sea un trámite.
+**Ventajas**
+- Representa literalmente la idea de que cada bloque contiene una reserva.
+- Permite mostrar desgaste o cambios graduales en el mineral.
+- Es fácil explicar que una máquina es más productiva que el jugador.
 
-### Opción C — Comenzar con un pequeño puesto de investigación ya instalado
+**Desventajas**
+- Si el bloque contiene 100 unidades y cada golpe solo extrae una, se necesitan 100 golpes para agotarlo.
+- Puede resultar tedioso, especialmente en pantalla táctil.
+- Hay que guardar y actualizar la reserva individual de cada bloque minado.
+- Necesita una representación visual que comunique claramente cuánto mineral queda.
 
-El jugador llega a un puesto básico con energía limitada, una mesa de fabricación y algunos sistemas funcionales o dañados. La primera tarea es ampliar y conectar la instalación.
+### Opción C — Reserva interna por bloque, extracción por lotes y por velocidad
 
-**Ventajas:** permite entrar antes en construcción, investigación y automatización; facilita presentar el escáner como tecnología del puesto.
+Cada bloque tiene una reserva interna (el ejemplo de 100 unidades es ilustrativo, no un valor aprobado). El jugador extrae una cantidad por ciclo de minería, que depende de la herramienta, su mejora y el tipo de mineral. La acción puede mantenerse para extraer continuamente, sin exigir un toque independiente por unidad.
 
-**Desventajas:** reduce la experiencia de empezar desde cero; puede hacer que el jugador herede una infraestructura sin comprenderla; menos espacio para descubrir los fundamentos por sí mismo.
+La perforadora extrae a una tasa claramente superior por segundo y puede trabajar varios bloques en una zona. Cuando un bloque se agota, su voxel se convierte en roca normal o se retira como parte del proceso de excavación física por etapas.
 
-### Recomendación
+**Ventajas**
+- Conserva la idea de una reserva real dentro de cada bloque.
+- El jugador puede minar manualmente sin tener que pulsar cien veces.
+- Las herramientas mejoradas pueden extraer lotes mayores.
+- La perforadora tiene una ventaja industrial clara: velocidad continua y trabajo sobre varios bloques.
+- Permite representar el agotamiento de forma gradual y mantener el efecto físico de la excavación.
 
-Recomiendo **B: cápsula o módulo de aterrizaje recuperable**. Da un comienzo reconocible, justifica los recursos iniciales y permite que la primera automatización sea una conquista del jugador. Para mantener el ritmo, el módulo debería proporcionar herramientas básicas y materiales limitados, pero no una máquina extractora ni una cadena productiva completa.
-
-Esta es una recomendación pendiente de elección del propietario.
+**Desventajas**
+- Es más compleja que el modelo clásico de Minecraft.
+- Hay que diseñar visualmente los estados de desgaste y agotamiento.
+- Requiere controlar bien la cantidad de datos por bloque y la frecuencia de actualización.
 
 ### Recomendación del equipo
 
-Recomendamos B: cápsula o módulo de aterrizaje recuperable. Es una entrada natural a la fantasía de exploración y construcción: el jugador llega sin una fábrica resuelta, pero con un pequeño conjunto de herramientas y materiales que permiten comenzar a actuar. La cápsula puede servir como primer punto seguro, almacenamiento inicial y objetivo de reparación o recuperación, sin convertirse en una base industrial gratuita.
+**Recomiendo C: reserva interna por bloque, extracción por lotes y por velocidad.**
 
-La recomendación no decide la historia del personaje, quién lo envió ni si existe una narrativa extensa. Tampoco significa que la cápsula tenga que ser el hogar permanente del jugador.
+Es la opción que mejor recoge tu idea de que un bloque contiene una cantidad de mineral, pero evita que la experiencia manual se convierta en cien golpes por bloque.
+
+Ejemplo puramente ilustrativo:
+- Bloque de hierro: reserva inicial de 100 unidades.
+- Pico básico: extrae un lote pequeño por ciclo de minería.
+- Pico mejorado: extrae un lote mayor por ciclo.
+- Perforadora: extrae continuamente, a una tasa mayor y sobre varios bloques.
+- Bloque agotado: cambia a roca normal o se retira cuando el avance de excavación lo alcanza.
+
+Los números, las velocidades, la herramienta y la apariencia no están definidos. Primero elegimos el modelo; después diseñaremos cantidades y balance cuando tengamos un prototipo que permita probar la sensación de minería.
 
 ### Decisión pendiente
 
-Elegir A, B o C para la situación inicial. La siguiente fase deberá concretar el primer objetivo jugable y el conjunto exacto de herramientas/materiales iniciales, una vez aprobada la situación de partida.
+- **A:** romper el bloque y recibir un lote de mineral.
+- **B:** cada golpe extrae una unidad y el bloque permanece hasta agotarse.
+- **C:** cada bloque tiene reserva, pero la extracción manual se realiza por lotes/ciclos y la máquina trabaja a una tasa mayor.
+
+**Recomendación: C. Pendiente de elección del propietario.**
+
+## 12. Decisiones para una etapa posterior
+
+Una vez cerrado el diseño de la minería y el ciclo inicial, podremos decidir desde qué situación empieza el jugador (por ejemplo, aparecer con herramientas básicas, llegar en una cápsula recuperable o comenzar en un pequeño puesto de investigación). Esa decisión se mantiene fuera del trabajo activo para no desviar el diseño actual.
