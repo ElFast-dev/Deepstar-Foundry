@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.32.0  
+> **Versión:** 1.33.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -631,6 +631,10 @@ Referentes:
 - Factorio utiliza insertadores para transferir objetos entre cintas, máquinas y almacenes, y aplica límites de inserción para evitar sobrellenar inventarios: https://wiki.factorio.com/Inserters
 - Satisfactory utiliza puertos directos: las cintas introducen objetos en inventarios de entrada o retiran productos de inventarios de salida, deteniéndose si el destino está lleno o no acepta el artículo: https://satisfactory.wiki.gg/wiki/Belts
 
+### 7.23 Geometría física de los puertos directos — requisito de diseño R-011
+
+D-051 establece la arquitectura híbrida, pero no determina dónde se ubican físicamente los conectores de cada máquina. R-011 compara tres modelos: puertos fijos específicos por máquina; conexión en cualquier lado compatible; o conectores modulares que el jugador añade. La recomendación provisional es utilizar **puertos fijos, visibles y específicos por máquina**, con puntos de ajuste (snap) para cintas y zonas de acceso separadas para insertadores. Esto hace explícitas las entradas, salidas y puertos de combustible, reduce errores de conexión en primera persona y aprovecha la flexibilidad que ya aportan los insertadores. La elección sigue pendiente de aprobación. El análisis completo se encuentra en `docs/LOGISTICS_ARCHITECTURE.md`.
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -732,6 +736,11 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.33.0 — 10 de diciembre de 2026
+
+- Se incorpora R-011: alternativas para definir la geometría física de los puertos directos de las máquinas.
+- Se recomienda provisionalmente usar puertos fijos, visibles y específicos por máquina, con conectores que encajen mediante ajuste; la elección queda pendiente del propietario.
 
 ### Revisión 1.32.0 — 10 de diciembre de 2026
 
