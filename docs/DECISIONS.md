@@ -1,0 +1,54 @@
+# Registro de decisiones — Deepstar Foundry
+
+Este documento distingue decisiones confirmadas, recomendaciones pendientes y preguntas abiertas. Una recomendación del equipo no se convierte en decisión aprobada hasta que el propietario la acepta.
+
+## Decisiones confirmadas
+
+| ID | Decisión | Estado |
+|---|---|---|
+| D-001 | El nombre elegido para el proyecto es **Deepstar Foundry**. | Confirmada por el propietario; comprobación legal de marca pendiente antes de comercializar. |
+| D-002 | La plataforma de lanzamiento será Android. | Confirmada. |
+| D-003 | La experiencia principal será en primera persona. | Confirmada. |
+| D-004 | El juego combinará exploración y construcción voxel con automatización industrial. | Confirmada como concepto; reglas concretas pendientes. |
+| D-005 | El jugador podrá construir un escáner conectado a un mapa estratégico. | Confirmada. |
+| D-006 | Las funciones del escáner se desbloquearán progresivamente: desde revelar información hasta llegar a gestión y construcción/control remoto. | Confirmada como dirección de diseño; etapas y reglas pendientes. |
+| D-007 | El terreno jugable del planeta no necesita ser esférico, pero el planeta se verá esférico desde el espacio. | Confirmada como requisito conceptual; implementación pendiente. |
+| D-008 | La versión 1.0.0 tendrá una ruta final de lanzamiento de cohete y otra de llegada al núcleo del planeta. | Confirmada. |
+| D-009 | Los dos finales serán independientes y se podrá continuar jugando después de completar uno o ambos. | Confirmada. |
+| D-010 | El sistema solar y los planetas adicionales son una ampliación futura, no un requisito de la versión 1.0.0. | Confirmada como prioridad de alcance. |
+| D-011 | El desarrollo y la documentación se mantendrán en el repositorio GitHub Deepstar-Foundry. | Confirmada. |
+| D-012 | El GDD formará parte del repositorio desde su inicio. | Confirmada. |
+| D-013 | El propietario no quiere trabajar con código; el asistente se encarga del trabajo técnico dentro de las herramientas y permisos disponibles. | Confirmada como forma de colaboración. |
+| D-014 | No se deben abrir trabajos secundarios por ideas nuevas antes de cerrar el entregable activo. | Confirmada. |
+
+## Recomendaciones pendientes de aprobación
+
+| ID | Recomendación | Motivo |
+|---|---|---|
+| R-001 | Evaluar Godot como motor principal antes de decidir un motor propio desde cero. | Reducir el coste de infraestructura sin renunciar a sistemas propios y capacidad de modificación. |
+| R-002 | Prototipar Voxel Tools y compararlo con una implementación voxel propia. | Validar edición del terreno, rendimiento, guardado y compatibilidad Android antes de adoptar una dependencia. |
+| R-003 | Separar simulación del mundo y representación gráfica. | Mantener coherencia entre primera persona y mapa y permitir optimización. |
+| R-004 | Preparar la arquitectura para mundos/regiones adicionales sin desarrollar el sistema solar antes de 1.0.0. | Mantener opciones futuras sin ampliar el alcance activo. |
+
+## Preguntas abiertas
+
+- ¿Habrá enemigos, combate o peligros ambientales?
+- ¿Habrá necesidades de supervivencia?
+- ¿Será individual o tendrá multijugador?
+- ¿Cómo funcionarán energía, combustible, fluidos y logística vertical?
+- ¿Qué libertad tendrá la colocación de máquinas y cintas?
+- ¿Cuál será la escala del mundo?
+- ¿Qué estilo visual y sonoro tendrá?
+- ¿Qué dispositivos Android serán el mínimo objetivo?
+- ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
+
+## Cómo modificar este registro
+
+Añadir una decisión con:
+1. Un identificador nuevo.
+2. La decisión en lenguaje claro.
+3. Quién la aprobó y cuándo.
+4. Su impacto en el GDD o en el plan.
+5. Las alternativas descartadas, cuando sea útil.
+
+No sobrescribir silenciosamente una decisión anterior. Si cambia, registrar el nuevo acuerdo y explicar el motivo.
