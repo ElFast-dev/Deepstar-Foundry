@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.8.0  
+> **Versión:** 0.9.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -16,7 +16,7 @@ La experiencia se inspira en la libertad de exploración y construcción de Mine
 
 ## 2. Fantasía y experiencia del jugador
 
-El jugador pasa de ser una persona que explora, extrae y fabrica manualmente a convertirse en el ingeniero que diseña, conecta y administra una infraestructura industrial capaz de transformar el planeta.
+El jugador controla a un robot humanoide de dos metros de altura, enviado a un planeta para explorar, extraer recursos y desarrollar una infraestructura industrial. Comienza trabajando de forma manual y puede convertirse progresivamente en el ingeniero que diseña, conecta y administra una enorme fábrica.
 
 La experiencia debe combinar:
 - La cercanía e inmersión de recorrer el mundo en primera persona.
@@ -24,6 +24,18 @@ La experiencia debe combinar:
 - La planificación espacial y logística de una fábrica.
 - La progresión mediante descubrimientos, investigación y nuevas capacidades.
 - La posibilidad de seguir jugando después de completar los objetivos finales.
+
+### 2.1 Lore y premisa del universo
+
+En una galaxia muy lejana a la galaxia donde transcurre la partida existe un planeta controlado por una inteligencia artificial llamada **Madre**. Madre envió robots humanoides —a quienes considera sus **Hijos**— a distintas galaxias con el objetivo de conseguir recursos y enviarlos de vuelta a la galaxia donde ella reside.
+
+El protagonista es uno de esos Hijos. En la galaxia donde se desarrolla la partida es el único robot humanoide de este tipo; no hay otros Hijos allí. La existencia de Hijos enviados a otras galaxias forma parte del trasfondo del universo, pero no implica que aparezcan otros robots humanoides en el planeta inicial.
+
+### 2.2 Alcance narrativo
+
+Deepstar Foundry **no es un juego centrado en la historia**. El lore aporta contexto, identidad y motivación para los objetivos, pero la experiencia principal es la exploración, minería, construcción, automatización, investigación y gestión de la fábrica.
+
+La premisa no debe convertirse automáticamente en una campaña de misiones narrativas, diálogos constantes, personajes secundarios o cinemáticas frecuentes. La cinemática inicial está definida; el resto de la narrativa debe mantenerse al servicio del gameplay y no competir con él.
 
 ## 3. Pilares de diseño
 
@@ -105,7 +117,7 @@ El sistema solar **no es un requisito para la versión 1.0.0**. La arquitectura 
 
 ### 7.1 Modelo de progresión elegido
 
-El propietario ha elegido el modelo **híbrido (C)**: la exploración y la capacidad industrial deben impulsar conjuntamente la progresión.
+El propietario ha elegido el modelo **híbrido (C)**: la exploración y la capacidad industrial impulsan conjuntamente la progresión.
 
 - La exploración proporciona descubrimientos, información, muestras, lugares de interés o fenómenos que no se obtienen simplemente permaneciendo en la fábrica.
 - La industria produce los materiales, equipos y componentes necesarios para analizar y aprovechar esos descubrimientos.
@@ -115,23 +127,9 @@ No todas las tecnologías tendrán que seguir la misma receta o estructura de re
 
 ### 7.2 Ciclo de juego de alto nivel
 
-Explorar → descubrir → extraer → procesar y fabricar → construir → automatizar → investigar → ampliar capacidades → explorar más lejos o más profundo → repetir a mayor escala.
+Explorar → descubrir → extraer → recoger → transportar → procesar y fabricar → construir → automatizar → investigar → ampliar capacidades → explorar más lejos o más profundo → repetir a mayor escala.
 
-Este ciclo es el modelo principal aprobado; los recursos, recetas, cantidades, tiempos, tutorial y misiones todavía deben diseñarse y probarse.
-
-### 7.4 Distribución y extracción de minerales
-
-El propietario ha aprobado el modelo combinado (D-018):
-
-- Los minerales aparecen físicamente en el terreno voxel como bloques y vetas.
-- El jugador puede excavar y recoger mineral manualmente.
-- Las concentraciones adecuadas pueden explotarse mediante maquinaria industrial.
-- La extracción manual y la industrial son etapas conectadas de una misma economía de recursos, no sistemas separados.
-- El escáner podrá ayudar a localizar y analizar vetas conocidas, y a planificar futuras instalaciones mineras.
-
-La intención de diseño es que la minería manual permita explorar, obtener materiales iniciales y recoger muestras; la maquinaria permitirá mantener una producción continua y ampliar la escala industrial.
-
-Siguen pendientes las reglas de agotamiento y tamaño de reservas, las tasas de extracción, la pureza, las reglas de colocación y los límites de excavación. La estrategia de excavación física por etapas está aprobada, pero su rendimiento en Android debe validarse mediante prototipos. La decisión D-018 no implica todavía que una máquina deba excavar automáticamente cada bloque de forma individual.
+Este ciclo es el modelo principal aprobado; los recursos, recetas, cantidades, tiempos y balance todavía deben diseñarse y probarse.
 
 ### 7.3 Progresión tecnológica
 
@@ -139,63 +137,68 @@ La investigación debe desbloquear capacidades, equipos, máquinas y mejoras que
 
 El escáner debe integrarse en esta progresión y convertirse gradualmente en una herramienta de conocimiento, supervisión, gestión y control.
 
-### 7.4 Modelo combinado de minerales — decisión aprobada
+### 7.4 Modelo combinado de minerales y minería — decisiones D-018 a D-021
 
-El propietario ha elegido la opción C (D-018) y ha aclarado la relación entre la veta voxel y la gran reserva de recursos:
-
-- **Representación física:** los minerales aparecen como bloques voxel que forman vetas o agrupaciones dentro de la roca.
-- **Extracción manual:** al romper un bloque mineral, el jugador obtiene una o varias unidades de mineral en bruto. El rendimiento puede variar según el tipo de mineral y otras reglas de juego que todavía no se han definido.
-- **Reserva a escala de veta:** una veta completa representa una concentración mucho mayor de recursos, no simplemente un único objeto por bloque. Puede almacenar una reserva agregada grande que permita operaciones industriales prolongadas.
-- **Extracción industrial:** las máquinas extraen recursos de la veta o zona mineral a una tasa de producción; la reserva disminuye conforme se extrae.
-- **Dos escalas de cantidad:** el inventario puede manejar piezas o unidades discretas, mientras que las reservas y el rendimiento de grandes explotaciones se presentan de forma agregada.
-- **Excavación industrial (D-020):** las máquinas mineras modifican físicamente el terreno voxel por etapas. Las operaciones se agrupan para limitar la frecuencia de actualización de mallas y colisiones; el diseño debe conservar un avance visible de la excavación.
-
-En Minecraft, los bloques minerales pueden producir cantidades diferentes al romperse: por ejemplo, el mineral de hierro entrega una unidad de hierro en bruto, mientras que el cobre y el lapislázuli pueden entregar varias unidades. En Factorio, los parches almacenan cantidades de recurso por terreno y las perforadoras producen unidades a una tasa determinada; el modelo no equivale necesariamente a toneladas físicas reales.
-
-Para Deepstar Foundry queda pendiente decidir si las reservas agregadas se expresan en unidades abstractas, kilogramos o toneladas dentro de la interfaz. No se fijan todavía cantidades, tasas, pureza ni agotamiento definitivo.
-
-#### Reserva por bloque y agotamiento permanente — decisión aprobada (D-021)
-
-Cada bloque mineral tiene una reserva interna de recursos. La cifra de 100 unidades por bloque se ha utilizado como ejemplo conceptual, pero no es un valor de balance aprobado.
+Los minerales aparecen físicamente como bloques voxel que forman vetas o agrupaciones dentro de la roca. Cada bloque mineral posee una reserva interna. La cantidad de 100 unidades se ha utilizado como ejemplo conceptual, pero no es un valor de balance aprobado.
 
 - **Extracción manual:** el jugador extrae recursos por ciclos o lotes mientras mantiene la acción de minería. No se exige que cada toque extraiga exactamente una unidad.
 - **Extracción industrial:** las perforadoras y máquinas mineras trabajan continuamente y extraen a una tasa superior, pudiendo procesar bloques sucesivos o varios bloques según su diseño.
-- **Agotamiento:** cuando la reserva interna de un bloque llega a cero, el bloque mineral desaparece y deja espacio excavado (aire). No se convierte automáticamente en roca normal.
-- **Permanencia:** un bloque mineral agotado no reaparece ni regenera su reserva. La modificación se conserva al guardar y cargar la partida, y cuando la región del mundo se descarga y vuelve a cargarse.
-- **Veta:** la reserva agregada de una veta es la suma de las reservas de sus bloques; al agotarse los bloques, disminuye la reserva disponible de la veta.
+- **Agotamiento:** cuando la reserva de un bloque llega a cero, el bloque mineral desaparece y deja espacio excavado (aire); no se convierte automáticamente en roca normal.
+- **Permanencia:** el bloque agotado no reaparece ni regenera su reserva. El cambio debe conservarse al guardar/cargar la partida y al descargar/recargar regiones.
+- **Veta:** la reserva agregada de una veta es la suma de las reservas de sus bloques; al agotarse los bloques, disminuye la reserva disponible.
+- **Excavación industrial:** las máquinas modifican físicamente el terreno voxel por etapas, agrupando modificaciones para limitar el coste de actualizar mallas y colisiones. El rendimiento debe validarse en Android.
 
-El diseño exacto de la apariencia de desgaste, las unidades de reserva, el rendimiento de cada herramienta y las tasas de extracción se definirá mediante balance y pruebas. El sistema debe evitar que la minería manual se convierta en una sucesión excesiva de golpes repetitivos.
+La reserva por bloque, la reserva agregada de la veta y el rendimiento de la mina son escalas relacionadas, pero distintas. La unidad de presentación de reservas grandes (unidades abstractas, kg o toneladas), las cantidades, las tasas, la pureza y el balance quedan pendientes.
 
 Fuentes de referencia:
 - Minecraft — https://minecraft.wiki/w/Ores
 - Minecraft — https://minecraft.wiki/w/Iron_vein
 - Factorio — https://wiki.factorio.com/Mining
+- Voxel Tools — https://voxel-tools.readthedocs.io/en/latest/performance/
+
+### 7.5 Salida de máquinas y logística — decisión D-022
+
+Las máquinas mineras disponen de un **depósito interno de salida**. Pueden operar sin una cinta conectada mientras exista espacio disponible en ese depósito. Cuando se conecta un sistema logístico compatible, los recursos se transfieren automáticamente.
+
+Si la salida está bloqueada o no existe transporte y el depósito interno se llena, la máquina deja de producir y comunica el motivo de forma visible. Las capacidades, velocidades, conectores y tipos de transporte concretos todavía deben diseñarse.
+
+### 7.6 Recogida manual e inventario — decisión D-023
+
+Cuando el jugador extrae manualmente recursos:
+- Si tiene espacio en el inventario, los recursos se incorporan directamente.
+- Si no tiene espacio, los recursos extraídos quedan como objetos sueltos en el mundo.
+- Cuando el robot se acerca a esos objetos y vuelve a tener espacio, los recoge automáticamente.
+- Los objetos que no puedan recogerse por falta de espacio permanecen en el mundo hasta que puedan recogerse.
+
+La división de cantidades cuando solo queda espacio para una parte del lote y las reglas de apilamiento se detallarán durante el diseño del inventario.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
-La versión 1.0.0 debe incluir dos rutas finales:
+La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
 
-### 8.1 Ruta espacial: lanzar un cohete
+### 8.1 Ruta A — Enviar recursos a Madre
 
-El jugador desarrolla la infraestructura y tecnología necesarias para construir y lanzar un cohete al espacio.
+El jugador decide cumplir el objetivo para el que fue enviado: construir la infraestructura y el cohete/cargamento necesarios para enviar recursos a Madre, en la galaxia donde ella reside.
 
-Los requisitos, etapas de fabricación, escala del cohete, secuencia de lanzamiento y contenido posterior están pendientes de diseño.
+La ruta representa cumplir la misión de los Hijos. La solución tecnológica exacta que permite que el cargamento llegue desde la galaxia del jugador hasta la galaxia de Madre queda pendiente; no se asume todavía si requiere un viaje físico, una red de transporte, un relé o alguna tecnología diferente.
 
-### 8.2 Ruta subterránea: alcanzar el núcleo
+### 8.2 Ruta B — Rechazar la misión y aprovechar el núcleo
 
-El jugador desarrolla la tecnología y la infraestructura necesarias para atravesar las profundidades y llegar al centro del planeta.
+El jugador decide no enviar recursos a Madre. En su lugar, explora hasta alcanzar el núcleo del planeta y construye una máquina capaz de extraer la energía del propio planeta.
 
-Las capas, obstáculos, recursos, maquinaria y condiciones específicas están pendientes de diseño.
+Esta ruta representa rechazar el propósito asignado por Madre y utilizar el planeta para un objetivo propio. El diseño de la máquina, la naturaleza de la energía y sus consecuencias quedan pendientes.
 
 ### 8.3 Finales independientes y continuación
 
-- Cada ruta final debe poder completarse independientemente.
-- El jugador puede completar una ruta y continuar la misma partida.
-- El jugador puede completar la otra ruta después.
-- Completar ambos objetivos también debe ser posible.
-- Los finales no deben borrar el mundo ni bloquear la construcción, exploración o automatización posterior.
+- Cada ruta debe poder completarse independientemente.
+- Completar la ruta A no impide continuar la partida ni alcanzar el núcleo.
+- Completar la ruta B no impide continuar la partida ni enviar recursos después, si el jugador decide hacerlo.
+- El jugador puede completar ambos objetivos en una misma partida.
+- Los finales no borran el mundo ni bloquean la construcción, exploración o automatización posterior.
 
-La estructura narrativa, las escenas y las recompensas por completar una o ambas rutas se definirán más adelante.
+### 8.4 Uso futuro de la tecnología de cohetes
+
+En una expansión futura, la tecnología desarrollada para el cohete/cargamento podrá evolucionar o adaptarse para viajar a otros planetas del mismo sistema solar. Los viajes planetarios y el sistema solar no forman parte del alcance requerido para la versión 1.0.0.
 
 ## 9. Alcance y criterio de la versión 1.0.0
 
@@ -245,6 +248,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Forma visual de mostrar el desgaste y el agotamiento de los bloques.
 - Capacidad, alcance y patrones de trabajo de las máquinas mineras.
 - Escala del planeta y dimensiones del mundo.
+- Tecnología exacta que permite enviar el cargamento desde la galaxia del jugador hasta la galaxia de Madre.
 - Estilo artístico, interfaz definitiva y dirección sonora.
 - Modelo comercial, precio y monetización.
 - Lista de dispositivos Android mínimos y objetivo de rendimiento.
