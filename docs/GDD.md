@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.23.0  
+> **Versión:** 1.24.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -471,7 +471,7 @@ La especificación de estos detalles debe continuar dentro del mismo entregable.
 
 
 
-### 7.16 Prospección y selección de objetivos de perforación — propuesta R-006, pendiente de aprobación
+### 7.16 Prospección y selección de objetivos de perforación — decisión D-047
 
 D-044 y D-045 permiten que la primera perforadora alcance una veta enterrada bajo roca común. Para que esta capacidad sea jugable, el jugador necesita motivos para escoger un punto de perforación; no debe colocar máquinas al azar ni recibir coordenadas perfectas de todos los depósitos desde el comienzo.
 
@@ -486,21 +486,26 @@ D-044 y D-045 permiten que la primera perforadora alcance una veta enterrada baj
 
 1. **Solo indicios de superficie:** afloramientos, capas visibles, fragmentos minerales, coloraciones y formaciones geológicas permiten inferir dónde podría haber mineral. Es inmersivo y no exige crear una herramienta temprana, pero ofrece poca ayuda para depósitos totalmente enterrados.
 2. **Escaneo exacto desde el comienzo:** un sensor señala directamente la ubicación de la veta, su tipo y quizá su profundidad. Es cómodo y claro, pero puede convertir la exploración en seguir marcadores y reducir la incertidumbre geológica.
-3. **Método híbrido progresivo — recomendado (R-006):** los indicios físicos ayudan desde el inicio; un primer sensor construido con cobre informa de la dirección o zona probable y de la fuerza aproximada de una anomalía, sin revelar coordenadas exactas, volumen ni profundidad. Las mejoras posteriores del escáner añaden precisión, estimaciones y representación estratégica en el mapa.
+3. **Método híbrido progresivo — recomendado (R-006):** los indicios físicos ayudan desde el inicio; un primer sensor con componentes electrónicos basados en cobre informa de la dirección o zona probable y de la intensidad aproximada de una anomalía, sin revelar coordenadas exactas, volumen ni profundidad. Las mejoras posteriores del escáner añaden precisión, estimaciones y representación estratégica en el mapa.
 
 **Recomendación**
 
-Se recomienda la alternativa 3. Encaja con D-005, D-006 y D-040: el cobre obtiene una función temprana en sensores, la exploración sigue siendo relevante y el escáner evoluciona desde información limitada hasta capacidades estratégicas. También ofrece una salida jugable para ubicar la perforadora vertical sobre depósitos enterrados.
+La alternativa 3 queda aprobada como D-047. Encaja con D-005, D-006 y D-040: el cobre obtiene una función temprana en la electrónica del sensor, la exploración sigue siendo relevante y el escáner evoluciona desde información limitada hasta capacidades estratégicas. También ofrece una salida jugable para orientar la perforadora vertical hacia depósitos enterrados.
+
+La señal representa una anomalía geológica, no una identificación infalible de mena. En la prospección real, los métodos geofísicos miden propiedades físicas —por ejemplo, magnetismo, conductividad, polarizabilidad o densidad— que pueden señalar contrastes en el subsuelo, pero una anomalía no identifica por sí sola qué roca o mineral la produce. Deepstar Foundry simplificará esos datos para ofrecer una lectura jugable; el tipo de señal y los materiales detectables deberán tener coherencia interna.
 
 El primer sensor no debería garantizar que exista una veta justo en el centro de la anomalía. Podría señalar una zona geológica probable; el jugador tendría que interpretar la señal, elegir dónde perforar y confirmar el hallazgo al excavar. La señal debe derivarse de los datos geológicos generados desde el inicio del mundo (D-038 y D-046), no de vetas creadas al activar el escáner.
 
-**Estado:** R-006 es una recomendación del equipo y todavía no está aprobada. No se han decidido el dispositivo físico, receta, alcance, interfaz, resolución, tipos de señal ni capacidades concretas de las mejoras.
+**Estado:** decisión D-047 aprobada por el propietario (opción C) el 10 de diciembre de 2026. La dirección de diseño está cerrada; siguen pendientes el dispositivo físico, su receta, alcance, interfaz, resolución, tipos de señal, precisión cuantitativa y capacidades concretas de las mejoras. Estos detalles se definirán dentro del primer ciclo industrial y no deberán revelar coordenadas, profundidad ni reserva exacta en la etapa inicial.
 
 Referencias:
 - USGS — Assessing Mineral Resources: https://www.usgs.gov/programs/mineral-resources-program/science/assessing-mineral-resources
 - USGS — Geophysical Mapping: https://www.usgs.gov/special-topics/earth-mri/geophysical-mapping
 - USGS — Stream sediment geochemistry in mineral exploration: https://pubs.usgs.gov/publication/70279228
 - Satisfactory — Resource Scanner: https://satisfactory.wiki.gg/wiki/Resource_Scanner
+- Geological Survey of Ireland — Geophysical Methods: https://gsi.ie/programmes-projects/minerals/minerals-activities/mineral-exploration-how-its-done/geophysical-methods/
+- Minnesota Department of Natural Resources — Exploring for Nonferrous Metallic Minerals: https://www.dnr.state.mn.us/lands_minerals/metallic_nf/explore.html
+- Society of Economic Geologists — Mineral Exploration: Discovering and Defining Ore Deposits: https://pubs.geoscienceworld.org/segweb/books/book/2814/chapter/152886898/Mineral-Exploration-Discovering-and-Defining-Ore
 - Factorio — Radar: https://wiki.factorio.com/Radar
 
 
@@ -606,10 +611,16 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
+### Revisión 1.24.0 — 10 de diciembre de 2026
+
+- Se aprueba R-006 como D-047: prospección híbrida mediante indicios físicos iniciales y un sensor de cobre que orienta hacia anomalías sin revelar la ubicación, profundidad ni reserva exactas.
+- Se aclara que una anomalía del sensor es una pista geofísica y no una identificación infalible de mena.
+- Se amplían las referencias de métodos geofísicos y prospección minera.
+
 ### Revisión 1.23.0 — 10 de diciembre de 2026
 
 - Se refleja D-046 como modelo aprobado de tamaño y riqueza de vetas.
-- Se incorpora R-006 como propuesta pendiente para descubrir depósitos enterrados mediante indicios físicos y prospección progresiva.
+- Se incorpora R-006 como propuesta de descubrimiento de depósitos enterrados mediante indicios físicos y prospección progresiva, antes de su aprobación como D-047.
 - Se añaden referencias del USGS sobre cartografía geológica, estudios geoquímicos y geofísicos, y precedentes de escáner en juegos de automatización.
 
 ### Revisión 1.22.0 — 10 de diciembre de 2026
