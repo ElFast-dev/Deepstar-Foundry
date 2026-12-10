@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.4.0  
+> **Versión:** 1.5.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -65,7 +65,7 @@ El protagonista es un robot humanoide de **2 metros de altura**. Esta dimensión
 
 La partida comienza con una cinemática breve: una cápsula aterriza en el planeta, se abre y el robot humanoide sale de ella. Cuando el robot termina de salir, el control pasa al jugador y comienza la experiencia interactiva. Esta secuencia introduce la premisa sin transformar el juego en una experiencia narrativa.
 
-Al comenzar la partida, el robot ya tiene instalado un **módulo básico de taladro** en una de sus manos. El jugador puede empezar a extraer hierro desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente su primera herramienta minera. La capacidad de minería podrá ampliarse con módulos y mejoras posteriores (D-030).
+Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: un módulo de taladro para picar/minar y un módulo de tala para cortar árboles (D-030 y D-032). El jugador puede extraer hierro y talar árboles desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
 
 ## 5. El escáner y el mapa
 
@@ -191,6 +191,8 @@ El procesamiento seguirá una curva progresiva:
 
 Esta decisión define la curva de complejidad. No aprueba todavía el catálogo de máquinas, los minerales concretos, las recetas, combustibles, consumos energéticos, tiempos ni cantidades.
 
+**Energía inicial — D-031:** la primera fundición utiliza combustible; la electricidad y las redes eléctricas se incorporan más adelante como progresión tecnológica. Todavía no está decidido qué combustibles estarán disponibles al principio ni cómo se producirán, almacenarán o distribuirán.
+
 ### 7.8 Sistema modular del robot — decisión D-028
 
 El robot humanoide no utiliza picos, hachas ni herramientas manuales convencionales como equipamiento principal. Su cuerpo está formado por módulos y sus distintas partes pueden modificarse mediante módulos funcionales.
@@ -198,7 +200,8 @@ El robot humanoide no utiliza picos, hachas ni herramientas manuales convenciona
 - **Manos base:** tienen una forma humanoide y permiten las interacciones normales que no requieren una herramienta especializada.
 - **Módulos corporales:** se instalan en partes compatibles del cuerpo para añadir o sustituir funciones. La lista de partes modificables, los tipos de módulo, sus compatibilidades y sus mejoras todavía deben diseñarse.
 - **Módulo de taladro:** al tener instalado un módulo de taladro compatible, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador inicia una acción de minería de hierro.
-- **Configuración inicial — D-030:** el módulo básico de taladro ya está instalado cuando el jugador toma el control después de la cinemática. El robot puede minar hierro desde el comienzo.
+- **Configuración inicial — D-030 y D-032:** al tomar el control después de la cinemática, el robot ya tiene instalado un módulo básico de taladro y un módulo básico de tala. Puede minar hierro y cortar árboles desde el comienzo.
+- **Módulo de tala — D-032:** una extremidad compatible despliega automáticamente el módulo de tala cuando el jugador realiza la acción de cortar un árbol y vuelve a su forma normal al terminar.
 - **Transformación automática:** el jugador no tiene que seleccionar manualmente un pico ni activar el taladro cada vez. El sistema detecta la acción y despliega el módulo instalado; al terminar la tarea, la mano vuelve automáticamente a su forma humanoide normal.
 - **Identidad visual y funcional:** las herramientas forman parte del propio robot. La progresión de herramientas se expresa mediante módulos corporales, no mediante una colección convencional de picos y hachas.
 
@@ -209,6 +212,12 @@ Fuentes técnicas de referencia:
 - Godot BoneAttachment3D — https://docs.godotengine.org/en/stable/classes/class_boneattachment3d.html
 
 Godot permite usar jerarquías esqueléticas y adjuntar objetos a huesos, por lo que una animación que transforme la mano en taladro es técnicamente viable si finalmente se elige ese motor. Esto no constituye todavía una decisión de motor.
+
+### 7.10 Progresión de energía — decisión D-031
+
+La primera etapa industrial utiliza máquinas alimentadas por combustible. La primera fundición no requiere que el jugador construya una red eléctrica antes de obtener sus primeros lingotes. Más adelante, la investigación desbloquea generadores, redes eléctricas y maquinaria eléctrica.
+
+Esta decisión fija el orden de progresión, no el sistema energético completo. Siguen pendientes los combustibles concretos, la eficiencia, el almacenamiento, la distribución eléctrica, los conectores, la capacidad de generación y qué máquinas admitirán cada fuente de energía.
 
 ### 7.9 Gestión e instalación de módulos — decisión D-029
 
@@ -282,7 +291,8 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Multijugador o juego exclusivamente individual.
 - Electricidad, redes eléctricas y distribución de energía.
 - Líquidos, gases y fluidos.
-- Combustibles y consumo de máquinas.
+- Tipos de combustible iniciales y progresión hacia combustibles adicionales.
+- Consumo energético de las máquinas, generadores y red eléctrica.
 - Vehículos y transporte de jugadores.
 - Automatización de minería y construcción.
 - Reglas de colocación, alineación, anclaje, colisión y ocupación de máquinas y construcciones sobre el terreno de un metro.
