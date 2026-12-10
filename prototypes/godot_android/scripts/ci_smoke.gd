@@ -15,12 +15,12 @@ func _initialize() -> void:
 	]
 
 	var missing: Array[String] = []
-	for class_name in required_classes:
-		if not ClassDB.class_exists(class_name):
-			missing.append(class_name)
+	for class_id in required_classes:
+		if not ClassDB.class_exists(class_id):
+			missing.append(class_id)
 
 	if not missing.is_empty():
-		push_error("Voxel Tools classes missing: " + ", ".join(missing))
+		push_error("Voxel Tools classes missing: " + str(missing))
 		quit(1)
 		return
 
