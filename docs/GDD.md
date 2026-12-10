@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.24.0  
+> **Versión:** 1.25.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -509,6 +509,42 @@ Referencias:
 - Factorio — Radar: https://wiki.factorio.com/Radar
 
 
+### 7.17 Catálogo de fabricación inicial y logística temprana — propuesta R-007
+
+El propietario propone que el jugador pueda fabricar desde las primeras etapas, mediante el menú de fabricación básica del robot, los siguientes elementos industriales:
+
+- **Perforadora minera de combustión:** el jugador puede fabricar una o varias; no existe un límite artificial de una sola máquina. La cantidad estará limitada por los materiales, el espacio disponible, el combustible, los yacimientos y la capacidad de gestionar sus salidas. La máquina mantiene la geometría vertical y las reglas de excavación voxel aprobadas en D-043, D-044 y D-045.
+- **Horno de piedra:** primera instalación de fundición, alimentada con madera. Su receta debe poder fabricarse antes de disponer de lingotes de hierro o cobre; la piedra es el material base candidato para evitar una dependencia circular.
+- **Cinta transportadora básica:** permite mover objetos entre puntos de la fábrica sin exigir que el jugador los transporte uno por uno.
+- **Insertador de combustión:** único modelo de insertador disponible en esta etapa y el más lento de la familia. Tendrá orientación fija, recogerá objetos desde su lado posterior y los colocará delante. Podrá transferir artículos entre cintas, extraerlos de máquinas o almacenamientos e introducirlos en máquinas o almacenamientos.
+
+La disponibilidad temprana de estas recetas no significa que el jugador pueda fabricarlas gratuitamente ni que todas se construyan antes de fundir mineral. Las recetas aparecerán desde el comienzo, pero requerirán los materiales adecuados. La primera fundición debe poder construirse con recursos previos a los lingotes; las piezas mecánicas de la perforadora, las cintas y los insertadores podrán aprovechar el hierro ya fundido. El cobre se reservará para electrónica/sensores y otras funciones justificadas, no se añadirá a piezas puramente mecánicas sin motivo.
+
+**Cadena logística ilustrativa que permitiría esta propuesta:** buffer de salida de la perforadora → insertador de combustión → cinta transportadora → insertador de combustión → horno de piedra. La salida del horno podría transferirse a otra cinta o almacenamiento mediante otro insertador. Esta secuencia es un ejemplo de uso, no una configuración obligatoria ni una decisión definitiva de conexión.
+
+La propuesta conserva el buffer interno aprobado en D-022 y D-045: la perforadora puede trabajar sin cintas ni insertadores conectados, y el buffer evita que la máquina dependa de una logística perfecta para operar. Cuando haya logística, los insertadores podrán retirar el contenido del buffer. La producción deberá detenerse de forma legible si el buffer se llena.
+
+**Puntos de diseño que requieren cierre antes de aprobar R-007:**
+
+- Si la cinta básica funciona sin electricidad, como abstracción mecánica sencilla, o necesita un accionamiento propio. La opción recomendada para el arranque es que la cinta básica funcione sin red eléctrica; su baja velocidad y coste de fabricación servirán como limitaciones iniciales.
+- Cómo se almacena y repone el combustible del insertador. Se recomienda un pequeño depósito interno, sin consumo cuando está inactivo, y una carga inicial manual; un mecanismo posterior podrá permitir la reposición desde una cinta de combustible.
+- Cómo se resuelve la salida mixta de piedra de cobertura y menas. Un insertador sin filtros podría enviar materiales distintos por una misma cinta; habrá que decidir entre selección por filtro, salidas separadas, ranuras de buffer separadas o clasificación manual al comienzo.
+- Si los insertadores pueden reconocer los tipos de objetos aceptados por una máquina y dejar pasar los demás, evitando atascos innecesarios.
+- Las recetas, cantidades, velocidad y alcance de las cintas e insertadores.
+
+**Precedentes de investigación:** la documentación de Factorio describe los insertadores con orientación fija que recogen por detrás y depositan delante, y su uso para mover objetos entre cintas, máquinas y almacenamientos. Su insertador de combustión es el modelo inicial más lento, emplea combustible y no consume mientras está inactivo; tiene además comportamientos propios de autoabastecimiento que Deepstar Foundry no necesita copiar literalmente. Las cintas de Factorio funcionan sin energía, lo que demuestra una forma de introducir logística antes de una red eléctrica. Su guía de inicio presenta la combinación de perforadora de combustión y horno de piedra como una primera cadena de producción.
+
+Referencias:
+- Factorio — Inserters: https://wiki.factorio.com/Inserters
+- Factorio — Burner inserter: https://wiki.factorio.com/Burner_inserter
+- Factorio — Belt transport system: https://wiki.factorio.com/Belt_transport_system
+- Factorio — Quick Start Guide: https://wiki.factorio.com/Quick_Start_Guide
+- Factorio — Stone furnace: https://wiki.factorio.com/Stone_furnace
+
+**Estado:** propuesta R-007 presentada por el propietario el 10 de diciembre de 2026; todavía no está aprobada como decisión. No se han fijado recetas, cantidades, velocidad, capacidad de combustible ni clasificación de productos.
+
+---
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -610,6 +646,11 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.25.0 — 10 de diciembre de 2026
+
+- Se incorpora R-007 como propuesta pendiente: catálogo de fabricación inicial con perforadoras, hornos de piedra, cintas básicas e insertador de combustión.
+- Se analizan las consecuencias logísticas de la propuesta: combustible de insertadores, buffer de perforadoras y separación de salidas mixtas.
 
 ### Revisión 1.24.0 — 10 de diciembre de 2026
 
