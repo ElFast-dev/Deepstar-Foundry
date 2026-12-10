@@ -22,6 +22,7 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-014 | No se deben abrir trabajos secundarios por ideas nuevas antes de cerrar el entregable activo. | Confirmada. |
 | D-015 | Las decisiones importantes se tomarán mediante opciones investigadas y comparadas; el asistente recomendará una y el propietario elegirá. | Confirmada. |
 | D-016 | La progresión de Deepstar Foundry será híbrida: la exploración aporta descubrimientos y la industria permite analizarlos, procesarlos y convertirlos en nuevas capacidades. | Confirmada por el propietario; 10 de diciembre de 2026. |
+| D-017 | Cada bloque completo del terreno voxel representa 1 × 1 × 1 metro (1 m³). Los objetos industriales y elementos construibles pueden tener geometría y dimensiones submétricas; esto no subdivide automáticamente el terreno. | Confirmada por el propietario; 10 de diciembre de 2026. |
 
 ## Protocolo de decisiones compartidas
 
@@ -37,7 +38,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 | R-002 | Prototipar Voxel Tools y compararlo con una implementación voxel propia. | Validar edición del terreno, rendimiento, guardado y compatibilidad Android antes de adoptar una dependencia. |
 | R-003 | Separar simulación del mundo y representación gráfica. | Mantener coherencia entre primera persona y mapa y permitir optimización. |
 | R-004 | Preparar la arquitectura para mundos/regiones adicionales sin desarrollar el sistema solar antes de 1.0.0. | Mantener opciones futuras sin ampliar el alcance activo. |
-| R-005 | Utilizar un voxel base de terreno de 1 × 1 × 1 metro, permitiendo que objetos y componentes industriales tengan geometría y dimensiones submétricas cuando sea necesario. | Alinear la escala del mundo con el sistema métrico de Godot y conservar detalle visual/funcional sin multiplicar la resolución de todo el terreno. Pendiente de aprobación del propietario. |
+
 
 ## Preguntas abiertas
 
@@ -46,7 +47,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Será individual o tendrá multijugador?
 - ¿Cómo funcionarán energía, combustible, fluidos y logística vertical?
 - ¿Qué libertad tendrá la colocación de máquinas y cintas?
-- ¿Se aprueba que cada bloque de terreno represente un cubo de 1 × 1 × 1 metro, con modelos de máquinas y componentes que puedan usar dimensiones submétricas?
+- ¿Qué reglas de colocación, colisión y ajuste a cuadrícula deben tener los objetos y máquinas submétricos?
 - ¿Qué estilo visual y sonoro tendrá?
 - ¿Qué dispositivos Android serán el mínimo objetivo?
 - ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
