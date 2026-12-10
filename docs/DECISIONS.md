@@ -43,6 +43,9 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 
 | D-030 | Al terminar la cinemática inicial y tomar el control, el robot ya tiene instalado un módulo básico de taladro en una mano y puede minar hierro desde el inicio; no necesita encontrar, fabricar ni instalar previamente su primera herramienta minera. | Confirmada por el propietario. |
 
+| D-031 | La primera fundición y la etapa industrial inicial funcionan con combustible; la electricidad, los generadores y las redes eléctricas se desbloquean más adelante como progresión tecnológica. | Confirmada por el propietario; 10 de diciembre de 2026. Los combustibles concretos y el sistema energético completo quedan pendientes. |
+| D-032 | Al inicio de la partida el robot tiene dos módulos básicos instalados: uno de taladro para picar/minar y otro de tala para cortar árboles. Las extremidades compatibles se transforman automáticamente al realizar cada tarea. | Confirmada por el propietario; 10 de diciembre de 2026. La asignación izquierda/derecha, el diseño exacto del módulo de tala y sus mejoras quedan pendientes. |
+
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
@@ -64,17 +67,20 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Habrá enemigos, combate o peligros ambientales?
 - ¿Habrá necesidades de supervivencia?
 - ¿Será individual o tendrá multijugador?
-- ¿Cómo funcionarán energía, combustible, fluidos y logística vertical?
+- ¿Cómo funcionarán en detalle la generación, el almacenamiento y la distribución de electricidad, los combustibles avanzados, los fluidos y la logística vertical?
 - ¿Qué libertad tendrá la colocación de máquinas y cintas?
 - ¿Qué reglas de colocación, colisión y ajuste a cuadrícula deben tener los objetos y máquinas submétricos?
 - ¿Qué partes del cuerpo admitirán módulos, qué tipos existirán y cómo se mejorarán?
 - ¿Qué sucede si el jugador intenta realizar una tarea para la que no tiene instalado un módulo compatible?
 - ¿Qué otros minerales o tareas puede manejar el módulo de taladro?
+- ¿Qué otros tipos de módulos corporales existirán y qué partes podrán equiparlos?
+- ¿Cuál será el nombre y diseño físico definitivo del módulo de tala?
 - ¿Qué estilo visual y sonoro tendrá?
 - ¿Qué dispositivos Android serán el mínimo objetivo?
 - ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
 - ¿Qué tecnología permitirá enviar recursos a Madre desde otra galaxia?
 - ¿Cómo se divide un lote minado cuando solo cabe una parte en el inventario?
+- ¿Qué combustibles estarán disponibles al principio y en qué orden se desbloquearán los siguientes?
 
 
 - ¿Qué valores de reserva inicial, unidades de presentación y tasas de extracción tendrá cada bloque, herramienta y máquina?
