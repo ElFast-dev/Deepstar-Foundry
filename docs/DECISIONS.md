@@ -50,6 +50,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-034 | La madera cruda puede introducirse directamente en la primera fundición. Más adelante se desbloquearán procesos y máquinas para convertir madera en combustibles preparados, que deberán aportar una ventaja industrial tangible. | Confirmada por el propietario. Recetas, máquinas y beneficio exacto quedan pendientes. |
 | D-035 | Opción C aprobada: el robot fabrica componentes básicos desde su menú con materiales de su inventario; las máquinas se encargan de la fabricación avanzada, continua y a gran escala. No se requiere una estación física obligatoria para las primeras recetas. | Confirmada por el propietario. Catálogo, límites, tiempos y primer componente quedan pendientes. |
 
+| D-036 | Los dos metales principales del planeta inicial y de la progresión industrial serán hierro y cobre. El hierro será la base mecánica/estructural; el cobre será la base conductora/electrónica. Sus usos exactos y las recetas se definirán a partir de la arquitectura completa de recursos. | Confirmada por el propietario. |
+  
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
@@ -85,7 +87,10 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué tecnología permitirá enviar recursos a Madre desde otra galaxia?
 - ¿Cómo se divide un lote minado cuando solo cabe una parte en el inventario?
 - ¿Qué recetas, máquinas y ventajas concretas tendrán los combustibles procesados que se desbloquean después de la etapa inicial?
-- ¿Qué componentes básicos podrá fabricar manualmente el robot, con qué límites y cuál será el primero?
+- ¿Qué conjunto de recursos complementarios tendrá el planeta principal además del hierro y el cobre aprobados en D-036?
+- ¿Qué funciones iniciales tendrá el cobre antes de desbloquear la red eléctrica?
+- ¿El módulo básico de picar podrá extraer desde el inicio tanto hierro como cobre, o el cobre requerirá una mejora?
+- ¿Qué componentes básicos podrá fabricar manualmente el robot una vez definida la base de recursos y sus funciones?
 
 
 - ¿Qué valores de reserva inicial, unidades de presentación y tasas de extracción tendrá cada bloque, herramienta y máquina?
