@@ -637,91 +637,79 @@ La decisión no determina todavía:
 - Qué recetas quedan reservadas exclusivamente a máquinas.
 - El primer componente fabricable y su función dentro de la progresión.
 
-## 21. Base de recursos del planeta principal: hierro y cobre como metales principales — D-036
+## 21. Catálogo y generación de recursos del planeta — decisiones D-036 a D-039
 
-El propietario ha definido que **hierro y cobre serán los dos metales principales** del planeta y de la progresión industrial. Esta decisión no equivale a aprobar ya placas, barras o engranajes: primero debemos diseñar los recursos naturales, sus funciones, las etapas de descubrimiento y las cadenas de transformación.
+El propietario ha elegido **B: catálogo equilibrado con descubrimiento progresivo**. También ha aclarado que la progresión no crea recursos nuevos: los depósitos ya forman parte de la distribución del planeta.
 
-### 21.1 Qué aprendemos de los referentes
+### 21.1 Los dos metales principales — D-036
 
-- **Factorio:** su guía inicial recomienda que el área de aparición tenga hierro, cobre, piedra y carbón a una distancia razonable; el agua es conveniente para la energía de vapor. El hierro domina parte del arranque, pero el cobre se vuelve cada vez más importante al avanzar hacia electricidad y electrónica. La guía también distingue la frecuencia, tamaño y riqueza de los depósitos, por lo que no todos los mapas tienen que ofrecer recursos idénticos en idéntica cantidad. Fuente: https://wiki.factorio.com/Quick_Start_Guide
-- **Satisfactory:** separa hierro, cobre y caliza en cadenas con papeles diferentes. La progresión incorpora barras, placas, cables, hormigón y otros materiales mediante hitos, y el escáner va habilitando la localización de nuevos recursos. Fuentes: https://satisfactory.wiki.gg/wiki/Progression ; https://satisfactory.wiki.gg/wiki/Resource_Scanner
-- **Realidad material:** el hierro es la base de muchos materiales estructurales; el cobre destaca por su conductividad y por su uso en cableado, generación eléctrica, electrónica y maquinaria. La caliza se utiliza para cemento, y la sílice para vidrio. Fuentes: https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/ ; https://www.usgs.gov/programs/mineral-resources-program/do-we-take-minerals-granted
-- **Coherencia planetaria:** los planetas rocosos pueden tener corteza de silicatos y estructuras internas con hierro y otros metales. Esto permite que la geología ficticia del planeta sea reconocible sin convertir el juego en un simulador geológico. Fuente: https://www.planetary.org/articles/what-are-planets-made-of
+- **Hierro:** base mecánica y estructural: estructuras, soportes, maquinaria y mecanismos.
+- **Cobre:** base conductora y electrónica: sensores, bobinas, cableado, escáner, módulos y futuros sistemas eléctricos.
 
-### 21.2 Roles propuestos para los dos metales principales
+El cobre debe tener usos antes de la red eléctrica. Sus primeras recetas se diseñarán tras definir los sistemas que necesita el juego.
 
-| Metal | Rol industrial propuesto | Por qué debe tener identidad propia |
+### 21.2 Catálogo equilibrado aprobado — D-037
+
+| Etapa de descubrimiento/uso | Recursos | Función propuesta |
 |---|---|---|
-| Hierro | Estructuras, soportes, maquinaria, mecanismos y aleaciones resistentes. | Es la base física de la expansión y de la construcción industrial. |
-| Cobre | Conductores, bobinas, sensores, componentes del escáner, electrónica y futuros sistemas eléctricos. | Abre una rama tecnológica distinta de la fabricación mecánica. |
+| Base inicial | Hierro, cobre, madera, piedra | Construcción, mecánica, electrónica básica y combustible inicial. |
+| Primera expansión industrial | Carbón, caliza, agua | Combustible/carbono, cemento/concreto y procesos con fluidos. |
+| Intermedia | Cuarzo/sílice, azufre | Vidrio, óptica, sensores y química. |
+| Avanzada | Hidrocarburos/petróleo, bauxita/aluminio, níquel y otros especiales | Polímeros, lubricantes, combustibles procesados, estructuras ligeras y aleaciones especiales. |
 
-**Coherencia importante:** aunque la red eléctrica se desbloquee más adelante, el cobre debería tener un uso temprano. Una posibilidad es que intervenga en el escáner, sensores o módulos del robot, sin exigir que la primera fundición o las primeras máquinas ya funcionen con electricidad. Esta función temprana es una propuesta, no una receta aprobada.
+La clasificación indica cuándo el jugador probablemente descubrirá o empezará a aprovechar cada recurso en el ciclo industrial. No representa el momento en el que el recurso aparece en el mundo. Tampoco obliga a que todos los candidatos formen parte de 1.0.0: cada uno debe justificar su función.
 
-### 21.3 Separar recursos naturales, materiales procesados y componentes
+### 21.3 Recursos presentes desde la generación — D-038
 
-No debemos tratar todos los nombres como si fueran lo mismo:
+**Todos los depósitos previstos para el planeta forman parte de su distribución geológica desde la generación del mundo. No aparecen cuando el jugador desbloquea una tecnología.**
 
-1. **Recursos naturales:** mena de hierro, mena de cobre, madera, roca, carbón, caliza, cuarzo, agua, etc.
-2. **Materiales procesados:** lingotes de hierro y cobre, cemento/concreto, vidrio, combustibles preparados o aleaciones.
-3. **Componentes fabricados:** placas, barras, cables, engranajes, carcasas, sensores, motores y circuitos.
+- Las ubicaciones y tipos de veta se determinan por las reglas geológicas del planeta y los parámetros/semilla de la partida.
+- Los depósitos pueden estar expuestos, enterrados bajo roca, en cuevas, en regiones lejanas o en capas profundas.
+- El jugador no tiene que ver todos los recursos al salir de la cápsula. Un depósito enterrado o remoto existe aunque todavía no sea visible ni conocido.
+- La exploración, la excavación y el escáner permiten revelar, localizar o conocer mejor depósitos que ya existen.
+- La progresión tecnológica puede mejorar el escáner, ampliar el alcance de la información, facilitar el acceso a regiones/capas o permitir procesar nuevos materiales; nunca crea vetas de la nada.
+- Si las regiones se calculan bajo demanda para ahorrar memoria, su contenido se determina de forma consistente a partir de las reglas y semilla del mundo. La generación técnica diferida de un chunk no equivale a hacer aparecer un depósito por progreso.
+- Las vetas agotadas por el jugador permanecen agotadas (D-021).
 
-El primer catálogo de componentes debe derivarse de las máquinas y sistemas que realmente vamos a construir. Por eso, la decisión anterior de elegir inmediatamente placas o barras queda aparcada hasta que cerremos la arquitectura de recursos.
+### 21.4 Capacidad del módulo básico de picar — D-039
 
-### 21.4 Catálogo equilibrado elegido — D-037
-
-El propietario elige la **opción B: catálogo equilibrado con descubrimiento progresivo**. Esto confirma la dirección del catálogo, no convierte automáticamente cada recurso sugerido en un elemento obligatorio de la versión 1.0.0. Cada recurso tendrá que justificar su función dentro de una cadena de producción o una posibilidad de juego.
-
-La propuesta de familias se mantiene:
-- **Inicio:** mena de hierro, mena de cobre, carbón, piedra común y madera (la madera se obtiene con el módulo de tala).
-- **Apoyo industrial:** caliza y agua, cuando las cadenas de construcción y procesos necesiten esos insumos.
-- **Especializados:** cuarzo/sílice y azufre, si sus funciones de óptica, sensores o química se integran en la progresión.
-- **Avanzados:** hidrocarburos, bauxita/aluminio, níquel u otros, solo si habilitan sistemas relevantes para el juego.
-
-Los elementos de las últimas tres familias son candidatos, no recursos finales aprobados. No añadiremos recursos redundantes ni materiales que no tengan un uso concreto.
-
-### 21.5 Regla fundamental: los depósitos no aparecen por desbloqueo
-
-La observación del propietario corrige una ambigüedad de la expresión «descubrimiento progresivo». **El mundo no genera una veta de carbón cuando el jugador desbloquea carbón.** Si ese depósito forma parte del planeta, ya está generado desde el inicio y permanece en su lugar.
-
-La progresión funciona sobre el conocimiento y las capacidades del jugador, no sobre la existencia del recurso:
-
-1. **Generado:** el depósito ya está físicamente en el mundo.
-2. **Descubierto:** el jugador lo encuentra al explorar, excavar o verlo expuesto.
-3. **Localizado:** el escáner/mapa ayuda a encontrarlo con el grado de precisión disponible.
-4. **Accesible y extraíble:** el jugador llega al depósito y tiene un módulo compatible.
-5. **Procesable:** dispone de máquinas y conocimientos para convertirlo en materiales útiles.
-
-Por tanto:
-- Una veta de carbón puede estar en una región lejana desde que se crea el mundo.
-- El jugador puede encontrarla por casualidad antes de que el escáner pueda identificarla.
-- El escáner mejorado puede revelar depósitos existentes que antes no podía detectar o mostrar con precisión.
-- Un depósito avanzado puede ser visible y conocido, pero no extraíble con el módulo inicial.
-- Ningún hito tecnológico puede crear vetas, moverlas o convertir bloques normales en mineral.
-
-La generación del mundo debe distribuir los depósitos de forma geológica: vetas concentradas, capas, afloramientos y regiones. La zona de inicio debe asegurar acceso razonable a los recursos esenciales; los depósitos más avanzados pueden estar más lejos o a mayor profundidad. La ubicación se determina al generar el mundo, no al desbloquear tecnologías.
-
-### 21.6 Capacidad del módulo básico de picar — D-038
-
-Desde el comienzo, el módulo básico de picar puede extraer:
-- Mena de hierro.
-- Mena de cobre.
+El módulo básico de picar puede extraer desde el principio:
+- Hierro.
+- Cobre.
 - Carbón.
-- Piedra común.
+- Piedra.
 
-No hace falta una mejora separada para cada uno de estos cuatro recursos básicos. Esta capacidad no significa que el módulo pueda picar cualquier mineral avanzado, depósitos especiales o recursos que necesiten herramientas/procesos particulares.
+No requiere una mejora para esos cuatro materiales. El módulo de tala inicial se encarga de cortar árboles. La progresión de módulos podrá añadir nuevas funciones, materiales o mayor eficiencia, pero no bloqueará estos cuatro recursos básicos tras un nivel tecnológico.
 
-La madera se obtiene con el módulo de tala que el robot también lleva desde el comienzo. No debe mezclarse la función de tala con la minería.
+Que el robot pueda picar carbón desde el inicio no significa que el carbón esté necesariamente cerca de la cápsula: la veta debe existir en el planeta, y el jugador tendrá que encontrarla.
 
-### 21.7 Qué debemos diseñar a continuación
+### 21.5 Lecciones de los referentes
 
-Ahora que la familia inicial y las capacidades del módulo básico están claras, el siguiente paso es concretar **cómo se representa cada recurso en el terreno y cómo se distribuye en vetas**. Debemos definir, sin entrar todavía en recetas de componentes:
-- Qué aspecto y forma tienen los depósitos de hierro, cobre y carbón.
-- Cómo se mezclan los bloques de mena con la roca que los rodea.
-- Si piedra común se extrae bloque a bloque o mediante el mismo sistema de reservas por bloque.
-- Cómo se expresa la profundidad y la riqueza de una veta sin hacer que el mundo parezca una colección de parches flotantes.
-- Qué garantiza una zona inicial jugable y qué variaciones puede permitir la generación procedural.
+- **Satisfactory:** los nodos de recursos ocupan ubicaciones del mundo; algunas capacidades del Resource Scanner se desbloquean más tarde. Esto demuestra la diferencia entre que un nodo exista y que el jugador pueda localizarlo fácilmente. Fuentes: https://satisfactory.wiki.gg/wiki/Resource_Node ; https://satisfactory.wiki.gg/wiki/Resource_Scanner
+- **Minecraft:** las vetas de mineral se colocan como agrupaciones de bloques durante la generación del terreno. Fuente: https://minecraft.wiki/w/Ore_(feature)
+- **Factorio:** los parámetros y la semilla de generación afectan la distribución de parches de recursos. Fuente: https://wiki.factorio.com/Map_generator
 
-Después de cerrar esa representación y distribución, pasaremos al primer procesamiento industrial. No volveremos a elegir placas, barras o recetas antes de saber qué máquinas y componentes necesita el ciclo inicial.
+### 21.6 Consecuencias para el diseño de Deepstar Foundry
+
+La progresión pasa a funcionar así:
+
+1. El planeta contiene los recursos desde su generación.
+2. El jugador comienza en una región donde puede encontrar hierro, cobre, madera y piedra sin bloquear el ciclo inicial.
+3. El carbón, caliza, agua y otros depósitos también existen, pero sus ubicaciones pueden estar más alejadas, enterradas o en distintas capas geológicas.
+4. El jugador los descubre mediante exploración, exposición física y capacidades de información del escáner.
+5. Las nuevas tecnologías permiten extraer, procesar o transportar esos recursos de formas más eficientes.
+6. Los recursos descubiertos se integran en cadenas industriales para construir nuevas capacidades.
+
+Por tanto, la progresión no consiste en “desbloquear que exista carbón”; consiste en descubrir dónde está, alcanzar la veta, extraerlo y aprender a aprovecharlo.
+
+### Decisiones que siguen pendientes
+
+- Distribución concreta de los depósitos por bioma, región y profundidad.
+- Composición y tamaño de las vetas iniciales y remotas.
+- Primer uso industrial del cobre antes de la electricidad.
+- Qué tipos de escáner revelan depósitos, con qué alcance y precisión.
+- Cuáles de los recursos candidatos avanzados entrarán realmente en 1.0.0.
+- Cómo se presentan indicios geológicos a simple vista para que el jugador también pueda descubrir recursos sin depender siempre del escáner.
 
 ## 22. Decisiones para una etapa posterior
 
