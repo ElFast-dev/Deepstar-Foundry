@@ -1,4 +1,4 @@
-# Registro de decisiones — Deepstar Foundry
+| D-054 | Los puertos de máquina aplicarán **arbitraje rotativo inteligente (*round-robin*)** entre los dos carriles de la cinta conectada, tanto al admitir artículos como al entregar productos. Si ambos carriles pueden transferir, las oportunidades se alternan de forma justa; si uno está vacío o bloqueado, se omite temporalmente y se utiliza el otro; si ninguno puede transferir, el puerto se detiene sin pérdida ni duplicación. El arbitraje será determinista y su estado se conservará al guardar/cargar. Cuando el puerto pueda transferir varios artículos en un intervalo, no se impondrá artificialmente un límite de uno por intervalo. | Confirmada por el propietario; opción C; 10 de diciembre de 2026. El caudal máximo y la duración/agrupación de intervalos quedan pendientes de balance y especificación. |\n# Registro de decisiones — Deepstar Foundry
 
 Este documento distingue decisiones confirmadas, recomendaciones pendientes y preguntas abiertas. Una recomendación del equipo no se convierte en decisión aprobada hasta que el propietario la acepta.
 
