@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.21.0  
+> **Versión:** 1.22.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -262,16 +262,16 @@ El cobre tendrá dos usos tempranos complementarios antes de desbloquear la red 
 
 Esta tabla establece una dirección de catálogo, no obliga a implementar todos los candidatos en la versión 1.0.0. Cada recurso debe justificar su lugar mediante una función industrial, una mecánica o una necesidad de progresión.
 
-#### Tamaño de los depósitos y progresión por distancia — propuesta R-005, pendiente de aprobación
+#### Tamaño de los depósitos y progresión por distancia — decisión D-046
 
-Esta propuesta responde a dos preguntas de diseño: cómo reconocer depósitos pequeños, medianos y grandes, y cómo recompensar la exploración de regiones lejanas sin hacer que cada depósito sea una escalera obligatoria hacia el siguiente.
+El propietario ha aprobado el modelo D-046: depósitos tridimensionales pequeños, medianos y grandes, con una reserva total definida por sus bloques mineralizados y una progresión probabilística de riqueza conforme aumenta la distancia desde la aparición. El afloramiento visible se trata como una pista, no como una medida exacta del depósito.
 
 **Modelo de depósito tridimensional**
 
 - Una veta es un cuerpo geológico tridimensional formado por bloques mineralizados y, cuando corresponda, roca normal o material de relleno. Puede ramificarse, estrecharse, cambiar de grosor o quedar parcialmente enterrado.
 - Cada bloque mineralizado conserva su propia reserva interna, como ya establecen D-019 y D-021.
 - La reserva total del depósito es la suma de las reservas de todos sus bloques mineralizados. No se crea una segunda reserva abstracta desconectada del terreno.
-- Las categorías **pequeña, mediana y grande** deberían clasificarse por la reserva total recuperable del cuerpo geológico, no solo por el área que se ve en la superficie.
+- Las categorías **pequeña, mediana y grande** se clasifican por la reserva total recuperable del cuerpo geológico, no por el área que se ve en la superficie.
 - El **afloramiento** es únicamente la parte del depósito que queda expuesta. Su tamaño visible puede ofrecer una pista sobre la formación, pero no garantiza por sí solo cuánto mineral continúa bajo tierra.
 - La profundidad de la cobertura de roca, la forma del depósito y su continuidad deben ser características independientes del tamaño. Una veta grande y profunda puede requerir más trabajo de acceso que una veta mediana y superficial.
 
@@ -279,18 +279,18 @@ La razón para separar afloramiento y reserva es importante para D-045: la perfo
 
 **Progresión espacial recomendada**
 
-Se recomienda un gradiente radial **probabilístico y gradual** medido horizontalmente en X/Z desde la posición real de aparición del jugador, no desde el origen matemático del planeta. El punto de aparición puede estar desplazado hasta 1.000 bloques del centro según D-041.
+D-046 establece un gradiente radial **probabilístico y gradual** medido horizontalmente en X/Z desde la posición real de aparición del jugador, no desde el origen matemático del planeta. El punto de aparición puede estar desplazado hasta 1.000 bloques del centro según D-041.
 
-- Cerca del inicio debe existir una selección suficiente de depósitos pequeños y medianos para construir la primera fundición y la primera perforadora, y para comenzar a producir sin obligar al jugador a emprender una expedición larga.
-- A mayor distancia, debería aumentar la reserva total esperada de los depósitos y la probabilidad de encontrar formaciones grandes.
-- No se debe garantizar que cada veta más lejana sea mayor que la anterior. Deben seguir apareciendo vetas pequeñas en regiones remotas y, ocasionalmente, depósitos grandes relativamente cerca.
-- Los depósitos deben seguir una distribución determinista basada en la semilla y las coordenadas del mundo (D-038). La distancia modifica las probabilidades o parámetros de generación desde el principio; no hace aparecer vetas nuevas cuando el jugador progresa.
-- La frecuencia de depósitos, el tamaño físico de cada cuerpo y la reserva por bloque deben tratarse como variables de generación separadas. No conviene aumentar todas automáticamente al mismo ritmo.
+- La zona inicial debe contener suficientes recursos pequeños y medianos de hierro y cobre, además de piedra y madera disponibles, para que el jugador pueda completar la primera fundición y perforadora sin emprender una expedición extensa.
+- A mayor distancia, aumenta la reserva total esperada y la probabilidad de encontrar formaciones grandes.
+- No se garantiza que cada veta más lejana sea mayor que la anterior. Seguirán apareciendo depósitos pequeños en regiones remotas y, ocasionalmente, depósitos grandes relativamente cerca.
+- Los depósitos siguen una distribución determinista basada en la semilla y las coordenadas del mundo (D-038). El gradiente se aplica desde la generación; no hace aparecer vetas nuevas por progreso.
+- La frecuencia de depósitos, el volumen del cuerpo y la reserva de cada bloque son parámetros de generación distintos. No deben crecer todos automáticamente al mismo ritmo.
 
 **Qué aporta cada referente**
 
-- Factorio separa explícitamente la frecuencia de los parches, su tamaño de superficie y la riqueza de cada bloque. Su documentación también indica que la riqueza de los parches aumenta con la distancia al área inicial y que la zona inicial garantiza al menos un parche de carbón, hierro, cobre y piedra. Es un precedente útil para una progresión por distancia que no dependa de que cada nuevo parche sea estrictamente mayor.
-- Minecraft muestra que una veta puede ser una red tridimensional ramificada, mezclada con roca de relleno y expuesta solo donde cruza una cueva. Es una referencia útil para que un afloramiento visible no sea equivalente al depósito entero.
+- Factorio separa explícitamente la frecuencia de los parches, el tamaño físico de cada parche y la riqueza por bloque. Su documentación indica que la riqueza aumenta con la distancia desde el área inicial y que la zona inicial garantiza parches de carbón, hierro, cobre y piedra. Es un precedente útil para un gradiente de riqueza que no exige que cada parche individual sea mayor.
+- Minecraft muestra que una veta puede formar una red tridimensional ramificada mezclada con roca de relleno y quedar expuesta solo donde cruza una cueva. Es una referencia útil para separar el afloramiento visible del cuerpo subterráneo completo.
 - El USGS modela tamaño (tonelaje) y ley/concentración de los depósitos como variables estadísticas. Sus investigaciones muestran que su relación depende del tipo de depósito: no es correcto asumir que todos los depósitos grandes son automáticamente de menor ley o que todos son más ricos por bloque.
 
 Referencias:
@@ -299,7 +299,7 @@ Referencias:
 - USGS — Statistical approaches for modeling correlated grade and tonnage distributions (2025): https://www.usgs.gov/publications/statistical-approaches-modeling-correlated-grade-and-tonnage-distributions-and
 - USGS — Grade and Tonnage Relationships Among Copper Deposits: https://www.usgs.gov/publications/grade-and-tonnage-relationships-among-copper-deposits
 
-**Estado:** recomendación R-005; todavía no es una decisión aprobada. No se fijan umbrales de reservas, distancias, porcentajes ni cantidades por bloque.
+**Estado:** modelo aprobado por D-046. No se fijan todavía umbrales de reserva, distancias, porcentajes ni cantidades por bloque; esos valores se determinarán mediante especificación y balance.
 
 #### Existencia física y generación del mundo — decisión D-038
 
@@ -570,6 +570,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.22.0 — 10 de diciembre de 2026
+
+- Se aprueba R-005 y se registra como D-046: depósitos pequeños, medianos y grandes clasificados por reserva total, afloramiento visible independiente y gradiente probabilístico de riqueza por distancia.
+- Se aclara que el gradiente se determina desde la posición de aparición y desde la generación del mundo; no garantiza depósitos estrictamente crecientes ni crea vetas durante la progresión.
+- Se separan frecuencia, volumen del depósito y reserva por bloque como parámetros geológicos distintos; los valores numéricos quedan pendientes de balance.
 
 ### Revisión 1.21.0 — 10 de diciembre de 2026
 
