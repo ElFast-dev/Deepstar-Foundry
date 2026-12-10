@@ -36,6 +36,9 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-025 | El trasfondo presenta a Madre, una IA que controla únicamente un planeta en una galaxia muy lejana y envía robots humanoides llamados sus Hijos a distintas galaxias para reunir y enviar recursos. En la galaxia de la partida, el protagonista es el único Hijo. El juego no está centrado en la historia; el lore aporta contexto y el inicio incluye una cinemática de aterrizaje de cápsula, salida del robot y entrega del control. | Confirmada por el propietario. |
 | D-026 | La ruta final A consiste en enviar recursos a Madre; la ruta B consiste en rechazar el envío, alcanzar el núcleo del planeta y construir una máquina para extraer su energía. En una expansión futura, la tecnología de cohetes podrá usarse para viajar a otros planetas del mismo sistema solar. | Confirmada como dirección de diseño por el propietario. El mecanismo de envío intergaláctico y el viaje planetario se definirán más adelante. |
 
+| D-027 | El procesamiento de minerales comienza con procesos básicos y añade etapas especializadas a medida que el jugador descubre materiales y tecnologías. | Confirmada por el propietario; 10 de diciembre de 2026. Los procesos concretos quedan pendientes de diseño. |
+| D-028 | El robot humanoide está formado por módulos corporales modificables y no utiliza picos ni hachas como herramientas convencionales. Sus manos tienen forma humanoide por defecto; al instalar un módulo de taladro, una mano se transforma automáticamente en taladro pequeño cuando el jugador inicia la minería de hierro y vuelve automáticamente a su forma normal al terminar. | Confirmada por el propietario; 10 de diciembre de 2026. Tipos de módulos, partes compatibles, instalación y otras tareas compatibles quedan pendientes. |
+
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
@@ -60,13 +63,15 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Cómo funcionarán energía, combustible, fluidos y logística vertical?
 - ¿Qué libertad tendrá la colocación de máquinas y cintas?
 - ¿Qué reglas de colocación, colisión y ajuste a cuadrícula deben tener los objetos y máquinas submétricos?
+- ¿En qué partes del robot pueden instalarse módulos y cómo se instalan, retiran y mejoran?
+- ¿Qué sucede si el jugador intenta realizar una tarea para la que no tiene instalado un módulo compatible?
+- ¿Qué otros minerales o tareas puede manejar el módulo de taladro?
 - ¿Qué estilo visual y sonoro tendrá?
 - ¿Qué dispositivos Android serán el mínimo objetivo?
 - ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
 - ¿Qué tecnología permitirá enviar recursos a Madre desde otra galaxia?
 - ¿Cómo se divide un lote minado cuando solo cabe una parte en el inventario?
-- ¿Qué tecnología permite enviar recursos a Madre a través de la distancia intergaláctica?
-- ¿Cómo se comporta el inventario cuando solo queda capacidad para una parte del lote extraído?
+
 
 - ¿Qué valores de reserva inicial, unidades de presentación y tasas de extracción tendrá cada bloque, herramienta y máquina?
 - ¿Cómo se representará visualmente el desgaste y agotamiento de los bloques minerales?
