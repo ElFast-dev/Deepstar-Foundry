@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.8.0  
+> **Versión:** 1.9.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -684,7 +684,7 @@ El robot puede fabricar desde el principio dos o tres componentes básicos, por 
 
 **Recomiendo C, con un alcance muy controlado: comenzar únicamente con dos componentes básicos, no con un catálogo amplio.**
 
-Placas y barras de hierro serían candidatos naturales, pero todavía debemos comprobar qué función cumple cada uno en la construcción de la primera máquina. No conviene aprobar nombres y recetas sin saber para qué los utilizaremos.
+Placas y barras de hierro son candidatos sólidos: las placas pueden servir como material plano para carcasas, suelos y estructuras; las barras pueden funcionar como elementos de soporte, ejes o uniones. Son funciones de diseño propuestas, no recetas ni usos definitivos. La primera construcción que necesite cada componente se definirá después de aprobar el conjunto inicial.
 
 ### Decisión pendiente
 
