@@ -205,13 +205,13 @@ Reglas derivadas:
 - Ambos carriles pueden transportar materiales distintos o el mismo material.
 - Cuando los artículos atraviesan el puerto hacia una máquina, cada uno conserva su identidad de tipo y cantidad, pero deja de conservar su identidad de carril dentro del inventario y del proceso de la máquina.
 - La receta y la máquina aceptan o rechazan objetos por tipo de material, no por el carril del que procedían.
-- En salida, el puerto utiliza la cinta completa y puede colocar los productos disponibles en cualquiera de sus dos carriles. La política exacta de alternancia, llenado y tratamiento de un carril bloqueado queda pendiente.
+- En salida, el puerto utiliza la cinta completa y puede colocar los productos disponibles en cualquiera de sus dos carriles. El arbitraje rotativo inteligente y el tratamiento de un carril vacío o bloqueado quedan definidos por D-054.
 - Los divisores e insertadores siguen siendo los instrumentos para separar o dirigir materiales antes de que entren a la máquina, o después de que salgan de ella.
 - La transferencia mantiene las garantías de D-051: operación atómica, sin duplicar, perder o sobrepasar capacidad.
 
 **Alternativas descartadas:** no se necesita una conexión independiente por carril ni un modo configurable de puerto. La arquitectura física queda más sencilla y el control de materiales permanece en la red logística.
 
-Quedan abiertos el orden de admisión cuando ambos carriles ofrecen artículos simultáneamente, el orden de salida, la estrategia cuando solo un carril puede aceptar objetos, la capacidad/velocidad del puerto y la interacción con prioridades y filtros de divisores. Estos son detalles de comportamiento y balance; no reabren la decisión de que el puerto representa la cinta completa.
+Quedan abiertos el caudal máximo del puerto, la cantidad de artículos que podrá transferir en cada intervalo y cómo se coordinará ese límite con las velocidades de cinta. La equidad entre carriles y el salto temporal de carriles vacíos o bloqueados ya están definidos por D-054; estos detalles de capacidad no reabren D-053 ni D-054.
 
 ### 4.3 Arbitraje rotativo de los dos carriles — decisión D-054
 
@@ -343,8 +343,7 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 
 - Arbitraje entre transferencias simultáneas por puertos directos e insertadores, geometría de acceso y límites de caudal según D-051.
 - Número, posición exacta y dimensiones de los puertos fijos específicos por máquina (D-052).
-- Política de admisión y salida de los dos carriles en cada puerto (D-053), incluyendo orden, arbitraje y comportamiento ante un carril bloqueado.
-- Política de admisión y salida del puerto para los dos carriles aprobados en D-053: orden, arbitraje, carril bloqueado y reparto de carga.
+- Caudal, capacidad y agrupación temporal de las transferencias en puertos de dos carriles, manteniendo el arbitraje rotativo inteligente aprobado en D-054.
 - Retícula, dimensiones y geometría física de conexiones.
 - Alcance, capacidad, lado de recogida y entrega de insertadores, y selección del carril de origen/destino.
 - Número de puertos, huella y reglas combinadas de filtros/prioridades del divisor, incluyendo la interacción con los dos carriles aprobados en D-050.
