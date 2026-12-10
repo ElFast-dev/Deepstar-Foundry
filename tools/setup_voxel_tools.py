@@ -140,6 +140,7 @@ def install_plugin(archive_path: Path, project_directory: Path) -> None:
     config = config_path.read_text(encoding="utf-8")
     required_config_tokens = (
         "linux.debug.x86_64",
+        "android.debug.arm64",
         "android.release.arm64",
     )
     missing_tokens = [token for token in required_config_tokens if token not in config]
@@ -151,6 +152,7 @@ def install_plugin(archive_path: Path, project_directory: Path) -> None:
 
     required_libraries = (
         "bin/libvoxel.linux.editor.x86_64.so",
+        "bin/libvoxel.android.editor.arm64.so",
         "bin/libvoxel.android.template_release.arm64.so",
     )
     missing_libraries = [
