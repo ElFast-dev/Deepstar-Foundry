@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.2.0  
+> **Versión:** 0.3.0  
 > **Estado:** Modelo de progresión híbrida elegido por el propietario; detalle del ciclo y primer arco aún en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -176,4 +176,52 @@ El propietario confirmó que el progreso debe surgir de la combinación entre de
 
 La decisión queda registrada como D-016 en `docs/DECISIONS.md` y se incorpora al GDD.
 
-La escala de los bloques del terreno es una cuestión relacionada con la construcción del mundo, pero se mantiene como decisión separada. La propuesta de un bloque de 1 × 1 × 1 metro está en evaluación y no altera la decisión de progresión.
+La escala del terreno también está aprobada: cada bloque de terreno mide 1 × 1 × 1 metro. Las máquinas y otros objetos pueden utilizar geometría submétrica. Esta decisión está registrada como D-017.
+
+
+## 10. Siguiente decisión de diseño: situación inicial del jugador
+
+El modelo de progresión híbrida está elegido, pero todavía debemos decidir desde qué situación comienza el jugador. Esta decisión afecta al tono, al primer objetivo, al tutorial y a cómo se presenta la primera automatización.
+
+### Hallazgos comparativos
+
+- **Factorio:** el tutorial comienza con el jugador obteniendo recursos para fabricar y colocar una perforadora de combustible y un horno. La guía de inicio enfatiza que los recursos iniciales deben estar suficientemente cerca para que la primera logística no sea frustrante.
+  - https://wiki.factorio.com/Tutorial
+  - https://wiki.factorio.com/Tutorial%3AQuick_start_guide
+- **Satisfactory:** el onboarding utiliza una cápsula de aterrizaje, equipo inicial y una secuencia de objetivos que lleva al jugador a desmontar la cápsula, buscar mineral, construir el HUB y desbloquear progresivamente máquinas y herramientas.
+  - https://satisfactory.wiki.gg/wiki/Onboarding
+  - https://satisfactory.wiki.gg/wiki/Milestones
+
+### Opción A — Comenzar prácticamente desde cero
+
+El jugador aparece en el planeta con muy pocas herramientas y debe recolectar materiales básicos antes de fabricar su primer equipo.
+
+**Ventajas:** sensación fuerte de empezar desde abajo; aprendizaje orgánico; la primera máquina se siente como un logro.
+
+**Desventajas:** puede alargar demasiado la fase manual; en móvil, repetir recolección inicial puede resultar tedioso; retrasa la promesa industrial del juego.
+
+### Opción B — Llegar en una cápsula o módulo de aterrizaje recuperable
+
+El jugador comienza tras aterrizar en el planeta. Puede recuperar algunos materiales y herramientas del módulo, pero no recibe una fábrica funcional. Debe explorar alrededor, conseguir recursos adicionales, reparar o fabricar herramientas y construir la primera instalación.
+
+**Ventajas:** ofrece una razón narrativa para estar allí; da un punto de partida físico; permite enseñar exploración, recolección y construcción; el módulo puede convertirse en el primer proyecto del jugador sin regalarle una fábrica.
+
+**Desventajas:** requiere una introducción narrativa y un módulo que no se convierta en una lista de tareas arbitrarias; hay que evitar que la recuperación de piezas sea un trámite.
+
+### Opción C — Comenzar con un pequeño puesto de investigación ya instalado
+
+El jugador llega a un puesto básico con energía limitada, una mesa de fabricación y algunos sistemas funcionales o dañados. La primera tarea es ampliar y conectar la instalación.
+
+**Ventajas:** permite entrar antes en construcción, investigación y automatización; facilita presentar el escáner como tecnología del puesto.
+
+**Desventajas:** reduce la experiencia de empezar desde cero; puede hacer que el jugador herede una infraestructura sin comprenderla; menos espacio para descubrir los fundamentos por sí mismo.
+
+### Recomendación
+
+Recomiendo **B: cápsula o módulo de aterrizaje recuperable**. Da un comienzo reconocible, justifica los recursos iniciales y permite que la primera automatización sea una conquista del jugador. Para mantener el ritmo, el módulo debería proporcionar herramientas básicas y materiales limitados, pero no una máquina extractora ni una cadena productiva completa.
+
+Esta es una recomendación pendiente de elección del propietario.
+
+### Decisión pendiente
+
+Elegir A, B o C para la situación inicial. No se define todavía por qué el personaje está en el planeta, quién lo envió ni si hay una historia narrativa extensa.
