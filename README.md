@@ -13,7 +13,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 ## Estado del proyecto
 
 **Fase:** definición del juego y validación de decisiones fundacionales.  
-**Versión del GDD:** 0.4.0.  
+**Versión del GDD:** 0.5.0.  
 **No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.**
 
 ## Regla central de desarrollo
