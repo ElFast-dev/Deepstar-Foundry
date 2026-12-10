@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.11.0  
+> **Versión:** 1.12.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -661,7 +661,7 @@ La clasificación indica cuándo el jugador probablemente descubrirá o empezar�
 
 ### 21.3 Recursos presentes desde la generación — D-038
 
-**Todos los depósitos previstos para el planeta forman parte de su distribución geológica desde la generación del mundo. No aparecen cuando el jugador desbloquea una tecnología.**
+**Todos los recursos del catálogo que se incluyan en el planeta forman parte de su distribución geológica desde la generación del mundo. No aparecen cuando el jugador desbloquea una tecnología.**
 
 - Las ubicaciones y tipos de veta se determinan por las reglas geológicas del planeta y los parámetros/semilla de la partida.
 - Los depósitos pueden estar expuestos, enterrados bajo roca, en cuevas, en regiones lejanas o en capas profundas.
@@ -673,7 +673,7 @@ La clasificación indica cuándo el jugador probablemente descubrirá o empezar�
 
 ### 21.4 Capacidad del módulo básico de picar — D-039
 
-El módulo básico de picar puede extraer desde el principio:
+El módulo básico de picar puede extraer desde el principio, sin mejora adicional:
 - Hierro.
 - Cobre.
 - Carbón.
@@ -681,7 +681,7 @@ El módulo básico de picar puede extraer desde el principio:
 
 No requiere una mejora para esos cuatro materiales. El módulo de tala inicial se encarga de cortar árboles. La progresión de módulos podrá añadir nuevas funciones, materiales o mayor eficiencia, pero no bloqueará estos cuatro recursos básicos tras un nivel tecnológico.
 
-Que el robot pueda picar carbón desde el inicio no significa que el carbón esté necesariamente cerca de la cápsula: la veta debe existir en el planeta, y el jugador tendrá que encontrarla.
+Que el robot pueda picar carbón desde el inicio no significa que el carbón esté necesariamente cerca de la cápsula: la veta existe en el planeta, pero el jugador tendrá que localizarla mediante exploración y excavación.
 
 ### 21.5 Lecciones de los referentes
 
