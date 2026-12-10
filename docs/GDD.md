@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.20.0  
+> **Versión:** 1.21.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -570,6 +570,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.21.0 — 10 de diciembre de 2026
+
+- Se armoniza D-044 con D-045: la perforadora se coloca sobre la vertical de una zona objetivo y puede llegar a una veta enterrada bajo roca común; no exige un afloramiento expuesto.
+- Se explicita que la piedra de cobertura y las menas obtenidas comparten el buffer interno; su organización y capacidad siguen pendientes.
+- Se corrigen referencias antiguas que trataban la perforación de roca estéril como una pregunta sin resolver.
 
 ### Revisión 1.20.0 — 10 de diciembre de 2026
 
