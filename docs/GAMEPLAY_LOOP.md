@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.12.0  
+> **Versión:** 1.14.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -710,6 +710,72 @@ Por tanto, la progresión no consiste en “desbloquear que exista carbón”; c
 - Qué tipos de escáner revelan depósitos, con qué alcance y precisión.
 - Cuáles de los recursos candidatos avanzados entrarán realmente en 1.0.0.
 - Cómo se presentan indicios geológicos a simple vista para que el jugador también pueda descubrir recursos sin depender siempre del escáner.
+
+### 21.7 Siguiente decisión: primer uso del cobre antes de la electricidad
+
+El cobre es uno de los dos metales principales del planeta, pero la red eléctrica se desbloquea más adelante. Por ello necesitamos que tenga un uso real desde las primeras etapas, sin introducir una red eléctrica antes de tiempo.
+
+#### Investigación y precedentes
+
+- **Factorio:** el cobre se transforma en cable y forma parte de circuitos electrónicos, postes y distintas cadenas de automatización. Los circuitos combinan placas de hierro y cable de cobre, de modo que ambos metales se complementan. Fuentes: https://wiki.factorio.com/Copper_cable ; https://wiki.factorio.com/Electronic_circuit
+- **Satisfactory:** los lingotes de cobre se convierten en cable y otros componentes, que después se utilizan en infraestructura eléctrica y cadenas de fabricación. Fuentes: https://satisfactory.wiki.gg/wiki/Copper_Ingot ; https://satisfactory.wiki.gg/wiki/Wire
+- **Lección para Deepstar Foundry:** el cobre debe tener una función propia distinta de la función estructural/mecánica del hierro. Podemos desarrollar electrónica integrada y sensores antes de desbloquear una red eléctrica de fábrica.
+
+#### Opción A — El cobre se utiliza primero en el escáner
+
+El primer uso importante del cobre sería fabricar sensores y componentes para construir o mejorar el escáner conectado al mapa.
+
+**Ventajas**
+- Conecta directamente el cobre con uno de los sistemas distintivos del juego.
+- Da una razón temprana para extraer cobre.
+- Refuerza la exploración y el descubrimiento de recursos.
+
+**Desventajas**
+- El cobre podría tener poca demanda si el escáner es el único sistema que lo utiliza.
+- Podría convertirse en un material reservado casi exclusivamente para una herramienta.
+
+#### Opción B — El cobre se utiliza primero en módulos del robot
+
+El cobre se utiliza en contactos, bobinas, sensores y componentes internos necesarios para fabricar o mejorar módulos corporales.
+
+**Ventajas**
+- Conecta el cobre con la identidad modular del protagonista.
+- Permite mejorar el robot antes de desbloquear electricidad industrial.
+- Crea una diferencia funcional entre hierro (estructura/mecánica) y cobre (control/electrónica).
+
+**Desventajas**
+- Si solo se utiliza para módulos, su demanda podría quedar limitada al árbol de mejoras del robot.
+- Habrá que definir con cuidado qué mejoras necesitan cobre y cuáles solo hierro.
+
+#### Opción C — El cobre se utiliza en el escáner y en módulos del robot
+
+El cobre tiene dos usos tempranos complementarios: sensores y sistemas de percepción del escáner, además de componentes electrónicos para los módulos del robot. Más adelante, esta misma rama evoluciona hacia cableado, circuitos, motores y redes eléctricas.
+
+**Ventajas**
+- Da al cobre varios usos tempranos sin convertirlo en un material universal obligatorio.
+- Une dos sistemas propios de Deepstar Foundry: el escáner y el robot modular.
+- Permite que el cobre siga siendo útil a medida que la industria avanza hacia electricidad y electrónica más compleja.
+- Mantiene una identidad diferenciada para los dos metales principales.
+
+**Desventajas**
+- Requiere planificar qué parte de la progresión utiliza cobre para que no se consuma de forma arbitraria.
+- Debemos evitar introducir demasiada electrónica antes de la primera automatización.
+
+#### Recomendación del equipo
+
+**Recomiendo C: utilizar cobre tanto en el escáner como en los módulos del robot.**
+
+Así el cobre no espera a la red eléctrica para tener valor. Primero permite desarrollar sensores y módulos; más adelante permite ampliar la electrónica industrial y la energía eléctrica.
+
+Esta decisión todavía no define placas de cobre, cable, bobinas, circuitos ni recetas concretas. Primero decidiremos qué función debe cubrir el cobre; después construiremos solo los componentes necesarios para cumplirla.
+
+#### Decisión pendiente
+
+- **A:** el primer uso del cobre es el escáner y sus sensores.
+- **B:** el primer uso del cobre es la fabricación y mejora de módulos corporales.
+- **C:** el cobre se utiliza desde el inicio tanto en escáner/sensores como en módulos del robot.
+
+**Recomendación: C. Pendiente de elección del propietario.**
 
 ## 22. Decisiones para una etapa posterior
 
