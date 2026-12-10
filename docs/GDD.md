@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.8.0  
+> **Versión:** 1.9.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -191,7 +191,7 @@ El procesamiento seguirá una curva progresiva:
 
 Esta decisión define la curva de complejidad. No aprueba todavía el catálogo de máquinas, los minerales concretos, las recetas, combustibles, consumos energéticos, tiempos ni cantidades.
 
-**Energía inicial — D-031 y D-033:** la primera fundición utiliza combustible; la electricidad y las redes eléctricas se incorporan más adelante como progresión tecnológica. La madera es el combustible disponible al comienzo y otros combustibles, como el carbón, se descubren más adelante mediante exploración y minería. Sigue pendiente decidir si la madera se introduce directamente en la fundición o si se procesa antes.
+**Energía inicial — D-031 y D-033:** la primera fundición utiliza combustible; la electricidad y las redes eléctricas se incorporan más adelante como progresión tecnológica. La madera es el combustible disponible al comienzo y otros combustibles, como el carbón, se descubren más adelante mediante exploración y minería. La madera cruda puede introducirse directamente en la primera fundición; los combustibles procesados se desbloquean más adelante (D-034).
 
 ### 7.8 Sistema modular del robot — decisión D-028
 
@@ -213,6 +213,12 @@ Fuentes técnicas de referencia:
 
 Godot permite usar jerarquías esqueléticas y adjuntar objetos a huesos, por lo que una animación que transforme la mano en taladro es técnicamente viable si finalmente se elige ese motor. Esto no constituye todavía una decisión de motor.
 
+### 7.9 Gestión e instalación de módulos — decisión D-029
+
+El jugador puede abrir un menú de gestión de módulos en cualquier lugar para instalar, retirar o cambiar los módulos corporales que tenga disponibles en el inventario. No necesita acudir a una estación física ni construir un taller para realizar estas operaciones.
+
+Esta gestión desde el menú no cambia el comportamiento funcional aprobado en D-028: una vez instalado, el módulo adecuado se despliega automáticamente cuando el robot realiza una tarea compatible y la extremidad vuelve a su forma normal al terminar. La interfaz, la organización de ranuras, las restricciones durante acciones en curso y el método para obtener o fabricar módulos quedan pendientes de diseño.
+
 ### 7.10 Progresión de energía — decisiones D-031 y D-033
 
 La primera etapa industrial utiliza máquinas alimentadas por combustible. La primera fundición no requiere que el jugador construya una red eléctrica antes de obtener sus primeros lingotes. Más adelante, la investigación desbloquea generadores, redes eléctricas y maquinaria eléctrica (D-031).
@@ -224,12 +230,6 @@ Esta decisión fija el orden de progresión, no el sistema energético completo.
 ### 7.11 Tratamiento de la madera como combustible — decisión D-034
 
 La madera cruda puede utilizarse directamente en la primera fundición, sin procesamiento previo. Más adelante, el jugador podrá desbloquear procesos y máquinas para transformar madera en combustibles preparados —por ejemplo, carbón vegetal, biomasa u otro material original de Deepstar Foundry—. La transformación deberá aportar una ventaja industrial tangible, como mayor rendimiento energético, mejor densidad logística o facilidad de automatización. La forma concreta de esa ventaja, las recetas y las máquinas aún no están definidas.
-
-### 7.9 Gestión e instalación de módulos — decisión D-029
-
-El jugador puede abrir un menú de gestión de módulos en cualquier lugar para instalar, retirar o cambiar los módulos corporales que tenga disponibles en el inventario. No necesita acudir a una estación física ni construir un taller para realizar estas operaciones.
-
-Esta gestión desde el menú no cambia el comportamiento funcional aprobado en D-028: una vez instalado, el módulo adecuado se despliega automáticamente cuando el robot realiza una tarea compatible y la extremidad vuelve a su forma normal al terminar. La interfaz, la organización de ranuras, las restricciones durante acciones en curso y el método para obtener o fabricar módulos quedan pendientes de diseño.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
