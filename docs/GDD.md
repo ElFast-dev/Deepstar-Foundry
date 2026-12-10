@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.9.0  
+> **Versión:** 1.10.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -231,6 +231,63 @@ Esta decisión fija el orden de progresión, no el sistema energético completo.
 
 La madera cruda puede utilizarse directamente en la primera fundición, sin procesamiento previo. Más adelante, el jugador podrá desbloquear procesos y máquinas para transformar madera en combustibles preparados —por ejemplo, carbón vegetal, biomasa u otro material original de Deepstar Foundry—. La transformación deberá aportar una ventaja industrial tangible, como mayor rendimiento energético, mejor densidad logística o facilidad de automatización. La forma concreta de esa ventaja, las recetas y las máquinas aún no están definidas.
 
+### 7.12 Fabricación de componentes — decisión D-035
+
+El robot puede fabricar manualmente componentes básicos desde su propio menú, utilizando materiales disponibles en su inventario. No necesita construir una estación física para realizar esas recetas iniciales.
+
+La fabricación manual está limitada a componentes básicos y cantidades apropiadas para el trabajo individual. Las máquinas industriales permiten producción continua, mayores volúmenes y recetas o procesos que el robot no puede realizar manualmente. La automatización debe aportar una ventaja clara y no quedar sustituida por la fabricación desde el menú.
+
+Las recetas concretas, límites, tiempos, cantidades por lote y el primer componente que fabricará el jugador quedan pendientes de diseño.
+
+### 7.13 Metales principales y recursos del planeta — decisión D-036 y propuesta en evaluación
+
+El propietario ha definido **hierro y cobre como los dos metales principales** de Deepstar Foundry (D-036). Deben ser la base de la progresión industrial del planeta principal, no una pareja de recetas elegida sin considerar los sistemas que dependen de ellas.
+
+Sus funciones de diseño propuestas son distintas:
+
+- **Hierro:** base estructural y mecánica. Debe alimentar la fabricación de piezas, soportes, estructuras, maquinaria y, más adelante, aleaciones resistentes.
+- **Cobre:** base conductora y electrónica. Debe alimentar cableado, bobinas, sensores, componentes del escáner, módulos del robot y, cuando se desbloquee, redes eléctricas, motores y sistemas industriales.
+
+El cobre debe tener utilidad durante la etapa inicial aunque la red eléctrica todavía no esté desbloqueada. Una posibilidad coherente es que los primeros usos se relacionen con el escáner y la electrónica integrada del robot; las recetas concretas no están aprobadas.
+
+#### Separación de conceptos
+
+Para evitar confusiones en la economía del juego, el GDD distinguirá:
+1. **Recursos naturales:** lo que existe en el planeta y puede extraerse (menas, madera, roca, agua, carbón y otros).
+2. **Materiales procesados:** resultados de transformar recursos (lingotes, vidrio, cemento, combustibles preparados, aleaciones).
+3. **Componentes fabricados:** piezas usadas para construir máquinas, módulos e infraestructura (formas de metal, conductores, engranajes, carcasas, circuitos y otros).
+
+No se elegirán placas, barras, engranajes ni otros componentes hasta conocer qué máquinas, módulos e instalaciones debe permitir construir la primera progresión.
+
+#### Propuesta preliminar de recursos complementarios
+
+Además de los dos metales principales, se estudia un conjunto de recursos de apoyo por etapas:
+- **Madera:** recurso orgánico inicial; se obtiene con el módulo de tala y sirve como combustible directo de la primera fundición (D-032 a D-034).
+- **Roca/piedra común:** material abundante del terreno, candidato para construcción básica, rellenos y agregados.
+- **Carbón:** combustible y fuente de carbono para procesos metalúrgicos posteriores; se descubre mediante exploración y minería, no tiene que estar disponible al inicio (D-033).
+- **Caliza:** posible fuente de cemento/concreto y materiales de construcción industrial.
+- **Agua:** recurso ambiental y posible insumo para refrigeración, lavado o procesos industriales; no se establece como necesidad de supervivencia.
+- **Cuarzo/sílice:** posible base de vidrio, óptica y componentes de sensores.
+- **Azufre e hidrocarburos:** candidatos para una rama química avanzada, polímeros, lubricantes o combustibles.
+- **Bauxita/aluminio y otros metales especiales:** candidatos para estructuras ligeras y maquinaria avanzada.
+
+Esta lista es una propuesta de investigación, no una aprobación de todos esos recursos ni una promesa de que cada uno formará parte de la versión 1.0.0. Cada recurso deberá tener una función diferenciada y abrir una cadena de fabricación o una posibilidad de juego.
+
+#### Coherencia geológica y de distribución
+
+El planeta principal debe tener una corteza rocosa y depósitos minerales concentrados en vetas o zonas geológicas. Los recursos no deben aparecer de manera uniforme ni como bloques arbitrarios sin relación con el terreno. La distribución debe hacer que la exploración y el escáner tengan valor.
+
+La zona inicial debe permitir descubrir hierro, cobre, madera y roca común durante la primera etapa. Los recursos que introducen nuevos procesos —por ejemplo, carbón, caliza o sílice— pueden estar en regiones más lejanas, en capas más profundas o tras mejoras de exploración. La ubicación debe asegurar que el jugador pueda continuar el ciclo sin depender de una semilla de mundo excepcionalmente afortunada.
+
+La propuesta exacta de qué recursos existirán en el planeta y cuándo estarán disponibles queda pendiente de aprobación del propietario.
+
+Fuentes de referencia:
+- Factorio recomienda que el área inicial permita acceder razonablemente a hierro, cobre, piedra y carbón; el agua también es conveniente para una progresión energética posterior: https://wiki.factorio.com/Quick_Start_Guide
+- Satisfactory organiza su progresión en torno a hierro, cobre y caliza, e introduce otros nodos de recursos mediante hitos y exploración: https://satisfactory.wiki.gg/wiki/Progression
+- USGS asocia el cobre con cableado y aplicaciones eléctricas/electrónicas; describe también usos de caliza en cemento, sílice en vidrio y materiales minerales en estructuras: https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/ ; https://www.usgs.gov/programs/mineral-resources-program/do-we-take-minerals-granted
+- Los planetas rocosos pueden presentar corteza de silicatos y estructuras internas con hierro, níquel y otros elementos, como referencia general para diseñar una geología ficticia plausible: https://www.planetary.org/articles/what-are-planets-made-of
+
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -338,12 +395,3 @@ Cada revisión importante debe indicar:
 - Qué partes del diseño se ven afectadas.
 
 No se debe presentar una hipótesis como una característica definitiva.
-
-
-### 7.12 Fabricación de componentes — decisión D-035
-
-El robot puede fabricar manualmente componentes básicos desde su propio menú, utilizando materiales disponibles en su inventario. No necesita construir una estación física para realizar esas recetas iniciales.
-
-La fabricación manual está limitada a componentes básicos y cantidades apropiadas para el trabajo individual. Las máquinas industriales permiten producción continua, mayores volúmenes y recetas o procesos que el robot no puede realizar manualmente. La automatización debe aportar una ventaja clara y no quedar sustituida por la fabricación desde el menú.
-
-Las recetas concretas, límites, tiempos, cantidades por lote y el primer componente que fabricará el jugador quedan pendientes de diseño.
