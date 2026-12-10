@@ -637,7 +637,7 @@ El propietario ha elegido puertos **fijos y específicos para cada modelo de má
 
 Los insertadores seguirán pudiendo acceder a los inventarios lógicos compartidos de D-051 por zonas de transferencia apropiadas, aunque esas zonas no tengan que coincidir con los puertos directos. Esto conserva la flexibilidad del modelo híbrido.
 
-D-052 no fija todavía cuántos puertos tendrá cada modelo, en qué cara o coordenada exacta estarán, sus dimensiones/tolerancias ni cómo se conectará un puerto con los dos carriles de una cinta. Estos detalles se definirán al especificar las familias de máquinas y la geometría de cintas. La arquitectura completa está en `docs/LOGISTICS_ARCHITECTURE.md`.
+D-052 no fija todavía cuántos puertos tendrá cada modelo, en qué cara o coordenada exacta estarán ni sus dimensiones/tolerancias. D-053 ya establece que cada puerto conecta una cinta completa de dos carriles con el inventario lógico correspondiente. La arquitectura completa está en `docs/LOGISTICS_ARCHITECTURE.md`.
 
 
 ### 7.24 Conexión de puertos con los dos carriles — decisión D-053
