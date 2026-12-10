@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.13.0  
+> **Versión:** 1.14.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -248,7 +248,7 @@ El propietario ha definido **hierro y cobre como los dos metales principales** d
 - **Hierro:** base mecánica y estructural. Debe alimentar estructuras, soportes, maquinaria, mecanismos y, más adelante, aleaciones resistentes.
 - **Cobre:** base conductora y electrónica. Debe alimentar cableado, bobinas, sensores, componentes del escáner, módulos del robot y futuros sistemas eléctricos, motores y electrónica.
 
-El cobre necesita una función útil antes de desbloquear la red eléctrica. Su primer uso concreto sigue pendiente de diseño y no se debe resolver inventando recetas prematuramente.
+El cobre necesita una función útil antes de desbloquear la red eléctrica. Su primer uso concreto (por ejemplo, sensores del escáner, electrónica integrada o mejoras de módulos) sigue pendiente de diseño y no se deben inventar recetas prematuramente.
 
 #### Catálogo de recursos del planeta — dirección aprobada
 
