@@ -29,6 +29,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 
 | D-020 | La minería industrial excava físicamente el terreno voxel por etapas, agrupando modificaciones para evitar actualizaciones costosas por cada fragmento individual. | Confirmada por el propietario; 10 de diciembre de 2026. El rendimiento debe validarse con prototipos en Android. |
 
+| D-021 | Cada bloque mineral tiene una reserva interna; la extracción manual se realiza por ciclos/lotes y las máquinas extraen continuamente a una tasa superior. Cuando la reserva llega a cero, el bloque desaparece y deja un espacio excavado. El bloque agotado no reaparece ni regenera su reserva; el cambio debe persistir al guardar/cargar y al descargar/recargar regiones. | Confirmada por el propietario; 10 de diciembre de 2026. Los valores de reserva y tasas quedan pendientes de balance. |
+
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
@@ -57,7 +59,9 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué dispositivos Android serán el mínimo objetivo?
 - ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
 
-- ¿Cada bloque mineral tiene una reserva interna que se agota gradualmente o entrega un lote al romperse? ¿Cuánto extrae el jugador por ciclo y cuánto extraen las máquinas por segundo?
+- ¿Qué valores de reserva inicial, unidades de presentación y tasas de extracción tendrá cada bloque, herramienta y máquina?
+- ¿Cómo se representará visualmente el desgaste y agotamiento de los bloques minerales?
+- ¿Qué alcance, capacidad y patrón de excavación tendrá cada tipo de perforadora?
 
 ## Cómo modificar este registro
 
