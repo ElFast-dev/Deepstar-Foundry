@@ -757,7 +757,12 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
-### Revisión 1.38.0 — 10 de diciembre de 2026\n\n- Se registra D-054: arbitraje rotativo inteligente y justo entre los dos carriles en puertos de máquina, tanto en admisión como en salida. Los carriles vacíos o bloqueados se omiten; el estado de turno es determinista y persistente.\n- Se cierra la política básica de selección de carril de D-053 sin fijar caudal ni velocidades. La competencia entre puertos directos e insertadores permanece abierta bajo D-051.\n\n### Revisión 1.37.0 — 10 de diciembre de 2026
+### Revisión 1.38.0 — 10 de diciembre de 2026
+
+- Se registra D-054: arbitraje rotativo inteligente y justo entre los dos carriles en puertos de máquina, tanto en admisión como en salida. Los carriles vacíos o bloqueados se omiten; el estado de turno es determinista y persistente.
+- Se cierra la política básica de selección de carril de D-053 sin fijar caudal ni velocidades. La competencia entre puertos directos e insertadores permanece abierta bajo D-051.
+
+### Revisión 1.37.0 — 10 de diciembre de 2026
 
 - Se sincroniza el resumen del ciclo de juego con D-053 y se elimina la referencia a R-012 como decisión abierta.
 - Se añade a la arquitectura logística una prueba de aceptación para comprobar la conexión de la cinta completa de dos carriles a un único puerto y la conservación del tipo/cantidad de los artículos.
