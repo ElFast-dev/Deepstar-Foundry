@@ -8,14 +8,15 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 - [Game Design Document (GDD)](docs/GDD.md) — visión, pilares, mundo, sistemas, progresión y alcance.
 - [Registro de decisiones](docs/DECISIONS.md) — acuerdos confirmados y decisiones pendientes.
+- [Arquitectura logística](docs/LOGISTICS_ARCHITECTURE.md) — cintas, insertadores, divisores, conexiones y reglas de transporte.
 - [Gameplay loop](docs/GAMEPLAY_LOOP.md) — progresión general y primer ciclo industrial.
 - [Reglas de trabajo](docs/WORKFLOW.md) — cómo mantenemos el foco y cerramos cada entregable.
 
 ## Estado del proyecto
 
 **Fase:** diseño integral de sistemas y arquitectura del juego completo, antes de delimitar las primeras versiones.  
-**Versión del GDD:** 1.29.0.  
-**Entregable activo:** definir la arquitectura de los sistemas previstos para Deepstar Foundry y sus interacciones. La planificación de versiones comenzará después de establecer esta visión integral. La primera máquina elegida es la perforadora minera de combustión (D-043), con perforación vertical descendente (D-044) y capacidad para atravesar roca normal (D-045); su receta, dimensiones y sistema de buffer mixto siguen en definición. El modelo geológico de vetas por tamaño y distancia está aprobado (D-046), y la prospección híbrida mediante indicios físicos y sensor progresivo también está aprobada (D-047). Siguen pendientes sus parámetros y detalles funcionales, además de la receta y geometría de la perforadora. Se ha registrado R-007 como propuesta pendiente para disponer de hornos de piedra, cintas e insertadores de combustión desde el inicio; D-048 ya confirma que las cintas básicas no consumen energía. La alimentación de los insertadores está definida en D-049; sus valores de capacidad y consumo siguen pendientes. R-009 recoge el requisito del divisor de cintas con división, unión, reparto 1:1, filtros y prioridades; sus reglas completas están en diseño. No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.
+**Versión del GDD:** 1.30.0.  
+**Entregable activo:** definir la arquitectura de los sistemas previstos para Deepstar Foundry y sus interacciones. La planificación de versiones comenzará después de establecer esta visión integral. La primera máquina elegida es la perforadora minera de combustión (D-043), con perforación vertical descendente (D-044) y capacidad para atravesar roca normal (D-045); su receta, dimensiones y sistema de buffer mixto siguen en definición. El modelo geológico de vetas por tamaño y distancia está aprobado (D-046), y la prospección híbrida mediante indicios físicos y sensor progresivo también está aprobada (D-047). Siguen pendientes sus parámetros y detalles funcionales, además de la receta y geometría de la perforadora. Se ha registrado R-007 como propuesta pendiente para disponer de hornos de piedra, cintas e insertadores de combustión desde el inicio; D-048 ya confirma que las cintas básicas no consumen energía. La alimentación de los insertadores está definida en D-049; sus valores de capacidad y consumo siguen pendientes. R-009 recoge el requisito del divisor de cintas con división, unión, reparto 1:1, filtros y prioridades; R-010 abre la decisión de uno o dos carriles por cinta. La arquitectura logística está documentada en `docs/LOGISTICS_ARCHITECTURE.md`. No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.
 
 ## Regla central de desarrollo
 
