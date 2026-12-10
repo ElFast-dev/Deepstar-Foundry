@@ -128,7 +128,6 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Cómo se separarán la piedra de cobertura y las distintas menas cuando salgan mezcladas del buffer de la perforadora usando insertadores, divisores, filtros u otros elementos de la logística completa?
 - ¿Qué geometría y número de entradas/salidas tendrá el divisor y cómo se conectará físicamente a las cintas?
 - ¿Cuántos puertos directos necesitará cada máquina y en qué caras/posiciones estarán ubicados?
-- ¿Cada puerto de cinta admitirá ambos carriles de D-050 como un único conector o habrá conexiones separadas por carril (R-012)?
 - ¿Qué geometría, posición y número de puertos tendrá cada familia de máquinas y almacenes?
 - ¿Qué reglas de arbitraje se aplicarán cuando un puerto directo y uno o varios insertadores intenten leer o escribir el mismo buffer?
 - ¿Qué caudal máximo permitirán los puertos directos y cómo se relacionará con la velocidad de cinta y con los insertadores?
