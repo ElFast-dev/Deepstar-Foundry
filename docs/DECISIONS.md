@@ -51,6 +51,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-035 | Opción C aprobada: el robot fabrica componentes básicos desde su menú con materiales de su inventario; las máquinas se encargan de la fabricación avanzada, continua y a gran escala. No se requiere una estación física obligatoria para las primeras recetas. | Confirmada por el propietario. Catálogo, límites, tiempos y primer componente quedan pendientes. |
 
 | D-036 | Los dos metales principales del planeta inicial y de la progresión industrial serán hierro y cobre. El hierro será la base mecánica/estructural; el cobre será la base conductora/electrónica. Sus usos exactos y las recetas se definirán a partir de la arquitectura completa de recursos. | Confirmada por el propietario. |
+| D-037 | Se elige el catálogo equilibrado y progresivo de recursos (opción B). La progresión no hace aparecer depósitos nuevos: todo recurso incluido en el planeta existe físicamente desde la generación del mundo. Lo que progresa es su descubrimiento, localización, accesibilidad, capacidad de extracción y procesamiento. Los depósitos avanzados pueden estar lejos, en otras capas o regiones. | Confirmada por el propietario; 10 de diciembre de 2026. |
+| D-038 | El módulo básico de picar permite desde el comienzo extraer mena de hierro, mena de cobre, carbón y piedra común. No necesita una mejora individual para cada uno de estos recursos básicos. Los minerales avanzados y depósitos especiales quedan fuera de esta capacidad hasta que se diseñen módulos o procesos compatibles. La madera se obtiene mediante el módulo de tala. | Confirmada por el propietario; 10 de diciembre de 2026. |
   
 ## Protocolo de decisiones compartidas
 
@@ -87,9 +89,9 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué tecnología permitirá enviar recursos a Madre desde otra galaxia?
 - ¿Cómo se divide un lote minado cuando solo cabe una parte en el inventario?
 - ¿Qué recetas, máquinas y ventajas concretas tendrán los combustibles procesados que se desbloquean después de la etapa inicial?
-- ¿Qué conjunto de recursos complementarios tendrá el planeta principal además del hierro y el cobre aprobados en D-036?
+- ¿Qué recursos complementarios concretos se incluirán finalmente en el planeta y qué función justifica cada uno?
 - ¿Qué funciones iniciales tendrá el cobre antes de desbloquear la red eléctrica?
-- ¿El módulo básico de picar podrá extraer desde el inicio tanto hierro como cobre, o el cobre requerirá una mejora?
+- ¿Qué recursos avanzados, depósitos especiales o materiales requerirán módulos de picar mejorados o herramientas específicas?
 - ¿Qué componentes básicos podrá fabricar manualmente el robot una vez definida la base de recursos y sus funciones?
 
 
