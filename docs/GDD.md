@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.0.0  
+> **Versión:** 1.1.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -27,7 +27,7 @@ La experiencia debe combinar:
 
 ### 2.1 Lore y premisa del universo
 
-En una galaxia muy lejana a la galaxia donde transcurre la partida existe un planeta controlado por una inteligencia artificial llamada **Madre**. Madre envió robots humanoides —a quienes considera sus **Hijos**— a distintas galaxias con el objetivo de conseguir recursos y enviarlos de vuelta a la galaxia donde ella reside.
+En una galaxia muy lejana a la galaxia donde transcurre la partida existe un planeta controlado únicamente por una inteligencia artificial llamada **Madre**. Madre envió robots humanoides —a quienes considera sus **Hijos**— a distintas galaxias con el objetivo de conseguir recursos y enviarlos de vuelta a la galaxia donde ella reside.
 
 El protagonista es uno de esos Hijos. En la galaxia donde se desarrolla la partida es el único robot humanoide de este tipo; no hay otros Hijos allí. La existencia de Hijos enviados a otras galaxias forma parte del trasfondo del universo, pero no implica que aparezcan otros robots humanoides en el planeta inicial.
 
