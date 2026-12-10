@@ -1,15 +1,17 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.16.0  
-> **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
+> **Versión:** 1.17.0  
+> **Estado:** Decisiones fundacionales D-001 a D-042 registradas; primer ciclo industrial en especificación.  
 > **Fecha:** 10 de diciembre de 2026  
-> **Entregable activo:** definir el ciclo principal del juego.
+> **Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización funcional.
 
 ## 1. Objetivo
 
-Definir cómo se conectan la exploración en primera persona, la extracción de recursos, la construcción, la automatización, el escáner, la investigación y la expansión.
+El ciclo general de Deepstar Foundry ya tiene una dirección aprobada: progresión híbrida entre exploración e industria (D-016). Este documento conserva la investigación y las decisiones históricas que llevaron a esa dirección.
 
-La intención es que Deepstar Foundry no se sienta como dos juegos separados. La exploración debe ayudar a desarrollar la fábrica y la fábrica debe ampliar las posibilidades de exploración.
+**El trabajo activo ya no es volver a diseñar el ciclo general.** Es cerrar la primera experiencia industrial jugable, conectando los recursos naturales iniciales, la extracción manual, el combustible, la primera fundición, los materiales procesados, la fabricación manual y la primera máquina automatizada.
+
+La especificación debe evitar dependencias circulares y debe justificar cada material por una función real. Las recetas, ingredientes, cantidades y máquinas que todavía no hayan sido aprobados se mantendrán como propuestas.
 
 ## 2. Hallazgos de la investigación
 
@@ -166,16 +168,18 @@ Este arco sigue siendo una hipótesis de diseño. Los recursos concretos, receta
 - No introducir enemigos, hambre, combate, multijugador u otros sistemas sin una decisión de diseño específica.
 - No definir cantidades, tiempos de fabricación ni balance antes de probar el ciclo.
 
-## 8. Criterios para completar el diseño del gameplay loop
+## 8. Criterios para cerrar el primer ciclo industrial
 
-El diseño del gameplay loop podrá considerarse aprobado cuando:
-1. El propietario haya elegido el modelo principal de progresión (A, B o C), o una alternativa acordada.
-2. La relación entre exploración, fábrica, investigación y escáner esté descrita con claridad.
-3. El primer arco jugable tenga un principio, una primera automatización y un siguiente objetivo claro.
-4. El ciclo explique cómo se amplían las capacidades sin definir prematuramente todos los sistemas secundarios.
-5. La decisión y el ciclo aceptado estén registrados en el GDD y en el registro de decisiones.
+El entregable activo se considerará cerrado cuando:
+1. Los recursos naturales del inicio y sus funciones estén definidos sin añadir materiales superfluos.
+2. Se conozcan los primeros productos procesados y por qué son necesarios.
+3. La secuencia desde la extracción manual hasta la primera fundición y la fabricación manual sea viable y no tenga dependencias circulares.
+4. La primera máquina industrial tenga una finalidad clara, coste justificable, entradas, combustible o energía, salida, buffer y comportamiento ante bloqueos definidos.
+5. La máquina produzca una ventaja real frente al trabajo manual y permita repetir el ciclo a mayor escala.
+6. El primer arco tenga objetivos inmediatos, una razón para explorar, una razón para ampliar la fábrica y un siguiente objetivo.
+7. Las decisiones aprobadas se registren y los documentos reflejen el estado real, sin presentar propuestas como implementaciones.
 
-## 9. Decisión registrada
+## 9. Decisiones fundacionales registradas
 
 **Elegida: opción C — progresión híbrida.**
 
@@ -186,7 +190,7 @@ La decisión queda registrada como D-016 en `docs/DECISIONS.md` y se incorpora a
 La escala del terreno también está aprobada: cada bloque de terreno mide 1 × 1 × 1 metro. Las máquinas y otros objetos pueden utilizar geometría submétrica. Esta decisión está registrada como D-017.
 
 
-## 10. Siguiente decisión del gameplay loop: distribución y extracción de minerales
+## 10. Historial de decisiones: distribución y extracción de minerales
 
 La forma en que aparecen los minerales condiciona la exploración, la excavación, la ubicación de fábricas, la automatización minera y el mapa estratégico. Esta decisión conecta directamente el voxel de terreno de un metro con la progresión híbrida aprobada.
 
