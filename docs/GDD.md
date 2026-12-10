@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.3.0  
+> **Versión:** 1.4.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -64,6 +64,8 @@ El protagonista es un robot humanoide de **2 metros de altura**. Esta dimensión
 ### 4.2 Inicio de la partida
 
 La partida comienza con una cinemática breve: una cápsula aterriza en el planeta, se abre y el robot humanoide sale de ella. Cuando el robot termina de salir, el control pasa al jugador y comienza la experiencia interactiva. Esta secuencia introduce la premisa sin transformar el juego en una experiencia narrativa.
+
+Al comenzar la partida, el robot ya tiene instalado un **módulo básico de taladro** en una de sus manos. El jugador puede empezar a extraer hierro desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente su primera herramienta minera. La capacidad de minería podrá ampliarse con módulos y mejoras posteriores (D-030).
 
 ## 5. El escáner y el mapa
 
@@ -196,6 +198,7 @@ El robot humanoide no utiliza picos, hachas ni herramientas manuales convenciona
 - **Manos base:** tienen una forma humanoide y permiten las interacciones normales que no requieren una herramienta especializada.
 - **Módulos corporales:** se instalan en partes compatibles del cuerpo para añadir o sustituir funciones. La lista de partes modificables, los tipos de módulo, sus compatibilidades y sus mejoras todavía deben diseñarse.
 - **Módulo de taladro:** al tener instalado un módulo de taladro compatible, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador inicia una acción de minería de hierro.
+- **Configuración inicial — D-030:** el módulo básico de taladro ya está instalado cuando el jugador toma el control después de la cinemática. El robot puede minar hierro desde el comienzo.
 - **Transformación automática:** el jugador no tiene que seleccionar manualmente un pico ni activar el taladro cada vez. El sistema detecta la acción y despliega el módulo instalado; al terminar la tarea, la mano vuelve automáticamente a su forma humanoide normal.
 - **Identidad visual y funcional:** las herramientas forman parte del propio robot. La progresión de herramientas se expresa mediante módulos corporales, no mediante una colección convencional de picos y hachas.
 
