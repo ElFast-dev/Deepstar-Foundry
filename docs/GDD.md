@@ -600,7 +600,7 @@ El divisor debe contemplar:
 
 ### 7.20 Arquitectura integral de transporte
 
-Se ha creado `docs/LOGISTICS_ARCHITECTURE.md` para definir el sistema logístico del juego completo antes de delimitar sus versiones. El documento reúne cintas, insertadores, divisores, buffers, interfaces de máquinas y almacenes, conexiones físicas, transporte tridimensional, reglas de bloqueo, persistencia, rendimiento Android y pruebas de aceptación. La elección de dos carriles longitudinales independientes por cinta está aprobada en D-050; la geometría y las reglas detalladas de transferencia entre carriles siguen pendientes.
+Se ha creado `docs/LOGISTICS_ARCHITECTURE.md` para definir el sistema logístico del juego completo antes de delimitar sus versiones. El documento reúne cintas, insertadores, divisores, buffers, interfaces híbridas de máquinas y almacenes, conexiones físicas, transporte tridimensional, reglas de bloqueo, persistencia, rendimiento Android y pruebas de aceptación. D-050 aprueba dos carriles longitudinales independientes por cinta y D-051 aprueba la conexión híbrida mediante puertos directos e insertadores que comparten los mismos buffers lógicos. La geometría y las reglas detalladas de transferencia siguen pendientes.
 
 
 
