@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.33.0  
+> **Versión:** 1.34.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -631,9 +631,14 @@ Referentes:
 - Factorio utiliza insertadores para transferir objetos entre cintas, máquinas y almacenes, y aplica límites de inserción para evitar sobrellenar inventarios: https://wiki.factorio.com/Inserters
 - Satisfactory utiliza puertos directos: las cintas introducen objetos en inventarios de entrada o retiran productos de inventarios de salida, deteniéndose si el destino está lleno o no acepta el artículo: https://satisfactory.wiki.gg/wiki/Belts
 
-### 7.23 Geometría física de los puertos directos — requisito de diseño R-011
+### 7.23 Geometría física de los puertos directos — decisión D-052
 
-D-051 establece la arquitectura híbrida, pero no determina dónde se ubican físicamente los conectores de cada máquina. R-011 compara tres modelos: puertos fijos específicos por máquina; conexión en cualquier lado compatible; o conectores modulares que el jugador añade. La recomendación provisional es utilizar **puertos fijos, visibles y específicos por máquina**, con puntos de ajuste (snap) para cintas y zonas de acceso separadas para insertadores. Esto hace explícitas las entradas, salidas y puertos de combustible, reduce errores de conexión en primera persona y aprovecha la flexibilidad que ya aportan los insertadores. La elección sigue pendiente de aprobación. El análisis completo se encuentra en `docs/LOGISTICS_ARCHITECTURE.md`.
+El propietario ha elegido puertos **fijos y específicos para cada modelo de máquina**. Cada máquina define de antemano las posiciones de entrada y salida y la función logística de cada puerto. Las posiciones pertenecen al espacio local de la máquina: al rotar el edificio, sus puertos rotan con él. Serán visibles antes y después de la colocación; las cintas solo podrán conectarse mediante ajuste a un puerto compatible. No se podrá conectar una cinta en cualquier cara libre por defecto ni será necesario fabricar conectores modulares.
+
+Los insertadores seguirán pudiendo acceder a los inventarios lógicos compartidos de D-051 por zonas de transferencia apropiadas, aunque esas zonas no tengan que coincidir con los puertos directos. Esto conserva la flexibilidad del modelo híbrido.
+
+D-052 no fija todavía cuántos puertos tendrá cada modelo, en qué cara o coordenada exacta estarán, sus dimensiones/tolerancias ni cómo se conectará un puerto con los dos carriles de una cinta. Estos detalles se definirán al especificar las familias de máquinas y la geometría de cintas. La arquitectura completa está en `docs/LOGISTICS_ARCHITECTURE.md`.
+
 
 ## 8. Objetivos finales de la versión 1.0.0
 
@@ -736,6 +741,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.34.0 — 10 de diciembre de 2026
+
+- Se registra D-052: cada máquina tendrá puertos directos fijos, visibles y específicos por modelo; la rotación del edificio transforma la orientación de sus puertos.
+- Se cierra R-011 y se mantiene el acceso de insertadores a los mismos buffers mediante zonas físicas propias.
+- Se deja como cuestión siguiente la relación entre puertos fijos y los dos carriles de cada cinta (R-012).
 
 ### Revisión 1.33.0 — 10 de diciembre de 2026
 
