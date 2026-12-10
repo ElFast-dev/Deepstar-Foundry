@@ -25,6 +25,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-018 | La distribución y extracción de minerales seguirá un modelo combinado: minerales físicos en bloques y vetas voxel, extracción manual y explotación mediante maquinaria industrial. | Confirmada por el propietario; 10 de diciembre de 2026. |
 | D-017 | Cada bloque completo del terreno voxel representa 1 × 1 × 1 metro (1 m³). Los objetos industriales y elementos construibles pueden tener geometría y dimensiones submétricas; esto no subdivide automáticamente el terreno. | Confirmada por el propietario; 10 de diciembre de 2026. |
 
+| D-019 | Las vetas voxel contienen reservas agregadas grandes; al extraer manualmente un bloque mineral se obtiene una o varias unidades de mineral, mientras que las máquinas extraen recursos de la veta a una tasa de producción. La unidad de masa o presentación de las reservas (unidades abstractas, kg o toneladas) sigue pendiente. | Confirmada como aclaración del modelo combinado por el propietario; 10 de diciembre de 2026. |
+
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
