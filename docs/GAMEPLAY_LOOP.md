@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.4.0  
+> **Versión:** 1.5.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -556,73 +556,90 @@ Al terminar la cinemática de aterrizaje, el robot sale de la cápsula con un m�
 
 Esta decisión permite presentar la minería y el sistema modular desde el comienzo, sin bloquear el primer tramo del gameplay loop.
 
-## 17. Siguiente decisión del gameplay loop: energía del primer proceso de fundición
+## 17. Energía de la primera fundición — decisión registrada D-031
 
-La progresión de procesamiento ya está definida como progresiva (D-027): el jugador comienza con una transformación simple, como fundir mineral para obtener lingotes. Falta decidir qué necesita la primera fundición para funcionar.
+El propietario eligió **C: combustible al principio y electricidad más adelante**.
+
+- La primera fundición funciona con combustible.
+- El jugador puede alcanzar la primera producción de lingotes sin construir antes una red eléctrica.
+- La electricidad, los generadores y las redes eléctricas aparecen más adelante como una mejora tecnológica de la industria.
+
+La elección define el orden de progresión, pero no decide todavía los tipos de combustible, su obtención, almacenamiento, eficiencia ni el diseño de la red eléctrica.
 
 ### Investigación y precedentes
 
 - **Factorio:** su guía inicial presenta una perforadora de minería y un horno de piedra que funcionan con combustible. La guía explica que ambos pueden alimentarse con madera o carbón. Es un comienzo comprensible porque la primera cadena industrial no exige construir una red eléctrica. Fuente: https://wiki.factorio.com/Quick_Start_Guide
 - **Satisfactory:** el fundidor básico consume electricidad y se integra en una red energética. La energía se produce mediante generadores, como el quemador de biomasa, y se distribuye por conexiones eléctricas. Este modelo introduce pronto el diseño de una red energética. Fuentes: https://satisfactory.wiki.gg/wiki/Smelter ; https://satisfactory.wiki.gg/wiki/Power
 
-### Opción A — Primera fundición con combustible
+### Referencias y lecciones
 
-El primer horno funciona quemando un recurso combustible. El jugador debe introducir combustible y mineral; más adelante pueden desbloquearse hornos eléctricos y redes de energía.
+- **Factorio:** su guía inicial comienza con un horno de piedra y una perforadora de minería de combustible. Ambos pueden alimentarse con madera o carbón, y el jugador puede talar árboles o extraer carbón para abastecerlos. Es una referencia especialmente pertinente ahora que Deepstar Foundry comienza con un módulo de tala y otro de minería. Fuente: https://wiki.factorio.com/Quick_Start_Guide
+- **Satisfactory:** introduce una fundición eléctrica conectada a una red que puede alimentarse inicialmente mediante generadores de biomasa. Muestra una ruta alternativa en la que la energía eléctrica llega pronto y exige construir conexiones. Fuente: https://satisfactory.wiki.gg/wiki/Tutorial:How_to_play
 
-**Ventajas**
-- Permite construir la primera cadena de producción sin tener que diseñar toda una red eléctrica.
-- Hace visible el consumo de combustible y la necesidad de abastecer máquinas.
-- Es un comienzo sencillo y probado en juegos de automatización.
+### Recomendación de diseño
 
-**Desventajas**
-- Introduce logística de combustible desde el principio.
-- Puede hacer que el jugador gestione inventarios de combustible además del mineral.
-- Debemos decidir qué recursos del mundo pueden servir como combustible.
+El orden aprobado permite que el jugador use materiales obtenidos con sus dos módulos iniciales para iniciar una industria sencilla. No debemos fijar aún que toda máquina funcione con combustible: la fuente energética será una propiedad de cada máquina y se decidirá cuando diseñemos su función.
 
-### Opción B — Primera fundición eléctrica
+## 18. Siguiente decisión del gameplay loop: combustible inicial
 
-El primer horno necesita electricidad. Antes de fundir automáticamente, el jugador debe construir un generador y conectar la fundición a una red energética.
+La primera fundición necesita combustible. El robot comienza con un módulo de tala, por lo que la madera puede desempeñar un papel inicial importante. Debemos definir cómo se introduce el combustible en la progresión.
 
-**Ventajas**
-- Introduce desde el inicio un sistema industrial unificado de energía.
-- Evita que cada máquina tenga su propio inventario de combustible.
-- Prepara al jugador para fábricas eléctricas y redes de distribución.
+### Opción A — La madera es el único combustible inicial
 
-**Desventajas**
-- Añade varios pasos antes de la primera fundición automatizada.
-- Obliga a diseñar generadores, cables, conexiones, consumo y falta de energía desde el principio.
-- Puede retrasar el primer logro industrial.
-
-### Opción C — Combustible al principio y electricidad más adelante
-
-La primera fundición utiliza un combustible sencillo. Cuando el jugador investiga y amplía la fábrica, desbloquea generadores y máquinas eléctricas que pueden sustituir progresivamente los procesos iniciales.
+El jugador tala árboles, recoge madera y la utiliza directamente en la fundición. Otros combustibles pueden no existir o quedar para etapas posteriores muy alejadas.
 
 **Ventajas**
-- Conserva un comienzo accesible y con una primera cadena industrial rápida.
-- Introduce la energía eléctrica cuando el jugador ya comprende la producción.
-- Permite una transición tecnológica: máquinas básicas con combustible y fábricas avanzadas con redes eléctricas.
-- Deja margen para que la electricidad aporte nuevas decisiones y automatización.
+- Conecta directamente el módulo de tala con la primera fundición.
+- Es muy fácil de aprender.
+- Mantiene pocos recursos y recetas al comienzo.
 
 **Desventajas**
-- Durante un tiempo pueden coexistir dos formas de alimentar máquinas.
-- Necesitamos diseñar la transición para que el combustible no se vuelva una tarea repetitiva ni la maquinaria inicial quede obsoleta demasiado pronto.
+- Puede hacer que la industria inicial dependa demasiado de los árboles.
+- No aprovecha desde temprano otros recursos geológicos como el carbón.
+
+### Opción B — Madera y carbón disponibles desde el principio
+
+El jugador puede alimentar la fundición con madera o carbón desde el comienzo. La madera se obtiene talando y el carbón mediante minería.
+
+**Ventajas**
+- Ofrece flexibilidad para abastecer la fábrica.
+- Conecta desde el inicio las dos actividades básicas del robot: tala y minería.
+- Permite comparar la conveniencia de distintos combustibles.
+
+**Desventajas**
+- Introduce dos cadenas de suministro antes de que el jugador domine la primera fundición.
+- Puede hacer que el tutorial inicial tenga demasiadas tareas paralelas.
+
+### Opción C — Madera al principio; otros combustibles se descubren después
+
+La madera es el combustible de arranque, obtenido con el módulo de tala. Más adelante, la exploración y la minería permiten descubrir carbón u otros combustibles, que amplían las opciones y pueden resultar más adecuados para operaciones industriales mayores.
+
+**Ventajas**
+- Da una función inmediata al módulo de tala.
+- Mantiene simple la primera cadena de producción.
+- Hace que descubrir carbón y otros combustibles sea una mejora útil de la industria.
+- Conecta exploración geológica, minería y expansión de la fábrica.
+
+**Desventajas**
+- Requiere equilibrar la disponibilidad y el consumo de madera para que talar no se convierta en una tarea repetitiva.
+- Debemos decidir cuándo y cómo se descubre el carbón.
 
 ### Recomendación del equipo
 
-**Recomiendo C: combustible al principio y electricidad más adelante.**
+**Recomiendo C: madera como combustible inicial y otros combustibles desbloqueados mediante exploración y minería.**
 
-Encaja con el procesamiento progresivo: primero el jugador aprende a extraer, alimentar una fundición y producir lingotes; después puede desarrollar una red eléctrica y automatizar una industria más avanzada. La decisión no obliga a que todas las máquinas futuras utilicen electricidad: cada máquina podrá tener una fuente de energía adecuada a su función.
+Encaja con los dos módulos iniciales: el taladro permite obtener mineral y el módulo de tala proporciona madera para poner en marcha la fundición. Después, encontrar carbón y otros recursos energéticos puede mejorar la autonomía y la escala industrial.
 
-No he fijado qué material sirve de combustible, cómo se genera la electricidad, si existe almacenamiento energético ni cómo se distribuye. Esos temas se decidirán por separado cuando sean necesarios.
+La recomendación no determina todavía si la madera se quema directamente o se procesa antes, ni fija la energía que aporta cada combustible.
 
 ### Decisión pendiente
 
-- **A:** comenzar con una fundición alimentada por combustible.
-- **B:** comenzar directamente con fundición eléctrica y red de energía.
-- **C:** combustible en la primera etapa y electricidad como progresión posterior.
+- **A:** madera como único combustible inicial.
+- **B:** madera y carbón disponibles desde el principio.
+- **C:** madera para empezar y combustibles adicionales descubiertos posteriormente.
 
 **Recomendación: C. Pendiente de elección del propietario.**
 
-## 18. Decisiones para una etapa posterior
+## 19. Decisiones para una etapa posterior
 
 Más adelante definiremos el catálogo de módulos, las partes corporales compatibles, las mejoras, la red eléctrica completa y las reglas detalladas de energía. Esos sistemas no deben interrumpir el cierre del primer ciclo de extracción, fundición, fabricación y automatización.
