@@ -322,13 +322,14 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 12. Un puerto directo y varios insertadores compiten por el mismo buffer mediante una regla de arbitraje determinista y verificable.
 13. Los puertos incompatibles rechazan artículos sin destruirlos y señalizan el motivo del bloqueo.
 14. Al rotar una máquina, todos sus puertos fijos rotan con ella; la previsualización y la conexión construida coinciden y solo aceptan cintas en los puertos compatibles.
+15. Un único puerto fijo conectado a una cinta de dos carriles (D-053) admite artículos de ambos carriles en el mismo inventario lógico; cada artículo conserva tipo y cantidad, pero no la identidad del carril, y los productos de salida pueden circular por cualquiera de los dos carriles.
 
 ## 11. Decisiones abiertas prioritarias
 
 - Arbitraje entre transferencias simultáneas por puertos directos e insertadores, geometría de acceso y límites de caudal según D-051.
 - Número, posición exacta y dimensiones de los puertos fijos específicos por máquina (D-052).
 - Política de admisión y salida de los dos carriles en cada puerto (D-053), incluyendo orden, arbitraje y comportamiento ante un carril bloqueado.
-- Si un puerto directo conecta ambos carriles de una cinta como un único conector o si ofrece conexión separada por carril (R-012).
+- Política de admisión y salida del puerto para los dos carriles aprobados en D-053: orden, arbitraje, carril bloqueado y reparto de carga.
 - Retícula, dimensiones y geometría física de conexiones.
 - Alcance, capacidad, lado de recogida y entrega de insertadores, y selección del carril de origen/destino.
 - Número de puertos, huella y reglas combinadas de filtros/prioridades del divisor, incluyendo la interacción con los dos carriles aprobados en D-050.
