@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.36.0  
+> **Versión:** 1.37.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -750,6 +750,11 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.37.0 — 10 de diciembre de 2026
+
+- Se sincroniza el resumen del ciclo de juego con D-053 y se elimina la referencia a R-012 como decisión abierta.
+- Se añade a la arquitectura logística una prueba de aceptación para comprobar la conexión de la cinta completa de dos carriles a un único puerto y la conservación del tipo/cantidad de los artículos.
 
 ### Revisión 1.36.0 — 10 de diciembre de 2026
 
