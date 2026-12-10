@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.27.0  
+> **Versión:** 1.28.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -545,7 +545,7 @@ Referencias:
 
 ---
 
-### 7.18 Alimentación de los insertadores de combustión — recomendación R-008
+### 7.18 Alimentación de los insertadores de combustión — decisión D-049
 
 El insertador inicial funciona con combustible, por lo que la fábrica necesita una forma clara de suministrarlo. Se estudiaron tres alternativas:
 
@@ -566,7 +566,7 @@ Referencias:
 - Factorio — Inserters: https://wiki.factorio.com/Inserters
 - Factorio — Burner devices: https://wiki.factorio.com/Burner_devices
 
-**Estado:** R-008 es una recomendación del equipo; pendiente de aprobación. No se han fijado capacidad de combustible, consumos, interfaz, tamaño de la entrada ni velocidades.
+**Estado:** D-049 aprobada por el propietario (opción C) el 10 de diciembre de 2026. La arquitectura de alimentación queda cerrada; siguen pendientes la capacidad de reserva, combustibles aceptados, consumo por movimiento, interfaz, tamaño de la entrada y velocidades.
 
 ---
 
@@ -671,6 +671,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.28.0 — 10 de diciembre de 2026
+
+- Se aprueba R-008 como D-049: reserva interna de combustible y entrada independiente del flujo de objetos en los insertadores de combustión.
+- Se establece recarga manual inicial y abastecimiento automático posterior mediante otro insertador desde una cinta dedicada.
+- Se define que no habrá consumo en reposo y que el objeto sujeto se conservará si el insertador se queda sin combustible.
 
 ### Revisión 1.27.0 — 10 de diciembre de 2026
 
