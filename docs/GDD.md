@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.9.0  
+> **Versión:** 1.0.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -56,6 +56,14 @@ La premisa no debe convertirse automáticamente en una campaña de misiones narr
 - **Otras plataformas:** no forman parte del objetivo de lanzamiento definido actualmente.
 
 Que Android sea la única plataforma objetivo no limita la ambición creativa. Sí exige que la tecnología se diseñe y mida teniendo en cuenta las limitaciones reales de CPU, GPU, memoria, temperatura, batería y controles táctiles.
+
+### 4.1 Personaje jugable
+
+El protagonista es un robot humanoide de **2 metros de altura**. Esta dimensión es una referencia aprobada para el diseño del personaje, el entorno y la escala de interacción. La altura de cámara, proporciones corporales, velocidad de movimiento y tamaño de colisión se definirán durante el diseño y el prototipo.
+
+### 4.2 Inicio de la partida
+
+La partida comienza con una cinemática breve: una cápsula aterriza en el planeta, se abre y el robot humanoide sale de ella. Cuando el robot termina de salir, el control pasa al jugador y comienza la experiencia interactiva. Esta secuencia introduce la premisa sin transformar el juego en una experiencia narrativa.
 
 ## 5. El escáner y el mapa
 
