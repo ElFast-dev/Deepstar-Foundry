@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.22.0  
+> **Versión:** 1.23.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -277,7 +277,7 @@ El propietario ha aprobado el modelo D-046: depósitos tridimensionales pequeño
 
 La razón para separar afloramiento y reserva es importante para D-045: la perforadora puede retirar roca común antes de alcanzar mena. Por tanto, un depósito enterrado puede ser explotable aunque no se vea mineral en la superficie, siempre que el jugador tenga indicios suficientes para elegir dónde perforar o pueda realizar una prospección.
 
-**Progresión espacial recomendada**
+**Progresión espacial aprobada por D-046**
 
 D-046 establece un gradiente radial **probabilístico y gradual** medido horizontalmente en X/Z desde la posición real de aparición del jugador, no desde el origen matemático del planeta. El punto de aparición puede estar desplazado hasta 1.000 bloques del centro según D-041.
 
@@ -469,6 +469,41 @@ Referencias:
 
 La especificación de estos detalles debe continuar dentro del mismo entregable. No se abrirán sistemas de electricidad, cintas transportadoras, tecnologías avanzadas ni otros recursos para resolver artificialmente el primer ciclo.
 
+
+
+### 7.16 Prospección y selección de objetivos de perforación — propuesta R-006, pendiente de aprobación
+
+D-044 y D-045 permiten que la primera perforadora alcance una veta enterrada bajo roca común. Para que esta capacidad sea jugable, el jugador necesita motivos para escoger un punto de perforación; no debe colocar máquinas al azar ni recibir coordenadas perfectas de todos los depósitos desde el comienzo.
+
+**Hechos y precedentes de investigación**
+
+- La exploración geológica real combina varios tipos de indicios. El USGS distingue información geológica (tipo de roca, estratigrafía y estructuras), geoquímica (muestras de suelo, roca y agua) y geofísica (respuestas magnéticas, gravitacionales, eléctricas y sísmicas). Estas señales permiten identificar zonas favorables y anomalías, pero no equivalen por sí solas a conocer con certeza la ubicación, el volumen y la ley de un depósito.
+- El USGS explica que los estudios geofísicos pueden identificar contrastes y estructuras bajo la superficie, y que los estudios geoquímicos de sedimentos pueden ayudar a dirigir la exploración hacia la fuente de una anomalía. Son indicios que reducen la incertidumbre, no una garantía automática de mineral explotable.
+- Satisfactory usa un escáner que señala la dirección y distancia de los tres nodos o grupos de recursos más cercanos del tipo seleccionado. La disponibilidad de tipos de recurso se amplía mediante hitos. Es un buen ejemplo de información direccional progresiva, aunque sus nodos no se agotan como las vetas voxel de Deepstar Foundry.
+- El radar de Factorio revela terreno y zonas del mapa por etapas de exploración, pero no funciona como detector exacto de mineral enterrado. Esto muestra la diferencia entre conocer el territorio y conocer el subsuelo.
+
+**Alternativas**
+
+1. **Solo indicios de superficie:** afloramientos, capas visibles, fragmentos minerales, coloraciones y formaciones geológicas permiten inferir dónde podría haber mineral. Es inmersivo y no exige crear una herramienta temprana, pero ofrece poca ayuda para depósitos totalmente enterrados.
+2. **Escaneo exacto desde el comienzo:** un sensor señala directamente la ubicación de la veta, su tipo y quizá su profundidad. Es cómodo y claro, pero puede convertir la exploración en seguir marcadores y reducir la incertidumbre geológica.
+3. **Método híbrido progresivo — recomendado (R-006):** los indicios físicos ayudan desde el inicio; un primer sensor construido con cobre informa de la dirección o zona probable y de la fuerza aproximada de una anomalía, sin revelar coordenadas exactas, volumen ni profundidad. Las mejoras posteriores del escáner añaden precisión, estimaciones y representación estratégica en el mapa.
+
+**Recomendación**
+
+Se recomienda la alternativa 3. Encaja con D-005, D-006 y D-040: el cobre obtiene una función temprana en sensores, la exploración sigue siendo relevante y el escáner evoluciona desde información limitada hasta capacidades estratégicas. También ofrece una salida jugable para ubicar la perforadora vertical sobre depósitos enterrados.
+
+El primer sensor no debería garantizar que exista una veta justo en el centro de la anomalía. Podría señalar una zona geológica probable; el jugador tendría que interpretar la señal, elegir dónde perforar y confirmar el hallazgo al excavar. La señal debe derivarse de los datos geológicos generados desde el inicio del mundo (D-038 y D-046), no de vetas creadas al activar el escáner.
+
+**Estado:** R-006 es una recomendación del equipo y todavía no está aprobada. No se han decidido el dispositivo físico, receta, alcance, interfaz, resolución, tipos de señal ni capacidades concretas de las mejoras.
+
+Referencias:
+- USGS — Assessing Mineral Resources: https://www.usgs.gov/programs/mineral-resources-program/science/assessing-mineral-resources
+- USGS — Geophysical Mapping: https://www.usgs.gov/special-topics/earth-mri/geophysical-mapping
+- USGS — Stream sediment geochemistry in mineral exploration: https://pubs.usgs.gov/publication/70279228
+- Satisfactory — Resource Scanner: https://satisfactory.wiki.gg/wiki/Resource_Scanner
+- Factorio — Radar: https://wiki.factorio.com/Radar
+
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -570,6 +605,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.23.0 — 10 de diciembre de 2026
+
+- Se refleja D-046 como modelo aprobado de tamaño y riqueza de vetas.
+- Se incorpora R-006 como propuesta pendiente para descubrir depósitos enterrados mediante indicios físicos y prospección progresiva.
+- Se añaden referencias del USGS sobre cartografía geológica, estudios geoquímicos y geofísicos, y precedentes de escáner en juegos de automatización.
 
 ### Revisión 1.22.0 — 10 de diciembre de 2026
 
