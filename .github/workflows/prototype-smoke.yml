@@ -1,0 +1,51 @@
+name: Deepstar Foundry prototype smoke test
+
+on:
+  push:
+    paths:
+      - "prototypes/godot_android/**"
+      - "tools/setup_voxel_tools.py"
+      - ".github/workflows/prototype-smoke.yml"
+  pull_request:
+    paths:
+      - "prototypes/godot_android/**"
+      - "tools/setup_voxel_tools.py"
+      - ".github/workflows/prototype-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-linux-smoke:
+    name: Godot 4.7.2 + Voxel Tools 1.7x (Linux smoke test)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Deepstar Foundry
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install pinned Voxel Tools GDExtension
+        run: python tools/setup_voxel_tools.py --project prototypes/godot_android
+
+      - name: Install Godot 4.7.2
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: "4.7.2"
+          use-dotnet: false
+          include-templates: false
+
+      - name: Verify Godot version
+        run: godot --version
+
+      - name: Import and parse the prototype project
+        run: godot --headless --editor --path prototypes/godot_android --quit
+
+      - name: Verify native Voxel Tools classes
+        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
