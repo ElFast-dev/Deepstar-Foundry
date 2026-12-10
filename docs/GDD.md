@@ -511,6 +511,8 @@ Referencias:
 
 ### 7.17 Catálogo de fabricación inicial y logística temprana — propuesta R-007
 
+Esta propuesta describe una posible etapa temprana de progresión dentro del juego completo. No decide por sí misma qué contenido entrará en la primera versión comercial, demo o acceso anticipado; esa selección se realizará después del diseño integral de sistemas.
+
 El propietario propone que el jugador pueda fabricar desde las primeras etapas, mediante el menú de fabricación básica del robot, los siguientes elementos industriales:
 
 - **Perforadora minera de combustión:** el jugador puede fabricar una o varias; no existe un límite artificial de una sola máquina. La cantidad estará limitada por los materiales, el espacio disponible, el combustible, los yacimientos y la capacidad de gestionar sus salidas. La máquina mantiene la geometría vertical y las reglas de excavación voxel aprobadas en D-043, D-044 y D-045.
@@ -527,8 +529,8 @@ La propuesta conserva el buffer interno aprobado en D-022 y D-045: la perforador
 **Puntos de diseño que requieren cierre antes de aprobar R-007:**
 
 - **Cintas sin consumo energético — D-048:** las cintas transportadoras básicas funcionan continuamente sin electricidad ni combustible. Esto permite construir transporte desde la primera etapa industrial sin introducir una red eléctrica ni una cadena de combustible para mover las cintas. Su velocidad, capacidad, coste y posibles versiones mejoradas siguen pendientes de balance.
-- Cómo se almacena y repone el combustible del insertador. Se recomienda un pequeño depósito interno, sin consumo cuando está inactivo, y una carga inicial manual; un mecanismo posterior podrá permitir la reposición desde una cinta de combustible.
-- Cómo se resuelve la salida mixta de piedra de cobertura y menas. Un insertador sin filtros podría enviar materiales distintos por una misma cinta; habrá que decidir entre selección por filtro, salidas separadas, ranuras de buffer separadas o clasificación manual al comienzo.
+- **Alimentación del insertador — D-049:** la reserva interna y la entrada de combustible independiente ya están aprobadas. Siguen pendientes su capacidad, tipos de combustible, consumo y especificación física.
+- **Salida mixta de piedra y menas — R-009:** el divisor con filtros se incorpora como herramienta de clasificación en la arquitectura propuesta. Aún hay que diseñar la secuencia de divisores, el comportamiento ante bloqueos y la interacción con los buffers e insertadores.
 - Si los insertadores pueden reconocer los tipos de objetos aceptados por una máquina y dejar pasar los demás, evitando atascos innecesarios.
 - Las recetas, cantidades, velocidad y alcance de las cintas e insertadores.
 
@@ -541,7 +543,7 @@ Referencias:
 - Factorio — Quick Start Guide: https://wiki.factorio.com/Quick_Start_Guide
 - Factorio — Stone furnace: https://wiki.factorio.com/Stone_furnace
 
-**Estado:** propuesta R-007 presentada por el propietario el 10 de diciembre de 2026; su integración global sigue pendiente de aprobación. La regla de funcionamiento de las cintas básicas ya está aprobada por separado en D-048. No se han fijado recetas, cantidades, velocidades, capacidad de combustible de los insertadores ni clasificación de productos.
+**Estado:** propuesta R-007 presentada por el propietario el 10 de diciembre de 2026; describe una etapa de progresión temprana, pero su integración en la arquitectura logística completa sigue en evaluación. D-048 define el funcionamiento energético de las cintas básicas y D-049 define la alimentación de insertadores. Recetas, cantidades, velocidades, capacidades y la cadena logística completa siguen pendientes.
 
 ---
 
@@ -551,7 +553,7 @@ El insertador inicial funciona con combustible, por lo que la fábrica necesita 
 
 1. **Recarga manual permanente:** el jugador abre cada insertador y carga su reserva interna a mano. Es sencilla, pero convierte el crecimiento de la fábrica en una tarea repetitiva y no aprovecha la automatización que el propio juego ofrece.
 2. **Autoabastecimiento desde el flujo normal:** cuando se queda sin combustible, el insertador toma un objeto combustible del mismo punto por donde recoge los productos. Es cómodo y tiene un precedente en Factorio, pero puede consumir por error materiales que el jugador pretendía transportar. Además, un insertador que retira lingotes de un horno no encontrará combustible en la salida del horno.
-3. **Reserva interna con entrada de combustible separada — recomendada:** cada insertador tiene una reserva interna y una entrada de combustible independiente de la pinza que mueve productos. Al principio el jugador puede cargarlo manualmente desde su inventario. Después, otro insertador puede introducir combustible en esa entrada desde una cinta dedicada. Esto permite automatizar el abastecimiento sin que los insertadores consuman objetos del flujo principal.
+3. **Reserva interna con entrada de combustible separada — aprobada en D-049:** cada insertador tiene una reserva interna y una entrada de combustible independiente de la pinza que mueve productos. Al principio el jugador puede cargarlo manualmente desde su inventario. Después, otro insertador puede introducir combustible en esa entrada desde una cinta dedicada. Esto permite automatizar el abastecimiento sin que los insertadores consuman objetos del flujo principal.
 
 **Comportamiento energético aprobado en D-049:** el insertador no consume combustible mientras está inactivo. La reserva se utiliza para realizar los movimientos de trabajo. Si se agota, el brazo se detiene y muestra un estado de falta de combustible; conserva el objeto que tenga sujeto, sin perderlo ni destruirlo. La capacidad de la reserva, los tipos de combustible aceptados y el coste de energía por ciclo se ajustarán durante el balance.
 
@@ -678,7 +680,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 
 Estas decisiones se tomarán cuando sean relevantes para el siguiente entregable, evitando abrir discusiones prematuras.
 
-**Entregable activo:** definir y cerrar una cadena inicial sin dependencias circulares: recursos naturales disponibles, primeros materiales procesados, fabricación manual, primera máquina industrial y su primera automatización. La forma circular de la frontera horizontal ya está aprobada por D-042; los usos tempranos del cobre ya están definidos a nivel funcional por D-040. Ninguno de esos puntos debe reabrirse como pregunta pendiente.
+**Estado del diseño global:** los sistemas y sus interacciones se están definiendo antes de delimitar el alcance de las primeras versiones. La primera cadena industrial sigue siendo un caso de prueba importante para verificar la coherencia de la arquitectura —desde recursos y extracción hasta procesamiento, almacenamiento y logística—, pero ya no representa el límite del diseño del juego.
 
 ## 12. Referencias de investigación
 
