@@ -1,15 +1,15 @@
 # Gameplay loop — Deepstar Foundry
 
 > **Versión:** 1.37.0  
-> **Estado:** decisiones fundacionales y requisitos funcionales en documentación; arquitectura integral de sistemas en definición antes de delimitar versiones.  
+> **Estado:** decisiones fundacionales registradas; diseño global y prototipos tempranos avanzan de forma iterativa.  
 > **Fecha:** 10 de diciembre de 2026  
-> **Entregable activo:** definir los sistemas previstos para el juego completo y sus interacciones antes de decidir el alcance de las primeras versiones.
+> **Entregable activo:** evaluar el motor y validar en Android una primera base jugable de personaje en primera persona y terreno voxel editable.
 
 ## 1. Objetivo
 
 El ciclo general de Deepstar Foundry ya tiene una dirección aprobada: progresión híbrida entre exploración e industria (D-016). Este documento conserva la investigación y las decisiones históricas que llevaron a esa dirección.
 
-El trabajo activo es definir la arquitectura completa de los sistemas que formarán Deepstar Foundry y sus interacciones: exploración, recursos, extracción, fabricación, logística, procesamiento, energía, construcción, progresión y objetivos finales. La primera cadena industrial se utilizará como un caso concreto para comprobar que estas piezas encajan, pero no limita el diseño al contenido de una primera versión.
+La arquitectura global de exploración, recursos, extracción, fabricación, logística, procesamiento, energía, construcción, progresión y objetivos finales seguirá definiéndose a medida que avance el proyecto. Esa visión debe evitar contradicciones, pero no bloquea los prototipos: las primeras pruebas del motor, el mundo y el personaje empezarán pronto. La primera cadena industrial será un objetivo jugable posterior que integrará y validará esas piezas.
 
 La especificación debe evitar dependencias circulares y debe justificar cada material por una función real. Las recetas, ingredientes, cantidades y máquinas que todavía no hayan sido aprobados se mantendrán como propuestas.
 
