@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.1.0  
+> **Versión:** 0.2.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -72,6 +72,19 @@ La vista estratégica no debe ser un segundo mundo independiente. Debe consultar
 
 El jugador comienza en un planeta con un terreno tridimensional voxel que puede explorar y modificar. La representación jugable desde la superficie y el subsuelo no necesita utilizar una geometría esférica completa.
 
+#### Escala base del voxel — propuesta pendiente de aprobación
+
+La propuesta del propietario es que un bloque completo represente un cubo de **1 × 1 × 1 metro (1 m³)**, siguiendo la escala familiar de Minecraft. Esta escala todavía debe confirmarse en cuanto a sus reglas de construcción asociadas.
+
+Es importante distinguir entre:
+- **Voxel del terreno:** la unidad cúbica que se puede excavar, colocar o modificar.
+- **Cuadrícula de construcción:** las posiciones o celdas que ocupan máquinas e instalaciones.
+- **Geometría de los objetos:** la forma visible y física de máquinas, cintas, tuberías, puertas, cables y accesorios.
+
+La recomendación técnica inicial es mantener el terreno voxel en una resolución base de un metro, pero permitir que los modelos y componentes industriales tengan dimensiones menores o formas propias dentro de esa cuadrícula. Así, una cinta o una tubería no necesita medir un metro de ancho solo porque el terreno utilice bloques de un metro.
+
+Queda pendiente decidir si las estructuras deben ocupar exclusivamente celdas enteras, si podrán usar geometría submétrica o si el terreno mismo necesitará subdivisiones más pequeñas.
+
 ### 6.2 Representación desde el espacio
 
 Al salir al espacio, el planeta debe poder verse como un cuerpo esférico. La representación exterior y el mundo jugable deben pertenecer al mismo planeta y compartir una identidad y datos coherentes —por ejemplo, semilla, regiones, biomas, recursos, exploración y cambios relevantes— aunque no tengan que ser una única malla geométrica.
@@ -90,15 +103,23 @@ El sistema solar **no es un requisito para la versión 1.0.0**. La arquitectura 
 
 ## 7. Progresión y ciclo principal
 
-### 7.1 Ciclo de juego provisional
+### 7.1 Modelo de progresión elegido
 
-La hipótesis inicial del ciclo principal es:
+El propietario ha elegido el modelo **híbrido (C)**: la exploración y la capacidad industrial deben impulsar conjuntamente la progresión.
 
-Explorar → recolectar → procesar → fabricar → construir → automatizar → investigar → expandirse → explorar nuevas zonas.
+- La exploración proporciona descubrimientos, información, muestras, lugares de interés o fenómenos que no se obtienen simplemente permaneciendo en la fábrica.
+- La industria produce los materiales, equipos y componentes necesarios para analizar y aprovechar esos descubrimientos.
+- La investigación combina ambos para desbloquear capacidades, máquinas y nuevas posibilidades de exploración.
 
-Este ciclo es una base para discusión y pruebas, no una lista cerrada de mecánicas.
+No todas las tecnologías tendrán que seguir la misma receta o estructura de requisitos. Los requisitos deberán tener una razón comprensible y evitar tareas repetitivas artificiales.
 
-### 7.2 Progresión tecnológica
+### 7.2 Ciclo de juego de alto nivel
+
+Explorar → descubrir → extraer → procesar y fabricar → construir → automatizar → investigar → ampliar capacidades → explorar más lejos o más profundo → repetir a mayor escala.
+
+Este ciclo es el modelo principal aprobado; los recursos, recetas, cantidades, tiempos, tutorial y misiones todavía deben diseñarse y probarse.
+
+### 7.3 Progresión tecnológica
 
 La investigación debe desbloquear capacidades, equipos, máquinas y mejoras que amplíen las opciones del jugador. El árbol tecnológico, sus recursos y sus requisitos están pendientes de diseño.
 
@@ -172,6 +193,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Vehículos y transporte de jugadores.
 - Automatización de minería y construcción.
 - Cuadrícula, libertad de colocación y reglas de altura.
+- Confirmación de la escala base de un bloque de terreno (propuesta: 1 × 1 × 1 metro) y el uso de geometría submétrica para objetos.
 - Escala del planeta y dimensiones del mundo.
 - Estilo artístico, interfaz definitiva y dirección sonora.
 - Modelo comercial, precio y monetización.
