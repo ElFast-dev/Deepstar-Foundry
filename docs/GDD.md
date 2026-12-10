@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.11.0  
+> **Versión:** 1.12.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -273,6 +273,10 @@ Esta tabla establece una dirección de catálogo, no obliga a implementar todos 
 - Los cambios que realice el jugador —bloques agotados, túneles y excavaciones— deben persistir, de acuerdo con la decisión D-021.
 
 Por tanto, “descubrimiento progresivo” significa que el jugador conoce, localiza, alcanza y aprende a aprovechar los recursos gradualmente. No significa que el planeta vaya creando depósitos nuevos a medida que avanza la partida.
+
+#### Regla de diseño: recursos no aparecen por desbloqueos
+
+Los recursos aprobados para el planeta principal deben formar parte de su distribución geológica establecida al generar la partida. No se crearán vetas nuevas como recompensa de una investigación o al alcanzar una determinada fase. Las progresiones de descubrimiento solo afectan a lo que el jugador sabe, puede localizar con sus sistemas de información, puede alcanzar o puede procesar.
 
 #### Distribución espacial y acceso
 
