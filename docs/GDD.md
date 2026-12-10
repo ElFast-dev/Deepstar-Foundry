@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.1.0  
+> **Versión:** 1.2.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -135,7 +135,7 @@ No todas las tecnologías tendrán que seguir la misma receta o estructura de re
 
 ### 7.2 Ciclo de juego de alto nivel
 
-Explorar → descubrir → extraer → recoger → transportar → procesar y fabricar → construir → automatizar → investigar → ampliar capacidades → explorar más lejos o más profundo → repetir a mayor escala.
+Explorar → descubrir → extraer → recoger → transportar → procesar y fabricar → construir → instalar y mejorar módulos del robot → automatizar → investigar → ampliar capacidades → explorar más lejos o más profundo → repetir a mayor escala.
 
 Este ciclo es el modelo principal aprobado; los recursos, recetas, cantidades, tiempos y balance todavía deben diseñarse y probarse.
 
@@ -179,6 +179,33 @@ Cuando el jugador extrae manualmente recursos:
 - Los objetos que no puedan recogerse por falta de espacio permanecen en el mundo hasta que puedan recogerse.
 
 La división de cantidades cuando solo queda espacio para una parte del lote y las reglas de apilamiento se detallarán durante el diseño del inventario.
+
+### 7.7 Procesamiento de minerales — decisión D-027
+
+El procesamiento seguirá una curva progresiva:
+- **Inicio:** procesos básicos y fáciles de comprender, como fundir un mineral metálico para obtener lingotes.
+- **Progresión:** nuevos descubrimientos y tecnologías pueden desbloquear procesos especializados, máquinas adicionales, aleaciones o refinamiento de materiales.
+- **Regla de diseño:** una etapa adicional debe aportar una decisión, una función o un resultado útil; no se añadirán procesos únicamente para alargar recetas.
+
+Esta decisión define la curva de complejidad. No aprueba todavía el catálogo de máquinas, los minerales concretos, las recetas, combustibles, consumos energéticos, tiempos ni cantidades.
+
+### 7.8 Sistema modular del robot — decisión D-028
+
+El robot humanoide no utiliza picos, hachas ni herramientas manuales convencionales como equipamiento principal. Su cuerpo está formado por módulos y sus distintas partes pueden modificarse mediante módulos funcionales.
+
+- **Manos base:** tienen una forma humanoide y permiten las interacciones normales que no requieren una herramienta especializada.
+- **Módulos corporales:** se instalan en partes compatibles del cuerpo para añadir o sustituir funciones. La lista de partes modificables, los tipos de módulo, sus compatibilidades y sus mejoras todavía deben diseñarse.
+- **Módulo de taladro:** al tener instalado un módulo de taladro compatible, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador inicia una acción de minería de hierro.
+- **Transformación automática:** el jugador no tiene que seleccionar manualmente un pico ni activar el taladro cada vez. El sistema detecta la acción y despliega el módulo instalado; al terminar la tarea, la mano vuelve automáticamente a su forma humanoide normal.
+- **Identidad visual y funcional:** las herramientas forman parte del propio robot. La progresión de herramientas se expresa mediante módulos corporales, no mediante una colección convencional de picos y hachas.
+
+La regla automática descrita está confirmada para el módulo de taladro y la minería de hierro. La compatibilidad con otros minerales y las funciones de futuros módulos se decidirán por separado.
+
+Fuentes técnicas de referencia:
+- Godot Skeleton3D — https://docs.godotengine.org/en/4.7/classes/class_skeleton3d.html
+- Godot BoneAttachment3D — https://docs.godotengine.org/en/stable/classes/class_boneattachment3d.html
+
+Godot permite usar jerarquías esqueléticas y adjuntar objetos a huesos, por lo que una animación que transforme la mano en taladro es técnicamente viable si finalmente se elige ese motor. Esto no constituye todavía una decisión de motor.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
