@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.7.0  
+> **Versión:** 1.8.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -612,77 +612,88 @@ El propietario eligió **C: madera directa al principio y combustibles procesado
 - **Satisfactory:** permite usar madera y hojas para obtener biomasa y, posteriormente, biomasa sólida. Esto muestra cómo un recurso orgánico inicial puede adquirir un procesamiento industrial posterior. Fuentes: https://satisfactory.wiki.gg/wiki/Wood ; https://satisfactory.wiki.gg/wiki/Biomass
 - **Lección para Deepstar Foundry:** la primera fundición debe ser accesible desde el inicio. El procesamiento de combustibles será una mejora opcional o progresiva que aporte valor cuando crezca la escala de producción.
 
-## 20. Siguiente decisión del gameplay loop: ¿cómo fabrica el robot sus primeros componentes?
+## 20. Fabricación básica del robot y fabricación industrial — decisión registrada D-035
 
-Después de obtener lingotes en la primera fundición, el jugador necesita convertirlos en piezas para construir instalaciones, módulos y máquinas. Debemos definir cómo se fabrica el primer componente y qué puede hacer el robot sin maquinaria de ensamblaje.
+El propietario eligió **C: fabricación básica desde el robot y fabricación avanzada/automatizada en máquinas**.
 
-### Investigación y precedentes
+- El robot puede fabricar componentes básicos desde su propio menú, siempre que tenga los materiales necesarios en el inventario.
+- No necesita una estación física obligatoria para fabricar las primeras piezas.
+- Las máquinas industriales se encargan de la producción continua, los grandes volúmenes y las recetas o procesos especializados.
+- La fabricación manual no debe ser tan rápida ni tan ilimitada que vuelva innecesaria la automatización.
+- La interfaz deberá diseñarse para controles táctiles de Android.
 
-- **Factorio:** permite fabricar manualmente desde el inventario muchos objetos básicos. A medida que avanza la partida, el jugador automatiza recetas en máquinas de ensamblaje; algunas transformaciones, como la fundición, requieren edificios especializados y no se realizan manualmente. Fuente: https://wiki.factorio.com/Crafting
-- **Satisfactory:** ofrece una mesa de fabricación manual desde el principio para producir piezas básicas, mientras las máquinas Constructor y Assembler automatizan la producción. La mesa sirve para dar los primeros pasos sin exigir una fábrica completa desde el minuto uno. Fuentes: https://satisfactory.wiki.gg/wiki/Craft_Bench ; https://satisfactory.wiki.gg/wiki/Tutorial:Production_line
-- **Lección para Deepstar Foundry:** la primera pieza industrial debe poder obtenerse sin que el jugador tenga que construir primero toda la infraestructura que esa pieza va a permitir fabricar. La fabricación manual debe ser útil al principio, y la automatización debe resultar claramente mejor cuando la producción crezca.
+### Referencias y lecciones
 
-### Opción A — Fabricación básica desde el menú del robot
+- **Factorio:** permite fabricar manualmente muchos objetos básicos y posteriormente automatizar recetas mediante máquinas de ensamblaje. Fuente: https://wiki.factorio.com/Crafting
+- **Satisfactory:** combina una mesa de fabricación manual para los primeros pasos con máquinas Constructor y Assembler para automatizar producción. Fuentes: https://satisfactory.wiki.gg/wiki/Craft_Bench ; https://satisfactory.wiki.gg/wiki/Constructor
+- **Lección para Deepstar Foundry:** el jugador debe poder iniciar la fabricación de componentes esenciales sin construir primero una infraestructura que depende de esos mismos componentes. La fabricación manual resuelve el arranque; la automatización resuelve la escala.
 
-El robot puede fabricar componentes sencillos directamente desde el menú, utilizando materiales de su inventario. No necesita una estación física para las recetas básicas. Las máquinas industriales se utilizan para fabricar a mayor velocidad, en lotes mayores o para recetas más complejas.
+### Límites que quedan por diseñar
 
-**Ventajas**
-- Permite avanzar inmediatamente después de conseguir los primeros lingotes.
-- Encaja con el protagonista robótico y con la gestión de módulos desde un menú.
-- Reduce desplazamientos y pasos obligatorios en la primera partida.
-- La automatización sigue teniendo valor porque las máquinas producirán continuamente y a mayor escala.
+La decisión no determina todavía:
+- El catálogo exacto de recetas manuales.
+- Si fabricar consume tiempo de juego, requiere mantener pulsado o se ejecuta al confirmar.
+- La cantidad máxima por lote.
+- Qué recetas quedan reservadas exclusivamente a máquinas.
+- El primer componente fabricable y su función dentro de la progresión.
 
-**Desventajas**
-- Si el robot fabrica demasiadas cosas desde el menú, las máquinas pueden perder importancia.
-- Requiere establecer límites claros entre fabricación manual y procesos industriales.
+## 21. Siguiente decisión del gameplay loop: ¿cuál debe ser el primer componente fabricado?
 
-### Opción B — Estación física de fabricación manual
+Tras obtener los primeros lingotes, el jugador necesita fabricar algo que permita construir la primera infraestructura industrial. El primer componente debe ser útil, fácil de entender y servir como puente entre la fundición y la automatización.
 
-El jugador necesita construir o activar una mesa/estación de fabricación para convertir lingotes en las primeras piezas. Allí selecciona recetas y produce componentes manualmente. Más adelante, las máquinas automatizan el proceso.
+### Opción A — Placas de hierro
 
-**Ventajas**
-- La fabricación tiene una presencia física en el mundo.
-- Crea un primer objetivo de construcción y una zona de trabajo.
-- Mantiene la fabricación manual claramente separada de la producción industrial.
-
-**Desventajas**
-- Añade un requisito físico antes de que el jugador pueda fabricar sus primeras piezas.
-- Puede generar viajes innecesarios si el robot necesita fabricar o ajustar algo lejos de la base.
-- Requiere diseñar la estación desde el principio y resolver su interfaz.
-
-### Opción C — Fabricación básica desde el robot y fabricación avanzada en máquinas
-
-El robot puede producir manualmente componentes básicos desde su menú, siempre que tenga los ingredientes en el inventario. Las máquinas industriales se encargan de producción continua, lotes grandes y recetas que requieren herramientas, energía o procesos especializados.
+El primer producto manual es una placa de hierro obtenida a partir de lingotes. Las placas se utilizan como material básico de construcción para estructuras y máquinas iniciales.
 
 **Ventajas**
-- Facilita el comienzo sin estación obligatoria.
-- Conserva la importancia de la fábrica: las máquinas producen mientras el jugador explora y pueden manejar cantidades mayores.
-- La progresión se entiende de forma natural: primero fabricar unas pocas piezas, después automatizar su producción.
-- Encaja con el principio de que el robot es una máquina modular.
+- Es un componente intuitivo y versátil.
+- Puede funcionar como material base de muchas recetas.
+- Hace que el lingote tenga una transformación industrial clara.
 
 **Desventajas**
-- Debemos definir qué recetas puede fabricar el robot y cuáles requieren máquinas.
-- La fabricación manual no debe ser tan rápida o ilimitada como para hacer innecesaria la automatización.
-- La interfaz debe estar optimizada para controles táctiles.
+- Si la fundición ya produce lingotes, convertirlos en placas puede sentirse como un paso artificial si no existe una razón mecánica o de construcción para ello.
+- Debemos decidir si las placas son un objeto físico, una forma de material o un recurso de receta.
+
+### Opción B — Piezas mecánicas sencillas
+
+El primer componente es una pieza como una barra, soporte o engranaje simple fabricado a partir de lingotes.
+
+**Ventajas**
+- Comunica inmediatamente que el jugador está pasando de recolectar recursos a fabricar maquinaria.
+- Puede ser ingrediente de máquinas, cintas transportadoras y mecanismos.
+- Da identidad industrial al primer desbloqueo.
+
+**Desventajas**
+- Una pieza mecánica puede requerir una receta más compleja de lo necesario para la primera fabricación.
+- Hay que elegir una pieza concreta y justificar su uso inmediato.
+
+### Opción C — Un conjunto de componentes básicos
+
+El robot puede fabricar desde el principio dos o tres componentes básicos, por ejemplo placas y barras de hierro. Las primeras construcciones combinan estos componentes con otros recursos.
+
+**Ventajas**
+- Permite que el jugador descubra distintas transformaciones del hierro desde el principio.
+- Da flexibilidad para diseñar las primeras recetas de construcción.
+- Evita que una única pieza artificial se convierta en cuello de botella.
+
+**Desventajas**
+- Introduce más recetas e información en el tutorial inicial.
+- Puede ampliar demasiado pronto el catálogo de fabricación.
 
 ### Recomendación del equipo
 
-**Recomiendo C: fabricación básica desde el robot y fabricación avanzada en máquinas.**
+**Recomiendo C, con un alcance muy controlado: comenzar únicamente con dos componentes básicos, no con un catálogo amplio.**
 
-Es el equilibrio más fuerte entre autonomía del protagonista y profundidad industrial. El robot puede fabricar las primeras piezas necesarias para arrancar la fábrica, pero no puede sustituir las líneas industriales: las máquinas producen más, trabajan continuamente y permiten procesos complejos.
-
-La fabricación manual se realizará desde un menú, no mediante una estación física obligatoria. Las recetas concretas, tiempos, lotes, límites de inventario y el primer componente todavía no están decididos.
+Placas y barras de hierro serían candidatos naturales, pero todavía debemos comprobar qué función cumple cada uno en la construcción de la primera máquina. No conviene aprobar nombres y recetas sin saber para qué los utilizaremos.
 
 ### Decisión pendiente
 
-- **A:** toda fabricación básica desde el menú del robot; máquinas para escala y complejidad.
-- **B:** estación física obligatoria para fabricar manualmente las primeras piezas.
-- **C:** fabricación básica desde el robot y fabricación avanzada/automatizada en máquinas.
+- **A:** placas de hierro como primer componente.
+- **B:** una pieza mecánica sencilla como primer componente.
+- **C:** dos componentes básicos desde el inicio, elegidos por su utilidad en las primeras construcciones.
 
 **Recomendación: C. Pendiente de elección del propietario.**
 
-## 21. Decisiones para una etapa posterior
+## 22. Decisiones para una etapa posterior
 
-Más adelante definiremos el catálogo de combustibles procesados, la fabricación avanzada, la red eléctrica completa, los módulos corporales y las recetas específicas. Esos detalles no deben interrumpir la decisión activa sobre cómo obtener los primeros componentes industriales.## 19. Decisiones para una etapa posterior
-
-Más adelante definiremos el catálogo de módulos, las partes corporales compatibles, las mejoras, la red eléctrica completa y las reglas detalladas de energía. Esos sistemas no deben interrumpir el cierre del primer ciclo de extracción, fundición, fabricación y automatización.
+Más adelante definiremos el catálogo de combustibles procesados, la fabricación avanzada, la red eléctrica completa, los módulos corporales y las recetas específicas. Esos detalles no deben interrumpir el cierre del primer ciclo de extracción, fundición, fabricación y automatización.
