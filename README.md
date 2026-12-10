@@ -11,17 +11,19 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 - [Arquitectura logística](docs/LOGISTICS_ARCHITECTURE.md) — cintas, insertadores, divisores, conexiones y reglas de transporte.
 - [Gameplay loop](docs/GAMEPLAY_LOOP.md) — progresión general y primer ciclo industrial.
 - [Reglas de trabajo](docs/WORKFLOW.md) — cómo mantenemos el foco y cerramos cada entregable.
+- [Evaluación del motor](docs/ENGINE_EVALUATION.md) — decisión técnica, riesgos y criterios de validación del primer prototipo.
 - [Prompt de continuidad](docs/CONTINUITY_PROMPT.md) — contexto y estado del proyecto para continuar en otro chat.
 
 ## Estado del proyecto
 
-**Fase:** preproducción técnica y prototipado iterativo.  
+**Fase:** prototipado técnico inicial.  
 **Versión del GDD:** 1.37.0.  
-**Entregable activo:** comparar y seleccionar el motor, y validar en Android una primera base técnica para el personaje en primera persona y el terreno voxel cúbico editable. La visión global del juego seguirá guiando el trabajo, pero no se exigirá diseñar todos los sistemas en detalle antes de crear prototipos.
+**Motor base del primer prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`), con Unity 6.7 LTS como respaldo (D-056).  
+**Entregable activo:** crear el proyecto inicial, integrar la extensión fijada y obtener una primera exportación/ejecución Android ARM64. Después se validarán personaje en primera persona, terreno cúbico editable, colisiones, persistencia, streaming y coordenadas grandes. La visión global guía el desarrollo, pero no se exige diseñar todos los sistemas antes de construir.
 
-D-054 define el arbitraje rotativo inteligente de los dos carriles en los puertos de máquina. D-055 establece el desarrollo incremental mediante prototipos, pruebas y resultados verificables. La arquitectura logística continúa documentada, con su siguiente trabajo pendiente centrado en la capacidad de los puertos, la competencia entre puertos directos e insertadores y el transporte tridimensional.
+D-054 define el arbitraje rotativo inteligente de los dos carriles; D-055 establece el desarrollo incremental. La evaluación y los criterios del primer prototipo están en `docs/ENGINE_EVALUATION.md`. La arquitectura logística sigue documentada y se retomará conforme haga falta para integrar la primera cadena industrial.
 
-**Estado real:** aún no se ha seleccionado un motor, no existe un prototipo jugable ni hay código fuente de producción del videojuego. La siguiente prueba debe comparar el motor y demostrar la viabilidad del terreno voxel en Android antes de comprometer la arquitectura técnica.
+**Estado real:** el motor candidato ya está aprobado, pero todavía no se ha creado ni ejecutado el proyecto Godot, no existe un APK ni se ha probado el plugin en un teléfono.
 
 ## Regla central de desarrollo
 
