@@ -14,8 +14,8 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 ## Estado del proyecto
 
 **Fase:** especificación del primer ciclo industrial.  
-**Versión del GDD:** 1.18.0.  
-**Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización. La primera máquina elegida es la perforadora minera de combustión (D-043); su receta y geometría de excavación siguen en definición. No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.
+**Versión del GDD:** 1.19.0.  
+**Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización. La primera máquina elegida es la perforadora minera de combustión (D-043), con perforación vertical descendente (D-044); su receta y dimensiones de trabajo siguen en definición. No hay todavía un prototipo jugable ni una decisión definitiva de motor gráfico.
 
 ## Regla central de desarrollo
 
