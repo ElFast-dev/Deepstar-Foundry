@@ -78,6 +78,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 | R-002 | Prototipar Voxel Tools y compararlo con una implementación voxel propia. | Validar edición del terreno, rendimiento, guardado y compatibilidad Android antes de adoptar una dependencia. |
 | R-003 | Separar simulación del mundo y representación gráfica. | Mantener coherencia entre primera persona y mapa y permitir optimización. |
 | R-004 | Preparar la arquitectura para mundos/regiones adicionales sin desarrollar el sistema solar antes de 1.0.0. | Mantener opciones futuras sin ampliar el alcance activo. |
+| R-007 | Incorporar desde el inicio del juego un catálogo de fabricación manual compuesto por la perforadora minera de combustión (el jugador podrá fabricar varias según sus recursos), el horno de piedra, la cinta transportadora básica y el insertador de combustión como único modelo inicial de insertador. Este último tendrá dirección fija, tomará objetos por detrás y los colocará delante, transfiriéndolos entre cintas, máquinas y almacenamientos; será el modelo más lento y utilizará combustible. Las recetas estarán disponibles desde el comienzo, aunque su fabricación dependerá de reunir los ingredientes. La organización de la cadena, el suministro de combustible, el funcionamiento energético de las cintas y la clasificación de salidas mixtas siguen pendientes. | Propuesta del propietario presentada el 10 de diciembre de 2026; pendiente de cerrar integración y aprobar como decisión. |
 
 
 
@@ -108,6 +109,10 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué valores de reserva inicial, unidades de presentación y tasas de extracción tendrá cada bloque, herramienta y máquina?
 - ¿Cómo se representará visualmente el desgaste y agotamiento de los bloques minerales?
 - ¿Qué área o diámetro de terreno abarcará la perforadora vertical D-044 y cómo se representa el borde del pozo?
+- ¿Cómo se conectarán desde el principio la perforadora, las cintas, los insertadores y los hornos de piedra en una cadena industrial mínima?
+- ¿Las cintas transportadoras básicas funcionarán sin red eléctrica o necesitarán algún accionamiento mecánico/combustible?
+- ¿Cómo se abastecerán de combustible los insertadores de combustión y cuándo consumirán combustible?
+- ¿Cómo se separarán la piedra de cobertura y las distintas menas cuando salgan mezcladas del buffer de la perforadora?
 - ¿Qué umbrales numéricos de reserva total definirán las vetas pequeñas, medianas y grandes?
 - ¿Qué intensidad tendrá el gradiente de riqueza por distancia y cómo variará por tipo de mineral?
 - ¿Cómo variarán la forma, densidad de mena, profundidad y frecuencia de depósitos entre regiones geológicas?
