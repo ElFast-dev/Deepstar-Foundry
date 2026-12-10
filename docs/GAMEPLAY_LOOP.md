@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.35.0  
+> **Versión:** 1.36.0  
 > **Estado:** decisiones fundacionales y requisitos funcionales en documentación; arquitectura integral de sistemas en definición antes de delimitar versiones.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir los sistemas previstos para el juego completo y sus interacciones antes de decidir el alcance de las primeras versiones.
