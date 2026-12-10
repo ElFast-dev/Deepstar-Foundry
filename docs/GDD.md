@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.29.0  
+> **Versión:** 1.30.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -576,6 +576,8 @@ Referencias:
 
 ### 7.19 Divisor de cintas — requisito funcional R-009
 
+La arquitectura completa de cintas, insertadores, divisores, puertos, buffers, conexiones tridimensionales, bloqueos, persistencia y requisitos de Android se desarrolla en [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md).
+
 El propietario ha definido la necesidad de un **divisor** como dispositivo de manipulación del flujo de objetos en cintas. Su función no se limita a bifurcar: debe poder dividir una cinta en dos, combinar dos cintas en una y equilibrar dos cintas entre sí con una relación de reparto 1:1.
 
 El divisor debe contemplar:
@@ -593,6 +595,12 @@ El divisor debe contemplar:
 **Referencia técnica:** Factorio documenta un divisor de hasta dos entradas y dos salidas, capaz de dividir, unir y equilibrar flujos; admite un filtro y prioridades de entrada/salida. Su implementación indica que el filtro ocupa el selector de prioridad de salida, mientras la prioridad de entrada es independiente. Es un precedente útil para estudiar, no una especificación que Deepstar Foundry deba copiar automáticamente. Referencias: https://wiki.factorio.com/Splitter y https://wiki.factorio.com/Transport_network.
 
 **Estado:** R-009 es un requisito funcional aportado por el propietario. La integración en el sistema logístico completo está en diseño. No se ha decidido aún el alcance de ninguna versión ni todos los comportamientos de bloqueo.
+
+
+
+### 7.20 Arquitectura integral de transporte
+
+Se ha creado `docs/LOGISTICS_ARCHITECTURE.md` para definir el sistema logístico del juego completo antes de delimitar sus versiones. El documento reúne cintas, insertadores, divisores, buffers, interfaces de máquinas y almacenes, conexiones físicas, transporte tridimensional, reglas de bloqueo, persistencia, rendimiento Android y pruebas de aceptación. La elección del número de carriles por cinta queda registrada como R-010, con recomendación provisional de dos carriles.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
@@ -695,6 +703,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.30.0 — 10 de diciembre de 2026
+
+- Se incorpora `docs/LOGISTICS_ARCHITECTURE.md` como documento de arquitectura integral de transporte.
+- Se registra R-010 para decidir entre cintas de uno o dos carriles; se recomienda provisionalmente el modelo de dos carriles.
+- Se documentan puertos, conexiones físicas, bloqueos, buffers, transferencia, transporte tridimensional, persistencia y requisitos de rendimiento móvil.
 
 ### Revisión 1.29.0 — 10 de diciembre de 2026
 
