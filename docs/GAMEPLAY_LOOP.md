@@ -160,7 +160,7 @@ Este arco ya tiene una máquina inicial elegida, pero las recetas, la geometría
 
 ### 6.1 Primer ciclo industrial — estado tras D-045
 
-**Decisión confirmada:** la primera máquina de extracción automatizada será una perforadora minera de combustión alimentada inicialmente con madera. Se instala sobre una veta accesible desde arriba y excava físicamente en vertical descendente por etapas, formando un pozo de bloques agotados; guarda lo extraído en un buffer interno. Puede operar sin logística conectada y se detiene cuando se queda sin combustible, no encuentra un objetivo válido o llena su buffer. La dirección vertical está aprobada (D-044). También puede perforar roca normal y producir piedra antes de alcanzar mena (D-045); el diámetro/huella, profundidad máxima y organización del buffer mixto siguen pendientes.
+**Decisión confirmada:** la primera máquina de extracción automatizada será una perforadora minera de combustión alimentada inicialmente con madera. Se instala sobre la vertical de una zona geológica objetivo, aunque la mena esté enterrada bajo roca normal, y excava físicamente en vertical descendente por etapas; guarda piedra y menas en un buffer interno. Puede operar sin logística conectada y se detiene cuando se queda sin combustible, no encuentra un objetivo válido o llena su buffer. La dirección vertical está aprobada (D-044). También puede perforar roca normal y producir piedra antes de alcanzar mena (D-045); el diámetro/huella, profundidad máxima y organización del buffer mixto siguen pendientes.
 
 **Precedentes estudiados:** la perforadora de combustión de Factorio trabaja sobre una pequeña huella mineral debajo de la máquina; Satisfactory sitúa sus mineros sobre nodos de recursos y conecta energía y cintas. Deepstar Foundry toma como referencia la claridad de colocación y el uso temprano de combustible, pero mantiene su regla propia: la máquina debe consumir reservas de bloques voxel y hacerlos desaparecer físicamente al agotarlos.
 - Factorio, perforadora de combustión: https://wiki.factorio.com/Burner_mining_drill
@@ -177,11 +177,11 @@ Este arco ya tiene una máquina inicial elegida, pero las recetas, la geometría
 - **Cerrar el circuito de salida:** retirar manualmente el mineral del buffer hasta que exista una solución logística posterior. El buffer lleno debe detener la máquina y mostrar el motivo.
 - **Repetir y ampliar:** usar el tiempo liberado de la extracción manual para explorar otras vetas, preparar nuevas ubicaciones y ampliar la producción.
 
-**Perforación de roca — D-045:** el depósito puede estar cubierto. La perforadora retira roca normal y la registra como piedra; cuando alcanza bloques mineralizados, los extrae como la mena correspondiente. El jugador no necesita ver toda la veta en la superficie, pero debe contar con indicios o información para elegir el punto de perforación.
+**Perforación de roca — D-045:** el depósito puede estar cubierto. La perforadora retira roca normal y la registra como piedra; cuando alcanza bloques mineralizados, los extrae como la mena correspondiente. El jugador no necesita ver la veta en la superficie, pero debe contar con indicios o información para elegir el punto de perforación.
 
 **Papel del cobre:** se funde desde el primer ciclo, pero no se fuerza dentro de la perforadora mecánica. Su primer uso debe materializar D-040 mediante sensores del escáner o componentes electrónicos de módulos del robot. La receta y la primera función del escáner todavía se deben concretar.
 
-**Geometría confirmada:** perforación vertical descendente (D-044). No se ha decidido todavía el diámetro del pozo ni si la máquina atraviesa roca estéril para alcanzar mineral.
+**Geometría confirmada:** perforación vertical descendente (D-044). No se han decidido todavía el diámetro del pozo, la profundidad máxima ni la organización del buffer mixto.
 
 **Generación de vetas:** se está evaluando R-005, una propuesta pendiente de aprobación: clasificar depósitos pequeños/medianos/grandes por su reserva total y aumentar gradualmente la probabilidad de grandes reservas a mayor distancia, sin hacer que cada veta remota sea siempre mayor que la anterior.
 
