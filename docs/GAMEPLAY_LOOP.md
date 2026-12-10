@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.31.0  
+> **Versión:** 1.32.0  
 > **Estado:** decisiones fundacionales y requisitos funcionales en documentación; arquitectura integral de sistemas en definición antes de delimitar versiones.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir los sistemas previstos para el juego completo y sus interacciones antes de decidir el alcance de las primeras versiones.
@@ -166,7 +166,7 @@ Esta propuesta permitiría experimentar una cadena temprana de perforadora → i
 
 
 
-**Arquitectura logística global:** consultar [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md). D-050 confirma dos carriles independientes por cinta; las reglas de transferencia, equilibrio y selección de carril siguen desarrollándose en el documento de arquitectura logística.
+**Arquitectura logística global:** consultar [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md). D-050 confirma dos carriles independientes por cinta y D-051 establece conexiones híbridas: puertos directos de máquina e insertadores acceden a los mismos buffers lógicos. El arbitraje entre solicitudes simultáneas y los detalles de carriles siguen desarrollándose en el documento de arquitectura logística.
 
 **Divisor de cintas — requisito R-009:** deberá dividir una cinta en dos, unir dos en una y equilibrar el flujo 1:1. Debe ofrecer filtros y prioridades de entrada/salida. Su configuración exacta, comportamiento ante bloqueos, relación entre filtro y prioridad, carriles y capacidad se resolverán como parte de la arquitectura logística completa; no se ha asignado a una versión.
 
@@ -526,7 +526,7 @@ Si el buffer se llena porque la salida está bloqueada o no existe transporte, l
 
 Permite que el juego empiece con máquinas simples y que el jugador automatice progresivamente el transporte sin cambiar las reglas fundamentales de producción. También evita que una máquina pierda recursos cuando el jugador todavía está construyendo la fábrica.
 
-Esta recomendación no decide todavía si las cintas deben ser el único medio de transporte, si existirán tuberías, vehículos, drones, contenedores o conexiones directas entre máquinas. Esas posibilidades se evaluarán cuando la logística sea el siguiente entregable activo.
+D-051 resuelve que las máquinas tendrán puertos directos y también podrán recibir/entregar objetos mediante insertadores, ambos sobre los mismos buffers lógicos. Otros medios de transporte (tuberías, vehículos, drones y rutas especiales) forman parte del diseño integral pendiente.
 
 ### Decisión registrada — D-022
 
