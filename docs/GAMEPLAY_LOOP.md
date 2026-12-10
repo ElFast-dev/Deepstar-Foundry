@@ -1,7 +1,7 @@
-# Propuesta de gameplay loop — Deepstar Foundry
+# Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.1.0  
-> **Estado:** Investigación y alternativas presentadas; pendiente de elección del propietario.  
+> **Versión:** 0.2.0  
+> **Estado:** Modelo de progresión híbrida elegido por el propietario; detalle del ciclo y primer arco aún en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
 
@@ -53,7 +53,7 @@ Fuente:
 
 ## 3. Tres modelos posibles para impulsar la progresión
 
-La decisión pendiente es qué debe impulsar principalmente el desbloqueo de nuevas tecnologías y capacidades.
+La decisión sobre el modelo principal de progresión ya está tomada. Esta sección conserva la comparación como registro de las alternativas consideradas.
 
 ### Opción A — Progresión industrial
 
@@ -115,11 +115,11 @@ Para evitar que se convierta en un sistema complicado, propongo una regla sencil
 
 No propongo que todas las tecnologías tengan que usar exactamente la misma receta. Los requisitos pueden variar según la tecnología, siempre que la lógica sea comprensible y el jugador tenga objetivos claros.
 
-Esta recomendación es una propuesta, no una decisión aprobada.
+**Estado:** Decisión aprobada por el propietario. La opción C queda adoptada como modelo de progresión de Deepstar Foundry.
 
 ## 5. Borrador del ciclo principal
 
-El siguiente ciclo describe cómo podría funcionar la experiencia una vez aceptada la progresión híbrida:
+El ciclo principal acordado para continuar desarrollando es:
 
 1. **Explorar:** recorrer el mundo en primera persona y reconocer lugares, formaciones y recursos.
 2. **Descubrir:** localizar depósitos, materiales, señales o puntos de interés que abran posibilidades.
@@ -134,7 +134,7 @@ El siguiente ciclo describe cómo podría funcionar la experiencia una vez acept
 
 ## 6. Primer arco jugable ilustrativo
 
-Si se acepta la opción híbrida, un primer arco pequeño podría ser:
+Como primera hipótesis de experiencia, el arco inicial podría ser:
 
 1. El jugador comienza con herramientas básicas y necesita localizar un recurso cercano.
 2. Extrae una cantidad limitada manualmente y aprende para qué se utiliza.
@@ -159,7 +159,7 @@ Este arco es ilustrativo: todavía no define la historia inicial, los recursos c
 - No introducir enemigos, hambre, combate, multijugador u otros sistemas sin una decisión de diseño específica.
 - No definir cantidades, tiempos de fabricación ni balance antes de probar el ciclo.
 
-## 8. Criterios para cerrar este entregable
+## 8. Criterios para completar el diseño del gameplay loop
 
 El diseño del gameplay loop podrá considerarse aprobado cuando:
 1. El propietario haya elegido el modelo principal de progresión (A, B o C), o una alternativa acordada.
@@ -168,12 +168,12 @@ El diseño del gameplay loop podrá considerarse aprobado cuando:
 4. El ciclo explique cómo se amplían las capacidades sin definir prematuramente todos los sistemas secundarios.
 5. La decisión y el ciclo aceptado estén registrados en el GDD y en el registro de decisiones.
 
-## 9. Decisión pendiente
+## 9. Decisión registrada
 
-**¿Qué debe impulsar principalmente la progresión de Deepstar Foundry?**
+**Elegida: opción C — progresión híbrida.**
 
-- A. Progresión industrial: investigar fabricando.
-- B. Progresión por descubrimiento: investigar explorando y escaneando.
-- C. Progresión híbrida: descubrir en el mundo y desarrollar la capacidad industrial para convertir esos descubrimientos en tecnología.
+El propietario confirmó que el progreso debe surgir de la combinación entre descubrimientos de exploración y capacidad industrial para convertirlos en nuevas tecnologías.
 
-Recomendación: C. Pendiente de elección del propietario.
+La decisión queda registrada como D-016 en `docs/DECISIONS.md` y se incorpora al GDD.
+
+La escala de los bloques del terreno es una cuestión relacionada con la construcción del mundo, pero se mantiene como decisión separada. La propuesta de un bloque de 1 × 1 × 1 metro está en evaluación y no altera la decisión de progresión.
