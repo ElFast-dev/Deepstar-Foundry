@@ -350,11 +350,13 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 11. Una máquina recibe artículos por un puerto directo y por un insertador en el mismo buffer lógico sin duplicar, perder ni exceder la capacidad.
 12. Un puerto directo y varios insertadores compiten por el mismo buffer mediante una regla de arbitraje determinista y verificable.
 13. Los puertos incompatibles rechazan artículos sin destruirlos y señalizan el motivo del bloqueo.
+14. Al rotar una máquina, todos sus puertos fijos rotan con ella; la previsualización y la conexión construida coinciden y solo aceptan cintas en los puertos compatibles.
 
 ## 11. Decisiones abiertas prioritarias
 
 - Arbitraje entre transferencias simultáneas por puertos directos e insertadores, geometría de acceso y límites de caudal según D-051.
 - Número, posición exacta y dimensiones de los puertos fijos específicos por máquina (D-052).
+- Relación entre los dos carriles de una cinta y el puerto fijo de la máquina (R-012).
 - Si un puerto directo conecta ambos carriles de una cinta como un único conector o si ofrece conexión separada por carril (R-012).
 - Retícula, dimensiones y geometría física de conexiones.
 - Alcance, capacidad, lado de recogida y entrega de insertadores, y selección del carril de origen/destino.
