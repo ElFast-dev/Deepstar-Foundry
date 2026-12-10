@@ -3,7 +3,7 @@
 **Estado:** documento de arquitectura en elaboración.
 **Fecha:** 10 de diciembre de 2026.
 **Alcance:** visión del sistema logístico previsto para el juego completo. No determina qué elementos pertenecen a una versión concreta.
-**Decisiones relacionadas:** D-022, D-048, D-049, D-050, D-051.
+**Decisiones relacionadas:** D-022, D-048, D-049, D-050, D-051, D-052, D-053.
 **Requisitos relacionados:** R-007, R-009.
 
 ---
@@ -184,7 +184,7 @@ Ventajas: personalización y extensibilidad. Inconvenientes: añade piezas, rece
 
 **Decisión aprobada — D-052: A.** Los puertos están definidos por el diseño de cada máquina; son posiciones fijas y visibles con funciones y direcciones explícitas. Cada modelo de máquina tendrá su propio patrón de puertos, y la rotación de la máquina rotará también ese patrón. Las cintas solo podrán encajar en puertos compatibles. No se añadirán conectores modulares para habilitar puertos ni se aceptarán conexiones de cinta en cualquier cara libre por defecto. Los insertadores mantienen flexibilidad mediante zonas de acceso a los buffers que no necesitan coincidir con los puertos de cinta.
 
-Quedan abiertos el número de puertos de cada máquina, la posición exacta de cada puerto, las dimensiones/tolerancias de ajuste, la capacidad del puerto y la relación del puerto con los dos carriles independientes de cada cinta (D-050).
+Quedan abiertos el número de puertos de cada máquina, la posición exacta de cada puerto, las dimensiones/tolerancias de ajuste y la capacidad del puerto. La relación con los dos carriles quedó resuelta en D-053.
 
 Como precedente, Satisfactory emplea puertos integrados con indicadores visuales diferentes para entradas y salidas; sus guías advierten que una conexión entre dos puertos del mismo tipo produce errores. Mindustry muestra un sistema más flexible donde la dirección de la cinta y la capacidad del bloque vecino determinan si un artículo puede entrar o salir. Deepstar Foundry debería priorizar la legibilidad explícita del primer modelo y mantener la flexibilidad en los insertadores.
 
@@ -196,7 +196,7 @@ Referencias:
 
 **Consecuencias de D-052 para construcción y lectura:** el modo de colocación debe mostrar los puertos de entrada y salida de la máquina antes de construir; al rotar la máquina, el indicador debe rotar con ella. La cinta solo debe permitir el ajuste a un puerto compatible, sin conexiones falsas o silenciosas. El modo de construcción deberá mostrar una previsualización clara del punto de unión y del sentido del flujo.
 
-### 4.2 Relación entre los dos carriles y un puerto de máquina — decisión D-053
+### 4.2 Relación entre los dos carriles y un puerto de máquina — decisión D-053 (R-012 cerrada)
 
 **Decisión aprobada:** cada puerto fijo de una máquina representa la cinta completa de dos carriles (D-050, D-052). Los dos carriles pueden transferir artículos al mismo inventario lógico asociado al puerto.
 
