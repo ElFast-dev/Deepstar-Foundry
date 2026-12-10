@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.14.0  
+> **Versión:** 1.15.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -711,72 +711,77 @@ Por tanto, la progresión no consiste en “desbloquear que exista carbón”; c
 - Cuáles de los recursos candidatos avanzados entrarán realmente en 1.0.0.
 - Cómo se presentan indicios geológicos a simple vista para que el jugador también pueda descubrir recursos sin depender siempre del escáner.
 
-### 21.7 Siguiente decisión: primer uso del cobre antes de la electricidad
+### 21.7 Primer uso del cobre antes de la electricidad — decisión D-040
 
-El cobre es uno de los dos metales principales del planeta, pero la red eléctrica se desbloquea más adelante. Por ello necesitamos que tenga un uso real desde las primeras etapas, sin introducir una red eléctrica antes de tiempo.
+El propietario eligió **C: utilizar el cobre tanto en el escáner/sensores como en los módulos del robot**.
 
-#### Investigación y precedentes
+- El cobre interviene tempranamente en sistemas de percepción y sensores del escáner.
+- También interviene en componentes electrónicos internos que permiten fabricar o mejorar módulos corporales.
+- Cuando se desbloquee la industria eléctrica, la misma rama de materiales y tecnologías podrá ampliarse a cables, circuitos, motores y redes eléctricas.
 
-- **Factorio:** el cobre se transforma en cable y forma parte de circuitos electrónicos, postes y distintas cadenas de automatización. Los circuitos combinan placas de hierro y cable de cobre, de modo que ambos metales se complementan. Fuentes: https://wiki.factorio.com/Copper_cable ; https://wiki.factorio.com/Electronic_circuit
-- **Satisfactory:** los lingotes de cobre se convierten en cable y otros componentes, que después se utilizan en infraestructura eléctrica y cadenas de fabricación. Fuentes: https://satisfactory.wiki.gg/wiki/Copper_Ingot ; https://satisfactory.wiki.gg/wiki/Wire
-- **Lección para Deepstar Foundry:** el cobre debe tener una función propia distinta de la función estructural/mecánica del hierro. Podemos desarrollar electrónica integrada y sensores antes de desbloquear una red eléctrica de fábrica.
+Esto da al cobre una función propia antes de que existan generadores o redes eléctricas. No se aprueban todavía placas, cable, bobinas, circuitos ni recetas: primero deberán definirse las funciones concretas del escáner y de los módulos que requieren esos componentes.
 
-#### Opción A — El cobre se utiliza primero en el escáner
+## 22. Mundo finito, dimensiones y coordenadas — decisión D-041
 
-El primer uso importante del cobre sería fabricar sensores y componentes para construir o mejorar el escáner conectado al mapa.
+El propietario ha definido que el mundo no es infinito. Es un mundo de tamaño enorme, con un límite situado aproximadamente a **30 millones de bloques desde el centro en cada dirección horizontal**.
 
-**Ventajas**
-- Conecta directamente el cobre con uno de los sistemas distintivos del juego.
-- Da una razón temprana para extraer cobre.
-- Refuerza la exploración y el descubrimiento de recursos.
+### 22.1 Sistema de coordenadas
 
-**Desventajas**
-- El cobre podría tener poca demanda si el escáner es el único sistema que lo utiliza.
-- Podría convertirse en un material reservado casi exclusivamente para una herramienta.
+El centro del mundo es (0, 0, 0). Cada bloque de terreno representa un metro cúbico.
 
-#### Opción B — El cobre se utiliza primero en módulos del robot
+| Eje | Significado | Positivo | Negativo |
+|---|---|---|---|
+| X | Horizontal este/oeste | Este | Oeste |
+| Y | Altura | Arriba | Abajo |
+| Z | Horizontal sur/norte | Sur | Norte |
 
-El cobre se utiliza en contactos, bobinas, sensores y componentes internos necesarios para fabricar o mejorar módulos corporales.
+El nivel del mar está en **Y=63**.
 
-**Ventajas**
-- Conecta el cobre con la identidad modular del protagonista.
-- Permite mejorar el robot antes de desbloquear electricidad industrial.
-- Crea una diferencia funcional entre hierro (estructura/mecánica) y cobre (control/electrónica).
+Ejemplo: X=100, Y=70, Z=-200 significa 100 bloques al este del origen, altura 70 y 200 bloques al norte del origen.
 
-**Desventajas**
-- Si solo se utiliza para módulos, su demanda podría quedar limitada al árbol de mejoras del robot.
-- Habrá que definir con cuidado qué mejoras necesitan cobre y cuáles solo hierro.
+### 22.2 Zona inicial
 
-#### Opción C — El cobre se utiliza en el escáner y en módulos del robot
+El jugador comienza dentro de un radio de **1.000 bloques alrededor de (0, 0, 0)**. Para diseñar el punto de aparición se interpreta provisionalmente que el radio se calcula en el plano horizontal X/Z y que Y corresponde a la elevación válida de la superficie donde se coloca el robot.
 
-El cobre tiene dos usos tempranos complementarios: sensores y sistemas de percepción del escáner, además de componentes electrónicos para los módulos del robot. Más adelante, esta misma rama evoluciona hacia cableado, circuitos, motores y redes eléctricas.
+La región de inicio debe ofrecer una oportunidad razonable de localizar hierro, cobre, madera y piedra sin revelar desde la superficie todos los recursos enterrados o remotos.
 
-**Ventajas**
-- Da al cobre varios usos tempranos sin convertirlo en un material universal obligatorio.
-- Une dos sistemas propios de Deepstar Foundry: el escáner y el robot modular.
-- Permite que el cobre siga siendo útil a medida que la industria avanza hacia electricidad y electrónica más compleja.
-- Mantiene una identidad diferenciada para los dos metales principales.
+### 22.3 Implicaciones para el tamaño del mundo
 
-**Desventajas**
-- Requiere planificar qué parte de la progresión utiliza cobre para que no se consuma de forma arbitraria.
-- Debemos evitar introducir demasiada electrónica antes de la primera automatización.
+Con bloques de un metro, el límite de 30 millones equivale a aproximadamente 30.000 km desde el centro en cada dirección horizontal. Es una escala deliberadamente gigantesca para la experiencia de juego. El mundo sigue siendo finito y la forma exacta del borde todavía no se ha decidido: puede ser una frontera cuadrada alineada con X/Z o una frontera circular.
 
-#### Recomendación del equipo
+Los límites verticales mínimo y máximo de Y quedan pendientes; por ahora solo está fijado el nivel del mar Y=63.
 
-**Recomiendo C: utilizar cobre tanto en el escáner como en los módulos del robot.**
+### 22.4 Diseño técnico recomendado para Android
 
-Así el cobre no espera a la red eléctrica para tener valor. Primero permite desarrollar sensores y módulos; más adelante permite ampliar la electrónica industrial y la energía eléctrica.
+No cargaremos ni renderizaremos el mundo completo. La arquitectura debe separar coordenadas globales y posiciones locales:
 
-Esta decisión todavía no define placas de cobre, cable, bobinas, circuitos ni recetas concretas. Primero decidiremos qué función debe cubrir el cobre; después construiremos solo los componentes necesarios para cumplirla.
+- Coordenadas globales de bloques/regiones guardadas como enteros (preferiblemente 64 bits para la capa lógica y persistencia).
+- Terreno dividido en chunks/regiones identificados por coordenadas globales.
+- Generación determinista por semilla y coordenadas de región; cargar un chunk bajo demanda calcula un contenido que ya estaba determinado por el mundo, no crea vetas por progreso.
+- Solo los chunks cercanos al jugador se mantienen cargados y con detalle completo.
+- Objetos activos, física y renderizado trabajan en coordenadas locales próximas al origen de escena.
+- El origen local se desplaza periódicamente (origin shifting) al viajar grandes distancias; las coordenadas globales del jugador, depósitos y construcciones no cambian.
+- Las modificaciones del terreno y estructuras se guardan por coordenadas globales para conservarlas al descargar y volver a cargar chunks.
 
-#### Decisión pendiente
+La documentación de Godot indica que los vectores de precisión simple pierden la capacidad de representar cada entero por encima de ±16.777.216, y recomienda no usar coordenadas dobles en móviles sin evaluar su coste: pueden aumentar memoria y reducir rendimiento, especialmente en CPU de 32 bits. También recomienda considerar origin shifting y cargar mundos grandes por tiles/regiones. Por ello la recomendación para Deepstar Foundry es **coordenadas globales enteras + chunks + posiciones locales con desplazamiento del origen**, no depender de coordenadas flotantes globales de precisión simple.
 
-- **A:** el primer uso del cobre es el escáner y sus sensores.
-- **B:** el primer uso del cobre es la fabricación y mejora de módulos corporales.
-- **C:** el cobre se utiliza desde el inicio tanto en escáner/sensores como en módulos del robot.
+Esto es una recomendación técnica independiente del motor; no supone que Godot haya sido elegido. Habrá que validar la arquitectura con un prototipo de terreno, movimiento, física, cámara, minería, guardado y streaming en Android, incluyendo posiciones alejadas del centro.
 
-**Recomendación: C. Pendiente de elección del propietario.**
+Referencias:
+- Godot — Large world coordinates: https://docs.godotengine.org/en/stable/tutorials/physics/large_world_coordinates.html
+- Godot — Optimizing 3D performance: https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html
+- Voxel Tools — Streams y persistencia: https://voxel-tools.readthedocs.io/en/latest/streams/
+- Minecraft — World boundary (referente de un mundo finito de aproximadamente 30 millones de bloques por eje): https://minecraft.wiki/w/World_boundary
 
-## 22. Decisiones para una etapa posterior
+### 22.5 Aspectos que siguen pendientes
+
+- Forma exacta de la frontera horizontal: cuadrada o circular.
+- Límites verticales mínimo y máximo de Y.
+- Confirmar si el radio de inicio de 1.000 bloques se mide en el plano X/Z o en distancia tridimensional.
+- Tamaño de chunk, radio de carga, niveles de detalle y frecuencia de desplazamiento del origen.
+- Prototipo y pruebas de rendimiento en dispositivos Android reales.
+
+
+## 23. Decisiones para una etapa posterior
 
 Más adelante definiremos el catálogo de combustibles procesados, la fabricación avanzada, la red eléctrica completa, los módulos corporales y las recetas específicas. Esos detalles no deben interrumpir el cierre del primer ciclo de extracción, fundición, fabricación y automatización.
