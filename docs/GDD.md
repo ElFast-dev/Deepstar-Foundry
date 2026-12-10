@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.19.0  
+> **Versión:** 1.20.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -262,6 +262,45 @@ El cobre tendrá dos usos tempranos complementarios antes de desbloquear la red 
 
 Esta tabla establece una dirección de catálogo, no obliga a implementar todos los candidatos en la versión 1.0.0. Cada recurso debe justificar su lugar mediante una función industrial, una mecánica o una necesidad de progresión.
 
+#### Tamaño de los depósitos y progresión por distancia — propuesta R-005, pendiente de aprobación
+
+Esta propuesta responde a dos preguntas de diseño: cómo reconocer depósitos pequeños, medianos y grandes, y cómo recompensar la exploración de regiones lejanas sin hacer que cada depósito sea una escalera obligatoria hacia el siguiente.
+
+**Modelo de depósito tridimensional**
+
+- Una veta es un cuerpo geológico tridimensional formado por bloques mineralizados y, cuando corresponda, roca normal o material de relleno. Puede ramificarse, estrecharse, cambiar de grosor o quedar parcialmente enterrado.
+- Cada bloque mineralizado conserva su propia reserva interna, como ya establecen D-019 y D-021.
+- La reserva total del depósito es la suma de las reservas de todos sus bloques mineralizados. No se crea una segunda reserva abstracta desconectada del terreno.
+- Las categorías **pequeña, mediana y grande** deberían clasificarse por la reserva total recuperable del cuerpo geológico, no solo por el área que se ve en la superficie.
+- El **afloramiento** es únicamente la parte del depósito que queda expuesta. Su tamaño visible puede ofrecer una pista sobre la formación, pero no garantiza por sí solo cuánto mineral continúa bajo tierra.
+- La profundidad de la cobertura de roca, la forma del depósito y su continuidad deben ser características independientes del tamaño. Una veta grande y profunda puede requerir más trabajo de acceso que una veta mediana y superficial.
+
+La razón para separar afloramiento y reserva es importante para D-045: la perforadora puede retirar roca común antes de alcanzar mena. Por tanto, un depósito enterrado puede ser explotable aunque no se vea mineral en la superficie, siempre que el jugador tenga indicios suficientes para elegir dónde perforar o pueda realizar una prospección.
+
+**Progresión espacial recomendada**
+
+Se recomienda un gradiente radial **probabilístico y gradual** medido horizontalmente en X/Z desde la posición real de aparición del jugador, no desde el origen matemático del planeta. El punto de aparición puede estar desplazado hasta 1.000 bloques del centro según D-041.
+
+- Cerca del inicio debe existir una selección suficiente de depósitos pequeños y medianos para construir la primera fundición y la primera perforadora, y para comenzar a producir sin obligar al jugador a emprender una expedición larga.
+- A mayor distancia, debería aumentar la reserva total esperada de los depósitos y la probabilidad de encontrar formaciones grandes.
+- No se debe garantizar que cada veta más lejana sea mayor que la anterior. Deben seguir apareciendo vetas pequeñas en regiones remotas y, ocasionalmente, depósitos grandes relativamente cerca.
+- Los depósitos deben seguir una distribución determinista basada en la semilla y las coordenadas del mundo (D-038). La distancia modifica las probabilidades o parámetros de generación desde el principio; no hace aparecer vetas nuevas cuando el jugador progresa.
+- La frecuencia de depósitos, el tamaño físico de cada cuerpo y la reserva por bloque deben tratarse como variables de generación separadas. No conviene aumentar todas automáticamente al mismo ritmo.
+
+**Qué aporta cada referente**
+
+- Factorio separa explícitamente la frecuencia de los parches, su tamaño de superficie y la riqueza de cada bloque. Su documentación también indica que la riqueza de los parches aumenta con la distancia al área inicial y que la zona inicial garantiza al menos un parche de carbón, hierro, cobre y piedra. Es un precedente útil para una progresión por distancia que no dependa de que cada nuevo parche sea estrictamente mayor.
+- Minecraft muestra que una veta puede ser una red tridimensional ramificada, mezclada con roca de relleno y expuesta solo donde cruza una cueva. Es una referencia útil para que un afloramiento visible no sea equivalente al depósito entero.
+- El USGS modela tamaño (tonelaje) y ley/concentración de los depósitos como variables estadísticas. Sus investigaciones muestran que su relación depende del tipo de depósito: no es correcto asumir que todos los depósitos grandes son automáticamente de menor ley o que todos son más ricos por bloque.
+
+Referencias:
+- Factorio — Map generator: https://wiki.factorio.com/Map_generator
+- Minecraft — Ore veins: https://minecraft.wiki/w/Ore_vein
+- USGS — Statistical approaches for modeling correlated grade and tonnage distributions (2025): https://www.usgs.gov/publications/statistical-approaches-modeling-correlated-grade-and-tonnage-distributions-and
+- USGS — Grade and Tonnage Relationships Among Copper Deposits: https://www.usgs.gov/publications/grade-and-tonnage-relationships-among-copper-deposits
+
+**Estado:** recomendación R-005; todavía no es una decisión aprobada. No se fijan umbrales de reservas, distancias, porcentajes ni cantidades por bloque.
+
 #### Existencia física y generación del mundo — decisión D-038
 
 **Los recursos no aparecen cuando el jugador desbloquea una tecnología.** Los depósitos minerales y recursos aprobados para el planeta forman parte de su distribución geológica determinada desde la generación de la partida (D-038).
@@ -386,18 +425,21 @@ No se añaden nuevos minerales al primer ciclo. Las vetas existen desde la gener
 
 Esta cadena es la estructura de diseño del primer ciclo, no una afirmación de que ya esté implementada en un prototipo.
 
-#### Geometría de la primera perforadora — decisión D-044
+#### Geometría de la primera perforadora — decisiones D-044 y D-045
 
-La primera perforadora trabaja en **vertical descendente**. El jugador la instala sobre una veta que haya quedado accesible desde arriba; la cabeza de perforación avanza hacia abajo y el terreno se modifica físicamente conforme se agotan los bloques minerales.
+La primera perforadora trabaja en **vertical descendente**. Se instala sobre la vertical de una zona geológica objetivo; la veta puede estar enterrada bajo roca normal y no necesita estar completamente expuesta en la superficie. La cabeza de perforación avanza hacia abajo y modifica físicamente el terreno.
+
 
 Consecuencias de diseño:
 
 - La colocación debe validar que la huella de trabajo de la máquina intersecta una veta extraíble que ya existe en el mundo.
 - La máquina no crea un depósito ni convierte roca común en mineral.
+- **Perforación de roca normal — D-045:** la máquina puede retirar roca común/estéril para alcanzar depósitos enterrados. La roca normal extraída produce piedra; los bloques de mena producen el mineral correspondiente. Ambas salidas van al buffer interno. La máquina no convierte roca en mineral ni crea vetas.
+- **Objetivo geológico:** el jugador debe tener un motivo para instalar la perforadora en un punto concreto. Al principio puede valerse de afloramientos y señales geológicas; la forma en que el escáner revele depósitos enterrados se definirá aparte.
 - Cada bloque mineral agotado desaparece y se convierte en espacio excavado, conservando D-020 y D-021.
 - La excavación forma un pozo vertical cuyo diámetro/huella todavía no está decidido.
 - No se exige una cinta transportadora ni una red logística para comenzar; el mineral extraído llega al buffer interno.
-- La orientación de trabajo vertical está aprobada; el tamaño de la huella, la sujeción al terreno, la profundidad máxima y el comportamiento ante roca estéril siguen pendientes.
+- La orientación vertical y la perforación a través de roca común están aprobadas; el tamaño de la huella, la sujeción al terreno, la profundidad máxima y la organización del buffer mixto siguen pendientes.
 
 Como referencia de legibilidad, Factorio utiliza una perforadora de combustión que trabaja sobre un área pequeña de recursos bajo la máquina. Deepstar Foundry adopta la claridad de esa relación espacial, pero no su extracción abstracta: aquí el pozo debe corresponder a bloques voxel concretos que se agotan y desaparecen. Satisfactory es un contraste útil porque su minero se instala sobre un nodo y descarga a cintas, pero sus nodos son fijos e inagotables; esa regla no se traslada a Deepstar Foundry.
 
@@ -419,8 +461,8 @@ Referencias:
 #### Detalles todavía no aprobados
 
 - La receta y los componentes exactos de la fundición básica y de la perforadora.
-- Si la perforadora trabaja verticalmente hacia abajo o horizontalmente desde una cara de veta expuesta.
-- La huella, el alcance, la forma de seleccionar la veta y si puede atravesar roca estéril.
+- La huella, el alcance y la forma de seleccionar el punto de perforación.
+- La separación o prioridad de los espacios del buffer para piedra y varios tipos de mena.
 - La capacidad del buffer, el consumo de madera, la tasa de extracción y la presentación de sus estados.
 - La primera función concreta del escáner y la receta de su sensor inicial.
 - La división de lotes y los valores de inventario, reservas y balance.
@@ -528,6 +570,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.20.0 — 10 de diciembre de 2026
+
+- Se incorpora D-045: la primera perforadora puede retirar roca común y producir piedra antes de alcanzar y extraer mena.
+- Se aclara que la veta no necesita estar expuesta; basta con que la perforación vertical se sitúe sobre una zona objetivo.
+- Se añade R-005 como recomendación pendiente: clases de tamaño basadas en reserva total y gradiente probabilístico de riqueza por distancia.
+- Se separan el afloramiento visible y la reserva subterránea del depósito.
 
 ### Revisión 1.19.0 — 10 de diciembre de 2026
 
