@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.14.0  
+> **Versión:** 1.15.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -248,7 +248,7 @@ El propietario ha definido **hierro y cobre como los dos metales principales** d
 - **Hierro:** base mecánica y estructural. Debe alimentar estructuras, soportes, maquinaria, mecanismos y, más adelante, aleaciones resistentes.
 - **Cobre:** base conductora y electrónica. Debe alimentar cableado, bobinas, sensores, componentes del escáner, módulos del robot y futuros sistemas eléctricos, motores y electrónica.
 
-El cobre necesita una función útil antes de desbloquear la red eléctrica. Su primer uso concreto (por ejemplo, sensores del escáner, electrónica integrada o mejoras de módulos) sigue pendiente de diseño y no se deben inventar recetas prematuramente.
+El cobre tendrá dos usos tempranos complementarios antes de desbloquear la red eléctrica (D-040): sensores y sistemas de percepción del escáner, y componentes electrónicos internos para fabricar o mejorar módulos corporales. Más adelante, esta misma rama evolucionará hacia cableado, circuitos, motores y redes eléctricas. Esta decisión fija las funciones de diseño, no aprueba todavía recetas ni componentes específicos.
 
 #### Catálogo de recursos del planeta — dirección aprobada
 
@@ -295,6 +295,59 @@ No se aprobarán placas, barras, engranajes ni otras recetas hasta saber qué m�
 - Satisfactory: los nodos de recursos tienen localizaciones en el mundo; el escáner puede descubrir/indicar determinados tipos de recursos tras desbloquear capacidades, aunque los nodos ya forman parte del mapa: https://satisfactory.wiki.gg/wiki/Resource_Node ; https://satisfactory.wiki.gg/wiki/Resource_Scanner
 - Minecraft: las vetas minerales se generan como agrupaciones de bloques durante la generación del terreno: https://minecraft.wiki/w/Ore_(feature)
 - USGS: usos del cobre, caliza y sílice en aplicaciones eléctricas, cemento y vidrio: https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/ ; https://www.usgs.gov/programs/mineral-resources-program/do-we-take-minerals-granted
+
+
+### 7.14 Dimensiones del mundo y sistema de coordenadas — decisión D-041
+
+El mundo del planeta principal es **finito**, aunque lo bastante grande como para que en la práctica parezca casi inabarcable.
+
+#### Dimensiones horizontales
+
+- El borde se encuentra aproximadamente a **30.000.000 de bloques desde el centro en cada dirección horizontal**.
+- Dado que cada bloque de terreno representa 1 × 1 × 1 metro, la distancia nominal al borde es de unos 30.000 km por dirección.
+- El límite horizontal exacto, la forma geométrica del borde (cuadrada alineada con los ejes o circular) y el tratamiento visual/físico de la frontera todavía deben concretarse.
+- Los límites verticales mínimo y máximo de Y tampoco se han definido.
+
+#### Origen y ejes
+
+El origen horizontal del mundo es X=0, Z=0, y el origen completo de coordenadas es **(0, 0, 0)**.
+
+| Eje | Significado | Sentido positivo | Sentido negativo |
+|---|---|---|---|
+| X | Este / oeste | Este (+) | Oeste (-) |
+| Y | Altura | Arriba (+) | Abajo (-) |
+| Z | Sur / norte | Sur (+) | Norte (-) |
+
+El nivel del mar está fijado en **Y=63**. Y representa altura, no una distancia horizontal desde el centro.
+
+Ejemplo aprobado: **X=100, Y=70, Z=-200** significa 100 bloques al este del origen, una altura de 70 y 200 bloques al norte del origen.
+
+#### Zona de inicio
+
+El jugador comienza dentro de un radio de **1.000 bloques alrededor del origen (0, 0, 0)**. Para el diseño inicial se interpreta como un radio horizontal medido en el plano X/Z; la coordenada Y del punto de aparición corresponde a la altura válida del terreno donde se coloca al robot. La zona inicial deberá proporcionar acceso razonable a los recursos básicos y permitir que el jugador aprenda el ciclo industrial.
+
+#### Implicaciones técnicas para Android
+
+Un mundo con coordenadas globales de ±30 millones de bloques no debe representarse utilizando directamente coordenadas globales de coma flotante de precisión simple para todos los objetos y cálculos físicos.
+
+La arquitectura debe evaluar:
+- **Coordenadas globales enteras:** guardar posiciones de bloques y regiones mediante coordenadas enteras con margen suficiente (preferiblemente enteros de 64 bits para la capa lógica y de guardado).
+- **Regiones/chunks:** dividir el terreno en regiones identificadas por coordenadas globales y generar/cargar solo las cercanas al jugador.
+- **Posiciones locales:** representar los objetos activos en un sistema local cercano al origen de escena, evitando pérdida de precisión lejos del centro.
+- **Desplazamiento del origen (origin shifting):** mover el origen local de la escena cuando el jugador recorre grandes distancias, sin alterar las coordenadas globales ni los datos persistentes del mundo.
+- **Generación determinista:** el contenido de las regiones se calcula usando la semilla de la partida y las coordenadas globales de la región. Cargar una región por primera vez no debe crear recursos según el progreso del jugador.
+- **Persistencia por región:** los bloques agotados, excavaciones, construcciones y otras modificaciones se guardan asociadas a sus coordenadas/regiones globales.
+- **Pruebas de precisión y rendimiento:** validar movimiento, colisiones, cámara, minería, streaming y guardado a distancias progresivas, incluyendo pruebas cercanas al límite del mundo y en dispositivos Android reales.
+
+Godot documenta que los vectores de precisión simple pueden representar exactamente todos los enteros solo hasta ±16.777.216, por debajo de la distancia nominal del borde de Deepstar Foundry. También indica que su modo de coordenadas globales dobles tiene coste de memoria/rendimiento y puede no ser adecuado para móviles de gama baja; como alternativa menciona el desplazamiento del origen. La documentación de rendimiento recomienda cargar grandes mundos por regiones/tile bajo demanda.
+
+Por tanto, si se utiliza Godot, no se debe asumir automáticamente que activar coordenadas dobles sea la solución adecuada para Android. La recomendación de arquitectura es mantener coordenadas globales enteras y transformar a coordenadas locales cercanas al jugador para física y renderizado. El motor concreto y la implementación deberán validarse mediante un prototipo.
+
+Fuentes técnicas:
+- Godot — Large world coordinates: https://docs.godotengine.org/en/stable/tutorials/physics/large_world_coordinates.html
+- Godot — Optimizing 3D performance, large worlds: https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html
+- Voxel Tools — Streams y persistencia: https://voxel-tools.readthedocs.io/en/latest/streams/
+- Voxel Tools — VoxelLodTerrain: https://voxel-tools.readthedocs.io/en/latest/api/VoxelLodTerrain/
 
 
 ## 8. Objetivos finales de la versión 1.0.0
@@ -373,7 +426,9 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Cantidad extraída por ciclo de minería manual y tasas de extracción de cada máquina.
 - Forma visual de mostrar el desgaste y el agotamiento de los bloques.
 - Capacidad, alcance y patrones de trabajo de las máquinas mineras.
-- Escala del planeta y dimensiones del mundo.
+- Forma exacta del borde horizontal (cuadrado o circular) y límites verticales mínimo/máximo de Y.
+- Confirmar si el radio inicial de 1.000 bloques se mide solo en X/Z o en distancia 3D.
+- Implementación final de coordenadas globales, chunks, desplazamiento del origen y persistencia para Android.
 - Tecnología exacta que permite enviar el cargamento desde la galaxia del jugador hasta la galaxia de Madre.
 - Estilo artístico, interfaz definitiva y dirección sonora.
 - Modelo comercial, precio y monetización.
