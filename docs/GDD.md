@@ -735,14 +735,8 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ### Revisión 1.32.0 — 10 de diciembre de 2026
 
-- Se registra D-051: máquinas con puertos directos y transferencia mediante insertadores sobre los mismos buffers lógicos.
-- Se documentan reglas de compatibilidad, capacidad, transferencias atómicas, puertos separados para combustible y resolución pendiente de concurrencia.
-- Se amplía la arquitectura logística con una sección específica de conexiones híbridas.
-
-### Revisión 1.32.0 — 10 de diciembre de 2026
-
 - Se aprueba D-051: conexión híbrida de máquinas mediante puertos directos y transferencias por insertadores sobre los mismos buffers lógicos.
-- Se especifican reglas de integridad para validar tipo de artículo, capacidad, transferencias atómicas y bloqueo sin pérdida.
+- Se especifican reglas de integridad para validar tipo de artículo, capacidad, transferencias atómicas, puertos separados para combustible y bloqueo sin pérdida.
 - Se documentan en `LOGISTICS_ARCHITECTURE.md` las interfaces compartidas y los casos que requieren pruebas de arbitraje.
 
 ### Revisión 1.31.0 — 10 de diciembre de 2026
