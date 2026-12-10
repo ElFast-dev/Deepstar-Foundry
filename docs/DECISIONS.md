@@ -72,7 +72,7 @@ Para cada decisión importante, el asistente presentará el problema, las altern
 
 La investigación será profunda cuando el impacto lo justifique, pero se limitará a la decisión activa para evitar desviaciones. Normalmente se tratará una decisión principal por turno. Las decisiones aceptadas se registrarán aquí y se reflejarán en el GDD cuando afecten al diseño.
 
-## Recomendaciones pendientes de aprobación
+## Recomendaciones, propuestas y requisitos pendientes de integración
 
 | ID | Recomendación | Motivo |
 |---|---|---|
