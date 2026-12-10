@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.25.0  
+> **Versión:** 1.26.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -526,7 +526,7 @@ La propuesta conserva el buffer interno aprobado en D-022 y D-045: la perforador
 
 **Puntos de diseño que requieren cierre antes de aprobar R-007:**
 
-- Si la cinta básica funciona sin electricidad, como abstracción mecánica sencilla, o necesita un accionamiento propio. La opción recomendada para el arranque es que la cinta básica funcione sin red eléctrica; su baja velocidad y coste de fabricación servirán como limitaciones iniciales.
+- **Cintas sin consumo energético — D-048:** las cintas transportadoras básicas funcionan continuamente sin electricidad ni combustible. Esto permite construir transporte desde la primera etapa industrial sin introducir una red eléctrica ni una cadena de combustible para mover las cintas. Su velocidad, capacidad, coste y posibles versiones mejoradas siguen pendientes de balance.
 - Cómo se almacena y repone el combustible del insertador. Se recomienda un pequeño depósito interno, sin consumo cuando está inactivo, y una carga inicial manual; un mecanismo posterior podrá permitir la reposición desde una cinta de combustible.
 - Cómo se resuelve la salida mixta de piedra de cobertura y menas. Un insertador sin filtros podría enviar materiales distintos por una misma cinta; habrá que decidir entre selección por filtro, salidas separadas, ranuras de buffer separadas o clasificación manual al comienzo.
 - Si los insertadores pueden reconocer los tipos de objetos aceptados por una máquina y dejar pasar los demás, evitando atascos innecesarios.
@@ -541,7 +541,7 @@ Referencias:
 - Factorio — Quick Start Guide: https://wiki.factorio.com/Quick_Start_Guide
 - Factorio — Stone furnace: https://wiki.factorio.com/Stone_furnace
 
-**Estado:** propuesta R-007 presentada por el propietario el 10 de diciembre de 2026; todavía no está aprobada como decisión. No se han fijado recetas, cantidades, velocidad, capacidad de combustible ni clasificación de productos.
+**Estado:** propuesta R-007 presentada por el propietario el 10 de diciembre de 2026; su integración global sigue pendiente de aprobación. La regla de funcionamiento de las cintas básicas ya está aprobada por separado en D-048. No se han fijado recetas, cantidades, velocidades, capacidad de combustible de los insertadores ni clasificación de productos.
 
 ---
 
@@ -646,6 +646,11 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.26.0 — 10 de diciembre de 2026
+
+- Se registra D-048: las cintas transportadoras básicas funcionan continuamente sin electricidad ni combustible.
+- Se actualiza R-007 para reflejar que la energía de las cintas está resuelta, mientras siguen pendientes el combustible de insertadores y la integración de la cadena logística inicial.
 
 ### Revisión 1.25.0 — 10 de diciembre de 2026
 
