@@ -86,6 +86,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 | R-008 | Reserva interna y entrada independiente de combustible para insertadores de combustión; recarga manual inicial y abastecimiento automático posterior desde una cinta dedicada. | **Aprobada y convertida en D-049** el 10 de diciembre de 2026. |
 | R-009 | Incorporar un **divisor de cintas** como dispositivo logístico capaz de dividir una cinta en dos salidas, combinar dos cintas en una y repartir el flujo equitativamente en relación 1:1. Debe contemplar filtros de materiales y prioridades de entrada y salida. La geometría de puertos, la interacción entre filtro y prioridad, el comportamiento ante salidas bloqueadas, las reglas de carriles y el rendimiento deben definirse dentro de la arquitectura logística completa. | Requisito funcional aportado por el propietario el 10 de diciembre de 2026; integración y reglas detalladas pendientes. No determina todavía la versión en la que se implementará. |
 | R-010 | Definir el número de carriles longitudinales de las cintas. | **Aprobada y convertida en D-050:** dos carriles independientes por cinta, el 10 de diciembre de 2026. Los detalles de funcionamiento siguen en especificación. |
+| R-011 | Definir la geometría de los puertos directos de las máquinas bajo D-051. Alternativa A: puertos fijos y específicos por máquina, visibles y con conexiones que encajan mediante ajuste/snap. Alternativa B: conexión permitida en cualquier lado compatible de la máquina según la dirección de la cinta. Alternativa C: conectores modulares que se añaden alrededor de la máquina. Recomendación del equipo: A, con puertos fijos por máquina y zonas de acceso separadas para insertadores. | Pendiente de decisión del propietario. La recomendación prioriza claridad de entradas/salidas, interfaces tipadas, colocación predecible y facilidad de uso en primera persona/Android. |
 
 
 
@@ -123,6 +124,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué forma física e interfaz tendrá la entrada independiente de combustible y cómo se conectará al sistema de abastecimiento?
 - ¿Cómo se separarán la piedra de cobertura y las distintas menas cuando salgan mezcladas del buffer de la perforadora usando insertadores, divisores, filtros u otros elementos de la logística completa?
 - ¿Qué geometría y número de entradas/salidas tendrá el divisor y cómo se conectará físicamente a las cintas?
+- ¿Los puertos directos serán fijos por máquina, disponibles en cualquier lado compatible o conectores modulares (R-011)?
 - ¿Qué geometría, posición y número de puertos tendrá cada familia de máquinas y almacenes?
 - ¿Qué reglas de arbitraje se aplicarán cuando un puerto directo y uno o varios insertadores intenten leer o escribir el mismo buffer?
 - ¿Qué caudal máximo permitirán los puertos directos y cómo se relacionará con la velocidad de cinta y con los insertadores?
