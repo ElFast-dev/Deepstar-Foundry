@@ -57,6 +57,8 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué dispositivos Android serán el mínimo objetivo?
 - ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
 
+- ¿Cada bloque mineral tiene una reserva interna que se agota gradualmente o entrega un lote al romperse? ¿Cuánto extrae el jugador por ciclo y cuánto extraen las máquinas por segundo?
+
 ## Cómo modificar este registro
 
 Añadir una decisión con:
