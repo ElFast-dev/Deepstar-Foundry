@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.7.0  
+> **Versión:** 0.8.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -154,13 +154,17 @@ En Minecraft, los bloques minerales pueden producir cantidades diferentes al rom
 
 Para Deepstar Foundry queda pendiente decidir si las reservas agregadas se expresan en unidades abstractas, kilogramos o toneladas dentro de la interfaz. No se fijan todavía cantidades, tasas, pureza ni agotamiento definitivo.
 
-#### Reserva interna de cada bloque mineral — pendiente
+#### Reserva por bloque y agotamiento permanente — decisión aprobada (D-021)
 
-Se está evaluando que cada bloque de mineral tenga una reserva interna propia (por ejemplo, 100 unidades ilustrativas). En ese modelo, el bloque no desaparece necesariamente al primer golpe: conserva el mineral restante y puede mostrar desgaste conforme se extrae. Cuando su reserva llega a cero, la celda debe reflejar el agotamiento convirtiéndose en roca normal o quedando excavada, según el comportamiento elegido.
+Cada bloque mineral tiene una reserva interna de recursos. La cifra de 100 unidades por bloque se ha utilizado como ejemplo conceptual, pero no es un valor de balance aprobado.
 
-Todavía no está decidido cuánto extrae el jugador por acción, si la extracción manual será por golpes o por una acción continua, ni cuánto más rápido será el trabajo de una perforadora. El ejemplo de 100 unidades no es un valor de balance aprobado. Evitaremos que el jugador tenga que repetir una cantidad excesiva de golpes: las herramientas pueden extraer lotes por acción y las máquinas pueden trabajar continuamente a una tasa superior.
+- **Extracción manual:** el jugador extrae recursos por ciclos o lotes mientras mantiene la acción de minería. No se exige que cada toque extraiga exactamente una unidad.
+- **Extracción industrial:** las perforadoras y máquinas mineras trabajan continuamente y extraen a una tasa superior, pudiendo procesar bloques sucesivos o varios bloques según su diseño.
+- **Agotamiento:** cuando la reserva interna de un bloque llega a cero, el bloque mineral desaparece y deja espacio excavado (aire). No se convierte automáticamente en roca normal.
+- **Permanencia:** un bloque mineral agotado no reaparece ni regenera su reserva. La modificación se conserva al guardar y cargar la partida, y cuando la región del mundo se descarga y vuelve a cargarse.
+- **Veta:** la reserva agregada de una veta es la suma de las reservas de sus bloques; al agotarse los bloques, disminuye la reserva disponible de la veta.
 
-La diferencia entre jugador y perforadora se puede expresar como cantidad extraída por acción o por segundo, además del número de bloques que la máquina puede trabajar simultáneamente.
+El diseño exacto de la apariencia de desgaste, las unidades de reserva, el rendimiento de cada herramienta y las tasas de extracción se definirá mediante balance y pruebas. El sistema debe evitar que la minería manual se convierta en una sucesión excesiva de golpes repetitivos.
 
 Fuentes de referencia:
 - Minecraft — https://minecraft.wiki/w/Ores
@@ -236,9 +240,10 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Automatización de minería y construcción.
 - Reglas de colocación, alineación, anclaje, colisión y ocupación de máquinas y construcciones sobre el terreno de un metro.
 - Unidad de presentación de las reservas minerales (unidades abstractas, kg o toneladas).
-- Si cada bloque mineral tiene una reserva interna que se agota gradualmente o entrega un lote al romperse.
-- Cuánto extrae manualmente el jugador por acción y cuánto extraen las máquinas por segundo.
-- Tasas y límites de extracción industrial, agotamiento y representación de las reservas.
+- Valores de reserva inicial por tipo de bloque y unidades de presentación de reservas (unidades abstractas, kg o toneladas).
+- Cantidad extraída por ciclo de minería manual y tasas de extracción de cada máquina.
+- Forma visual de mostrar el desgaste y el agotamiento de los bloques.
+- Capacidad, alcance y patrones de trabajo de las máquinas mineras.
 - Escala del planeta y dimensiones del mundo.
 - Estilo artístico, interfaz definitiva y dirección sonora.
 - Modelo comercial, precio y monetización.
