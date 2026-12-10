@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.7.0  
+> **Versión:** 1.8.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -338,3 +338,12 @@ Cada revisión importante debe indicar:
 - Qué partes del diseño se ven afectadas.
 
 No se debe presentar una hipótesis como una característica definitiva.
+
+
+### 7.12 Fabricación de componentes — decisión D-035
+
+El robot puede fabricar manualmente componentes básicos desde su propio menú, utilizando materiales disponibles en su inventario. No necesita construir una estación física para realizar esas recetas iniciales.
+
+La fabricación manual está limitada a componentes básicos y cantidades apropiadas para el trabajo individual. Las máquinas industriales permiten producción continua, mayores volúmenes y recetas o procesos que el robot no puede realizar manualmente. La automatización debe aportar una ventaja clara y no quedar sustituida por la fabricación desde el menú.
+
+Las recetas concretas, límites, tiempos, cantidades por lote y el primer componente que fabricará el jugador quedan pendientes de diseño.
