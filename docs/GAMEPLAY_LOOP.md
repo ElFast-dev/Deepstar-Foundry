@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.4.0  
+> **Versión:** 0.5.0  
 > **Estado:** Modelo de progresión híbrida elegido por el propietario; detalle del ciclo y primer arco aún en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -179,7 +179,88 @@ La decisión queda registrada como D-016 en `docs/DECISIONS.md` y se incorpora a
 La escala del terreno también está aprobada: cada bloque de terreno mide 1 × 1 × 1 metro. Las máquinas y otros objetos pueden utilizar geometría submétrica. Esta decisión está registrada como D-017.
 
 
-## 10. Siguiente decisión de diseño: situación inicial del jugador
+## 10. Siguiente decisión del gameplay loop: distribución y extracción de minerales
+
+La forma en que aparecen los minerales condiciona la exploración, la excavación, la ubicación de fábricas, la automatización minera y el mapa estratégico. Esta decisión conecta directamente el voxel de terreno de un metro con la progresión híbrida aprobada.
+
+### Investigación y precedentes
+
+- **Minecraft:** los minerales aparecen como bloques dentro del terreno y pueden formar agrupaciones o vetas. El jugador extrae los bloques directamente; la geología visible y la excavación son parte de la exploración. Fuentes: https://minecraft.wiki/w/Ore y https://minecraft.wiki/w/Ore_%28feature%29
+- **Factorio:** los recursos aparecen en parches de celdas con cantidad y rendimiento. Las perforadoras pueden trabajar un área que toque esos recursos y automatizar la extracción; los parches se pueden agotar. Fuente: https://wiki.factorio.com/Drill
+- **Satisfactory:** hay nodos de recursos definidos que se pueden localizar con el escáner. Algunos depósitos superficiales se extraen manualmente y los mineros se colocan sobre nodos para automatizar la producción. En el juego actual, los nodos principales son inagotables. Fuente: https://satisfactory.wiki.gg/wiki/Resource_Node
+
+Los tres modelos resuelven problemas diferentes. No debemos copiarlos literalmente; sirven para entender las consecuencias de cada enfoque.
+
+### Opción A — Minerales como bloques y vetas voxel
+
+Los minerales aparecen como bloques individuales o agrupaciones de bloques dentro de la roca. El jugador excava y recoge el mineral directamente.
+
+**Ventajas**
+- La geología forma parte directa del mundo voxel.
+- Excavar produce un cambio físico visible.
+- Encontrar vetas recompensa observar el terreno y explorar cuevas.
+- Es intuitivo para quien disfruta la minería de Minecraft.
+
+**Desventajas**
+- Para automatizar, las máquinas tendrían que detectar y extraer bloques dentro de un área o frente de excavación.
+- Sin buenas máquinas, el jugador podría verse obligado a excavar manualmente demasiado tiempo.
+- Gestionar cambios continuos del terreno por muchas máquinas puede ser más exigente técnica y visualmente.
+
+### Opción B — Yacimientos o nodos definidos
+
+Los minerales aparecen en ubicaciones concentradas y reconocibles. El jugador encuentra el yacimiento y coloca una extractora o perforadora que produce recursos con una tasa determinada.
+
+**Ventajas**
+- Es fácil entender dónde construir una mina.
+- La producción resulta predecible y fácil de consultar desde el mapa.
+- Las máquinas pueden extraer sin tener que modificar visualmente cada bloque.
+- Es un modelo directo para escáneres, planificación y automatización.
+
+**Desventajas**
+- La minería puede sentirse separada del terreno voxel.
+- El jugador podría limitarse a buscar puntos de colocación en lugar de descubrir la geología excavando.
+- Modificar el terreno tendría menos relación con conseguir minerales.
+
+### Opción C — Modelo combinado: vetas voxel y explotación industrial
+
+Los minerales existen físicamente como bloques y vetas dentro del terreno. El jugador puede descubrirlos y extraerlos manualmente. Cuando encuentra una concentración adecuada, puede preparar una explotación industrial mediante perforadoras, extractoras o maquinaria que trabaje una zona o depósito y alimente la fábrica.
+
+**Ventajas**
+- Conserva la exploración y excavación voxel.
+- Da a las fábricas una función minera clara y escalable.
+- Encontrar una veta puede convertirse en una oportunidad para construir una nueva instalación.
+- El escáner puede localizar y analizar vetas conocidas y ayudar a planificar redes mineras.
+- La progresión pasa de minería manual a operaciones industriales sin separar ambos sistemas.
+
+**Desventajas**
+- Hay que definir la relación entre los bloques visibles, la reserva de mineral y la tasa de extracción de las máquinas.
+- Es más complejo que usar nodos sencillos.
+- Debemos evitar que la automatización obligue al jugador a excavar manualmente grandes cantidades antes de poder instalar maquinaria.
+
+### Recomendación del equipo
+
+**Recomiendo C: modelo combinado.**
+
+Es el enfoque que mejor encaja con la identidad de Deepstar Foundry: el terreno voxel hace que la búsqueda y extracción de mineral sea tangible, mientras que la fábrica permite explotar depósitos a mayor escala.
+
+Una regla inicial que propongo: la minería manual sirve para obtener recursos, muestras y descubrir la composición del terreno; la minería industrial sirve para sostener una producción continua y ampliar la fábrica. No todas las vetas tienen que convertirse automáticamente en minas industriales: debe haber espacio para depósitos pequeños, recursos raros y hallazgos especiales.
+
+Esta recomendación no decide todavía:
+- Si las reservas de los yacimientos son finitas, regenerables o tienen excepciones.
+- Si las máquinas perforan verticalmente, horizontalmente o en ambas direcciones.
+- Si una máquina modifica físicamente todos los bloques que extrae o utiliza una representación visual simplificada.
+- Cuánto rinde cada depósito ni si hay diferentes niveles de pureza.
+- Si existen fluidos, contaminación, estabilidad del terreno o riesgos mineros.
+
+### Criterio para elegir
+
+- **A:** prioriza excavación voxel y minería manual.
+- **B:** prioriza yacimientos claros y automatización directa.
+- **C:** combina descubrimiento geológico y explotación industrial.
+
+**Recomendación: C. Pendiente de elección del propietario.**
+
+## 11. Siguiente decisión de diseño: situación inicial del jugador
 
 El modelo de progresión híbrida está elegido, pero todavía debemos decidir desde qué situación comienza el jugador. Esta decisión afecta al tono, al primer objetivo, al tutorial y a cómo se presenta la primera automatización.
 
