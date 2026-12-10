@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.28.0  
+> **Versión:** 1.29.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 10 de diciembre de 2026  
-> **Entregable activo:** especificar el primer ciclo industrial, desde la cápsula hasta la primera automatización funcional.
+> **Entregable activo:** definir la arquitectura integral de los sistemas previstos para el juego completo y sus interacciones antes de delimitar las primeras versiones.
 
 ## 1. Visión del juego
 
@@ -553,9 +553,9 @@ El insertador inicial funciona con combustible, por lo que la fábrica necesita 
 2. **Autoabastecimiento desde el flujo normal:** cuando se queda sin combustible, el insertador toma un objeto combustible del mismo punto por donde recoge los productos. Es cómodo y tiene un precedente en Factorio, pero puede consumir por error materiales que el jugador pretendía transportar. Además, un insertador que retira lingotes de un horno no encontrará combustible en la salida del horno.
 3. **Reserva interna con entrada de combustible separada — recomendada:** cada insertador tiene una reserva interna y una entrada de combustible independiente de la pinza que mueve productos. Al principio el jugador puede cargarlo manualmente desde su inventario. Después, otro insertador puede introducir combustible en esa entrada desde una cinta dedicada. Esto permite automatizar el abastecimiento sin que los insertadores consuman objetos del flujo principal.
 
-**Comportamiento energético recomendado:** el insertador no consume combustible mientras está inactivo. La reserva se utiliza para realizar los movimientos de trabajo. Si se agota, el brazo se detiene y muestra un estado de falta de combustible; no debe perder ni destruir el objeto que tenga sujeto. La capacidad de la reserva, los tipos de combustible aceptados y el coste de energía por ciclo se ajustarán durante el balance.
+**Comportamiento energético aprobado en D-049:** el insertador no consume combustible mientras está inactivo. La reserva se utiliza para realizar los movimientos de trabajo. Si se agota, el brazo se detiene y muestra un estado de falta de combustible; conserva el objeto que tenga sujeto, sin perderlo ni destruirlo. La capacidad de la reserva, los tipos de combustible aceptados y el coste de energía por ciclo se ajustarán durante el balance.
 
-**Arranque de la automatización de combustible:** al comienzo, el jugador carga manualmente los insertadores que coloca. Cuando quiera automatizar el suministro, construye una línea específica de madera (y otros combustibles cuando estén disponibles) y un insertador de combustión abastece la entrada de combustible de los demás. El primer insertador de esa cadena se carga manualmente para evitar una dependencia circular. Un insertador que descarga lingotes del horno también recibe combustible por su entrada separada, no desde los lingotes.
+**Arranque de la automatización de combustible:** según D-049, al comienzo el jugador carga manualmente los insertadores que coloca. Cuando quiera automatizar el suministro, construye una línea específica de madera (y otros combustibles cuando estén disponibles) y un insertador de combustión abastece la entrada de combustible de los demás. El primer insertador de esa cadena se carga manualmente para evitar una dependencia circular. Un insertador que descarga lingotes del horno también recibe combustible por su entrada separada, no desde los lingotes.
 
 **Relación con D-048:** las cintas básicas no consumen energía ni combustible. La línea dedicada de combustible transporta objetos combustibles, pero la cinta no los quema; cada insertador los consume únicamente al incorporarlos a su reserva interna y usarlos para trabajar.
 
@@ -569,6 +569,28 @@ Referencias:
 **Estado:** D-049 aprobada por el propietario (opción C) el 10 de diciembre de 2026. La arquitectura de alimentación queda cerrada; siguen pendientes la capacidad de reserva, combustibles aceptados, consumo por movimiento, interfaz, tamaño de la entrada y velocidades.
 
 ---
+
+
+
+### 7.19 Divisor de cintas — requisito funcional R-009
+
+El propietario ha definido la necesidad de un **divisor** como dispositivo de manipulación del flujo de objetos en cintas. Su función no se limita a bifurcar: debe poder dividir una cinta en dos, combinar dos cintas en una y equilibrar dos cintas entre sí con una relación de reparto 1:1.
+
+El divisor debe contemplar:
+- **División:** distribuir los objetos de una cinta entre dos cintas de salida, normalmente en proporción 1:1.
+- **Unión:** combinar el flujo de dos cintas de entrada en una cinta de salida.
+- **Equilibrado:** repartir de forma equitativa el flujo disponible entre las salidas conectadas.
+- **Filtro:** dirigir un tipo de objeto seleccionado hacia una salida y el resto hacia la otra, permitiendo separar materiales mezclados.
+- **Prioridad de entrada:** preferir una de las cintas de entrada cuando ambas intentan alimentar el divisor.
+- **Prioridad de salida:** preferir una de las cintas de salida y utilizar la otra cuando la prioritaria no pueda aceptar más objetos.
+
+**Aplicación a la extracción mixta:** una cinta que transporte piedra, hierro y cobre podrá pasar por divisores sucesivos con filtros diferentes. Por ejemplo, el primer divisor puede separar piedra del resto; un segundo puede separar hierro del cobre restante. Este ejemplo explica una posibilidad de la arquitectura, no fija todavía una configuración obligatoria de la perforadora.
+
+**Reglas que deben investigarse y cerrarse antes de aprobar la arquitectura logística:** geometría y número de puertos; compatibilidad entre filtros y prioridades; comportamiento cuando una salida filtrada está bloqueada; reparto cuando una salida queda llena; tratamiento y conservación de carriles; buffer interno si lo necesita; capacidad máxima respecto a la velocidad de cinta; señalización visual de conexiones y bloqueos. El diseño debe impedir que los objetos desaparezcan o cambien de material por un atasco.
+
+**Referencia técnica:** Factorio documenta un divisor de hasta dos entradas y dos salidas, capaz de dividir, unir y equilibrar flujos; admite un filtro y prioridades de entrada/salida. Su implementación indica que el filtro ocupa el selector de prioridad de salida, mientras la prioridad de entrada es independiente. Es un precedente útil para estudiar, no una especificación que Deepstar Foundry deba copiar automáticamente. Referencias: https://wiki.factorio.com/Splitter y https://wiki.factorio.com/Transport_network.
+
+**Estado:** R-009 es un requisito funcional aportado por el propietario. La integración en el sistema logístico completo está en diseño. No se ha decidido aún el alcance de ninguna versión ni todos los comportamientos de bloqueo.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
@@ -671,6 +693,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.29.0 — 10 de diciembre de 2026
+
+- Se cambia el entregable activo: primero se definirá la arquitectura integral de los sistemas del juego y sus interacciones; la selección de versiones se hará después.
+- Se incorpora R-009 al GDD como requisito funcional del divisor: división, unión, reparto 1:1, filtros y prioridades de cintas.
+- Se amplía el análisis de salida mixta de la perforadora mediante cadenas de divisores con filtros, sin decidir aún su configuración final.
+- Se alinea la redacción de la sección D-049 con su estado aprobado.
 
 ### Revisión 1.28.0 — 10 de diciembre de 2026
 
