@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.22.0  
+> **Versión:** 1.23.0  
 > **Estado:** Decisiones fundacionales D-001 a D-046 registradas; primer ciclo industrial en especificación.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización funcional.
@@ -177,9 +177,13 @@ Este arco ya tiene elegidas la máquina inicial, su orientación vertical y la c
 - **Cerrar el circuito de salida:** retirar manualmente el mineral del buffer hasta que exista una solución logística posterior. El buffer lleno debe detener la máquina y mostrar el motivo.
 - **Repetir y ampliar:** usar el tiempo liberado de la extracción manual para explorar otras vetas, preparar nuevas ubicaciones y ampliar la producción.
 
-**Perforación de roca — D-045:** el depósito puede estar cubierto. La perforadora retira roca normal y la registra como piedra; cuando alcanza bloques mineralizados, los extrae como la mena correspondiente. El jugador no necesita ver la veta en la superficie, pero debe contar con indicios o información para elegir el punto de perforación.
+**Perforación de roca — D-045:** el depósito puede estar cubierto. La perforadora retira roca normal y la registra como piedra; cuando alcanza bloques mineralizados, los extrae como la mena correspondiente. El jugador no necesita ver la veta en la superficie, pero debe contar con indicios o información para elegir el punto de perforación. La forma concreta de combinar indicios físicos y sensor de prospección está planteada en R-006 y pendiente de aprobación.
 
 **Papel del cobre:** se funde desde el primer ciclo, pero no se fuerza dentro de la perforadora mecánica. Su primer uso debe materializar D-040 mediante sensores del escáner o componentes electrónicos de módulos del robot. La receta y la primera función del escáner todavía se deben concretar.
+
+**Modelo geológico confirmado:** D-046 define tamaños por reserva total y riqueza esperada creciente con distancia, sin crecimiento estrictamente monotónico.
+
+**Prospección pendiente:** R-006 propone señales físicas desde el inicio y un primer sensor de cobre que indique zonas probables sin revelar coordenadas ni reservas exactas; las mejoras del escáner aportarían más precisión.
 
 **Geometría confirmada:** perforación vertical descendente (D-044). No se han decidido todavía el diámetro del pozo, la profundidad máxima ni la organización del buffer mixto.
 
