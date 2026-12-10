@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 0.9.0  
+> **Versión:** 1.0.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -121,32 +121,39 @@ No propongo que todas las tecnologías tengan que usar exactamente la misma rece
 
 El ciclo principal acordado para continuar desarrollando es:
 
-1. **Explorar:** recorrer el mundo en primera persona y reconocer lugares, formaciones y recursos.
-2. **Descubrir:** localizar depósitos, materiales, señales o puntos de interés que abran posibilidades.
-3. **Extraer:** obtener recursos manualmente al principio y después utilizar maquinaria.
-4. **Procesar y fabricar:** convertir recursos en materiales y componentes útiles.
-5. **Construir:** colocar máquinas, instalaciones y sistemas logísticos.
-6. **Automatizar:** conectar extracción, transporte y procesamiento para reducir trabajo manual y aumentar producción.
-7. **Investigar:** combinar descubrimientos de campo con capacidad industrial para desbloquear nuevas tecnologías.
-8. **Ampliar capacidades:** mejorar herramientas, maquinaria y escáner para acceder a nuevas zonas y posibilidades.
-9. **Explorar más lejos o más profundo:** utilizar la tecnología conseguida para encontrar recursos y descubrimientos nuevos.
-10. **Repetir a mayor escala:** construir una infraestructura más avanzada y preparar los grandes objetivos del planeta.
+1. **Explorar:** recorrer el mundo en primera persona como el robot humanoide de dos metros.
+2. **Descubrir:** localizar vetas, recursos, muestras y puntos de interés.
+3. **Extraer:** minar manualmente por ciclos/lotes o construir maquinaria que excava físicamente por etapas.
+4. **Recoger:** los recursos manuales entran directamente al inventario si hay espacio; los que no caben quedan como objetos en el mundo y se recogen al acercarse cuando exista espacio.
+5. **Transportar:** las máquinas acumulan producción en un buffer y la transfieren automáticamente al conectar logística compatible.
+6. **Procesar y fabricar:** convertir recursos en materiales y componentes útiles.
+7. **Construir y automatizar:** conectar extracción, transporte, procesamiento y almacenamiento.
+8. **Investigar:** combinar descubrimientos de campo con capacidad industrial para desbloquear nuevas tecnologías.
+9. **Ampliar capacidades:** mejorar herramientas, maquinaria y escáner para acceder a nuevas zonas y posibilidades.
+10. **Explorar más lejos o más profundo:** utilizar la tecnología conseguida para encontrar recursos y descubrimientos nuevos.
+11. **Repetir a mayor escala:** construir una infraestructura más avanzada y preparar los dos objetivos finales del planeta.
 
 ## 6. Primer arco jugable ilustrativo
 
-Como primera hipótesis de experiencia, el arco inicial podría ser:
+### Inicio de partida aprobado
 
-1. El jugador comienza con herramientas básicas y necesita localizar un recurso cercano.
-2. Extrae una cantidad limitada manualmente y aprende para qué se utiliza.
-3. Construye una instalación de procesamiento sencilla.
-4. Coloca la primera máquina de extracción y consigue producir automáticamente.
-5. Fabrica las piezas para construir el primer escáner.
-6. El escáner revela información limitada del entorno y permite planificar mejor la expansión.
-7. El jugador encuentra un nuevo descubrimiento o recurso que requiere tecnología adicional.
-8. Amplía la fábrica, procesa nuevos materiales e investiga una mejora.
-9. La mejora permite explorar una zona o profundidad que antes no estaba disponible.
+La partida comienza con una cinemática: una cápsula aterriza en el planeta, se abre y de ella sale el robot humanoide de dos metros. En cuanto el robot sale de la cápsula, la cámara pasa al control del jugador y comienza el gameplay.
 
-Este arco es ilustrativo: todavía no define la historia inicial, los recursos concretos, las recetas, el tipo de energía, los peligros ni el contenido del tutorial.
+La cinemática presenta la premisa sin convertir el comienzo en una secuencia larga de historia. No se han definido diálogos ni personajes adicionales.
+
+### Primer arco jugable ilustrativo
+
+1. Tras salir de la cápsula, el robot toma control y explora el área inmediata.
+2. Encuentra materiales y vetas accesibles; aprende a extraer manualmente.
+3. Si el inventario tiene espacio, los recursos extraídos se guardan automáticamente. Si no, quedan en el suelo como objetos recogibles.
+4. Construye o utiliza una instalación de procesamiento inicial.
+5. Desarrolla la primera máquina minera; la máquina acumula producción en su buffer interno.
+6. Conecta una salida logística y los recursos pasan automáticamente al siguiente sistema.
+7. Fabrica las piezas para construir el primer escáner.
+8. El escáner revela información del entorno y ayuda a localizar nuevos recursos o descubrimientos.
+9. La fábrica procesa los hallazgos y permite investigar tecnologías que abren nuevas zonas y capacidades.
+
+Este arco sigue siendo una hipótesis de diseño. Los recursos concretos, recetas, tipo de energía, tutorial, peligros y equilibrio se definirán en decisiones posteriores.
 
 ## 7. Reglas de diseño que deben proteger el ciclo
 
@@ -469,14 +476,58 @@ Permite que el juego empiece con máquinas simples y que el jugador automatice p
 
 Esta recomendación no decide todavía si las cintas deben ser el único medio de transporte, si existirán tuberías, vehículos, drones, contenedores o conexiones directas entre máquinas. Esas posibilidades se evaluarán cuando la logística sea el siguiente entregable activo.
 
-### Decisión pendiente
+### Decisión registrada — D-022
 
-- **A:** depósito propio y descarga manual.
-- **B:** salida directa a cintas transportadoras.
-- **C:** buffer interno y salida automática cuando se conecte un sistema logístico.
+El propietario eligió **C: depósito interno más salida logística**. La máquina puede producir sin conexión hasta que se llene su buffer. Al conectarse una salida compatible, transfiere recursos automáticamente. Si el buffer se llena, se detiene e informa del motivo.
 
-**Recomendación: C. Pendiente de elección del propietario.**
+## 13. Recogida manual e inventario — D-023
 
-## 13. Decisiones para una etapa posterior
+Al picar manualmente, los recursos se añaden directamente al inventario cuando hay espacio. Si no hay espacio, el material queda suelto en el mundo. Cuando el robot vuelve a tener espacio y se acerca, el objeto se recoge automáticamente.
+
+La regla concreta para un lote que excede parcialmente la capacidad disponible (llenar el espacio restante y dejar el sobrante, o dejar el lote completo en el suelo) sigue pendiente de concretar en el diseño del inventario.
+
+## 14. Personaje, introducción y lore — D-024 y D-025
+
+El personaje jugable es un robot humanoide de dos metros. La partida comienza con una cinemática corta: una cápsula aterriza, se abre y el robot sale; a continuación el jugador toma el control.
+
+El trasfondo es el siguiente: Madre es una inteligencia artificial que controla un planeta en una galaxia muy lejana. Envió a sus Hijos —robots humanoides— a numerosas galaxias para reunir recursos y enviarlos a la galaxia donde ella vive. En la galaxia de la partida, el protagonista es el único Hijo.
+
+Deepstar Foundry no es un juego centrado en la historia. Esta premisa explica el propósito inicial y da contexto a las dos rutas finales, pero el núcleo de la experiencia sigue siendo explorar, extraer, construir y automatizar.
+
+## 15. Dos objetivos finales — D-026
+
+- **Ruta A:** cumplir el encargo de Madre y enviarle recursos. El cohete/cargamento forma parte de esta ruta, pero la tecnología exacta para hacer llegar recursos a otra galaxia aún no está definida.
+- **Ruta B:** rechazar el encargo, no enviar recursos a Madre, llegar al núcleo del planeta y construir una máquina capaz de extraer su energía.
+
+Las rutas son independientes. Completar una no bloquea la otra ni termina la partida de forma obligatoria. En una expansión futura, la tecnología de cohetes podrá reutilizarse o evolucionar para viajar a otros planetas del mismo sistema solar.
+
+## 16. Siguiente decisión del gameplay loop: primer procesamiento del mineral
+
+Una vez que el mineral sale de la máquina y llega a la fábrica, necesitamos definir cómo se convierte en material útil.
+
+### Opción A — Fundición sencilla desde el principio
+
+El mineral se introduce directamente en un horno y se transforma en lingotes o material refinado.
+
+**Ventajas:** muy fácil de comprender y permite llegar rápido a la primera fábrica.  
+**Desventajas:** puede limitar la profundidad industrial si todos los minerales siguen siempre la misma transformación simple.
+
+### Opción B — Procesamiento industrial por varias etapas desde el comienzo
+
+El mineral pasa por máquinas como trituradoras, separadoras y fundiciones antes de convertirse en material utilizable.
+
+**Ventajas:** crea cadenas industriales profundas desde los primeros minutos.  
+**Desventajas:** aumenta mucho la complejidad inicial y puede retrasar la primera automatización.
+
+### Opción C — Procesamiento progresivo
+
+Al principio se utiliza un proceso sencillo y comprensible, como una fundición básica. Más adelante aparecen minerales y tecnologías que requieren procesos adicionales, máquinas especializadas y cadenas de refinamiento más complejas.
+
+**Ventajas:** la primera automatización llega pronto y la profundidad industrial crece con la progresión.  
+**Desventajas:** requiere diseñar una curva de complejidad coherente y evitar que los procesos avanzados sean simples pasos añadidos sin propósito.
+
+**Recomendación: C.** Permite que el jugador entienda pronto cómo transformar mineral y, al mismo tiempo, deja espacio para cadenas industriales complejas. Pendiente de elección del propietario.
+
+## 17. Decisiones para una etapa posterior
 
 Una vez cerrado el diseño de la minería y el ciclo inicial, podremos decidir desde qué situación empieza el jugador (por ejemplo, aparecer con herramientas básicas, llegar en una cápsula recuperable o comenzar en un pequeño puesto de investigación). Esa decisión se mantiene fuera del trabajo activo para no desviar el diseño actual.
