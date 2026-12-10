@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.2.0  
+> **Versión:** 1.3.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -537,13 +537,27 @@ Recomiendo tratar los módulos como **equipamiento corporal instalado**, no como
 
 Esta recomendación coincide con la regla automática de la mano-taladro aprobada; los detalles de gestión de módulos siguen abiertos.
 
-### Siguiente decisión: ¿dónde se instalan y cambian los módulos?
+### Gestión de módulos — decisión registrada D-029
 
-- **A. Solo en una estación de módulos:** el robot debe acudir a una estación o taller para instalar, retirar o modificar módulos.
-- **B. En cualquier lugar mediante un menú:** el jugador puede cambiar módulos en cualquier momento si los tiene en el inventario.
-- **C. En estaciones para cambios físicos, con despliegue automático durante el uso:** el jugador instala o cambia los módulos en un taller; una vez instalados, las manos y demás partes compatibles se transforman automáticamente al realizar tareas correspondientes.
+El propietario eligió la **opción B: gestión desde un menú en cualquier lugar**.
 
-**Recomendación: C.** Conserva la materialidad y el valor de construir un taller, pero mantiene la comodidad de que el robot despliegue automáticamente los módulos durante la exploración y el trabajo. Pendiente de elección del propietario.
+- El jugador puede abrir el menú de módulos donde se encuentre.
+- Puede instalar, retirar o cambiar módulos que tenga en el inventario, sin desplazarse hasta una estación física.
+- Los módulos ya instalados siguen desplegándose automáticamente cuando el robot inicia una tarea compatible; no hace falta seleccionar la herramienta para cada acción.
+- La compatibilidad entre módulos, las ranuras corporales, la obtención/fabricación y las mejoras siguen pendientes.
+
+Esta decisión reduce las interrupciones del ciclo de exploración y construcción y evita exigir una estación especializada solo para reorganizar el equipamiento. El menú no crea módulos: el jugador debe haber conseguido previamente el módulo que quiere instalar.
+
+### Siguiente decisión: capacidad minera al comenzar la partida
+
+La cinemática inicial termina cuando el robot sale de la cápsula y el jugador toma el control. Para que el primer tramo del gameplay loop sea jugable, debemos definir si el robot ya dispone de un módulo que le permita extraer hierro o si debe conseguirlo primero.
+
+- **A. Módulo de taladro básico preinstalado.** El robot puede comenzar a extraer hierro desde el primer momento. Más adelante podrá conseguir módulos mejores y especializaciones.
+- **B. Sin módulo de minería inicial.** El robot comienza con las manos humanoides básicas y debe encontrar o fabricar su primer módulo antes de poder minar hierro.
+- **C. Módulo básico dentro de la cápsula.** El jugador debe recuperarlo del equipo de aterrizaje e instalarlo desde el menú antes de comenzar la minería.
+
+**Recomendación: A.** Permite que el jugador aprenda el mundo y la minería sin un bloqueo inicial, presenta desde el principio la identidad del robot modular y deja que la progresión posterior mejore o amplíe una capacidad que ya conoce. La opción C también es viable, pero añade un paso inicial que debe tener una función clara.
+
 
 ## 17. Decisiones para una etapa posterior
 
