@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.10.0  
+> **Versión:** 1.11.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -667,104 +667,61 @@ No debemos tratar todos los nombres como si fueran lo mismo:
 
 El primer catálogo de componentes debe derivarse de las máquinas y sistemas que realmente vamos a construir. Por eso, la decisión anterior de elegir inmediatamente placas o barras queda aparcada hasta que cerremos la arquitectura de recursos.
 
-### 21.4 Tres propuestas para los recursos complementarios del planeta
+### 21.4 Catálogo equilibrado elegido — D-037
 
-El hierro y el cobre están aprobados en las tres alternativas. La elección se refiere a qué otros recursos naturales forman parte de la base industrial del planeta y cuándo se descubren.
+El propietario elige la **opción B: catálogo equilibrado con descubrimiento progresivo**. Esto confirma la dirección del catálogo, no convierte automáticamente cada recurso sugerido en un elemento obligatorio de la versión 1.0.0. Cada recurso tendrá que justificar su función dentro de una cadena de producción o una posibilidad de juego.
 
-#### Opción A — Catálogo inicial muy reducido
+La propuesta de familias se mantiene:
+- **Inicio:** mena de hierro, mena de cobre, carbón, piedra común y madera (la madera se obtiene con el módulo de tala).
+- **Apoyo industrial:** caliza y agua, cuando las cadenas de construcción y procesos necesiten esos insumos.
+- **Especializados:** cuarzo/sílice y azufre, si sus funciones de óptica, sensores o química se integran en la progresión.
+- **Avanzados:** hidrocarburos, bauxita/aluminio, níquel u otros, solo si habilitan sistemas relevantes para el juego.
 
-**Disponibles durante el arranque:**
+Los elementos de las últimas tres familias son candidatos, no recursos finales aprobados. No añadiremos recursos redundantes ni materiales que no tengan un uso concreto.
+
+### 21.5 Regla fundamental: los depósitos no aparecen por desbloqueo
+
+La observación del propietario corrige una ambigüedad de la expresión «descubrimiento progresivo». **El mundo no genera una veta de carbón cuando el jugador desbloquea carbón.** Si ese depósito forma parte del planeta, ya está generado desde el inicio y permanece en su lugar.
+
+La progresión funciona sobre el conocimiento y las capacidades del jugador, no sobre la existencia del recurso:
+
+1. **Generado:** el depósito ya está físicamente en el mundo.
+2. **Descubierto:** el jugador lo encuentra al explorar, excavar o verlo expuesto.
+3. **Localizado:** el escáner/mapa ayuda a encontrarlo con el grado de precisión disponible.
+4. **Accesible y extraíble:** el jugador llega al depósito y tiene un módulo compatible.
+5. **Procesable:** dispone de máquinas y conocimientos para convertirlo en materiales útiles.
+
+Por tanto:
+- Una veta de carbón puede estar en una región lejana desde que se crea el mundo.
+- El jugador puede encontrarla por casualidad antes de que el escáner pueda identificarla.
+- El escáner mejorado puede revelar depósitos existentes que antes no podía detectar o mostrar con precisión.
+- Un depósito avanzado puede ser visible y conocido, pero no extraíble con el módulo inicial.
+- Ningún hito tecnológico puede crear vetas, moverlas o convertir bloques normales en mineral.
+
+La generación del mundo debe distribuir los depósitos de forma geológica: vetas concentradas, capas, afloramientos y regiones. La zona de inicio debe asegurar acceso razonable a los recursos esenciales; los depósitos más avanzados pueden estar más lejos o a mayor profundidad. La ubicación se determina al generar el mundo, no al desbloquear tecnologías.
+
+### 21.6 Capacidad del módulo básico de picar — D-038
+
+Desde el comienzo, el módulo básico de picar puede extraer:
 - Mena de hierro.
 - Mena de cobre.
-- Madera.
-- Roca/piedra común.
+- Carbón.
+- Piedra común.
 
-**Posteriormente:** carbón y otros minerales se incorporan cuando se necesiten.
+No hace falta una mejora separada para cada uno de estos cuatro recursos básicos. Esta capacidad no significa que el módulo pueda picar cualquier mineral avanzado, depósitos especiales o recursos que necesiten herramientas/procesos particulares.
 
-**Ventajas**
-- El comienzo resulta fácil de comprender.
-- Hay pocas materias primas que aprender y organizar.
-- Permite probar muy pronto la primera cadena de producción.
+La madera se obtiene con el módulo de tala que el robot también lleva desde el comienzo. No debe mezclarse la función de tala con la minería.
 
-**Desventajas**
-- La piedra tendría que cubrir demasiadas funciones de construcción.
-- La progresión puede quedarse corta si no introducimos recursos de apoyo pronto.
-- El cobre necesita una función temprana muy bien diseñada para no quedar almacenado sin uso.
+### 21.7 Qué debemos diseñar a continuación
 
-#### Opción B — Catálogo equilibrado con descubrimiento progresivo
+Ahora que la familia inicial y las capacidades del módulo básico están claras, el siguiente paso es concretar **cómo se representa cada recurso en el terreno y cómo se distribuye en vetas**. Debemos definir, sin entrar todavía en recetas de componentes:
+- Qué aspecto y forma tienen los depósitos de hierro, cobre y carbón.
+- Cómo se mezclan los bloques de mena con la roca que los rodea.
+- Si piedra común se extrae bloque a bloque o mediante el mismo sistema de reservas por bloque.
+- Cómo se expresa la profundidad y la riqueza de una veta sin hacer que el mundo parezca una colección de parches flotantes.
+- Qué garantiza una zona inicial jugable y qué variaciones puede permitir la generación procedural.
 
-**Recursos de arranque:**
-- Mena de hierro.
-- Mena de cobre.
-- Madera.
-- Roca/piedra común.
-
-**Primera expansión industrial:**
-- Carbón: combustible adicional y fuente de carbono para procesos metalúrgicos posteriores.
-- Caliza: materia prima para cemento/concreto y construcción industrial.
-- Agua: recurso ambiental que puede alimentar lavado, refrigeración u otros procesos cuando se introduzcan fluidos.
-
-**Progresión intermedia:**
-- Cuarzo/sílice: vidrio, óptica y componentes de sensores.
-- Azufre: rama de química y materiales especializados.
-
-**Progresión avanzada o según necesidades del final:**
-- Hidrocarburos/petróleo: polímeros, lubricantes y combustibles procesados.
-- Bauxita/aluminio: estructuras ligeras y maquinaria avanzada.
-- Níquel u otros metales especiales: aleaciones y componentes de alta tecnología, solo si una cadena concreta los justifica.
-
-**Ventajas**
-- Mantiene hierro y cobre como metales centrales.
-- Cada recurso de apoyo tiene una función distinta.
-- La exploración descubre nuevas materias primas a medida que el jugador necesita ampliar su industria.
-- La madera permite el combustible inicial; el carbón ofrece una evolución energética y metalúrgica.
-- La caliza, el cuarzo y los recursos químicos permiten progresión de construcción, sensores y procesos avanzados.
-- No hace falta presentar todo el catálogo al jugador desde el principio.
-
-**Desventajas**
-- Requiere planificar cuidadosamente cuándo aparece cada recurso.
-- Debemos evitar que un material tenga una única receta inútil o que haya recursos redundantes.
-- La presencia de cada recurso debe justificarse en la geología, la progresión o los objetivos finales.
-
-#### Opción C — Catálogo industrial amplio desde el comienzo
-
-El jugador puede encontrar hierro, cobre, carbón, caliza, cuarzo, azufre, hidrocarburos y otros minerales desde las primeras etapas.
-
-**Ventajas**
-- Mucha libertad de exploración y planificación desde el principio.
-- El mundo parece rico en posibilidades desde la primera partida.
-- Los jugadores pueden diseñar fábricas muy distintas.
-
-**Desventajas**
-- Sobrecarga de recursos, recetas e información desde los primeros minutos.
-- Hace más difícil enseñar el ciclo principal.
-- Reduce el impacto de descubrir nuevos materiales.
-- Es probable que muchos recursos no tengan utilidad inmediata y se acumulen sin propósito.
-
-### 21.5 Recomendación del equipo
-
-**Recomiendo B: catálogo equilibrado con descubrimiento progresivo.**
-
-Es el punto medio más coherente para Deepstar Foundry. Define dos metales centrales, conserva la madera y la roca como recursos básicos, y reserva recursos como carbón, caliza, cuarzo, azufre, hidrocarburos y bauxita para cuando el gameplay necesite nuevas funciones industriales.
-
-No propongo que todos esos recursos sean obligatorios en la versión 1.0.0. Cada uno tendrá que superar una pregunta: ¿qué nueva posibilidad abre y qué cadena justifica que exista? Si no aporta una función clara, no lo añadiremos.
-
-### 21.6 Condiciones que debemos resolver después de elegir la base de recursos
-
-- Confirmar qué recursos estarán disponibles cerca de la cápsula y cuáles se descubrirán en zonas nuevas o capas profundas.
-- Definir si el módulo básico de picar permite extraer desde el inicio tanto hierro como cobre. El diseño actual garantiza la minería de hierro; el acceso inicial al cobre aún debe confirmarse.
-- Definir el primer uso industrial del cobre antes de la red eléctrica.
-- Decidir qué recursos se representan como bloques/vetas y cuáles como fluidos o depósitos distintos.
-- Diseñar las primeras cadenas de procesamiento a partir de las necesidades reales de máquinas, módulos y construcciones.
-- Solo después elegir componentes como placas, barras, cables o engranajes y asignarles recetas.
-
-### Decisión pendiente
-
-- **A:** catálogo inicial reducido: hierro, cobre, madera y piedra.
-- **B:** catálogo equilibrado: los cuatro anteriores, más carbón, caliza y agua en la primera expansión; cuarzo, azufre y recursos avanzados más adelante.
-- **C:** catálogo amplio de minerales y recursos disponible desde las primeras etapas.
-
-**Recomendación: B. Pendiente de elección del propietario.**
+Después de cerrar esa representación y distribución, pasaremos al primer procesamiento industrial. No volveremos a elegir placas, barras o recetas antes de saber qué máquinas y componentes necesita el ciclo inicial.
 
 ## 22. Decisiones para una etapa posterior
 
