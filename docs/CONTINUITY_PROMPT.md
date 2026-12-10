@@ -40,33 +40,26 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/WORKFLOW.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/LOGISTICS_ARCHITECTURE.md
 
-**Estado real:** todavía no hay motor gráfico elegido, prototipo jugable, código fuente del juego ni pruebas de rendimiento Android. La documentación y las decisiones no deben describirse como funcionalidades implementadas.
+**Estado real:** todavía no hay motor gráfico elegido, prototipo jugable ni código fuente de producción. No se han validado el rendimiento ni el terreno voxel en Android. El entregable activo es comparar los motores y crear una prueba técnica temprana. D-054 está registrada y D-055 confirma un método de desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades implementadas.
 
 Al iniciar el nuevo chat, consulta primero los seis documentos anteriores en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
 ---
 
-## 3. Regla de dirección del proyecto: diseñar primero el juego completo
+## 3. Dirección del proyecto: visión clara, desarrollo incremental
 
-El propietario corrigió expresamente el enfoque anterior:
+La visión de Deepstar Foundry debe ser coherente a largo plazo, pero **no vamos a diseñar cada detalle de todos los sistemas antes de empezar el desarrollo**. El propietario ha aclarado expresamente que no quiere que el proyecto quede detenido en documentos mientras las ideas siguen creciendo.
 
-**Primero debemos pensar y diseñar qué juego completo vamos a construir. Después decidiremos qué partes coherentes entran en las primeras versiones.**
+La regla ahora es:
+- Mantener claros los pilares, la fantasía, los sistemas principales y las dependencias que podrían obligar a rehacer el juego.
+- Elegir pronto el motor y validar la tecnología crítica mediante prototipos.
+- Construir partes reales del juego desde temprano: primero base del personaje y del mundo, luego interacción y minería, y después la primera cadena industrial.
+- Probar regularmente en Android, evaluar el resultado y decidir qué conservar, modificar o descartar.
+- Diseñar el detalle de cada sistema cuando se acerque su implementación o cuando una prueba lo necesite.
 
-No debemos definir algo a medias para luego dejar sistemas fundamentales «para más adelante» sin saber cómo encajan. Eso puede llevar a que las primeras versiones terminen siendo un juego distinto o una versión reducida sin identidad.
+No es necesario conocer desde ahora cada receta, cifra, animación, estructura de bioma, vehículo o tecnología avanzada. Tampoco se debe posponer el trabajo técnico hasta terminar la arquitectura logística completa. La visión global guía el desarrollo; los prototipos y las builds permiten aprender y concretarla.
 
-Esto NO significa que haya que decidir cada receta, cifra de balance, animación, modelo 3D o detalle de contenido antes de programar. Significa que antes de seleccionar versiones deben conocerse:
-
-- Los sistemas que formarán parte del juego previsto.
-- La función de cada sistema y sus reglas fundamentales.
-- Sus entradas, salidas, recursos y estados.
-- Cómo se conectan con los demás sistemas.
-- Sus dependencias, límites y conflictos.
-- Su progresión y evolución.
-- Qué decisiones podrían cambiar la arquitectura si se dejan sin resolver.
-
-Después de definir esa visión integral, se establecerá el alcance de 1.0.0 y de las versiones intermedias. Cada versión debe ser una entrega coherente de la misma visión, no un juego diferente.
-
-No interpretes «diseñar el juego completo» como «redactar documentos eternamente». Cada sistema debe alcanzar un nivel de definición funcional suficiente y tener criterios de cierre. Las cifras de balance y los detalles de implementación podrán validarse mediante prototipos.
+Cada investigación debe tener un objetivo, una hipótesis y criterios de cierre. Si la documentación no puede resolver una cuestión, se construye una prueba acotada. No se permite convertir el diseño en una fase interminable.
 
 ## 4. Cómo trabajar
 
@@ -304,98 +297,79 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 ## 10. Preguntas y trabajo pendiente
 
-El siguiente trabajo no debe saltar a diseño de sistema solar, enemigos, combate, tecnologías avanzadas o finales. Primero hay que terminar la arquitectura integral y sus dependencias.
+El proyecto no debe quedar paralizado mientras se resuelven todas las preguntas de diseño. Las preguntas que afecten a la arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Logística: siguientes cuestiones
+### Entregable activo: motor y primera prueba técnica
 
-- Arbitraje entre dos carriles que entregan simultáneamente a un puerto.
-- Orden de salida y reparto entre carriles.
-- Qué sucede si solo un carril está bloqueado.
-- Orientación física estable izquierda/derecha respecto al sentido de avance.
-- Conservación de carril en curvas, pendientes, divisores y uniones.
-- Cómo el insertador selecciona el carril de recogida y de depósito.
-- Comportamiento del divisor con filtros, prioridades, mezcla de carriles y salidas bloqueadas.
-- Número, ubicación y función de puertos específicos para cada máquina.
-- Arbitraje entre puertos directos y múltiples insertadores sobre el mismo buffer.
-- Capacidad y límites de los puertos.
-- Conexión y reglas de combustible en máquinas.
-- Conexiones verticales, rampas, elevadores y cintas subterráneas.
-- Buffers de divisores/cintas y sus capacidades.
-- Representación visual de la red, errores de conexión y bloqueos.
+- Comparar Godot, Unity y Unreal según el terreno voxel cúbico editable, Android, rendimiento, streaming, persistencia, herramientas y riesgos de dependencias.
+- Evaluar Voxel Tools para Godot frente a una solución voxel propia u otra opción viable.
+- Probar cámara y movimiento en primera persona, escala del robot de 2 metros y controles táctiles.
+- Generar chunks voxel cúbicos, excavar al menos un bloque, actualizar malla/colisión y guardar/cargar la modificación.
+- Ejecutar y medir una build en un dispositivo Android real. No afirmar rendimiento satisfactorio sin esa prueba.
 
-### Extracción y fabricación
+### Después de la validación inicial
 
-- Receta y componentes de la primera fundición, sin dependencia circular de lingotes que aún no existen.
-- Receta del sensor de prospección de cobre e interfaz física.
-- Receta y dimensiones de la perforadora.
-- Huella, anclaje, diámetro del pozo, profundidad máxima, bloques no excavables, tasas y consumo.
-- Capacidad y organización del buffer mixto de piedra y mena.
-- Recetas completas de perforadora, horno, cinta, insertador y divisor.
-- Inventario del robot, apilamiento y tratamiento de lotes parciales.
-- Capacidad de buffers, almacenamiento y transferencia manual/automática.
-- Procesamiento de hierro/cobre y función de cada producto intermedio; no inventar placas, cables, engranajes o circuitos sin justificar su necesidad.
+- Integrar mundo y personaje en una pequeña experiencia jugable.
+- Probar extracción manual, inventario y primeras interacciones.
+- Incorporar gradualmente la cadena industrial inicial y las reglas logísticas ya aprobadas.
+- Continuar cerrando las reglas de puertos, divisores, insertadores, buffers y transporte tridimensional a medida que sean necesarias para integrar la cadena.
 
-### Juego completo
+Los sistemas completos de supervivencia, combate, multijugador, electricidad, fluidos, vehículos, progresión tecnológica, mapa y objetivos finales siguen formando parte del mapa global de diseño. No deben convertirse en requisitos para empezar el prototipo del personaje y el mundo.
 
-Todavía hay que definir a nivel de sistema, no necesariamente de receta:
-- supervivencia, hambre/sed/oxígeno y peligros ambientales: decidir si existen y qué función cumplen;
-- enemigos y combate: decidir si existen y su función;
-- juego individual o multijugador;
-- energía eléctrica, redes y generadores;
-- fluidos, gases y tuberías;
-- construcción avanzada y colocación en terreno;
-- módulos corporales y árbol de progresión;
-- investigación tecnológica;
-- vehículos y transporte;
-- escáner/mapa completo;
-- objetivos finales y sus dependencias;
-- guardado, mundo, generación, persistencia y rendimiento en Android.
+### Tecnología
 
-### Tecnología pendiente
-
-- Evaluar Godot, Unity, Unreal, otros motores y motor propio, sin asumir una respuesta.
-- Evaluar Voxel Tools frente a implementación propia.
-- Diseñar chunks, coordenadas globales enteras, desplazamiento del origen, terreno modificable, colisiones, guardado y streaming.
-- Probar simulación logística y mundo voxel en Android real.
-- Definir dispositivos Android mínimos y objetivos de rendimiento.
-
-R-001 a R-004 están anotadas como recomendaciones técnicas: evaluar Godot, Voxel Tools, separar simulación/representación y preparar una arquitectura extensible.
-
----
+- Motor pendiente de decisión; la recomendación actual debe surgir de la comparación técnica y la prueba en Android.
+- Evaluar Godot 4.7.x estable + Voxel Tools frente a Unity 6.7 LTS + terreno voxel propio; Unreal 5.9 se mantiene como alternativa de comparación, pero tiene riesgos importantes para el objetivo actual.
+- No construir un motor propio salvo que las pruebas demuestren que los motores existentes no satisfacen los requisitos esenciales.
+- Mantener simulación del mundo y representación gráfica separadas para permitir optimización y futuras vistas.
 
 ## 11. ¿Cuándo comienza el desarrollo?
 
-El propietario ha preguntado varias veces cuándo empezará el desarrollo. No respondas con una fecha inventada ni digas simplemente «cuando el GDD esté terminado».
+El propietario ha señalado que el proyecto no puede quedar atrapado en una etapa interminable de diseño. La respuesta correcta distingue entre empezar a construir prototipos y comenzar la producción a gran escala.
 
-La respuesta debe ser por hitos verificables:
+**El desarrollo técnico debe comenzar ahora con la selección del motor y una prueba de viabilidad.** No hay que esperar a que el diseño completo del videojuego esté terminado.
 
-**Puerta 1 — Diseño global funcional:** sistemas que formarán parte de Deepstar Foundry identificados y descritos; reglas principales e interfaces definidas; decisiones de inclusión/exclusión tomadas para sistemas estructurales (por ejemplo, multijugador, supervivencia, combate, fluidos y electricidad); dependencias y conflictos resueltos a nivel de arquitectura.
+### Hito 1 — Selección del motor
 
-**Puerta 2 — Versiones coherentes:** una vez conocida la visión completa, elegir el contenido de las primeras versiones sin diseñar un juego distinto. Definir qué experiencia completa ofrece la 1.0.0 y qué etapas de entrega serán necesarias.
+Comparar las alternativas más viables para Android y voxel cúbico editable. La decisión se basará en evidencia, compatibilidad de plugins y una prueba de exportación; no en popularidad. El candidato recomendado inicialmente es Godot con Voxel Tools, con Unity como alternativa de respaldo que debe considerarse seriamente.
 
-**Puerta 3 — Base técnica validada:** comparar motores y arquitectura, seleccionar motor con justificación y comprobar los riesgos críticos de Android: mundo voxel modificable, streaming, persistencia, coordenadas, física y simulación logística.
+### Hito 2 — Primer prototipo técnico en Android
 
-**Puerta 4 — Desarrollo del vertical slice:** comenzar programación real de una porción integrada y verificable que demuestre el núcleo del juego (primera persona, terreno modificable, extracción, fundición, fabricación, logística y primera automatización). Después ampliar hacia la experiencia completa de la versión seleccionada.
+Demostrar:
+- movimiento en primera persona y cámara táctil;
+- personaje provisional a escala de 2 metros;
+- terreno voxel cúbico dividido en chunks;
+- excavación y actualización de geometría/colisión;
+- guardado y carga de una modificación;
+- streaming básico de regiones;
+- mediciones de CPU, GPU, memoria, temperatura y estabilidad en Android.
 
-No es necesario terminar cada receta, cifra de balance, textura, animación ni documento secundario antes del vertical slice. El diseño debe estar cerrado en los aspectos que pueden cambiar la arquitectura o la coherencia de sistemas. Los valores concretos se podrán equilibrar mediante pruebas.
+### Hito 3 — Primer prototipo jugable
 
-**Respuesta clara al propietario:** el desarrollo de producción todavía no ha comenzado. Comenzará tras las puertas de diseño global, selección de versiones y validación de la base técnica; no hay una fecha de calendario fiable todavía. El trabajo actual es diseño integral, no implementación. No prometas empezar una fecha determinada sin haber alcanzado esos hitos. Tampoco conviertas la etapa de diseño en algo infinito: establece criterios de cierre y pasa al prototipo en cuanto estén cumplidos.
+Integrar el personaje con un pequeño entorno explorable y recursos extraíbles. Evaluar el control, la escala, la lectura visual, la sensación de movimiento y la diversión. El robot puede comenzar con un modelo provisional; el diseño artístico definitivo puede evolucionar después.
 
----
+### Hito 4 — Primera experiencia industrial integrada
+
+Añadir fabricación básica, primera fundición y logística de forma que el jugador pueda realizar un ciclo sencillo y automatizar una parte de él. La primera versión jugable se delimitará a partir de lo aprendido y de la visión global, no a partir de una lista arbitraria.
+
+### Hito 5 — Producción incremental
+
+Expandir el mundo, sistemas, recursos y progresión en entregas verificables. Cada etapa debe ser jugable, probarse y no introducir sistemas incompatibles con la visión del juego.
+
+**No existe una fecha de calendario fiable para la publicación**, pero ya no es correcto decir que debemos esperar a terminar todos los diseños. El siguiente paso de desarrollo es la selección técnica del motor y su prototipo. Aún no se ha creado ese prototipo ni se debe afirmar que el juego está programado.
 
 ## 12. Primera acción en el nuevo chat
 
 1. Consulta en GitHub `README.md`, `GDD.md`, `DECISIONS.md`, `GAMEPLAY_LOOP.md`, `WORKFLOW.md` y `LOGISTICS_ARCHITECTURE.md`.
-2. Verifica que D-048 a D-053 estén registradas y que R-012 figure como cerrada por D-053.
-3. Comprueba que no haya textos actuales que contradigan las decisiones aprobadas.
-4. Reconoce como entregable activo el diseño integral del juego y las interacciones de sistemas, no la selección anticipada de contenido para una primera versión.
-5. Continúa la arquitectura logística a partir de las reglas de D-050, D-051, D-052 y D-053. El siguiente problema técnico inmediato es determinar cómo arbitrar la admisión/salida de artículos de dos carriles y cómo actúa el puerto cuando un carril está bloqueado, sin reabrir que un puerto representa la cinta completa.
-6. Investiga exhaustivamente ese problema, presenta alternativas y una recomendación. Espera la elección del propietario para decisiones importantes.
-7. Registra decisiones aprobadas y actualiza los documentos del repositorio.
+2. Verifica D-048 a D-055; D-054 debe reflejar el arbitraje rotativo inteligente y D-055 el desarrollo iterativo.
+3. Comprueba que no haya textos que vuelvan a exigir completar todo el diseño antes de construir prototipos.
+4. Reconoce como entregable activo la comparación y selección del motor, seguida de la primera prueba técnica para Android.
+5. Compara Godot 4.7.x estable con Voxel Tools, Unity 6.7 LTS con solución voxel propia y Unreal 5.9; analiza riesgos y recomienda una ruta.
+6. Define una prueba pequeña con criterios de cierre: personaje en primera persona, terreno voxel cúbico editable, chunks, guardado/carga y exportación/ejecución Android.
+7. Presenta una recomendación clara al propietario antes de comprometer el motor. Tras su aprobación, crea el proyecto y el prototipo en el repositorio.
+8. Mantén la arquitectura logística como trabajo pendiente que se reanudará después de validar la base técnica; no reabras D-048 a D-054.
 
-No vuelvas a explicar desde cero qué es Deepstar Foundry. No vuelvas a preguntar por decisiones ya aprobadas. No empieces a escoger el motor ni a programar antes de cerrar el mapa de sistemas que pueda afectar a la arquitectura, pero tampoco amplíes el diseño sin criterios de cierre.
-
----
+No vuelvas a explicar desde cero qué es Deepstar Foundry. No vuelvas a preguntar decisiones ya aprobadas. No pidas al propietario que programe. No añadas sistemas secundarios ni investigues indefinidamente cuando una prueba pequeña pueda resolver la incertidumbre.
 
 ## REGLA FINAL
 
