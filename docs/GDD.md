@@ -1,10 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.16.0  
+> **Versión:** 1.17.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
-> **Última actualización:** 10 de diciembre de 2026
+> **Última actualización:** 10 de diciembre de 2026  
+> **Entregable activo:** especificar el primer ciclo industrial, desde la cápsula hasta la primera automatización funcional.
 
 ## 1. Visión del juego
 
@@ -432,7 +433,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Cantidad extraída por ciclo de minería manual y tasas de extracción de cada máquina.
 - Forma visual de mostrar el desgaste y el agotamiento de los bloques.
 - Capacidad, alcance y patrones de trabajo de las máquinas mineras.
-- Forma exacta del borde horizontal (cuadrado o circular) y límites verticales mínimo/máximo de Y.
+- Límites verticales mínimo y máximo de Y.
 - Confirmar si el radio inicial de 1.000 bloques se mide solo en X/Z o en distancia 3D.
 - Implementación final de coordenadas globales, chunks, desplazamiento del origen y persistencia para Android.
 - Tecnología exacta que permite enviar el cargamento desde la galaxia del jugador hasta la galaxia de Madre.
@@ -441,6 +442,8 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Lista de dispositivos Android mínimos y objetivo de rendimiento.
 
 Estas decisiones se tomarán cuando sean relevantes para el siguiente entregable, evitando abrir discusiones prematuras.
+
+**Entregable activo:** definir y cerrar una cadena inicial sin dependencias circulares: recursos naturales disponibles, primeros materiales procesados, fabricación manual, primera máquina industrial y su primera automatización. La forma circular de la frontera horizontal ya está aprobada por D-042; los usos tempranos del cobre ya están definidos a nivel funcional por D-040. Ninguno de esos puntos debe reabrirse como pregunta pendiente.
 
 ## 12. Referencias de investigación
 
@@ -455,6 +458,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.17.0 — 10 de diciembre de 2026
+
+- Se actualiza el entregable activo al cierre del primer ciclo industrial.
+- Se elimina la frontera horizontal de la lista de decisiones pendientes porque D-042 ya aprobó la forma circular.
+- Se aclara que D-040 ya define los usos funcionales tempranos del cobre; sus componentes y recetas concretas siguen pendientes.
 
 Este documento evoluciona con el proyecto. Las decisiones aprobadas deben registrarse en `docs/DECISIONS.md`. Las ideas no aprobadas deben identificarse como propuestas o preguntas abiertas.
 
