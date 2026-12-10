@@ -37,7 +37,7 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-026 | La ruta final A consiste en enviar recursos a Madre; la ruta B consiste en rechazar el envío, alcanzar el núcleo del planeta y construir una máquina para extraer su energía. En una expansión futura, la tecnología de cohetes podrá usarse para viajar a otros planetas del mismo sistema solar. | Confirmada como dirección de diseño por el propietario. El mecanismo de envío intergaláctico y el viaje planetario se definirán más adelante. |
 
 | D-027 | El procesamiento de minerales comienza con procesos básicos y añade etapas especializadas a medida que el jugador descubre materiales y tecnologías. | Confirmada por el propietario; 10 de diciembre de 2026. Los procesos concretos quedan pendientes de diseño. |
-| D-028 | El robot humanoide está formado por módulos corporales modificables y no utiliza picos ni hachas como herramientas convencionales. Sus manos tienen forma humanoide por defecto; al instalar un módulo de taladro, una mano se transforma automáticamente en taladro pequeño cuando el jugador inicia la minería de hierro y vuelve automáticamente a su forma normal al terminar. | Confirmada por el propietario; 10 de diciembre de 2026. Tipos de módulos, partes compatibles, instalación y otras tareas compatibles quedan pendientes. |
+| D-028 | El robot humanoide está formado por módulos corporales modificables y no utiliza picos ni hachas como herramientas convencionales. Sus manos tienen forma humanoide por defecto; al instalar un módulo de taladro, una mano se transforma automáticamente en taladro pequeño cuando el jugador inicia la minería de hierro y vuelve automáticamente a su forma normal al terminar. | Confirmada por el propietario; 10 de diciembre de 2026. Tipos de módulos, partes compatibles y otras tareas compatibles quedan pendientes; la gestión e instalación se especifican en D-029. |
 
 | D-029 | La instalación, retirada y cambio de módulos corporales se realiza desde un menú accesible en cualquier lugar, siempre que el módulo correspondiente esté en el inventario. No se requiere una estación física. Una vez instalado, el módulo se despliega automáticamente al realizar una tarea compatible. | Confirmada por el propietario; 10 de diciembre de 2026. |
 
@@ -65,7 +65,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Cómo funcionarán energía, combustible, fluidos y logística vertical?
 - ¿Qué libertad tendrá la colocación de máquinas y cintas?
 - ¿Qué reglas de colocación, colisión y ajuste a cuadrícula deben tener los objetos y máquinas submétricos?
-- ¿En qué partes del robot pueden instalarse módulos y cómo se instalan, retiran y mejoran?
+- ¿Qué partes del cuerpo admitirán módulos, qué tipos existirán y cómo se mejorarán?
 - ¿Qué sucede si el jugador intenta realizar una tarea para la que no tiene instalado un módulo compatible?
 - ¿Qué otros minerales o tareas puede manejar el módulo de taladro?
 - ¿Qué estilo visual y sonoro tendrá?
