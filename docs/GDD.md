@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.12.0  
+> **Versión:** 1.13.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -65,7 +65,7 @@ El protagonista es un robot humanoide de **2 metros de altura**. Esta dimensión
 
 La partida comienza con una cinemática breve: una cápsula aterriza en el planeta, se abre y el robot humanoide sale de ella. Cuando el robot termina de salir, el control pasa al jugador y comienza la experiencia interactiva. Esta secuencia introduce la premisa sin transformar el juego en una experiencia narrativa.
 
-Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: un módulo de taladro para picar/minar y un módulo de tala para cortar árboles (D-030 y D-032). El jugador puede extraer hierro y talar árboles desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
+Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: un módulo de taladro para picar/minar y un módulo de tala para cortar árboles (D-030 y D-032). El jugador puede extraer hierro, cobre, carbón y piedra, además de talar árboles, desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
 
 ## 5. El escáner y el mapa
 
@@ -199,13 +199,13 @@ El robot humanoide no utiliza picos, hachas ni herramientas manuales convenciona
 
 - **Manos base:** tienen una forma humanoide y permiten las interacciones normales que no requieren una herramienta especializada.
 - **Módulos corporales:** se instalan en partes compatibles del cuerpo para añadir o sustituir funciones. La lista de partes modificables, los tipos de módulo, sus compatibilidades y sus mejoras todavía deben diseñarse.
-- **Módulo de taladro:** al tener instalado un módulo de taladro compatible, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador inicia una acción de minería de hierro, cobre, carbón o piedra.
-- **Configuración inicial — D-030 y D-032:** al tomar el control después de la cinemática, el robot ya tiene instalado un módulo básico de taladro y un módulo básico de tala. Puede minar hierro y cortar árboles desde el comienzo.
+- **Módulo de picar — D-039:** al tener instalado el módulo básico, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador extrae mena de hierro, mena de cobre, carbón o piedra común.
+- **Configuración inicial — D-030, D-032 y D-039:** al tomar el control después de la cinemática, el robot ya tiene instalado un módulo básico de picar y un módulo básico de tala. Puede picar hierro, cobre, carbón y piedra, y cortar árboles desde el comienzo.
 - **Módulo de tala — D-032:** una extremidad compatible despliega automáticamente el módulo de tala cuando el jugador realiza la acción de cortar un árbol y vuelve a su forma normal al terminar.
 - **Transformación automática:** el jugador no tiene que seleccionar manualmente un pico ni activar el taladro cada vez. El sistema detecta la acción y despliega el módulo instalado; al terminar la tarea, la mano vuelve automáticamente a su forma humanoide normal.
 - **Identidad visual y funcional:** las herramientas forman parte del propio robot. La progresión de herramientas se expresa mediante módulos corporales, no mediante una colección convencional de picos y hachas.
 
-La regla automática descrita está confirmada para el módulo de taladro y la minería de hierro. La compatibilidad con otros minerales y las funciones de futuros módulos se decidirán por separado.
+La regla automática está confirmada para el módulo básico de picar al extraer hierro, cobre, carbón y piedra (D-039). La compatibilidad con minerales avanzados y las funciones de futuros módulos se decidirán por separado.
 
 Fuentes técnicas de referencia:
 - Godot Skeleton3D — https://docs.godotengine.org/en/4.7/classes/class_skeleton3d.html
@@ -263,7 +263,7 @@ Esta tabla establece una dirección de catálogo, no obliga a implementar todos 
 
 #### Existencia física y generación del mundo — decisión D-038
 
-**Los recursos no aparecen cuando el jugador desbloquea una tecnología.** Los depósitos minerales y recursos del planeta forman parte de la distribución geológica determinada para el mundo desde su generación.
+**Los recursos no aparecen cuando el jugador desbloquea una tecnología.** Los depósitos minerales y recursos aprobados para el planeta forman parte de su distribución geológica determinada desde la generación de la partida (D-038).
 
 - Las vetas de hierro, cobre, carbón y otros minerales tienen ubicaciones establecidas por las reglas de generación del planeta.
 - Un recurso puede estar enterrado, cubierto por roca, en otra región, en una capa profunda o en una zona difícil de alcanzar. Que el jugador no lo haya descubierto no significa que no exista.
@@ -273,10 +273,6 @@ Esta tabla establece una dirección de catálogo, no obliga a implementar todos 
 - Los cambios que realice el jugador —bloques agotados, túneles y excavaciones— deben persistir, de acuerdo con la decisión D-021.
 
 Por tanto, “descubrimiento progresivo” significa que el jugador conoce, localiza, alcanza y aprende a aprovechar los recursos gradualmente. No significa que el planeta vaya creando depósitos nuevos a medida que avanza la partida.
-
-#### Regla de diseño: recursos no aparecen por desbloqueos
-
-Los recursos aprobados para el planeta principal deben formar parte de su distribución geológica establecida al generar la partida. No se crearán vetas nuevas como recompensa de una investigación o al alcanzar una determinada fase. Las progresiones de descubrimiento solo afectan a lo que el jugador sabe, puede localizar con sus sistemas de información, puede alcanzar o puede procesar.
 
 #### Distribución espacial y acceso
 
