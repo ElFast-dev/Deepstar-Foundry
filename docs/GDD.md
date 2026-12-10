@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.10.0  
+> **Versión:** 1.11.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -273,13 +273,24 @@ Además de los dos metales principales, se estudia un conjunto de recursos de ap
 
 Esta lista es una propuesta de investigación, no una aprobación de todos esos recursos ni una promesa de que cada uno formará parte de la versión 1.0.0. Cada recurso deberá tener una función diferenciada y abrir una cadena de fabricación o una posibilidad de juego.
 
-#### Coherencia geológica y de distribución
+#### Coherencia geológica, generación y progresión — decisiones D-037 y D-038
 
-El planeta principal debe tener una corteza rocosa y depósitos minerales concentrados en vetas o zonas geológicas. Los recursos no deben aparecer de manera uniforme ni como bloques arbitrarios sin relación con el terreno. La distribución debe hacer que la exploración y el escáner tengan valor.
+**Regla de existencia física:** los recursos que formen parte del catálogo del planeta se generan como parte del mundo desde su creación. Una investigación, hito o mejora tecnológica nunca crea una veta nueva de la nada ni cambia retroactivamente un bloque común por un depósito mineral. Si el carbón forma parte de la geología de ese mundo, sus vetas ya existen aunque el jugador todavía no las haya encontrado.
 
-La zona inicial debe permitir descubrir hierro, cobre, madera y roca común durante la primera etapa. Los recursos que introducen nuevos procesos —por ejemplo, carbón, caliza o sílice— pueden estar en regiones más lejanas, en capas más profundas o tras mejoras de exploración. La ubicación debe asegurar que el jugador pueda continuar el ciclo sin depender de una semilla de mundo excepcionalmente afortunada.
+La progresión se refiere a lo que el jugador sabe, puede localizar, alcanzar, extraer y procesar; no a la aparición tardía de recursos. Se distinguen cinco estados:
+1. **Generado:** el depósito ya existe físicamente en el mundo.
+2. **Descubierto:** el jugador lo ha encontrado por exploración, exposición al excavar o información del escáner.
+3. **Localizado:** el escáner o el mapa proporciona información sobre su posición, con el nivel de precisión que permita la tecnología actual.
+4. **Accesible y extraíble:** el jugador puede llegar hasta él y dispone de un módulo compatible.
+5. **Procesable y utilizable:** el jugador ha construido/desbloqueado los procesos industriales necesarios para convertirlo en materiales y componentes.
 
-La propuesta exacta de qué recursos existirán en el planeta y cuándo estarán disponibles queda pendiente de aprobación del propietario.
+Estos estados no tienen que desbloquearse todos a la vez. Un jugador puede encontrar una veta avanzada accidentalmente antes de poder extraerla o procesarla. El escáner puede revelar información que ya existe en el mundo, pero no crear depósitos.
+
+La distribución debe ser geológica y espacial: vetas concentradas, afloramientos, capas y regiones con composiciones distintas. La generación debe garantizar una ruta inicial razonable para los recursos esenciales, sin hacer que todos estén agrupados junto a la cápsula. Los recursos avanzados pueden estar más lejos, a mayor profundidad o en regiones específicas; siempre han estado allí desde la generación del mundo.
+
+**Módulo básico de picar — D-038:** desde el comienzo, el módulo de picar inicial podrá extraer los recursos minerales básicos de la primera etapa: mena de hierro, mena de cobre, carbón y piedra común. No requerirá instalar una mejora distinta para cada uno. Esta capacidad no implica que pueda extraer cualquier mineral avanzado, roca especial, depósito fluido o material que requiera una herramienta/proceso específico. El módulo de tala sigue siendo el encargado de obtener madera.
+
+El catálogo complementario equilibrado de la opción B queda confirmado como dirección de diseño (D-037), pero sus recursos exactos, distribución y usos todavía deben justificarse uno por uno. La progresión temporal o tecnológica no puede alterar la existencia física de los depósitos.
 
 Fuentes de referencia:
 - Factorio recomienda que el área inicial permita acceder razonablemente a hierro, cobre, piedra y carbón; el agua también es conveniente para una progresión energética posterior: https://wiki.factorio.com/Quick_Start_Guide
