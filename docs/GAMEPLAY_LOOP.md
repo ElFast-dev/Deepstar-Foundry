@@ -1,7 +1,7 @@
 # Gameplay loop — Deepstar Foundry
 
 > **Versión:** 1.18.0  
-> **Estado:** Decisiones fundacionales D-001 a D-042 registradas; primer ciclo industrial en especificación.  
+> **Estado:** Decisiones fundacionales D-001 a D-043 registradas; primer ciclo industrial en especificación.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización funcional.
 
@@ -146,21 +146,26 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 ### Primer arco jugable ilustrativo
 
 1. Tras salir de la cápsula, el robot toma control y explora el área inmediata.
-2. Encuentra materiales y vetas accesibles; aprende a extraer manualmente.
+2. Encuentra madera, piedra y vetas accesibles; aprende a extraer manualmente.
 3. Si el inventario tiene espacio, los recursos extraídos se guardan automáticamente. Si no, quedan en el suelo como objetos recogibles.
-4. Construye o utiliza una instalación de procesamiento inicial.
-5. Desarrolla la primera máquina minera; la máquina acumula producción en su buffer interno.
-6. Conecta una salida logística y los recursos pasan automáticamente al siguiente sistema.
-7. Fabrica las piezas para construir el primer escáner.
-8. El escáner revela información del entorno y ayuda a localizar nuevos recursos o descubrimientos.
-9. La fábrica procesa los hallazgos y permite investigar tecnologías que abren nuevas zonas y capacidades.
+4. Obtiene o construye una fundición básica que no dependa de lingotes que todavía no puede producir; la alimenta con madera y obtiene los primeros lingotes.
+5. Fabrica manualmente los elementos necesarios para su primera máquina de extracción: la perforadora minera de combustión (D-043).
+6. Coloca y abastece la perforadora en una veta accesible. La máquina extrae físicamente por etapas y acumula mineral en su buffer.
+7. Retira manualmente el contenido del buffer. La conexión logística automática queda para una etapa posterior; no es un requisito para experimentar la primera automatización.
+8. Utiliza los primeros lingotes de cobre en la rama de sensores del escáner o de los módulos del robot, de acuerdo con D-040; su receta y función inicial siguen pendientes.
+9. Repite y amplía la extracción, liberando tiempo de la minería manual para explorar y preparar nuevas instalaciones.
 
-Este arco sigue siendo una hipótesis de diseño. Los recursos concretos, recetas, tipo de energía, tutorial, peligros y equilibrio se definirán en decisiones posteriores.
+Este arco ya tiene una máquina inicial elegida, pero las recetas, la geometría de excavación, los valores de producción y la primera función del escáner siguen en especificación.
 
 
 ### 6.1 Primer ciclo industrial — estado tras D-043
 
 **Decisión confirmada:** la primera máquina de extracción automatizada será una perforadora minera de combustión alimentada inicialmente con madera. Excava físicamente el terreno por etapas y guarda lo extraído en un buffer interno. Puede operar sin logística conectada y se detiene cuando se queda sin combustible, no encuentra un objetivo válido o llena su buffer. La geometría y los valores concretos aún no están aprobados.
+
+**Precedentes estudiados:** la perforadora de combustión de Factorio trabaja sobre una pequeña huella mineral debajo de la máquina; Satisfactory sitúa sus mineros sobre nodos de recursos y conecta energía y cintas. Deepstar Foundry toma como referencia la claridad de colocación y el uso temprano de combustible, pero mantiene su regla propia: la máquina debe consumir reservas de bloques voxel y hacerlos desaparecer físicamente al agotarlos.
+- Factorio, perforadora de combustión: https://wiki.factorio.com/Burner_mining_drill
+- Satisfactory, mineros y colocación sobre nodos: https://satisfactory.wiki.gg/wiki/Miner_MK1
+- Satisfactory, extracción y depósitos: https://satisfactory.wiki.gg/wiki/Resource_Node
 
 **Secuencia de experiencia prevista:**
 
