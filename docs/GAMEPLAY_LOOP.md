@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.24.0  
+> **Versión:** 1.25.0  
 > **Estado:** Decisiones fundacionales D-001 a D-047 registradas; primer ciclo industrial en especificación.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización funcional.
@@ -157,6 +157,12 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 
 Este arco ya tiene elegidas la máquina inicial, su orientación vertical, la capacidad de atravesar roca común y la prospección híbrida inicial (D-047). Siguen en especificación las recetas, la huella, la profundidad máxima, el buffer mixto, los valores de producción y los detalles funcionales del sensor. El modelo de tamaño y riqueza de las vetas está aprobado por D-046; faltan sus parámetros numéricos.
 
+
+### Propuesta de logística inicial — R-007, pendiente de aprobación
+
+El propietario propone que el menú de fabricación manual muestre desde el comienzo las recetas de perforadoras mineras de combustión, hornos de piedra, cintas transportadoras básicas e insertadores de combustión. El jugador podría fabricar tantas perforadoras como permitan sus materiales. El insertador de combustión sería el único modelo disponible al principio: orientación fija, recogida por detrás, entrega delante, uso de combustible y velocidad más lenta que los insertadores futuros.
+
+Esta propuesta permitiría experimentar una cadena temprana de perforadora → insertador → cinta → insertador → horno, manteniendo el buffer interno de la máquina para permitir que siga operando sin logística. Todavía deben resolverse el combustible del insertador, la energía de la cinta, la selección de materiales y la clasificación de la piedra y las menas que salen de una misma perforadora.
 
 ### 6.1 Primer ciclo industrial — estado tras D-047
 
