@@ -427,18 +427,18 @@ Esta cadena es la estructura de diseño del primer ciclo, no una afirmación de 
 
 #### Geometría de la primera perforadora — decisiones D-044 y D-045
 
-La primera perforadora trabaja en **vertical descendente**. Se instala sobre la vertical de una zona geológica objetivo; la veta puede estar enterrada bajo roca normal y no necesita estar completamente expuesta en la superficie. La cabeza de perforación avanza hacia abajo y modifica físicamente el terreno.
+La primera perforadora trabaja en **vertical descendente**. Se instala sobre la vertical de una zona geológica objetivo; la veta puede estar enterrada bajo roca normal y no necesita estar completamente expuesta en la superficie. La cabeza de perforación avanza hacia abajo y modifica físicamente el terreno. Si el objetivo no contiene mena dentro de la profundidad operativa, la perforadora solo habrá extraído roca común; la profundidad máxima y la señal de final de perforación todavía deben especificarse.
 
 
 Consecuencias de diseño:
 
-- La colocación debe validar que la huella de trabajo de la máquina intersecta una veta extraíble que ya existe en el mundo.
+- La colocación se realiza sobre la vertical de una zona objetivo. Esa zona puede estar indicada por un afloramiento, señales geológicas o información de prospección; no se exige que la mena esté expuesta en la superficie. La forma exacta de seleccionar y validar el objetivo sigue pendiente.
 - La máquina no crea un depósito ni convierte roca común en mineral.
 - **Perforación de roca normal — D-045:** la máquina puede retirar roca común/estéril para alcanzar depósitos enterrados. La roca normal extraída produce piedra; los bloques de mena producen el mineral correspondiente. Ambas salidas van al buffer interno. La máquina no convierte roca en mineral ni crea vetas.
 - **Objetivo geológico:** el jugador debe tener un motivo para instalar la perforadora en un punto concreto. Al principio puede valerse de afloramientos y señales geológicas; la forma en que el escáner revele depósitos enterrados se definirá aparte.
 - Cada bloque mineral agotado desaparece y se convierte en espacio excavado, conservando D-020 y D-021.
 - La excavación forma un pozo vertical cuyo diámetro/huella todavía no está decidido.
-- No se exige una cinta transportadora ni una red logística para comenzar; el mineral extraído llega al buffer interno.
+- No se exige una cinta transportadora ni una red logística para comenzar; la piedra de la roca de cobertura y las menas extraídas llegan al buffer interno.
 - La orientación vertical y la perforación a través de roca común están aprobadas; el tamaño de la huella, la sujeción al terreno, la profundidad máxima y la organización del buffer mixto siguen pendientes.
 
 Como referencia de legibilidad, Factorio utiliza una perforadora de combustión que trabaja sobre un área pequeña de recursos bajo la máquina. Deepstar Foundry adopta la claridad de esa relación espacial, pero no su extracción abstracta: aquí el pozo debe corresponder a bloques voxel concretos que se agotan y desaparecen. Satisfactory es un contraste útil porque su minero se instala sobre un nodo y descarga a cintas, pero sus nodos son fijos e inagotables; esa regla no se traslada a Deepstar Foundry.
@@ -463,7 +463,7 @@ Referencias:
 - La receta y los componentes exactos de la fundición básica y de la perforadora.
 - La huella, el alcance y la forma de seleccionar el punto de perforación.
 - La separación o prioridad de los espacios del buffer para piedra y varios tipos de mena.
-- La capacidad del buffer, el consumo de madera, la tasa de extracción y la presentación de sus estados.
+- La capacidad y organización del buffer mixto (piedra y menas), el consumo de madera, la tasa de extracción y la presentación de sus estados.
 - La primera función concreta del escáner y la receta de su sensor inicial.
 - La división de lotes y los valores de inventario, reservas y balance.
 
