@@ -152,10 +152,10 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 5. Fabrica manualmente los elementos necesarios para su primera máquina de extracción: la perforadora minera de combustión (D-043).
 6. Coloca y abastece la perforadora sobre una zona geológica objetivo, que puede estar cubierta por roca. La máquina retira piedra de cobertura y, si alcanza bloques mineralizados, extrae mena; ambos productos llegan a su buffer.
 7. Retira manualmente el contenido del buffer. La conexión logística automática queda para una etapa posterior; no es un requisito para experimentar la primera automatización.
-8. Utiliza los primeros lingotes de cobre en la rama de sensores del escáner o de los módulos del robot, de acuerdo con D-040; su receta y función inicial siguen pendientes.
+8. Utiliza los primeros lingotes de cobre en la electrónica del sensor de prospección o en componentes de módulos del robot, de acuerdo con D-040 y D-047; sus recetas concretas y su interfaz siguen pendientes.
 9. Repite y amplía la extracción, liberando tiempo de la minería manual para explorar y preparar nuevas instalaciones.
 
-Este arco ya tiene elegidas la máquina inicial, su orientación vertical y la capacidad de atravesar roca común. Las recetas, la huella, la profundidad máxima, la gestión del buffer mixto, los valores de producción y la primera función del escáner siguen en especificación. El modelo de tamaño y riqueza de las vetas ya está aprobado por D-046; faltan sus parámetros numéricos.
+Este arco ya tiene elegidas la máquina inicial, su orientación vertical, la capacidad de atravesar roca común y la prospección híbrida inicial (D-047). Siguen en especificación las recetas, la huella, la profundidad máxima, el buffer mixto, los valores de producción y los detalles funcionales del sensor. El modelo de tamaño y riqueza de las vetas está aprobado por D-046; faltan sus parámetros numéricos.
 
 
 ### 6.1 Primer ciclo industrial — estado tras D-047
