@@ -196,6 +196,39 @@ Referencias:
 
 **Consecuencias de D-052 para construcción y lectura:** el modo de colocación debe mostrar los puertos de entrada y salida de la máquina antes de construir; al rotar la máquina, el indicador debe rotar con ella. La cinta solo debe permitir el ajuste a un puerto compatible, sin conexiones falsas o silenciosas. El modo de construcción deberá mostrar una previsualización clara del punto de unión y del sentido del flujo.
 
+### 4.2 Relación entre los dos carriles y un puerto de máquina — R-012
+
+D-050 fija dos carriles independientes por cinta y D-052 fija puertos específicos por máquina. Falta decidir cómo cruza esa frontera la información del flujo.
+
+**A. Un puerto representa la cinta completa (recomendación provisional)**
+- La cinta se acopla como una única conexión física al puerto.
+- Los dos carriles entregan artículos al mismo inventario lógico asociado al puerto; cada artículo conserva su tipo y pasa las validaciones de D-051.
+- En salida, el puerto puede utilizar ambos carriles para transportar los artículos disponibles en el buffer de salida.
+- La identidad de carril es una propiedad del transporte; al entrar al inventario de una máquina deja de ser relevante para la receta. Al salir, la máquina genera un nuevo flujo en la cinta.
+- La red puede clasificar y distribuir materiales mediante divisores e insertadores antes de la entrada o después de la salida.
+
+Ventajas: conexión física sencilla, un solo punto de ajuste por puerto, menos geometría y menos reglas específicas por máquina. Inconvenientes: no permite que una máquina asigne explícitamente un carril a un ingrediente o producto concreto; el orden de los artículos y la política de uso de ambos carriles deben ser deterministas.
+
+**B. Conexión independiente por carril**
+- El puerto físico integra dos canales separados, cada uno conectado a un carril distinto, o se requieren dos conectores de carril.
+- El mapeo del carril izquierdo/derecho se mantiene al atravesar la interfaz.
+- Permite asignar cada carril a un material o flujo distinto.
+
+Ventajas: control granular y continuidad directa de flujos separados. Inconvenientes: puertos más complejos, más riesgo de conexiones cruzadas, más exigencias de lectura visual y necesidad de definir cómo una máquina de varios ingredientes o productos asigna sus canales.
+
+**C. Puerto configurable**
+- El puerto puede operar en modo de cinta completa o de canales separados, o permitir configurar la correspondencia entre carriles e inventarios.
+
+Ventajas: flexibilidad máxima. Inconvenientes: añade configuración, interfaz y excepciones a cada máquina; hace más difícil anticipar el resultado de una conexión durante la construcción.
+
+**Recomendación provisional: A.** El puerto debe representar la cinta completa; ambos carriles desembocan en el inventario lógico del puerto, conservando el tipo de cada artículo, pero no la identidad del carril dentro del proceso de la máquina. Esta regla evita multiplicar los puertos físicos y mantiene los dos carriles como una herramienta de organización y clasificación dentro de la red. Los detalles de alternancia de salida y de selección cuando uno de los carriles está bloqueado deben especificarse después de aprobar el modelo.
+
+Como referente, Factorio confirma que los dos carriles de la cinta pueden transportar flujos separados y que los insertadores tienen reglas explícitas para elegir carril; también documenta que los insertadores no deben sobrellenar inventarios de destino y que varios insertadores pueden competir por el mismo destino. En Deepstar Foundry habrá que decidir explícitamente si esa separación se conserva o se reinicia al entrar a una máquina. Satisfactory usa cintas de un solo flujo y puertos de entrada/salida con una interfaz más sencilla; no resuelve por sí solo la cuestión de D-050.
+
+Referencias:
+- Factorio — Inserters and belt lanes: https://wiki.factorio.com/Inserters
+- Satisfactory — Conveyor Belts: https://satisfactory.wiki.gg/wiki/Belts
+
 La red debe ser construible en primera persona y también comprensible desde el mapa estratégico conforme evolucione el escáner.
 
 Requisitos de legibilidad:
