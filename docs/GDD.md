@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.34.0  
+> **Versión:** 1.35.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -640,6 +640,14 @@ Los insertadores seguirán pudiendo acceder a los inventarios lógicos compartid
 D-052 no fija todavía cuántos puertos tendrá cada modelo, en qué cara o coordenada exacta estarán, sus dimensiones/tolerancias ni cómo se conectará un puerto con los dos carriles de una cinta. Estos detalles se definirán al especificar las familias de máquinas y la geometría de cintas. La arquitectura completa está en `docs/LOGISTICS_ARCHITECTURE.md`.
 
 
+### 7.24 Conexión de puertos con los dos carriles — requisito R-012
+
+D-050 aprueba dos carriles independientes por cinta y D-052 establece puertos directos fijos por máquina. R-012 debe resolver si cada puerto representa la cinta completa y combina ambos carriles en el inventario lógico, si cada carril conserva una conexión separada o si el puerto permite configurar ambos modos.
+
+La recomendación provisional es **A: un puerto representa la cinta completa**. Los artículos que llegan por cualquiera de los dos carriles se incorporan al mismo inventario lógico del puerto, conservando su identidad de material y sus validaciones, pero sin conservar la identidad de carril dentro de la receta. En salida, el puerto podrá utilizar ambos carriles para transportar los artículos disponibles. Esta solución mantiene una conexión física sencilla y deja la clasificación de flujos a los divisores e insertadores de la red.
+
+La elección sigue pendiente del propietario. Deben considerarse las máquinas con múltiples ingredientes y las máquinas que generan varios productos. El análisis completo está en `docs/LOGISTICS_ARCHITECTURE.md`.
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -741,6 +749,11 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.35.0 — 10 de diciembre de 2026
+
+- Se registra R-012: definir la relación entre los dos carriles de una cinta y los puertos fijos de las máquinas.
+- Se documentan tres alternativas y se recomienda provisionalmente que un puerto reciba la cinta completa y ambos carriles alimenten un mismo inventario lógico.
 
 ### Revisión 1.34.0 — 10 de diciembre de 2026
 
