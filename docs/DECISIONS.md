@@ -58,7 +58,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-040 | El cobre tendrá dos usos tempranos antes de la red eléctrica: sensores/sistemas de percepción del escáner y componentes electrónicos internos para fabricar o mejorar módulos del robot. Más adelante esta rama crece hacia cableado, circuitos, motores y redes eléctricas. | Confirmada por el propietario. Los componentes y recetas específicas quedan pendientes. |
 | D-041 | El mundo es finito, con un límite horizontal a unos 30.000.000 de bloques del centro. El origen es (0,0,0); X positivo este y negativo oeste; Y es altura; Z positivo sur y negativo norte. El nivel del mar es Y=63. El jugador comienza dentro de un radio de 1.000 bloques del origen. | Confirmada por el propietario. La forma circular de la frontera se concreta en D-042; los límites verticales siguen pendientes. El radio de inicio se interpreta provisionalmente como horizontal en X/Z, con Y ajustada al terreno. |
 | D-042 | La frontera horizontal del mundo es circular, centrada en el origen X=0, Z=0, con un radio aproximado de 30.000.000 de bloques medido en el plano X/Z. La altura Y no interviene en el cálculo de la distancia horizontal; los límites verticales son independientes. | Confirmada por el propietario (opción B). |
-| D-043 | La primera máquina de extracción automatizada será una **perforadora minera de combustión** (opción A): máquina fija alimentada inicialmente con madera, sin conexión eléctrica obligatoria, que excava físicamente el terreno por etapas y deposita el mineral extraído en un buffer interno. Puede trabajar sin una red logística conectada; al llenarse su buffer se detiene y comunica el bloqueo. | Confirmada por el propietario; 10 de diciembre de 2026. La receta de construcción, geometría de excavación, colocación, alcance, capacidad, consumo y tasa de extracción siguen pendientes de especificación y balance. | 
+| D-043 | La primera máquina de extracción automatizada será una **perforadora minera de combustión** (opción A): máquina fija alimentada inicialmente con madera, sin conexión eléctrica obligatoria, que excava físicamente el terreno por etapas y deposita el mineral extraído en un buffer interno. Puede trabajar sin una red logística conectada; al llenarse su buffer se detiene y comunica el bloqueo. | Confirmada por el propietario; 10 de diciembre de 2026. La receta de construcción, diámetro/huella del pozo, alcance, capacidad, consumo y tasa de extracción siguen pendientes de especificación y balance. |
+| D-044 | La primera perforadora minera automatizada será de **perforación vertical descendente**: se instala sobre una veta accesible desde arriba y excava hacia abajo, dejando un pozo que refleja los bloques minerales realmente agotados. | Confirmada por el propietario; 10 de diciembre de 2026. El área de perforación, el sistema de anclaje/colocación y el tratamiento de roca estéril siguen pendientes. | 
 
 ## Protocolo de decisiones compartidas
 
@@ -102,7 +103,8 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 
 - ¿Qué valores de reserva inicial, unidades de presentación y tasas de extracción tendrá cada bloque, herramienta y máquina?
 - ¿Cómo se representará visualmente el desgaste y agotamiento de los bloques minerales?
-- ¿Cómo se coloca y orienta la primera perforadora D-043: perforación vertical descendente o perforación horizontal desde una cara de veta expuesta?
+- ¿Qué área o diámetro de terreno abarcará la perforadora vertical D-044 y cómo se representa el borde del pozo?
+- ¿La máquina puede perforar roca estéril para alcanzar minerales más profundos o solo continúa cuando encuentra bloques de la mena objetivo?
 - ¿Qué alcance, huella de trabajo, capacidad de buffer, consumo de madera y tasa de extracción tendrá la primera perforadora?
 
 ## Cómo modificar este registro
