@@ -196,51 +196,22 @@ Referencias:
 
 **Consecuencias de D-052 para construcción y lectura:** el modo de colocación debe mostrar los puertos de entrada y salida de la máquina antes de construir; al rotar la máquina, el indicador debe rotar con ella. La cinta solo debe permitir el ajuste a un puerto compatible, sin conexiones falsas o silenciosas. El modo de construcción deberá mostrar una previsualización clara del punto de unión y del sentido del flujo.
 
-### 4.2 Relación entre los dos carriles y un puerto de máquina — R-012
+### 4.2 Relación entre los dos carriles y un puerto de máquina — decisión D-053
 
-D-050 fija dos carriles independientes por cinta y D-052 fija puertos específicos por máquina. Falta decidir cómo cruza esa frontera la información del flujo.
+**Decisión aprobada:** cada puerto fijo de una máquina representa la cinta completa de dos carriles (D-050, D-052). Los dos carriles pueden transferir artículos al mismo inventario lógico asociado al puerto.
 
-**A. Un puerto representa la cinta completa (recomendación provisional)**
-- La cinta se acopla como una única conexión física al puerto.
-- Los dos carriles entregan artículos al mismo inventario lógico asociado al puerto; cada artículo conserva su tipo y pasa las validaciones de D-051.
-- En salida, el puerto puede utilizar ambos carriles para transportar los artículos disponibles en el buffer de salida.
-- La identidad de carril es una propiedad del transporte; al entrar al inventario de una máquina deja de ser relevante para la receta. Al salir, la máquina genera un nuevo flujo en la cinta.
-- La red puede clasificar y distribuir materiales mediante divisores e insertadores antes de la entrada o después de la salida.
+Reglas derivadas:
+- El puerto es una sola conexión física compatible con el ancho completo de la cinta; no requiere dos conectores independientes.
+- Ambos carriles pueden transportar materiales distintos o el mismo material.
+- Cuando los artículos atraviesan el puerto hacia una máquina, cada uno conserva su identidad de tipo y cantidad, pero deja de conservar su identidad de carril dentro del inventario y del proceso de la máquina.
+- La receta y la máquina aceptan o rechazan objetos por tipo de material, no por el carril del que procedían.
+- En salida, el puerto utiliza la cinta completa y puede colocar los productos disponibles en cualquiera de sus dos carriles. La política exacta de alternancia, llenado y tratamiento de un carril bloqueado queda pendiente.
+- Los divisores e insertadores siguen siendo los instrumentos para separar o dirigir materiales antes de que entren a la máquina, o después de que salgan de ella.
+- La transferencia mantiene las garantías de D-051: operación atómica, sin duplicar, perder o sobrepasar capacidad.
 
-Ventajas: conexión física sencilla, un solo punto de ajuste por puerto, menos geometría y menos reglas específicas por máquina. Inconvenientes: no permite que una máquina asigne explícitamente un carril a un ingrediente o producto concreto; el orden de los artículos y la política de uso de ambos carriles deben ser deterministas.
+**Alternativas descartadas:** no se necesita una conexión independiente por carril ni un modo configurable de puerto. La arquitectura física queda más sencilla y el control de materiales permanece en la red logística.
 
-**B. Conexión independiente por carril**
-- El puerto físico integra dos canales separados, cada uno conectado a un carril distinto, o se requieren dos conectores de carril.
-- El mapeo del carril izquierdo/derecho se mantiene al atravesar la interfaz.
-- Permite asignar cada carril a un material o flujo distinto.
-
-Ventajas: control granular y continuidad directa de flujos separados. Inconvenientes: puertos más complejos, más riesgo de conexiones cruzadas, más exigencias de lectura visual y necesidad de definir cómo una máquina de varios ingredientes o productos asigna sus canales.
-
-**C. Puerto configurable**
-- El puerto puede operar en modo de cinta completa o de canales separados, o permitir configurar la correspondencia entre carriles e inventarios.
-
-Ventajas: flexibilidad máxima. Inconvenientes: añade configuración, interfaz y excepciones a cada máquina; hace más difícil anticipar el resultado de una conexión durante la construcción.
-
-**Recomendación provisional: A.** El puerto debe representar la cinta completa; ambos carriles desembocan en el inventario lógico del puerto, conservando el tipo de cada artículo, pero no la identidad del carril dentro del proceso de la máquina. Esta regla evita multiplicar los puertos físicos y mantiene los dos carriles como una herramienta de organización y clasificación dentro de la red. Los detalles de alternancia de salida y de selección cuando uno de los carriles está bloqueado deben especificarse después de aprobar el modelo.
-
-Como referente, Factorio confirma que los dos carriles de la cinta pueden transportar flujos separados y que los insertadores tienen reglas explícitas para elegir carril; también documenta que los insertadores no deben sobrellenar inventarios de destino y que varios insertadores pueden competir por el mismo destino. En Deepstar Foundry habrá que decidir explícitamente si esa separación se conserva o se reinicia al entrar a una máquina. Satisfactory usa cintas de un solo flujo y puertos de entrada/salida con una interfaz más sencilla; no resuelve por sí solo la cuestión de D-050.
-
-Referencias:
-- Factorio — Inserters and belt lanes: https://wiki.factorio.com/Inserters
-- Satisfactory — Conveyor Belts: https://satisfactory.wiki.gg/wiki/Belts
-
-La red debe ser construible en primera persona y también comprensible desde el mapa estratégico conforme evolucione el escáner.
-
-Requisitos de legibilidad:
-
-- las entradas y salidas deben tener flechas y señales visuales inequívocas;
-- la orientación del insertador y del divisor debe ser visible antes de confirmar la colocación;
-- los puertos incompatibles no deben conectarse silenciosamente;
-- el jugador debe poder ver qué segmento está conectado a qué puerto;
-- los bloqueos deben señalarse en el elemento que los causa y propagarse visualmente hacia atrás;
-- los objetos deben permanecer visibles en las cintas para hacer comprensible el flujo.
-
-Queda por decidir la retícula de colocación, dimensiones y huella de las cintas, tolerancias de conexión, conexión automática frente a conexión manual, y reglas para pendientes, curvas y cruces.
+Quedan abiertos el orden de admisión cuando ambos carriles ofrecen artículos simultáneamente, el orden de salida, la estrategia cuando solo un carril puede aceptar objetos, la capacidad/velocidad del puerto y la interacción con prioridades y filtros de divisores. Estos son detalles de comportamiento y balance; no reabren la decisión de que el puerto representa la cinta completa.
 
 ## 5. Transporte tridimensional
 
@@ -356,7 +327,7 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 
 - Arbitraje entre transferencias simultáneas por puertos directos e insertadores, geometría de acceso y límites de caudal según D-051.
 - Número, posición exacta y dimensiones de los puertos fijos específicos por máquina (D-052).
-- Relación entre los dos carriles de una cinta y el puerto fijo de la máquina (R-012).
+- Política de admisión y salida de los dos carriles en cada puerto (D-053), incluyendo orden, arbitraje y comportamiento ante un carril bloqueado.
 - Si un puerto directo conecta ambos carriles de una cinta como un único conector o si ofrece conexión separada por carril (R-012).
 - Retícula, dimensiones y geometría física de conexiones.
 - Alcance, capacidad, lado de recogida y entrega de insertadores, y selección del carril de origen/destino.
