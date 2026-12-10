@@ -46,6 +46,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-031 | La primera fundición y la etapa industrial inicial funcionan con combustible; la electricidad, los generadores y las redes eléctricas se desbloquean más adelante como progresión tecnológica. | Confirmada por el propietario; 10 de diciembre de 2026. Los combustibles concretos y el sistema energético completo quedan pendientes. |
 | D-032 | Al inicio de la partida el robot tiene dos módulos básicos instalados: uno de taladro para picar/minar y otro de tala para cortar árboles. Las extremidades compatibles se transforman automáticamente al realizar cada tarea. | Confirmada por el propietario; 10 de diciembre de 2026. La asignación izquierda/derecha, el diseño exacto del módulo de tala y sus mejoras quedan pendientes. |
 
+| D-033 | La madera será el combustible disponible al inicio. Otros combustibles, como el carbón, se descubrirán más adelante mediante exploración y minería. | Confirmada por el propietario. El uso directo o procesamiento previo de la madera queda pendiente. |
+
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
@@ -80,7 +82,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
 - ¿Qué tecnología permitirá enviar recursos a Madre desde otra galaxia?
 - ¿Cómo se divide un lote minado cuando solo cabe una parte en el inventario?
-- ¿Qué combustibles estarán disponibles al principio y en qué orden se desbloquearán los siguientes?
+- ¿La madera se usa directamente como combustible inicial o debe transformarse primero? ¿Se desbloquearán combustibles procesados como carbón vegetal o biomasa?
 
 
 - ¿Qué valores de reserva inicial, unidades de presentación y tasas de extracción tendrá cada bloque, herramienta y máquina?
