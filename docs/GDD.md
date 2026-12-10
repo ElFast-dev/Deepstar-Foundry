@@ -475,7 +475,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Recetas, máquinas y ventajas concretas de los combustibles procesados desbloqueables después de la etapa inicial.
 - Consumo energético de las máquinas, generadores y red eléctrica.
 - Vehículos y transporte de jugadores.
-- Automatización de minería y construcción.
+- Geometría, colocación, alcance, buffer, consumo y tasa de la primera perforadora D-043; automatización de construcción y máquinas mineras posteriores.
 - Reglas de colocación, alineación, anclaje, colisión y ocupación de máquinas y construcciones sobre el terreno de un metro.
 - Unidad de presentación de las reservas minerales (unidades abstractas, kg o toneladas).
 - Valores de reserva inicial por tipo de bloque y unidades de presentación de reservas (unidades abstractas, kg o toneladas).
@@ -507,6 +507,15 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.18.0 — 10 de diciembre de 2026
+
+- Se registra D-043: la primera máquina automática de extracción será una perforadora minera de combustión alimentada inicialmente con madera, con excavación voxel por etapas y buffer interno.
+- Se concreta la estructura del primer ciclo desde la cápsula hasta la extracción automatizada.
+- Se aclara que la primera fundición debe evitar dependencias circulares y que la perforadora mecánica no debe consumir cobre sin una función electrónica justificada.
+- Se mantienen abiertas la receta y geometría de las máquinas, el primer uso práctico del sensor del escáner y los valores de balance.
+
+### Revisión 1.17.0 — 10 de diciembre de 2026
 
 ### Revisión 1.17.0 — 10 de diciembre de 2026
 
