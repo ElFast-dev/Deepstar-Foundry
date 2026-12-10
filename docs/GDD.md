@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.6.0  
+> **Versión:** 1.7.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -221,9 +221,9 @@ La madera será el combustible disponible al principio. El robot puede obtenerla
 
 Esta decisión fija el orden de progresión, no el sistema energético completo. Siguen pendientes los combustibles concretos posteriores, su eficiencia, la transformación de la madera en combustibles procesados, el almacenamiento, la distribución eléctrica, los conectores, la capacidad de generación y qué máquinas admitirán cada fuente de energía.
 
-### 7.11 Tratamiento de la madera como combustible — pendiente de decisión
+### 7.11 Tratamiento de la madera como combustible — decisión D-034
 
-La madera es el combustible inicial, pero todavía debe decidirse si se introduce directamente en la fundición o si necesita procesarse antes. También queda abierta la posibilidad de que la madera cruda sirva al principio y que más adelante se convierta en carbón vegetal, biomasa u otro combustible más eficiente.
+La madera cruda puede utilizarse directamente en la primera fundición, sin procesamiento previo. Más adelante, el jugador podrá desbloquear procesos y máquinas para transformar madera en combustibles preparados —por ejemplo, carbón vegetal, biomasa u otro material original de Deepstar Foundry—. La transformación deberá aportar una ventaja industrial tangible, como mayor rendimiento energético, mejor densidad logística o facilidad de automatización. La forma concreta de esa ventaja, las recetas y las máquinas aún no están definidas.
 
 ### 7.9 Gestión e instalación de módulos — decisión D-029
 
@@ -297,8 +297,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Multijugador o juego exclusivamente individual.
 - Electricidad, redes eléctricas y distribución de energía.
 - Líquidos, gases y fluidos.
-- Forma de usar la madera como combustible inicial: directamente o tras procesarla.
-- Tipos y propiedades de combustibles posteriores y posibles procesos para mejorarlos.
+- Recetas, máquinas y ventajas concretas de los combustibles procesados desbloqueables después de la etapa inicial.
 - Consumo energético de las máquinas, generadores y red eléctrica.
 - Vehículos y transporte de jugadores.
 - Automatización de minería y construcción.
