@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.37.0  
+> **Versión:** 1.38.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -649,7 +649,7 @@ En sentido de salida, el puerto utiliza la cinta completa y puede colocar los pr
 Siguen pendientes las políticas de admisión simultánea, orden de salida, arbitraje cuando un carril está bloqueado y capacidad/velocidad del puerto. Estos detalles no reabren D-053. El análisis completo está en `docs/LOGISTICS_ARCHITECTURE.md`.
 
 
-## 8. Objetivos finales de la versión 1.0.0
+### 7.25 Arbitraje rotativo de los dos carriles — decisión D-054\n\nLos puertos de máquina utilizan arbitraje rotativo inteligente (*round-robin*) entre los dos carriles, tanto al recibir materiales como al entregar productos. Si ambos pueden transferir, las oportunidades se alternan de forma justa. Si uno está vacío o bloqueado, se omite temporalmente y se utiliza el otro; si ambos están bloqueados, se detiene la transferencia sin perder ni duplicar objetos. El orden será determinista y persistirá al guardar/cargar. El arbitraje no limita artificialmente el puerto a un único artículo por intervalo cuando su caudal admita varios.\n\nD-054 resuelve la competencia entre carriles de un mismo puerto, pero no la competencia entre varios puertos directos e insertadores que comparten un buffer (pendiente bajo D-051). Velocidad y caudal siguen pendientes.\n\n## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
 
@@ -751,7 +751,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
-### Revisión 1.37.0 — 10 de diciembre de 2026
+### Revisión 1.38.0 — 10 de diciembre de 2026\n\n- Se registra D-054: arbitraje rotativo inteligente y justo entre los dos carriles en puertos de máquina, tanto en admisión como en salida. Los carriles vacíos o bloqueados se omiten; el estado de turno es determinista y persistente.\n- Se cierra la política básica de selección de carril de D-053 sin fijar caudal ni velocidades. La competencia entre puertos directos e insertadores permanece abierta bajo D-051.\n\n### Revisión 1.37.0 — 10 de diciembre de 2026
 
 - Se sincroniza el resumen del ciclo de juego con D-053 y se elimina la referencia a R-012 como decisión abierta.
 - Se añade a la arquitectura logística una prueba de aceptación para comprobar la conexión de la cinta completa de dos carriles a un único puerto y la conservación del tipo/cantidad de los artículos.
