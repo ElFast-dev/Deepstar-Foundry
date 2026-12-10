@@ -273,7 +273,13 @@ No todos los descubrimientos tienen que justificar una mina. Una veta pequeña o
 
 ### Siguiente decisión: cómo interactúa la minería industrial con el terreno voxel
 
-La decisión combinada define que existen vetas físicas y maquinaria industrial, pero todavía debemos decidir qué ocurre visualmente y mecánicamente cuando una máquina trabaja una veta. Esta cuestión afecta al atractivo de la minería, a la lectura del mundo y al rendimiento en Android.
+La decisión combinada define que existen vetas físicas y maquinaria industrial. El propietario añadió una precisión importante: una veta se compone de bloques voxel; al extraer manualmente un bloque, este entrega una o varias unidades de mineral, mientras que la veta completa puede contener una reserva agregada enorme para la producción industrial.
+
+La unidad exacta de esa reserva todavía no está fijada. Factorio utiliza cantidades de recurso por terreno y tasas de producción de unidades por segundo, mientras Minecraft asigna diferentes cantidades de objetos a bloques minerales concretos. Para Deepstar Foundry podemos conservar ambos niveles: objetos/unidades en la extracción manual y reservas agregadas en las explotaciones industriales.
+
+Referencias: https://minecraft.wiki/w/Ores ; https://minecraft.wiki/w/Iron_vein ; https://wiki.factorio.com/Mining
+
+La decisión que queda ahora es qué ocurre visualmente y mecánicamente cuando una máquina trabaja una veta. Esto afecta al atractivo de la minería, a la lectura del mundo y al rendimiento en Android.
 
 **Opción A — Excavación física bloque a bloque**
 
@@ -299,6 +305,15 @@ La máquina trabaja una zona definida y el terreno muestra el avance de la excav
 **Recomendación del equipo: C.** Es la opción que mejor conserva la identidad voxel sin exigir que cada fragmento extraído provoque una actualización costosa inmediata. La recomendación es conceptual, no una afirmación de rendimiento probado: habrá que validarla con un prototipo en dispositivos Android representativos.
 
 La decisión también debe considerar que el jugador pueda intervenir manualmente en una mina industrial: ampliar un túnel, retirar un bloque que obstruye una máquina o abrir acceso a una veta. No se decide todavía el diseño concreto de las máquinas ni sus controles.
+
+### Nota técnica de viabilidad
+
+Voxel Tools documenta operaciones de edición de voxeles individuales y operaciones por lotes. Su documentación advierte que modificar muchos voxeles mediante llamadas individuales puede ser menos eficiente, porque cada cambio puede generar notificaciones y tareas de actualización de malla/colisión; para excavar áreas completas recomienda operaciones especializadas por lotes como cajas, esferas o copiar y pegar buffers. Esto respalda la posibilidad de probar una excavación física por etapas, pero no demuestra por sí mismo que una escala concreta funcione en todos los teléfonos Android.
+
+Fuentes:
+- https://voxel-tools.readthedocs.io/en/latest/performance/
+- https://voxel-tools.readthedocs.io/en/latest/api/VoxelTool/
+- https://voxel-tools.readthedocs.io/en/latest/api/VoxelTerrain/
 
 **Pendiente de elección del propietario: A, B o C.**
 
