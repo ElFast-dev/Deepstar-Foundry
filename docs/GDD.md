@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 0.5.0  
+> **Versión:** 0.6.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -131,7 +131,7 @@ El propietario ha aprobado el modelo combinado (D-018):
 
 La intención de diseño es que la minería manual permita explorar, obtener materiales iniciales y recoger muestras; la maquinaria permitirá mantener una producción continua y ampliar la escala industrial.
 
-Siguen pendientes las reservas y su agotamiento, el comportamiento físico de las máquinas mineras, las tasas de extracción, la pureza y las reglas de colocación. La decisión D-018 no implica todavía que una máquina deba excavar automáticamente cada bloque de forma individual.
+Siguen pendientes las reglas de agotamiento y tamaño de reservas, las tasas de extracción, la pureza, las reglas de colocación y los límites de excavación. La estrategia de excavación física por etapas está aprobada, pero su rendimiento en Android debe validarse mediante prototipos. La decisión D-018 no implica todavía que una máquina deba excavar automáticamente cada bloque de forma individual.
 
 ### 7.3 Progresión tecnológica
 
@@ -148,6 +148,7 @@ El propietario ha elegido la opción C (D-018) y ha aclarado la relación entre 
 - **Reserva a escala de veta:** una veta completa representa una concentración mucho mayor de recursos, no simplemente un único objeto por bloque. Puede almacenar una reserva agregada grande que permita operaciones industriales prolongadas.
 - **Extracción industrial:** las máquinas extraen recursos de la veta o zona mineral a una tasa de producción; la reserva disminuye conforme se extrae.
 - **Dos escalas de cantidad:** el inventario puede manejar piezas o unidades discretas, mientras que las reservas y el rendimiento de grandes explotaciones se presentan de forma agregada.
+- **Excavación industrial (D-020):** las máquinas mineras modifican físicamente el terreno voxel por etapas. Las operaciones se agrupan para limitar la frecuencia de actualización de mallas y colisiones; el diseño debe conservar un avance visible de la excavación.
 
 En Minecraft, los bloques minerales pueden producir cantidades diferentes al romperse: por ejemplo, el mineral de hierro entrega una unidad de hierro en bruto, mientras que el cobre y el lapislázuli pueden entregar varias unidades. En Factorio, los parches almacenan cantidades de recurso por terreno y las perforadoras producen unidades a una tasa determinada; el modelo no equivale necesariamente a toneladas físicas reales.
 
@@ -227,7 +228,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Automatización de minería y construcción.
 - Reglas de colocación, alineación, anclaje, colisión y ocupación de máquinas y construcciones sobre el terreno de un metro.
 - Unidad de presentación de las reservas minerales (unidades abstractas, kg o toneladas).
-- Reglas de extracción industrial y efecto físico sobre el terreno voxel.
+- Tasas y límites de extracción industrial, agotamiento y representación de las reservas.
 - Escala del planeta y dimensiones del mundo.
 - Estilo artístico, interfaz definitiva y dirección sonora.
 - Modelo comercial, precio y monetización.
