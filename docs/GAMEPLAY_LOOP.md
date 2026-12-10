@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.15.0  
+> **Versión:** 1.16.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -723,7 +723,7 @@ Esto da al cobre una función propia antes de que existan generadores o redes el
 
 ## 22. Mundo finito, dimensiones y coordenadas — decisión D-041
 
-El propietario ha definido que el mundo no es infinito. Es un mundo de tamaño enorme, con un límite situado aproximadamente a **30 millones de bloques desde el centro en cada dirección horizontal**.
+El propietario ha definido que el mundo no es infinito. Es un mundo de tamaño enorme, con una **frontera horizontal circular de radio aproximado de 30 millones de bloques**, centrada en el origen X=0, Z=0 (D-042).
 
 ### 22.1 Sistema de coordenadas
 
@@ -747,9 +747,9 @@ La región de inicio debe ofrecer una oportunidad razonable de localizar hierro,
 
 ### 22.3 Implicaciones para el tamaño del mundo
 
-Con bloques de un metro, el límite de 30 millones equivale a aproximadamente 30.000 km desde el centro en cada dirección horizontal. Es una escala deliberadamente gigantesca para la experiencia de juego. El mundo sigue siendo finito y la forma exacta del borde todavía no se ha decidido: puede ser una frontera cuadrada alineada con X/Z o una frontera circular.
+Con bloques de un metro, el mundo tiene un radio horizontal aproximado de 30.000 km. La frontera es circular y se calcula en el plano X/Z: cualquier punto cuya distancia horizontal desde (0,0) supere el radio queda fuera del mundo. Por ejemplo, los límites diagonales no forman esquinas cuadradas; se alcanza el borde cuando la distancia radial total llega a 30.000.000 de bloques.
 
-Los límites verticales mínimo y máximo de Y quedan pendientes; por ahora solo está fijado el nivel del mar Y=63.
+La altura Y no interviene en este cálculo. Los límites verticales mínimo y máximo de Y quedan pendientes; por ahora solo está fijado el nivel del mar Y=63.
 
 ### 22.4 Diseño técnico recomendado para Android
 
@@ -775,7 +775,6 @@ Referencias:
 
 ### 22.5 Aspectos que siguen pendientes
 
-- Forma exacta de la frontera horizontal: cuadrada o circular.
 - Límites verticales mínimo y máximo de Y.
 - Confirmar si el radio de inicio de 1.000 bloques se mide en el plano X/Z o en distancia tridimensional.
 - Tamaño de chunk, radio de carga, niveles de detalle y frecuencia de desplazamiento del origen.
