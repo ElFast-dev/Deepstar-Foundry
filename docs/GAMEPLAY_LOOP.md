@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.6.0  
+> **Versión:** 1.7.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -597,68 +597,92 @@ Esta decisión conecta los dos módulos iniciales del robot con la primera fundi
 - **Satisfactory:** permite utilizar madera como combustible y también transformarla en biomasa, que ofrece una forma refinada y más eficiente de aprovechar recursos orgánicos. Fuentes: https://satisfactory.wiki.gg/wiki/Wood ; https://satisfactory.wiki.gg/wiki/Biomass
 - **Lección para Deepstar Foundry:** el combustible puede tener tanto una función inmediata como una progresión industrial posterior. No debemos obligar a procesar la madera antes de que el jugador pueda producir sus primeros lingotes, salvo que esa transformación aporte una mecánica esencial.
 
-## 19. Siguiente decisión del gameplay loop: ¿cómo se utiliza la madera como combustible?
+## 19. Uso de la madera y combustibles procesados — decisión registrada D-034
 
-La madera ya está elegida como combustible inicial. Falta definir si el jugador la introduce directamente en la fundición o si debe transformarla primero.
+El propietario eligió **C: madera directa al principio y combustibles procesados más adelante**.
 
-### Opción A — Madera cruda directamente en la fundición
+- La madera cruda puede introducirse directamente en la primera fundición.
+- No hay que construir una máquina de procesamiento de combustible antes de producir los primeros lingotes.
+- Más adelante se desbloquean máquinas o recetas que convierten madera en combustibles preparados, como carbón vegetal, biomasa u otros materiales originales.
+- El combustible preparado debe ofrecer una ventaja práctica y medible para justificar la nueva cadena: por ejemplo, mejor rendimiento energético, mayor densidad de almacenamiento o suministro automatizado. El beneficio definitivo todavía debe diseñarse.
 
-El jugador tala árboles y coloca la madera directamente en la ranura de combustible del horno.
+### Referencias y lecciones
 
-**Ventajas**
-- Es la forma más sencilla de empezar.
-- El módulo de tala tiene una utilidad inmediata y fácil de entender.
-- El jugador puede llegar a su primera fundición rápidamente.
-- Menos máquinas, recetas e interfaces al comienzo.
+- **Factorio:** permite utilizar madera directamente como combustible en hornos y máquinas iniciales. Esto permite que la extracción de madera alimente la primera producción sin una etapa intermedia obligatoria. Fuente: https://wiki.factorio.com/Fuel
+- **Satisfactory:** permite usar madera y hojas para obtener biomasa y, posteriormente, biomasa sólida. Esto muestra cómo un recurso orgánico inicial puede adquirir un procesamiento industrial posterior. Fuentes: https://satisfactory.wiki.gg/wiki/Wood ; https://satisfactory.wiki.gg/wiki/Biomass
+- **Lección para Deepstar Foundry:** la primera fundición debe ser accesible desde el inicio. El procesamiento de combustibles será una mejora opcional o progresiva que aporte valor cuando crezca la escala de producción.
 
-**Desventajas**
-- La madera cruda puede consumir espacio de inventario y logística con rapidez si su eficiencia es baja.
-- La primera fase ofrece menos profundidad en la gestión de combustibles.
+## 20. Siguiente decisión del gameplay loop: ¿cómo fabrica el robot sus primeros componentes?
 
-### Opción B — Procesar la madera antes de utilizarla
+Después de obtener lingotes en la primera fundición, el jugador necesita convertirlos en piezas para construir instalaciones, módulos y máquinas. Debemos definir cómo se fabrica el primer componente y qué puede hacer el robot sin maquinaria de ensamblaje.
 
-El jugador debe transformar la madera en biomasa, carbón vegetal u otro combustible mediante una máquina o una receta antes de alimentar la fundición.
+### Investigación y precedentes
 
-**Ventajas**
-- Introduce desde el inicio una cadena de producción de combustible.
-- Permite controlar mejor la densidad y eficiencia energética.
-- Da una función industrial inmediata al procesamiento de recursos orgánicos.
+- **Factorio:** permite fabricar manualmente desde el inventario muchos objetos básicos. A medida que avanza la partida, el jugador automatiza recetas en máquinas de ensamblaje; algunas transformaciones, como la fundición, requieren edificios especializados y no se realizan manualmente. Fuente: https://wiki.factorio.com/Crafting
+- **Satisfactory:** ofrece una mesa de fabricación manual desde el principio para producir piezas básicas, mientras las máquinas Constructor y Assembler automatizan la producción. La mesa sirve para dar los primeros pasos sin exigir una fábrica completa desde el minuto uno. Fuentes: https://satisfactory.wiki.gg/wiki/Craft_Bench ; https://satisfactory.wiki.gg/wiki/Tutorial:Production_line
+- **Lección para Deepstar Foundry:** la primera pieza industrial debe poder obtenerse sin que el jugador tenga que construir primero toda la infraestructura que esa pieza va a permitir fabricar. La fabricación manual debe ser útil al principio, y la automatización debe resultar claramente mejor cuando la producción crezca.
 
-**Desventajas**
-- Añade una etapa y posiblemente una máquina antes de que el jugador pueda fundir su primer mineral.
-- Puede retrasar innecesariamente la primera automatización.
-- Exige definir recetas y balance de combustible en una fase muy temprana.
+### Opción A — Fabricación básica desde el menú del robot
 
-### Opción C — Madera directa al principio y combustibles procesados más adelante
-
-Al comienzo, el horno acepta madera cruda directamente. Más adelante, el jugador desbloquea máquinas o recetas para transformarla en un combustible procesado —por ejemplo, carbón vegetal, biomasa o un equivalente propio de Deepstar Foundry— que ocupa menos espacio logístico, ofrece mayor rendimiento o resulta más conveniente para fábricas grandes.
+El robot puede fabricar componentes sencillos directamente desde el menú, utilizando materiales de su inventario. No necesita una estación física para las recetas básicas. Las máquinas industriales se utilizan para fabricar a mayor velocidad, en lotes mayores o para recetas más complejas.
 
 **Ventajas**
-- El jugador puede fundir sus primeros minerales rápidamente.
-- La madera tiene utilidad inmediata.
-- El procesamiento de combustibles se convierte en una mejora industrial con sentido.
-- Crea una evolución natural desde abastecimiento manual a suministro automatizado y eficiente.
+- Permite avanzar inmediatamente después de conseguir los primeros lingotes.
+- Encaja con el protagonista robótico y con la gestión de módulos desde un menú.
+- Reduce desplazamientos y pasos obligatorios en la primera partida.
+- La automatización sigue teniendo valor porque las máquinas producirán continuamente y a mayor escala.
 
 **Desventajas**
-- Hay que diseñar una diferencia real entre madera cruda y combustible procesado.
-- El combustible refinado no debe ser una receta añadida sin beneficio tangible.
+- Si el robot fabrica demasiadas cosas desde el menú, las máquinas pueden perder importancia.
+- Requiere establecer límites claros entre fabricación manual y procesos industriales.
+
+### Opción B — Estación física de fabricación manual
+
+El jugador necesita construir o activar una mesa/estación de fabricación para convertir lingotes en las primeras piezas. Allí selecciona recetas y produce componentes manualmente. Más adelante, las máquinas automatizan el proceso.
+
+**Ventajas**
+- La fabricación tiene una presencia física en el mundo.
+- Crea un primer objetivo de construcción y una zona de trabajo.
+- Mantiene la fabricación manual claramente separada de la producción industrial.
+
+**Desventajas**
+- Añade un requisito físico antes de que el jugador pueda fabricar sus primeras piezas.
+- Puede generar viajes innecesarios si el robot necesita fabricar o ajustar algo lejos de la base.
+- Requiere diseñar la estación desde el principio y resolver su interfaz.
+
+### Opción C — Fabricación básica desde el robot y fabricación avanzada en máquinas
+
+El robot puede producir manualmente componentes básicos desde su menú, siempre que tenga los ingredientes en el inventario. Las máquinas industriales se encargan de producción continua, lotes grandes y recetas que requieren herramientas, energía o procesos especializados.
+
+**Ventajas**
+- Facilita el comienzo sin estación obligatoria.
+- Conserva la importancia de la fábrica: las máquinas producen mientras el jugador explora y pueden manejar cantidades mayores.
+- La progresión se entiende de forma natural: primero fabricar unas pocas piezas, después automatizar su producción.
+- Encaja con el principio de que el robot es una máquina modular.
+
+**Desventajas**
+- Debemos definir qué recetas puede fabricar el robot y cuáles requieren máquinas.
+- La fabricación manual no debe ser tan rápida o ilimitada como para hacer innecesaria la automatización.
+- La interfaz debe estar optimizada para controles táctiles.
 
 ### Recomendación del equipo
 
-**Recomiendo C: madera directa al principio y combustibles procesados más adelante.**
+**Recomiendo C: fabricación básica desde el robot y fabricación avanzada en máquinas.**
 
-Es la mejor combinación de accesibilidad inicial y profundidad industrial. El jugador puede usar la madera desde el primer momento y, cuando la fábrica crezca, invertir en procesamiento de combustible para mejorar el rendimiento y automatizar el abastecimiento.
+Es el equilibrio más fuerte entre autonomía del protagonista y profundidad industrial. El robot puede fabricar las primeras piezas necesarias para arrancar la fábrica, pero no puede sustituir las líneas industriales: las máquinas producen más, trabajan continuamente y permiten procesos complejos.
 
-La decisión no define todavía las recetas, nombres, valores energéticos, máquinas de procesamiento ni si el primer combustible refinado será carbón vegetal, biomasa u otro material original.
+La fabricación manual se realizará desde un menú, no mediante una estación física obligatoria. Las recetas concretas, tiempos, lotes, límites de inventario y el primer componente todavía no están decididos.
 
 ### Decisión pendiente
 
-- **A:** madera cruda directamente en la fundición.
-- **B:** procesar la madera antes de utilizarla.
-- **C:** madera directa al principio y combustibles procesados más adelante.
+- **A:** toda fabricación básica desde el menú del robot; máquinas para escala y complejidad.
+- **B:** estación física obligatoria para fabricar manualmente las primeras piezas.
+- **C:** fabricación básica desde el robot y fabricación avanzada/automatizada en máquinas.
 
 **Recomendación: C. Pendiente de elección del propietario.**
 
-## 19. Decisiones para una etapa posterior
+## 21. Decisiones para una etapa posterior
+
+Más adelante definiremos el catálogo de combustibles procesados, la fabricación avanzada, la red eléctrica completa, los módulos corporales y las recetas específicas. Esos detalles no deben interrumpir la decisión activa sobre cómo obtener los primeros componentes industriales.## 19. Decisiones para una etapa posterior
 
 Más adelante definiremos el catálogo de módulos, las partes corporales compatibles, las mejoras, la red eléctrica completa y las reglas detalladas de energía. Esos sistemas no deben interrumpir el cierre del primer ciclo de extracción, fundición, fabricación y automatización.
