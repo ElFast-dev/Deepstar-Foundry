@@ -39,6 +39,8 @@ Este documento distingue decisiones confirmadas, recomendaciones pendientes y pr
 | D-027 | El procesamiento de minerales comienza con procesos básicos y añade etapas especializadas a medida que el jugador descubre materiales y tecnologías. | Confirmada por el propietario; 10 de diciembre de 2026. Los procesos concretos quedan pendientes de diseño. |
 | D-028 | El robot humanoide está formado por módulos corporales modificables y no utiliza picos ni hachas como herramientas convencionales. Sus manos tienen forma humanoide por defecto; al instalar un módulo de taladro, una mano se transforma automáticamente en taladro pequeño cuando el jugador inicia la minería de hierro y vuelve automáticamente a su forma normal al terminar. | Confirmada por el propietario; 10 de diciembre de 2026. Tipos de módulos, partes compatibles, instalación y otras tareas compatibles quedan pendientes. |
 
+| D-029 | La instalación, retirada y cambio de módulos corporales se realiza desde un menú accesible en cualquier lugar, siempre que el módulo correspondiente esté en el inventario. No se requiere una estación física. Una vez instalado, el módulo se despliega automáticamente al realizar una tarea compatible. | Confirmada por el propietario; 10 de diciembre de 2026. |
+
 ## Protocolo de decisiones compartidas
 
 Para cada decisión importante, el asistente presentará el problema, las alternativas viables, sus ventajas y desventajas, los riesgos y su recomendación justificada. El propietario conservará la elección final. Los detalles técnicos pequeños, reversibles y de bajo riesgo podrán resolverse autónomamente.
