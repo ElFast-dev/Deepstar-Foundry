@@ -81,7 +81,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué reglas de colocación, colisión y ajuste a cuadrícula deben tener los objetos y máquinas submétricos?
 - ¿Qué partes del cuerpo admitirán módulos, qué tipos existirán y cómo se mejorarán?
 - ¿Qué sucede si el jugador intenta realizar una tarea para la que no tiene instalado un módulo compatible?
-- ¿Qué otros minerales o tareas puede manejar el módulo de taladro?
+- ¿Qué minerales avanzados y tareas especializadas requerirán módulos adicionales o mejoras?
 - ¿Qué otros tipos de módulos corporales existirán y qué partes podrán equiparlos?
 - ¿Cuál será el nombre y diseño físico definitivo del módulo de tala?
 - ¿Qué estilo visual y sonoro tendrá?
@@ -90,9 +90,9 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué tecnología permitirá enviar recursos a Madre desde otra galaxia?
 - ¿Cómo se divide un lote minado cuando solo cabe una parte en el inventario?
 - ¿Qué recetas, máquinas y ventajas concretas tendrán los combustibles procesados que se desbloquean después de la etapa inicial?
-- ¿Qué recursos complementarios concretos se incluirán finalmente en el planeta y qué función justifica cada uno?
+- ¿Cuáles de los recursos avanzados candidatos de D-037 se incluirán finalmente en la versión 1.0.0 y qué función justifica cada uno?
 - ¿Qué función concreta tendrá el cobre en la etapa inicial, antes de desbloquear la red eléctrica?
-- ¿Qué recursos avanzados, depósitos especiales o materiales requerirán módulos de picar mejorados o herramientas específicas?
+- ¿Qué recursos avanzados, depósitos especiales o materiales requerirán módulos de picar adicionales o mejoras especializadas?
 - ¿Qué componentes básicos podrá fabricar manualmente el robot una vez definida la base de recursos y sus funciones?
 
 
