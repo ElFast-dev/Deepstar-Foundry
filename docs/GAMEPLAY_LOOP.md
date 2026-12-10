@@ -1,7 +1,7 @@
 # Gameplay loop — Deepstar Foundry
 
 > **Versión:** 1.29.0  
- > **Estado:** decisiones fundacionales y requisitos funcionales en documentación; arquitectura integral de sistemas en definición antes de delimitar versiones.  
+> **Estado:** decisiones fundacionales y requisitos funcionales en documentación; arquitectura integral de sistemas en definición antes de delimitar versiones.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir los sistemas previstos para el juego completo y sus interacciones antes de decidir el alcance de las primeras versiones.
 
@@ -9,7 +9,7 @@
 
 El ciclo general de Deepstar Foundry ya tiene una dirección aprobada: progresión híbrida entre exploración e industria (D-016). Este documento conserva la investigación y las decisiones históricas que llevaron a esa dirección.
 
-**El trabajo activo ya no es volver a diseñar el ciclo general.** Es cerrar la primera experiencia industrial jugable, conectando los recursos naturales iniciales, la extracción manual, el combustible, la primera fundición, los materiales procesados, la fabricación manual y la primera máquina automatizada.
+**El trabajo activo es definir la arquitectura completa de los sistemas que formarán Deepstar Foundry y sus interacciones: exploración, recursos, extracción, fabricación, logística, procesamiento, energía, construcción, progresión y objetivos finales. La primera cadena industrial se utilizará como un caso concreto para comprobar que estas piezas encajan, pero no limita el diseño al contenido de una primera versión.
 
 La especificación debe evitar dependencias circulares y debe justificar cada material por una función real. Las recetas, ingredientes, cantidades y máquinas que todavía no hayan sido aprobados se mantendrán como propuestas.
 
