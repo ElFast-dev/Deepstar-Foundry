@@ -432,10 +432,10 @@ La primera perforadora trabaja en **vertical descendente**. Se instala sobre la 
 
 Consecuencias de diseño:
 
-- La colocación se realiza sobre la vertical de una zona objetivo. Esa zona puede estar indicada por un afloramiento, señales geológicas o información de prospección; no se exige que la mena esté expuesta en la superficie. La forma exacta de seleccionar y validar el objetivo sigue pendiente.
+- La colocación se realiza sobre la vertical de una zona objetivo. Esa zona puede estar indicada por un afloramiento, señales geológicas o el sensor de prospección inicial (D-047), que comunica dirección/zona probable e intensidad aproximada de una anomalía. No se exige que la mena esté expuesta ni se muestran coordenadas, profundidad o reserva exactas; el jugador interpreta la señal y confirma el objetivo mediante la perforación.
 - La máquina no crea un depósito ni convierte roca común en mineral.
 - **Perforación de roca normal — D-045:** la máquina puede retirar roca común/estéril para alcanzar depósitos enterrados. La roca normal extraída produce piedra; los bloques de mena producen el mineral correspondiente. Ambas salidas van al buffer interno. La máquina no convierte roca en mineral ni crea vetas.
-- **Objetivo geológico:** el jugador debe tener un motivo para instalar la perforadora en un punto concreto. Al principio puede valerse de afloramientos y señales geológicas; la forma en que el escáner revele depósitos enterrados se definirá aparte.
+- **Objetivo geológico — D-047:** el jugador debe tener un motivo para instalar la perforadora en un punto concreto. Desde el inicio puede interpretar indicios físicos; el primer sensor de cobre añade orientación hacia anomalías probables, sin garantizar que el depósito esté justo en el centro de la señal.
 - Cada bloque mineral agotado desaparece y se convierte en espacio excavado, conservando D-020 y D-021.
 - La excavación forma un pozo vertical cuyo diámetro/huella todavía no está decidido.
 - No se exige una cinta transportadora ni una red logística para comenzar; la piedra de la roca de cobertura y las menas extraídas llegan al buffer interno.
@@ -464,7 +464,7 @@ Referencias:
 - La huella, el alcance y la forma de seleccionar el punto de perforación.
 - La separación o prioridad de los espacios del buffer para piedra y varios tipos de mena.
 - La capacidad y organización del buffer mixto (piedra y menas), el consumo de madera, la tasa de extracción y la presentación de sus estados.
-- La primera función concreta del escáner y la receta de su sensor inicial.
+- El dispositivo físico, la receta, el alcance, la interfaz, la resolución y el comportamiento cuantitativo del sensor inicial de prospección.
 - La división de lotes y los valores de inventario, reservas y balance.
 
 La especificación de estos detalles debe continuar dentro del mismo entregable. No se abrirán sistemas de electricidad, cintas transportadoras, tecnologías avanzadas ni otros recursos para resolver artificialmente el primer ciclo.
@@ -486,7 +486,7 @@ D-044 y D-045 permiten que la primera perforadora alcance una veta enterrada baj
 
 1. **Solo indicios de superficie:** afloramientos, capas visibles, fragmentos minerales, coloraciones y formaciones geológicas permiten inferir dónde podría haber mineral. Es inmersivo y no exige crear una herramienta temprana, pero ofrece poca ayuda para depósitos totalmente enterrados.
 2. **Escaneo exacto desde el comienzo:** un sensor señala directamente la ubicación de la veta, su tipo y quizá su profundidad. Es cómodo y claro, pero puede convertir la exploración en seguir marcadores y reducir la incertidumbre geológica.
-3. **Método híbrido progresivo — recomendado (R-006):** los indicios físicos ayudan desde el inicio; un primer sensor con componentes electrónicos basados en cobre informa de la dirección o zona probable y de la intensidad aproximada de una anomalía, sin revelar coordenadas exactas, volumen ni profundidad. Las mejoras posteriores del escáner añaden precisión, estimaciones y representación estratégica en el mapa.
+3. **Método híbrido progresivo — opción C elegida (D-047):** los indicios físicos ayudan desde el inicio; un primer sensor con componentes electrónicos basados en cobre informa de la dirección o zona probable y de la intensidad aproximada de una anomalía, sin revelar coordenadas exactas, volumen ni profundidad. Las mejoras posteriores del escáner añaden precisión, estimaciones y representación estratégica en el mapa.
 
 **Recomendación**
 
