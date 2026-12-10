@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.1.0  
+> **Versión:** 1.2.0  
 > **Estado:** Progresión híbrida, escala voxel y minería combinada aprobadas; ciclo principal en desarrollo.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** definir el ciclo principal del juego.
@@ -501,76 +501,49 @@ Deepstar Foundry no es un juego centrado en la historia. Esta premisa explica el
 
 Las rutas son independientes. Completar una no bloquea la otra ni termina la partida de forma obligatoria. En una expansión futura, la tecnología de cohetes podrá reutilizarse o evolucionar para viajar a otros planetas del mismo sistema solar.
 
-## 16. Siguiente decisión del gameplay loop: primer procesamiento del mineral
+## 16. Procesamiento de minerales — decisión registrada D-027
 
-La salida de máquinas (D-022) está definida: buffer interno y transferencia automática al conectar logística compatible. La recogida manual (D-023) también está definida. El siguiente paso del ciclo es decidir cómo se convierte el mineral en material útil.
+El propietario eligió la **opción C: procesamiento progresivo**.
+
+- Al inicio, los minerales metálicos pueden transformarse mediante procesos sencillos, como una fundición básica.
+- A medida que se descubren nuevos materiales y tecnologías, se incorporan procesos especializados, máquinas adicionales y cadenas de refinamiento cuando aporten valor.
+- No se añadirá complejidad por el simple hecho de aumentar la cantidad de pasos. Cada etapa debe tener una función jugable.
+
+La decisión fija la curva de complejidad; las máquinas, minerales, recetas, combustibles, energías, tiempos y cantidades siguen pendientes.
+
+### Siguiente decisión: sistema modular del robot — D-028
+
+El propietario ha definido que el robot está formado por módulos corporales y no utiliza picos ni hachas convencionales. La mano tiene forma humanoide por defecto y, si se instala un módulo de taladro, se transforma automáticamente al iniciar la minería de hierro.
 
 ### Investigación y precedentes
 
-- **Factorio:** el inicio enseña una cadena simple: una perforadora de combustible extrae mineral y lo entrega a un horno; el horno también necesita combustible. Más adelante, máquinas de ensamblaje, cintas e insertadores permiten cadenas de fabricación más complejas. Esto crea una entrada gradual a la automatización. Fuente: https://wiki.factorio.com/Crafting
-- **Satisfactory:** una línea básica es Miner → Smelter → Constructor → Storage. El horno convierte mineral de hierro en lingotes y una máquina de construcción transforma los lingotes en piezas. Los hitos posteriores desbloquean otras máquinas y procesos. Fuentes: https://satisfactory.wiki.gg/wiki/Tutorial:Production_line ; https://satisfactory.wiki.gg/wiki/Progression
-- **Lección para Deepstar Foundry:** debe haber una primera transformación fácil de comprender, pero las tecnologías avanzadas pueden introducir procesos especializados cuando aporten una razón jugable.
+- **Reboop:** su página de Steam presenta robots a los que se les pueden intercambiar brazos especializados para tareas como cortar, perforar o agarrar. Es un precedente de que el jugador entienda las extremidades como equipamiento y especialización. Fuente: https://store.steampowered.com/app/3211730/Reboop/
+- **Diferencia para Deepstar Foundry:** en nuestro diseño, el módulo instalado no obliga a llevar una herramienta en la mano ni a seleccionarla manualmente. La extremidad humanoide despliega el módulo automáticamente cuando detecta una acción compatible.
+- **Viabilidad técnica:** Godot ofrece Skeleton3D para jerarquías y animaciones esqueléticas, y BoneAttachment3D para adjuntar objetos a un hueso y seguir su transformación. Si elegimos Godot, estos mecanismos pueden servir de base para animar el taladro que sale de la mano. Fuentes: https://docs.godotengine.org/en/4.7/classes/class_skeleton3d.html ; https://docs.godotengine.org/en/stable/classes/class_boneattachment3d.html
 
-### Opción A — Fundición sencilla para casi todo
+### Propuesta de funcionamiento
 
-El mineral se introduce directamente en un horno y se transforma en lingotes o material refinado. La mayoría de los recursos metálicos seguirían una estructura de una sola etapa.
+1. El jugador instala un módulo en una parte compatible del robot.
+2. El robot conserva la mano humanoide en su estado normal para interacciones comunes.
+3. Al iniciar una tarea compatible —por ahora, minar hierro con el módulo de taladro instalado— la mano cambia automáticamente a la forma funcional del módulo.
+4. La animación muestra el despliegue y funcionamiento de la herramienta integrada.
+5. Al terminar la tarea, la mano vuelve automáticamente a su forma humanoide.
 
-**Ventajas**
-- Fácil de comprender.
-- Permite llegar rápidamente a la primera fábrica.
-- Menos máquinas y recetas que aprender al principio.
-- Reduce la complejidad inicial del tutorial y de la interfaz móvil.
-
-**Desventajas**
-- Puede limitar la identidad industrial si casi todos los minerales se procesan igual.
-- Deja menos espacio para diferencias entre recursos y cadenas especializadas.
-- La progresión de procesamiento puede sentirse plana.
-
-### Opción B — Procesamiento de varias etapas desde el comienzo
-
-El mineral pasa por trituradoras, separadoras, lavadoras, fundiciones u otras máquinas antes de convertirse en materiales utilizables.
-
-**Ventajas**
-- La industria tiene profundidad desde los primeros minutos.
-- Permite diferenciar minerales y crear cadenas logísticas variadas.
-- La distribución de máquinas y subproductos puede generar decisiones interesantes.
-
-**Desventajas**
-- Retrasa la primera automatización satisfactoria.
-- Exige más espacio, máquinas, recursos e interfaz desde el comienzo.
-- Puede abrumar a jugadores nuevos y complicar el arranque en controles táctiles.
-
-### Opción C — Procesamiento progresivo
-
-Al principio se utiliza una transformación sencilla y comprensible, como una fundición básica para convertir un mineral metálico en lingotes. Más adelante, determinados minerales, aleaciones y materiales avanzados necesitan procesos adicionales y máquinas especializadas.
-
-No todos los materiales tienen que compartir el mismo tratamiento; cada proceso avanzado debe aportar una razón jugable para existir.
-
-**Ventajas**
-- La primera automatización llega pronto.
-- La profundidad industrial crece junto con el conocimiento y la tecnología del jugador.
-- Permite introducir cadenas complejas sin abrumar al principio.
-- Da espacio para minerales especiales, aleaciones y procesos distintos cuando la progresión lo justifique.
-
-**Desventajas**
-- Requiere diseñar bien cuándo aparece cada nuevo proceso.
-- Debemos evitar añadir etapas que solo aumenten el número de máquinas sin generar decisiones interesantes.
+La instalación, retirada, almacenamiento, compatibilidad entre módulos, mejoras y posibles limitaciones todavía deben definirse.
 
 ### Recomendación del equipo
 
-**Recomiendo C: procesamiento progresivo.**
+Recomiendo tratar los módulos como **equipamiento corporal instalado**, no como herramientas intercambiables que el robot sostiene. El cambio de forma debe ser automático cuando la acción y el módulo sean compatibles. Esto mantiene la identidad del protagonista y evita añadir al control táctil un botón para cambiar entre pico, hacha y taladro.
 
-Es el mejor equilibrio entre aprendizaje inicial y profundidad futura. El jugador debe poder construir una primera cadena reconocible —minería, fundición, fabricación y almacenamiento— sin necesitar una gran refinería desde el minuto uno. A medida que descubre nuevos materiales y tecnologías, aparecen procesos más especializados.
+Esta recomendación coincide con la regla automática de la mano-taladro aprobada; los detalles de gestión de módulos siguen abiertos.
 
-Esta recomendación define la curva de complejidad, no el catálogo final de máquinas. Todavía no se han aprobado nombres, recetas, combustibles, consumo energético, tiempos ni cantidades.
+### Siguiente decisión: ¿dónde se instalan y cambian los módulos?
 
-### Decisión pendiente
+- **A. Solo en una estación de módulos:** el robot debe acudir a una estación o taller para instalar, retirar o modificar módulos.
+- **B. En cualquier lugar mediante un menú:** el jugador puede cambiar módulos en cualquier momento si los tiene en el inventario.
+- **C. En estaciones para cambios físicos, con despliegue automático durante el uso:** el jugador instala o cambia los módulos en un taller; una vez instalados, las manos y demás partes compatibles se transforman automáticamente al realizar tareas correspondientes.
 
-- **A:** fundición sencilla para casi todos los minerales.
-- **B:** varias etapas de procesamiento desde el principio.
-- **C:** empezar sencillo e incorporar procesos especializados gradualmente.
-
-**Recomendación: C. Pendiente de elección del propietario.**
+**Recomendación: C.** Conserva la materialidad y el valor de construir un taller, pero mantiene la comodidad de que el robot despliegue automáticamente los módulos durante la exploración y el trabajo. Pendiente de elección del propietario.
 
 ## 17. Decisiones para una etapa posterior
 
