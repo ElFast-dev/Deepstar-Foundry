@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.35.0  
+> **Versión:** 1.36.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -640,13 +640,14 @@ Los insertadores seguirán pudiendo acceder a los inventarios lógicos compartid
 D-052 no fija todavía cuántos puertos tendrá cada modelo, en qué cara o coordenada exacta estarán, sus dimensiones/tolerancias ni cómo se conectará un puerto con los dos carriles de una cinta. Estos detalles se definirán al especificar las familias de máquinas y la geometría de cintas. La arquitectura completa está en `docs/LOGISTICS_ARCHITECTURE.md`.
 
 
-### 7.24 Conexión de puertos con los dos carriles — requisito R-012
+### 7.24 Conexión de puertos con los dos carriles — decisión D-053
 
-D-050 aprueba dos carriles independientes por cinta y D-052 establece puertos directos fijos por máquina. R-012 debe resolver si cada puerto representa la cinta completa y combina ambos carriles en el inventario lógico, si cada carril conserva una conexión separada o si el puerto permite configurar ambos modos.
+Cada puerto fijo de máquina representa la cinta completa de dos carriles (D-050 y D-052). Ambos carriles entregan artículos al mismo inventario lógico del puerto. Cada objeto conserva su tipo y cantidad, pero pierde su identidad de carril al entrar en el inventario y en el proceso de la máquina. La máquina acepta materiales según sus reglas y recetas, no según el carril de procedencia.
 
-La recomendación provisional es **A: un puerto representa la cinta completa**. Los artículos que llegan por cualquiera de los dos carriles se incorporan al mismo inventario lógico del puerto, conservando su identidad de material y sus validaciones, pero sin conservar la identidad de carril dentro de la receta. En salida, el puerto podrá utilizar ambos carriles para transportar los artículos disponibles. Esta solución mantiene una conexión física sencilla y deja la clasificación de flujos a los divisores e insertadores de la red.
+En sentido de salida, el puerto utiliza la cinta completa y puede colocar los productos disponibles en cualquiera de los dos carriles. Los divisores e insertadores permiten clasificar materiales antes de la entrada o después de la salida. No se requieren conectores independientes por carril ni un modo configurable de puerto.
 
-La elección sigue pendiente del propietario. Deben considerarse las máquinas con múltiples ingredientes y las máquinas que generan varios productos. El análisis completo está en `docs/LOGISTICS_ARCHITECTURE.md`.
+Siguen pendientes las políticas de admisión simultánea, orden de salida, arbitraje cuando un carril está bloqueado y capacidad/velocidad del puerto. Estos detalles no reabren D-053. El análisis completo está en `docs/LOGISTICS_ARCHITECTURE.md`.
+
 
 ## 8. Objetivos finales de la versión 1.0.0
 
@@ -749,6 +750,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.36.0 — 10 de diciembre de 2026
+
+- Se aprueba D-053: cada puerto representa la cinta completa de dos carriles; ambos carriles alimentan el mismo inventario lógico y los materiales conservan tipo/cantidad, pero no identidad de carril dentro de la máquina.
+- Se cierra R-012 y se actualizan la arquitectura logística y el GDD.
+- Se mantienen pendientes únicamente las políticas concretas de orden, arbitraje y salida, sin reabrir el modelo de conexión aprobado.
 
 ### Revisión 1.35.0 — 10 de diciembre de 2026
 
