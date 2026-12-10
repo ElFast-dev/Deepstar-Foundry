@@ -649,7 +649,13 @@ En sentido de salida, el puerto utiliza la cinta completa y puede colocar los pr
 Siguen pendientes las políticas de admisión simultánea, orden de salida, arbitraje cuando un carril está bloqueado y capacidad/velocidad del puerto. Estos detalles no reabren D-053. El análisis completo está en `docs/LOGISTICS_ARCHITECTURE.md`.
 
 
-### 7.25 Arbitraje rotativo de los dos carriles — decisión D-054\n\nLos puertos de máquina utilizan arbitraje rotativo inteligente (*round-robin*) entre los dos carriles, tanto al recibir materiales como al entregar productos. Si ambos pueden transferir, las oportunidades se alternan de forma justa. Si uno está vacío o bloqueado, se omite temporalmente y se utiliza el otro; si ambos están bloqueados, se detiene la transferencia sin perder ni duplicar objetos. El orden será determinista y persistirá al guardar/cargar. El arbitraje no limita artificialmente el puerto a un único artículo por intervalo cuando su caudal admita varios.\n\nD-054 resuelve la competencia entre carriles de un mismo puerto, pero no la competencia entre varios puertos directos e insertadores que comparten un buffer (pendiente bajo D-051). Velocidad y caudal siguen pendientes.\n\n## 8. Objetivos finales de la versión 1.0.0
+### 7.25 Arbitraje rotativo de los dos carriles — decisión D-054
+
+Los puertos de máquina utilizan arbitraje rotativo inteligente (*round-robin*) entre los dos carriles, tanto al recibir materiales como al entregar productos. Si ambos pueden transferir, las oportunidades se alternan de forma justa. Si uno está vacío o bloqueado, se omite temporalmente y se utiliza el otro; si ambos están bloqueados, se detiene la transferencia sin perder ni duplicar objetos. El orden será determinista y persistirá al guardar/cargar. El arbitraje no limita artificialmente el puerto a un único artículo por intervalo cuando su caudal admita varios.
+
+D-054 resuelve la competencia entre carriles de un mismo puerto, pero no la competencia entre varios puertos directos e insertadores que comparten un buffer (pendiente bajo D-051). Velocidad y caudal siguen pendientes.
+
+## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
 
