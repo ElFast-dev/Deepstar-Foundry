@@ -157,9 +157,9 @@ Referencias:
 
 ## 4. Conexiones físicas y colocación
 
-D-051 ha aprobado el modelo híbrido, pero todavía debe definirse la geometría de los puertos directos. Esta cuestión se registra como R-011.
+D-051 aprueba la arquitectura híbrida y D-052 cierra R-011: los puertos directos son fijos y específicos por máquina. Las alternativas históricas se conservan a continuación como registro de diseño, pero ya no están abiertas.
 
-### 4.1 Geometría de puertos — alternativas R-011
+### 4.1 Geometría de puertos — decisión D-052 (R-011 cerrada)
 
 **A. Puertos fijos y específicos por máquina**
 - Cada familia de máquinas define posiciones de entrada y salida en su huella física.
@@ -182,7 +182,9 @@ Ventajas: gran flexibilidad y pocas restricciones de colocación. Inconvenientes
 
 Ventajas: personalización y extensibilidad. Inconvenientes: añade piezas, recetas, costes y pasos de colocación a una infraestructura que ya tiene cintas, insertadores y divisores.
 
-**Recomendación del equipo: A.** Los puertos deben estar definidos por el diseño de cada máquina, ser visibles y permitir conexiones mediante ajuste físico. La posición y el número variarán por máquina, pero las reglas de conexión serán uniformes. Los insertadores aportan flexibilidad de transferencia alrededor de la máquina, de modo que no hace falta hacer que cualquier cara acepte una cinta directamente.
+**Decisión aprobada — D-052: A.** Los puertos están definidos por el diseño de cada máquina; son posiciones fijas y visibles con funciones y direcciones explícitas. Cada modelo de máquina tendrá su propio patrón de puertos, y la rotación de la máquina rotará también ese patrón. Las cintas solo podrán encajar en puertos compatibles. No se añadirán conectores modulares para habilitar puertos ni se aceptarán conexiones de cinta en cualquier cara libre por defecto. Los insertadores mantienen flexibilidad mediante zonas de acceso a los buffers que no necesitan coincidir con los puertos de cinta.
+
+Quedan abiertos el número de puertos de cada máquina, la posición exacta de cada puerto, las dimensiones/tolerancias de ajuste, la capacidad del puerto y la relación del puerto con los dos carriles independientes de cada cinta (D-050).
 
 Como precedente, Satisfactory emplea puertos integrados con indicadores visuales diferentes para entradas y salidas; sus guías advierten que una conexión entre dos puertos del mismo tipo produce errores. Mindustry muestra un sistema más flexible donde la dirección de la cinta y la capacidad del bloque vecino determinan si un artículo puede entrar o salir. Deepstar Foundry debería priorizar la legibilidad explícita del primer modelo y mantener la flexibilidad en los insertadores.
 
@@ -191,6 +193,8 @@ Referencias:
 - Satisfactory — Tutorial / How to play (port indicators and alignment): https://satisfactory.wiki.gg/wiki/Guide
 - Mindustry — Conveyor and building input/output behavior: https://mindustryv4.github.io/wiki/Beginner%20Tutorials/Basics/
 
+
+**Consecuencias de D-052 para construcción y lectura:** el modo de colocación debe mostrar los puertos de entrada y salida de la máquina antes de construir; al rotar la máquina, el indicador debe rotar con ella. La cinta solo debe permitir el ajuste a un puerto compatible, sin conexiones falsas o silenciosas. El modo de construcción deberá mostrar una previsualización clara del punto de unión y del sentido del flujo.
 
 La red debe ser construible en primera persona y también comprensible desde el mapa estratégico conforme evolucione el escáner.
 
@@ -317,7 +321,8 @@ La arquitectura deberá superar, como mínimo, estas pruebas:
 ## 11. Decisiones abiertas prioritarias
 
 - Arbitraje entre transferencias simultáneas por puertos directos e insertadores, geometría de acceso y límites de caudal según D-051.
-- Geometría de los puertos fijos por máquina frente a conexión en cualquier lado o conectores modulares (R-011).
+- Número, posición exacta y dimensiones de los puertos fijos específicos por máquina (D-052).
+- Si un puerto directo conecta ambos carriles de una cinta como un único conector o si ofrece conexión separada por carril (R-012).
 - Retícula, dimensiones y geometría física de conexiones.
 - Alcance, capacidad, lado de recogida y entrega de insertadores, y selección del carril de origen/destino.
 - Número de puertos, huella y reglas combinadas de filtros/prioridades del divisor, incluyendo la interacción con los dos carriles aprobados en D-050.
