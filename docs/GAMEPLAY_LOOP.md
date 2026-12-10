@@ -9,7 +9,7 @@
 
 El ciclo general de Deepstar Foundry ya tiene una dirección aprobada: progresión híbrida entre exploración e industria (D-016). Este documento conserva la investigación y las decisiones históricas que llevaron a esa dirección.
 
-**El trabajo activo es definir la arquitectura completa de los sistemas que formarán Deepstar Foundry y sus interacciones: exploración, recursos, extracción, fabricación, logística, procesamiento, energía, construcción, progresión y objetivos finales. La primera cadena industrial se utilizará como un caso concreto para comprobar que estas piezas encajan, pero no limita el diseño al contenido de una primera versión.
+El trabajo activo es definir la arquitectura completa de los sistemas que formarán Deepstar Foundry y sus interacciones: exploración, recursos, extracción, fabricación, logística, procesamiento, energía, construcción, progresión y objetivos finales. La primera cadena industrial se utilizará como un caso concreto para comprobar que estas piezas encajan, pero no limita el diseño al contenido de una primera versión.
 
 La especificación debe evitar dependencias circulares y debe justificar cada material por una función real. Las recetas, ingredientes, cantidades y máquinas que todavía no hayan sido aprobados se mantendrán como propuestas.
 
@@ -835,4 +835,4 @@ Referencias:
 
 ## 23. Decisiones para una etapa posterior
 
-Más adelante definiremos el catálogo de combustibles procesados, la fabricación avanzada, la red eléctrica completa, los módulos corporales y las recetas específicas. Esos detalles no deben interrumpir el cierre del primer ciclo de extracción, fundición, fabricación y automatización.
+El diseño integral también deberá abarcar el catálogo de combustibles procesados, la fabricación avanzada, la red eléctrica completa, los módulos corporales y las recetas específicas. Estos sistemas se conectarán conceptualmente antes de decidir las versiones en las que se implementarán.
