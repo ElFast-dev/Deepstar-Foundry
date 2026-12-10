@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.18.0  
+> **Versión:** 1.19.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -386,6 +386,27 @@ No se añaden nuevos minerales al primer ciclo. Las vetas existen desde la gener
 
 Esta cadena es la estructura de diseño del primer ciclo, no una afirmación de que ya esté implementada en un prototipo.
 
+#### Geometría de la primera perforadora — decisión D-044
+
+La primera perforadora trabaja en **vertical descendente**. El jugador la instala sobre una veta que haya quedado accesible desde arriba; la cabeza de perforación avanza hacia abajo y el terreno se modifica físicamente conforme se agotan los bloques minerales.
+
+Consecuencias de diseño:
+
+- La colocación debe validar que la huella de trabajo de la máquina intersecta una veta extraíble que ya existe en el mundo.
+- La máquina no crea un depósito ni convierte roca común en mineral.
+- Cada bloque mineral agotado desaparece y se convierte en espacio excavado, conservando D-020 y D-021.
+- La excavación forma un pozo vertical cuyo diámetro/huella todavía no está decidido.
+- No se exige una cinta transportadora ni una red logística para comenzar; el mineral extraído llega al buffer interno.
+- La orientación de trabajo vertical está aprobada; el tamaño de la huella, la sujeción al terreno, la profundidad máxima y el comportamiento ante roca estéril siguen pendientes.
+
+Como referencia de legibilidad, Factorio utiliza una perforadora de combustión que trabaja sobre un área pequeña de recursos bajo la máquina. Deepstar Foundry adopta la claridad de esa relación espacial, pero no su extracción abstracta: aquí el pozo debe corresponder a bloques voxel concretos que se agotan y desaparecen. Satisfactory es un contraste útil porque su minero se instala sobre un nodo y descarga a cintas, pero sus nodos son fijos e inagotables; esa regla no se traslada a Deepstar Foundry.
+
+Referencias:
+- Factorio — Burner mining drill: https://wiki.factorio.com/Burner_mining_drill
+- Factorio — Mining: https://wiki.factorio.com/Mining
+- Satisfactory — Miner Mk.1: https://satisfactory.wiki.gg/wiki/Miner_MK1
+- Satisfactory — Resource Node: https://satisfactory.wiki.gg/wiki/Resource_Node
+
 #### Reglas de coherencia que protegen el arranque
 
 - **Sin receta circular:** la primera fundición no puede exigir lingotes de hierro o cobre para existir. Su construcción inicial debe poder resolverse con recursos disponibles antes de la primera fundición —la piedra es el candidato natural— o debe estar disponible como instalación inicial. La receta exacta sigue pendiente.
@@ -507,6 +528,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.19.0 — 10 de diciembre de 2026
+
+- Se registra D-044: la primera perforadora se instala sobre una veta accesible desde arriba y trabaja en vertical descendente.
+- Se documenta que el pozo debe representar bloques voxel reales agotados, no un depósito abstracto.
+- Se mantiene pendiente el diámetro/huella del pozo y el tratamiento de roca estéril.
 
 ### Revisión 1.18.0 — 10 de diciembre de 2026
 
