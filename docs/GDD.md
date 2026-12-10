@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.17.0  
+> **Versión:** 1.18.0  
 > **Estado:** Documento fundacional en desarrollo  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -356,6 +356,55 @@ Fuentes técnicas:
 - Voxel Tools — Streams y persistencia: https://voxel-tools.readthedocs.io/en/latest/streams/
 - Voxel Tools — VoxelLodTerrain: https://voxel-tools.readthedocs.io/en/latest/api/VoxelLodTerrain/
 
+
+
+### 7.15 Primer ciclo industrial inicial — selección de la máquina D-043
+
+El propietario ha elegido la **opción A: perforadora minera de combustión** como primera máquina de extracción automatizada (D-043). Esta elección cierra el tipo de máquina, pero no aprueba todavía su receta, dimensiones ni balance.
+
+#### Recursos y productos del arranque
+
+La base natural del primer ciclo se mantiene deliberadamente pequeña:
+
+- **Mena de hierro:** se extrae con el módulo básico de picar y se funde para obtener lingotes de hierro, destinados a la construcción mecánica y estructural.
+- **Mena de cobre:** se extrae con el mismo módulo y se funde para obtener lingotes de cobre, destinados a sensores del escáner y componentes electrónicos de módulos del robot (D-040).
+- **Madera:** se obtiene con el módulo de tala y sirve como combustible inicial, sin procesamiento previo (D-033 y D-034).
+- **Piedra común:** se extrae desde el comienzo y puede servir como material de construcción inicial.
+- **Carbón:** el módulo básico también puede extraerlo (D-039), pero no es requisito para arrancar la primera cadena; su uso como combustible de expansión llegará después de su descubrimiento y aprovechamiento.
+
+No se añaden nuevos minerales al primer ciclo. Las vetas existen desde la generación del mundo (D-038), aunque el jugador tenga que encontrarlas o exponerlas.
+
+#### Cadena de progresión propuesta
+
+1. **Desembarco y exploración:** la cápsula aterriza, el robot sale con sus módulos básicos de picar y tala y el jugador toma el control.
+2. **Obtención manual:** el jugador consigue madera, piedra y mena de hierro/cobre mediante los módulos instalados. La recogida respeta el inventario y las reglas D-023.
+3. **Primera fundición:** el jugador obtiene o fabrica una fundición básica y la alimenta con madera para transformar mena en lingotes.
+4. **Fabricación manual:** el robot utiliza su menú para fabricar los elementos básicos necesarios para construir la primera perforadora, sin exigir una estación de fabricación previa (D-035).
+5. **Primera automatización:** el jugador coloca la perforadora de combustión en un depósito accesible, la abastece de madera y observa cómo extrae mineral y modifica físicamente el terreno.
+6. **Recogida de producción:** el mineral llega al buffer interno. Antes de disponer de logística, el jugador lo retira manualmente; una conexión logística futura permitirá la transferencia automática conforme a D-022.
+7. **Ampliación:** la producción sostenida reduce el trabajo manual repetitivo y permite dedicar más tiempo a explorar, preparar nuevas ubicaciones y ampliar la extracción.
+
+Esta cadena es la estructura de diseño del primer ciclo, no una afirmación de que ya esté implementada en un prototipo.
+
+#### Reglas de coherencia que protegen el arranque
+
+- **Sin receta circular:** la primera fundición no puede exigir lingotes de hierro o cobre para existir. Su construcción inicial debe poder resolverse con recursos disponibles antes de la primera fundición —la piedra es el candidato natural— o debe estar disponible como instalación inicial. La receta exacta sigue pendiente.
+- **Cobre con función, no como impuesto:** la perforadora de combustión es, en su versión inicial, una máquina mecánica. No se añadirá cobre a su receta salvo que una función sensora/electrónica concreta lo justifique. El primer cobre debe tener una salida temprana y comprensible en el escáner y en los módulos del robot, según D-040.
+- **Combustible directo:** la madera cruda alimenta tanto la fundición inicial como la primera perforadora, sin exigir carbón vegetal, biomasa ni otra cadena previa.
+- **Extracción persistente:** la perforadora agota reservas de bloques; los bloques agotados desaparecen y sus cambios sobreviven a guardado, carga y streaming (D-020 y D-021).
+- **Sin logística obligatoria:** la primera perforadora puede producir usando su buffer interno aunque no haya cintas ni red logística. Si el buffer se llena, se detiene; la recogida manual permite completar el ciclo antes de desbloquear transporte.
+- **Automatización real:** la perforadora debe extraer a una tasa superior a la minería manual y liberar al jugador de mantener la acción de picar. No se fijan aún valores numéricos.
+
+#### Detalles todavía no aprobados
+
+- La receta y los componentes exactos de la fundición básica y de la perforadora.
+- Si la perforadora trabaja verticalmente hacia abajo o horizontalmente desde una cara de veta expuesta.
+- La huella, el alcance, la forma de seleccionar la veta y si puede atravesar roca estéril.
+- La capacidad del buffer, el consumo de madera, la tasa de extracción y la presentación de sus estados.
+- La primera función concreta del escáner y la receta de su sensor inicial.
+- La división de lotes y los valores de inventario, reservas y balance.
+
+La especificación de estos detalles debe continuar dentro del mismo entregable. No se abrirán sistemas de electricidad, cintas transportadoras, tecnologías avanzadas ni otros recursos para resolver artificialmente el primer ciclo.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
