@@ -1,6 +1,6 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.17.0  
+> **Versión:** 1.18.0  
 > **Estado:** Decisiones fundacionales D-001 a D-042 registradas; primer ciclo industrial en especificación.  
 > **Fecha:** 10 de diciembre de 2026  
 > **Entregable activo:** cerrar la primera cadena industrial desde la cápsula hasta la primera automatización funcional.
@@ -156,6 +156,25 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 9. La fábrica procesa los hallazgos y permite investigar tecnologías que abren nuevas zonas y capacidades.
 
 Este arco sigue siendo una hipótesis de diseño. Los recursos concretos, recetas, tipo de energía, tutorial, peligros y equilibrio se definirán en decisiones posteriores.
+
+
+### 6.1 Primer ciclo industrial — estado tras D-043
+
+**Decisión confirmada:** la primera máquina de extracción automatizada será una perforadora minera de combustión alimentada inicialmente con madera. Excava físicamente el terreno por etapas y guarda lo extraído en un buffer interno. Puede operar sin logística conectada y se detiene cuando se queda sin combustible, no encuentra un objetivo válido o llena su buffer. La geometría y los valores concretos aún no están aprobados.
+
+**Secuencia de experiencia prevista:**
+
+- **Comprender el mundo:** salir de la cápsula, explorar y localizar madera, piedra y vetas accesibles de hierro y cobre.
+- **Trabajar manualmente:** talar y extraer con los dos módulos iniciales; recoger materiales directamente en el inventario cuando haya espacio.
+- **Crear la primera transformación:** construir o disponer de una fundición que no dependa de metales que ella misma debe producir; alimentarla con madera y obtener lingotes.
+- **Fabricar la primera máquina:** utilizar la fabricación básica del robot para preparar lo que requiera la perforadora, evitando componentes intermedios que no tengan una función demostrada.
+- **Automatizar la extracción:** situar la perforadora en una veta accesible, cargar madera y dejar que extraiga bloques minerales por etapas.
+- **Cerrar el circuito de salida:** retirar manualmente el mineral del buffer hasta que exista una solución logística posterior. El buffer lleno debe detener la máquina y mostrar el motivo.
+- **Repetir y ampliar:** usar el tiempo liberado de la extracción manual para explorar otras vetas, preparar nuevas ubicaciones y ampliar la producción.
+
+**Papel del cobre:** se funde desde el primer ciclo, pero no se fuerza dentro de la perforadora mecánica. Su primer uso debe materializar D-040 mediante sensores del escáner o componentes electrónicos de módulos del robot. La receta y la primera función del escáner todavía se deben concretar.
+
+**Cierre del entregable:** el primer ciclo estará definido cuando la receta de la fundición no sea circular, se conozcan los materiales y pasos de fabricación de la perforadora, esté elegida su geometría de trabajo, y queden especificados entrada de combustible, extracción física, buffer, recogida manual y estados de bloqueo. Después podrá construirse un prototipo mínimo para comprobar el bucle en Android.
 
 ## 7. Reglas de diseño que deben proteger el ciclo
 
