@@ -639,8 +639,7 @@ func _create_debug_panel() -> void:
 	panel_column.add_child(antialiasing_label)
 
 	var antialiasing_option := OptionButton.new()
-	for option_label in ANTIALIASING_OPTION_KEYS:
-		antialiasing_option.add_item(option_label)
+	_set_localized_option_items(antialiasing_option, PackedStringArray(ANTIALIASING_OPTION_KEYS), _antialiasing_mode_index)
 	antialiasing_option.select(_antialiasing_mode_index)
 	antialiasing_option.item_selected.connect(_on_antialiasing_mode_selected)
 	panel_column.add_child(antialiasing_option)
@@ -992,7 +991,7 @@ func _apply_benchmark_settings(scale_value: float, aa_index: int) -> void:
 
 
 func _get_antialiasing_label_for_index(index: int) -> String:
-	return ANTIALIASING_OPTION_KEYS[clampi(index, 0, ANTIALIASING_OPTION_KEYS.size() - 1)]
+	return tr(ANTIALIASING_OPTION_KEYS[clampi(index, 0, ANTIALIASING_OPTION_KEYS.size() - 1)])
 
 
 func _start_automatic_benchmark() -> void:
@@ -1148,7 +1147,7 @@ func _apply_antialiasing_mode() -> void:
 
 
 func _get_antialiasing_label() -> String:
-	return ANTIALIASING_OPTION_KEYS[clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTION_KEYS.size() - 1)]
+	return tr(ANTIALIASING_OPTION_KEYS[clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTION_KEYS.size() - 1)])
 
 
 func _normalize_language_preference(value: String) -> String:
@@ -1246,7 +1245,7 @@ func _get_msaa_3d_label(value: int) -> String:
 		Viewport.MSAA_4X:
 			return "4x"
 		_:
-			return "desactivado"
+			return tr("AA_OPTION_DISABLED")
 
 
 func _get_screen_space_aa_label(value: int) -> String:
@@ -1256,7 +1255,7 @@ func _get_screen_space_aa_label(value: int) -> String:
 		Viewport.SCREEN_SPACE_AA_FXAA:
 			return "FXAA"
 		_:
-			return "desactivado"
+			return tr("AA_OPTION_DISABLED")
 
 
 func _load_debug_preferences() -> void:
