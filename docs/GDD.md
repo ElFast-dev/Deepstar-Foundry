@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.42.0  
+> **Versión:** 1.43.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** validar físicamente la APK 0.3.1, que corrige la selección desde el punto real del dedo y añade MSAA 2× para suavizar bordes 3D; la minería y la retención ya fueron validadas en la APK 0.3.0.
+> **Entregable activo:** iterar la respuesta del contorno táctil y comparar métodos de antialiasing en la APK 0.3.2; la 0.3.1 ya fue validada físicamente y el propietario considera que la selección y el arrastre funcionan, aunque pueden mejorar.
 
 ## 1. Visión del juego
 
