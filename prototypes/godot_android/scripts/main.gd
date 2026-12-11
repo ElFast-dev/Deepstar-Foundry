@@ -752,37 +752,30 @@ func _get_mining_profile(voxel_id: int) -> Dictionary:
 	}
 
 
-func _finish_mining_block() -> void:
+func _finish_mining_block(
+	position: Vector3i,
+	voxel_id: int,
+	profile_name: String
+) -> void:
+	if _terrain == null:
+		return
+
 	var voxel_tool: Object = _terrain.call("get_voxel_tool")
 	var type_channel: int = ClassDB.class_get_integer_constant("VoxelBuffer", "CHANNEL_TYPE")
 	voxel_tool.set("channel", type_channel)
-	var current_id: int = int(voxel_tool.call("get_voxel", _mining_position))
+	var current_id: int = int(voxel_tool.call("get_voxel", position))
 
-	if current_id == _mining_voxel_id:
-		voxel_tool.call("set_voxel", _mining_position, 0)
+	if current_id == voxel_id:
+		voxel_tool.call("set_voxel", position, 0)
 		_record_debug_event(
 			"Bloque excavado: %s (ID %d) en %s."
-			% [_mining_profile_name, _mining_voxel_id, str(_mining_position)]
+			% [profile_name, voxel_id, str(position)]
 		)
-		_update_status_message("Bloque excavado: " + _mining_profile_name)
+		_update_status_message("Bloque excavado: " + profile_name)
 		_save_modified_blocks()
 
-	_reset_mining_target()
-	_mining_refresh_clock = 0.08
-
-
-func _reset_mining_target() -> void:
-	_mining_position = Vector3i.ZERO
-	_mining_voxel_id = -1
-	_mining_profile_name = ""
-	_mining_required_seconds = 0.0
-	_mining_elapsed = 0.0
-	_mining_progress.value = 0.0
-
-
-func _reset_mining_progress() -> void:
-	_reset_mining_target()
-	_mining_label.text = "Apunta a un bloque y mantén MINAR"
+	_mining_work.erase(position)
+	_current_mining_voxel_id = -1
 
 
 func _update_status_message(message: String) -> void:
