@@ -828,7 +828,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - La prueba congela temporalmente personaje/cámara, deja intactos el terreno voxel y SQLite, mide 2 segundos de estabilización y 5 segundos por configuración, y toma cinco capturas comparables al 85 %.
 - Se generan JSON, CSV y capturas JPG dentro de un ZIP; Android permite guardarlo mediante el selector nativo de archivos (Storage Access Framework).
 - Se especifican límites honestos: no se informará tiempo GPU dedicado ni temperatura física si no están disponibles por las API utilizadas.
-- La implementación inicial está en APK 0.3.3; CI y validación física quedan pendientes al publicar esta revisión.
+- La implementación inicial está en APK 0.3.3; CI Linux y exportación Android ARM64 superadas en run 48751485250 (artefacto 16503333407). La validación física del benchmark queda pendiente.
 
 ### Revisión 1.44.0 — 11 de diciembre de 2026
 
