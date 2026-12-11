@@ -24,7 +24,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 D-054 define el arbitraje rotativo inteligente de los dos carriles; D-055 establece el desarrollo incremental. D-056 aprueba Godot + Voxel Tools como base del primer prototipo. La evaluación técnica está en `docs/ENGINE_EVALUATION.md` y las instrucciones de prueba del APK en `docs/PROTOTYPE_TESTING.md`. La arquitectura logística sigue documentada y se retomará conforme haga falta para integrar la primera cadena industrial.
 
-**Estado real:** el proyecto y sus scripts están en `prototypes/godot_android/`. GitHub Actions ha confirmado que Godot arranca la escena principal sin errores y ha exportado un APK Android ARM64 que contiene la biblioteca nativa de Voxel Tools. Todavía no hemos confirmado su ejecución en un teléfono físico ni medido rendimiento móvil.
+**Estado real:** el proyecto y sus scripts están en `prototypes/godot_android/`. GitHub Actions ha confirmado que Godot arranca la escena principal sin errores, que la integración voxel genera suelo, excava un bloque y conserva la edición en SQLite tras recargar el terreno, y que se exporta un APK Android ARM64 con la biblioteca nativa. Todavía no hemos confirmado su ejecución en un teléfono físico ni medido rendimiento móvil.
 
 ## Regla central de desarrollo
 
