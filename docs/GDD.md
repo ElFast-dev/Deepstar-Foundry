@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.53.0  
+> **Versión:** 1.54.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -121,6 +121,10 @@ Por D-065, las máquinas y construcciones normales rotan horizontalmente en incr
 La primera perforadora minera de combustión distribuye el trabajo mediante turnos rotativos deterministas entre las cuatro columnas verticales de su área 2×2. Tras completar una unidad de extracción, selecciona la siguiente columna con un bloque accesible y compatible. Las columnas agotadas o bloqueadas por dureza se omiten. Si ninguna columna tiene un objetivo válido, la máquina se detiene por falta de recurso.
 
 La velocidad 0,25 es el caudal total de referencia cuando el recurso tiene un tiempo base de minería de 1 segundo; no es una tasa independiente por columna. El progreso parcial y el índice de la siguiente columna deben persistir al guardar y cargar la partida.
+
+#### Nomenclatura inicial aprobada — D-068
+
+Los nombres canónicos iniciales son **Módulo de minería / Mining module**, **Perforadora minera de combustión / Combustion mining drill** y **Horno de piedra / Stone furnace**. «Taladro» describe la herramienta física compacta que despliega el módulo del robot; no es el nombre del módulo ni el de la máquina industrial. El resto del glosario sigue sujeto a aprobación. La fuente central es `docs/TERMINOLOGY_AND_LOCALIZATION.md`.
 
 #### Idiomas iniciales — D-067
 
@@ -905,6 +909,11 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.54.0 — 11 de diciembre de 2026
+
+- Se registra D-068: quedan aprobados los nombres bilingües Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace.
+- Se actualiza `docs/TERMINOLOGY_AND_LOCALIZATION.md` para separar términos aprobados del resto del glosario candidato.
 
 ### Revisión 1.53.0 — 11 de diciembre de 2026
 
