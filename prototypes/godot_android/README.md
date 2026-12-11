@@ -47,4 +47,4 @@ El workflow CI 48716432628 pasó la batería ampliada en Linux y Android ARM64, 
 
 ## Estado
 
-Los archivos de este prototipo constituyen el primer código fuente del proyecto. El propietario ya validó físicamente la base y la APK 0.2.0. La nueva versión 0.3.0 incorpora la selección visual del voxel y memoria de minería individual por bloque; debe completar el export Android y luego la prueba táctil en el mismo Samsung SM-A035M. El joystick sigue marcado como provisional.
+Los archivos de este prototipo constituyen el primer código fuente del proyecto. El propietario ya validó físicamente la base y la APK 0.2.0. La nueva versión 0.3.0 incorpora la selección visual del voxel y memoria de minería individual por bloque; su exportación está completada y la prueba táctil en el mismo Samsung SM-A035M queda pendiente. El joystick sigue marcado como provisional.
