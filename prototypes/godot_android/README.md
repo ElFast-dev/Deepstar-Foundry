@@ -37,7 +37,7 @@ El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para
 - Avance de minería independiente por voxel, conservado 5 segundos desde la última interacción.
 - No hay botón MINAR ni barra de progreso permanente.
 - Botón SALTAR.
-- Panel DBG con HUD de rendimiento, resolución 3D 100/85/70 %, eventos y exportación de informe JSON por portapapeles/archivo.
+- Panel DBG con HUD de rendimiento, resolución 3D 100/85/70 %, eventos, informe JSON y comparación de AA: MSAA 2×/4×, SMAA 1×, FXAA y desactivado.
 - MSAA 2× en 3D para reducir dientes de sierra; validar su coste visual y de rendimiento en el dispositivo.
 
 La escena solo genera piedra ID 1. Los perfiles de tierra, grava, carbón, cobre y hierro son datos preparados, pero no aparecen todavía como bloques del mundo. Tampoco están implementados drops, herramientas, inventario o mejoras. La cápsula sigue siendo un marcador visual, no el robot artístico definitivo.
@@ -46,8 +46,8 @@ La escena solo genera piedra ID 1. Los perfiles de tierra, grava, carbón, cobre
 
 El workflow CI verifica las clases nativas, el arranque y el HUD, simula un toque del mundo fuera de la antigua zona fija derecha, comprueba que la selección parte de la posición del dedo y sigue el arrastre sin soltar la minería, verifica MSAA 2×, serialización/guardado JSON DBG y generación, excavación y persistencia SQLite.
 
-La APK 0.3.0 fue probada físicamente y confirmó minería táctil, progreso por bloque, retención, colisión, persistencia, salto, DBG y estabilidad; su selección estaba centrada en cámara. El propietario aclaró que la selección debe seguir el punto del dedo y reportó dientes de sierra. La APK correctiva [0.3.1](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722868112/artifacts/16490852901) usa rayo desde la coordenada táctil, MSAA 2× y firma de depuración estable. CI Linux y Android ARM64 pasó en run 48722868112. Se instala como segunda app con package ID `org.deepstarfoundry.prototype.touchdebug031` para preservar el mundo de 0.3.0.
+La APK 0.3.0 confirmó físicamente minería, progreso por bloque, retención, colisión, persistencia, salto, DBG y estabilidad. La 0.3.1 confirmó selección bajo el dedo, arrastre y controles sin regresiones; el propietario considera mejorable la respuesta del contorno y el suavizado. La [APK 0.3.2](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48741809855/artifacts/16499032861) actualiza el objetivo en los eventos táctiles y permite comparar cinco métodos de AA. CI Linux y Android ARM64 pasó en run 48741809855. Conserva el package ID `org.deepstarfoundry.prototype.touchdebug031` y la firma estable para actualizar sin borrar datos.
 
 ## Estado
 
-Los archivos de este prototipo constituyen el código fuente del prototipo Android. Las builds 0.1.0, 0.2.0 y 0.3.0 fueron validadas físicamente. La APK 0.3.1 está exportada, pasó CI y se instala en paralelo a 0.3.0; falta validarla en el Samsung SM-A035M para confirmar selección bajo el dedo y antialiasing. El joystick continúa provisional.
+Los archivos de este prototipo constituyen el código fuente del prototipo Android. Las builds 0.1.0, 0.2.0, 0.3.0 y 0.3.1 fueron validadas físicamente. La APK 0.3.2 está exportada, pasó CI y actualiza la app paralela 0.3.1; falta probar la respuesta táctil inmediata y comparar los métodos de AA en el Samsung SM-A035M. El joystick continúa provisional.
