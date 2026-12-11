@@ -129,7 +129,7 @@ GitHub Actions comprueba:
 8. Serialización JSON, actualización del panel y guardado del informe.
 9. Generación voxel, excavación, persistencia SQLite y exportación Android ARM64 con biblioteca nativa.
 
-En la ejecución 48721974419 pasó Linux y la exportación ARM64 con una clave temporal. La build corregida con la identidad de firma estable pasó completamente en la ejecución 48722189816: ambos trabajos (Linux y Android ARM64) terminaron en éxito y se publicó el artefacto 16490583691 de la APK 0.3.1.
+En la ejecución final 48722868112, ambos trabajos (Linux y Android ARM64) terminaron en éxito. La exportación utilizó la clave estable de depuración y generó el artefacto 16490852901 de la APK 0.3.1 con package ID independiente.
 
 ## 7. Resultado de la prueba física de la APK 0.3.0
 
@@ -153,10 +153,12 @@ Los tres reportes fueron generados el 11 de diciembre de 2026 en el Samsung SM-A
 - **Paquete:** `org.deepstarfoundry.prototype.touchdebug031` (instalación paralela, no reemplaza 0.3.0).
 - **Nombre visible:** `Deepstar Foundry — Prueba 0.3.1`.
 - **CI completa con este paquete:** [run 48722868112](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722868112).
-- **Artefacto ZIP Android ARM64:** pendiente de obtener el ID final del run; el enlace se añadirá al cerrar CI.
-- **Firma:** identidad de depuración estable, reutilizada por futuras builds con este package ID.
+- **Artefacto ZIP Android ARM64:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722868112/artifacts/16490852901).
+- **Artefacto ID:** `16490852901`; ZIP de 31.569.443 bytes.
+- **Creación:** 11 de diciembre de 2026, 00:45:04 hora de Panamá.
+- **Caducidad:** 25 de diciembre de 2026, 00:45:02 hora de Panamá.
 - **Compatibilidad de datos:** instala en paralelo para conservar el mundo privado de la app 0.3.0 y la app original 0.1.0.
-- **Firma:** clave estable de depuración usada por este workflow a partir de 0.3.1. Solo sirve para prototipos de prueba; no es una credencial de publicación.
+- **Firma:** clave estable de depuración del prototipo. Solo sirve para builds de prueba; no es una credencial de publicación.
 
 El cambio de selección utiliza `Camera3D.project_ray_origin()` y `project_ray_normal()` con la coordenada real del dedo. El mismo dedo actualiza la selección mientras arrastra y gira la cámara; los controles GUI y joystick mantienen prioridad. En móvil no se resalta un voxel sin contacto activo; escritorio mantiene el objetivo central. Se añade MSAA 2× para suavizar las aristas geométricas 3D, independientemente de la escala 100/85/70 %. La nueva build también incluye en DBG el valor de MSAA.
 
