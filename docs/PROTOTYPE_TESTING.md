@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** las builds 0.1.0, 0.2.0 y 0.3.0 fueron probadas físicamente. La 0.3.0 validó minería, gestos, retención, colisión y persistencia; el propietario señaló dos mejoras pendientes: selección exactamente bajo el dedo y bordes dentados en 3D. La 0.3.1 corrige ambas mediante rayo táctil y MSAA 2×; CI Linux y Android ARM64 pasaron, y queda la prueba física de esta build.
+> **Estado:** 0.1.0, 0.2.0, 0.3.0 y 0.3.1 fueron probadas físicamente. La 0.3.1 valida selección bajo el dedo, arrastre, minería y controles; el propietario pide pulir la inmediatez del contorno y comparar otros métodos de antialiasing. La 0.3.2 implementa estos experimentos; CI y prueba física están pendientes.
 
 ---
 
@@ -147,7 +147,7 @@ El contorno y su opción DBG funcionaban, pero la selección se resolvía desde 
 
 Los tres reportes fueron generados el 11 de diciembre de 2026 en el Samsung SM-A035M, con Mali-G57, Vulkan/Mobile y pantalla de 60 Hz. Las capturas se realizaron en posiciones/orientaciones distintas y no representan un benchmark repetible; sugieren que 70 % rindió mejor en esas sesiones, pero no aíslan causalmente el efecto de la resolución. FPS es el recuento del último segundo y TIME_PROCESS es el tiempo de un fotograma concreto. La memoria estática del juego fue aproximadamente 49,6–49,7 MiB. No hubo calentamiento excesivo ni inestabilidad reportados.
 
-## 8. APK 0.3.1 — corrección de selección y antialiasing
+## 8. APK 0.3.1 — corrección de selección y antialiasing (validada físicamente)
 
 - **Versión:** 0.3.1; `versionCode=4`.
 - **Paquete:** `org.deepstarfoundry.prototype.touchdebug031` (instalación paralela, no reemplaza 0.3.0).
@@ -164,15 +164,14 @@ El cambio de selección utiliza `Camera3D.project_ray_origin()` y `project_ray_n
 
 CI confirmó que la prueba de contacto se inicia fuera de la antigua zona fija derecha, que el rayo táctil difiere del rayo central, que el arrastre actualiza el punto objetivo sin liberar minería, que el contorno/DBG y MSAA 2× se reportan correctamente, y que continúan pasando la integración voxel/SQLite y la exportación ARM64 con biblioteca nativa. Esto no sustituye la prueba visual y táctil en el teléfono.
 
-### Próxima verificación física — APK 0.3.1
+### Resultado de la prueba física — APK 0.3.1
 
-- [ ] Tocar un bloque visible en distintas posiciones de pantalla y confirmar que el contorno rodea el bloque bajo el dedo, no el centro.
-- [ ] Arrastrar sin levantar el mismo dedo: el contorno debe seguir el dedo, la cámara debe girar y la minería no debe detenerse.
-- [ ] Confirmar que el joystick, SALTAR, DBG y demás controles no inician minería al tocarse.
-- [ ] Comparar MSAA 2× encendido con el resultado visual anterior: deben reducirse los dientes de sierra en las aristas 3D.
-- [ ] Observar FPS, frame time, estabilidad y temperatura percibida con MSAA 2×; no asumir que no tiene coste.
-- [ ] Repetir 70/85/100 % en la misma posición, orientación y actividad durante períodos iguales para obtener una comparación más controlada.
-- [ ] Reconfirmar controles, colisión, SQLite, DBG y JSON sin regresiones.
+- [x] Tocar bloques en distintas posiciones: el contorno aparece bajo el dedo; el propietario considera que puede mejorarse.
+- [x] Arrastrar el mismo dedo: el contorno sigue la selección, la cámara gira y la minería continúa; la respuesta todavía puede pulirse.
+- [x] Joystick, salto, DBG, guardado JSON y minería siguen funcionando sin regresiones reportadas.
+- [x] Los tres informes confirman MSAA 2× activo.
+- [ ] Elegir el método de antialiasing más adecuado; las capturas todavía muestran algo de escalonado en el horizonte.
+- [x] La app original 0.1.0 y la app de pruebas 0.3.0 se mantienen separadas; la 0.3.1 se instaló como una segunda app.
 
 **Instalación de 0.3.1:** instalar la APK como una segunda app. No es necesario desinstalar 0.3.0 ni perder su mundo; tampoco desinstalar la aplicación 0.1.0. Mantener el package ID `org.deepstarfoundry.prototype.touchdebug031` para que las próximas builds de pruebas se actualicen sobre esta nueva instalación.
 
