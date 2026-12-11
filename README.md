@@ -16,18 +16,18 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 - [Controles Android y diagnóstico](docs/ANDROID_CONTROLS_AND_DEBUG.md) — joystick visible, minería mantenida y captura de información del dispositivo.
 - [Dirección visual](docs/ART_DIRECTION.md) — guía voxel industrial estilizada aprobada para planeta, robot y maquinaria.
 - [Flujo profesional de producción de arte](docs/ASSET_PRODUCTION_PIPELINE.md) — Blender, materiales, modelos voxel, integración Godot, automatización y criterios de calidad.
-- [Propuesta de la primera perforadora](docs/FIRST_MINING_DRILL_PROPOSAL.md) — revisión de combustible, minería por columnas, energía, contaminación, logística, datos y simulación.
+- [Propuesta de la primera perforadora](docs/FIRST_MINING_DRILL_PROPOSAL.md) — revisión de combustible, minería por columnas, energía, contaminación, logística, datos y simulación.\n- [Nomenclatura y localización](docs/TERMINOLOGY_AND_LOCALIZATION.md) — glosario español latinoamericano/inglés, reglas de nombres, IDs estables y configuración de idiomas.
 - [Prompt de continuidad](docs/CONTINUITY_PROMPT.md) — contexto y estado del proyecto para continuar en otro chat.
 
 ## Estado del proyecto
 
 **Fase:** prototipo Android 0.3.7; CI Linux y Android ARM64 superadas y validación física aceptada por el propietario.  
-**Versión del GDD:** 1.52.0.  
+**Versión del GDD:** 1.53.0.  
 **Motor base del prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
 **Dirección visual:** voxel industrial estilizado, aprobada por D-063. Las reglas están en docs/ART_DIRECTION.md; los tonos exactos y los assets finales se ajustarán con pruebas.
 **Entregable activo:** construir la primera rebanada visual jugable del planeta y el robot de 1,85 m, siguiendo la dirección aprobada. La hoja de referencia del propietario sigue siendo conceptual, no definitiva.
 
-D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable; D-062 fija la altura de referencia del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 establece la cuadrícula universal de colocación de 1 m y D-065 la rotación normal en pasos de 90 grados.
+D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable; D-062 fija la altura de referencia del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 establece la cuadrícula universal de colocación de 1 m; D-065 la rotación normal en pasos de 90 grados; D-066 el reparto rotativo de extracción de la perforadora y D-067 los idiomas español latinoamericano e inglés.
 
 **Estado real:** la APK 0.3.4 completó el benchmark físico en SM-A035M (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 incorporó el menú y los controles personalizables. La 0.3.6 fue probada físicamente: menú, pausa/reanudación, tamaños, posiciones, sensibilidad, restablecimiento, pantalla completa 1600×720 y sistemas principales funcionaron; se identificó que algunos botones importantes quedaban debajo del área desplazable. La 0.3.7 mueve salir, volver, restablecer y TERMINAR Y GUARDAR a una barra inferior fija, dejando desplazable únicamente el contenido. CI Linux y Android ARM64 superadas en run 48860585793; el propietario confirmó que la versión está bien y se cierra su validación física.
 
