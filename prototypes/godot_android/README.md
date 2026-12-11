@@ -31,15 +31,17 @@ El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para
 - Generación CPU para no depender inicialmente de compute shaders.
 - Un personaje provisional con cápsula de colisión y cámara en primera persona.
 - `VoxelViewer` para solicitar las regiones cercanas.
-- Excavación por raycast con el ratón o mediante toque en la zona derecha.
+- Excavación por raycast con el ratón o mediante botón táctil MINAR mantenido.
+- Perfiles de dureza y tiempo base de extracción por ID de voxel.
 - Guardado de bloques modificados en SQLite y autosalvado.
-- Controles táctiles provisionales: arrastrar a la izquierda para moverse, deslizar a la derecha para mirar, tocar a la derecha para excavar y usar la esquina inferior derecha para saltar.
+- Iteración táctil: joystick visible, deslizamiento derecho de cámara y botones visibles MINAR/SALTAR.
+- Panel DBG con HUD de rendimiento, eventos del juego y exportación de informe JSON por portapapeles o archivo local.
 
 La cápsula representa la escala de prueba del robot de 2 metros; no es su modelo artístico definitivo.
 
 ## Comprobaciones
 
-El smoke test de CI verifica que la extensión registra las clases necesarias, arranca la escena y ejecuta una prueba independiente de generación, excavación y persistencia SQLite.
+El smoke test de CI verifica que la extensión registra las clases necesarias, arranca la escena, inicializa los controles visibles y el panel DBG, y ejecuta una prueba independiente de generación, excavación y persistencia SQLite.
 
 GitHub Actions verifica la carga de las clases nativas en Linux, el arranque de la escena principal sin errores y la exportación de un APK Android ARM64 de depuración. El último artefacto correcto es [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680882366/artifacts/16470874562), de 31.534.352 bytes, con la biblioteca nativa bajo `lib/arm64-v8a/`. El artefacto se conserva 14 días. La exportación confirma el empaquetado, no el rendimiento ni la ejecución en un teléfono; esas pruebas físicas siguen pendientes.
 
