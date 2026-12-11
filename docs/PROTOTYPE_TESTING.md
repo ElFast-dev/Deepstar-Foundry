@@ -12,9 +12,9 @@
 - **Versión:** 0.2.0.
 - **Paquete Android independiente:** `org.deepstarfoundry.prototype.touchdebug`.
 - **Nombre visible:** Deepstar Foundry — Controles.
-- **Ejecución CI completa:** [run 48692719610](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104).
-- **Descarga del nuevo APK:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104/artifacts/16478160072).
-- **Artefacto ID:** `16476936384`.
+- **Ejecución CI completa:** [run 48692719610](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610).
+- **Descarga del nuevo APK:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610/artifacts/16478160072).
+- **Artefacto ID:** `16478160072`.
 - **Tamaño del ZIP:** 31.560.954 bytes.
 - **SHA-256 del ZIP:** `a672c5f29b33eadffde85a71f1e3be1188567056999c260e34cbc8cd78312045`.
 - **Creado:** 10 de diciembre de 2026, 20:46:49 (Panamá).
@@ -63,8 +63,8 @@ Esto cierra la validación física inicial de instalación, arranque, terreno, c
 La primera build tenía zonas táctiles provisionales poco visibles. La nueva iteración del código introduce:
 
 - Joystick dibujado y visible para mover al personaje.
-- Deslizamiento del lado derecho para controlar la cámara.
-- Botón visible **MINAR**. Se mantiene pulsado para acumular progreso y romper el bloque.
+- En la zona derecha, mantener quieto el dedo para minar; arrastrar mueve la cámara y cancela la minería.
+- Botón visible **MINAR** como alternativa; se mantiene pulsado para acumular progreso.
 - Botón visible **SALTAR**.
 - Botón **DBG** para abrir el panel de depuración.
 - Barra de progreso y nombre del bloque al minar.
