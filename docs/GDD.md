@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.55.0  
+> **Versión:** 1.56.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -909,6 +909,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.56.0 — 11 de diciembre de 2026
+
+- La primera base de localización bilingüe se validó en CI Linux: importación del CSV, 118 claves únicas, locales `es`/`en`, nombres canónicos aprobados, cambio de idioma desde Ajustes y persistencia de la preferencia `es-419`.
+- La exportación Android ARM64 0.4.0 se completó con Voxel Tools nativo incluido en el APK. La prueba física en el Samsung SM-A035M continúa pendiente.
+- El artefacto actualizado es el run `48897520489`, ID `16580512451`; contiene la primera base bilingüe y sustituye como descarga recomendada al artefacto anterior de 0.4.0.
 
 ### Revisión 1.55.0 — 11 de diciembre de 2026
 
