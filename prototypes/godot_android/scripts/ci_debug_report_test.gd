@@ -48,6 +48,7 @@ func _run_test() -> void:
 		"mining_hold_changed",
 		func(active: bool) -> void:
 			mining_events.append(active)
+			main.call("_set_mining_active", active)
 	)
 
 	var right_touch := InputEventScreenTouch.new()
@@ -76,6 +77,18 @@ func _run_test() -> void:
 	player.call("_handle_screen_touch", right_release)
 	if mining_events.size() != 2 or mining_events[1]:
 		push_error("Releasing the right side did not end the mining hold.")
+		quit(1)
+		return
+
+	var released_block := Vector3i(12, -1, 10)
+	main.call("_apply_mining_effort", released_block, 1, 0.8, 20000)
+	main.call("_set_mining_active", true)
+	main.call("_set_mining_active", false)
+	var after_release: Dictionary = main.call(
+		"_apply_mining_effort", released_block, 1, 0.2, 24000
+	)
+	if not is_equal_approx(float(after_release.get("elapsed", 0.0)), 1.0):
+		push_error("Releasing the mining contact deleted the stored progress before five seconds.")
 		quit(1)
 		return
 
