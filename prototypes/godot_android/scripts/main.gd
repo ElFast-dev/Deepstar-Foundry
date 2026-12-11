@@ -1002,8 +1002,8 @@ func _start_automatic_benchmark() -> void:
 	_benchmark_button.disabled = true
 	_benchmark_export_button.disabled = true
 	_benchmark_copy_button.disabled = true
-	_benchmark_status_label.text = "Prueba en curso. Tiempo estimado: alrededor de 2 minutos."
-	_update_debug_status("Benchmark iniciado. No cierres el juego mientras se mide.")
+	_benchmark_status_label.text = tr("DBG_BENCHMARK_RUNNING")
+	_update_debug_status(tr("DBG_BENCHMARK_STARTED"))
 	_benchmark_runner = BENCHMARK_RUNNER_SCRIPT.new() as Node
 	add_child(_benchmark_runner)
 	var result_variant: Variant = await _benchmark_runner.call("run_suite", self)
@@ -1017,8 +1017,8 @@ func _start_automatic_benchmark() -> void:
 
 	if not bool(_benchmark_last_result.get("success", false)):
 		var error_message: String = str(_benchmark_last_result.get("error", "Error desconocido"))
-		_benchmark_status_label.text = "La prueba no pudo guardarse: " + error_message
-		_update_debug_status("Benchmark incompleto: " + error_message)
+		_benchmark_status_label.text = tr("DBG_BENCHMARK_SAVE_FAILED").format({"error": error_message})
+		_update_debug_status(tr("DBG_BENCHMARK_INCOMPLETE").format({"error": error_message}))
 		return
 
 	_benchmark_export_button.disabled = false
@@ -1027,11 +1027,13 @@ func _start_automatic_benchmark() -> void:
 	var total: int = int(_benchmark_last_result.get("total_steps", 0))
 	var captures: int = int(_benchmark_last_result.get("capture_count", 0))
 	var was_cancelled: bool = bool(_benchmark_last_result.get("cancelled", false))
-	_benchmark_status_label.text = (
-		"Resultados guardados: %d/%d pruebas · %d capturas. %s"
-		% [completed, total, captures, "Cancelada (resultado parcial)." if was_cancelled else "Completa."]
-	)
-	_update_debug_status("Benchmark listo. Exporta el ZIP y adjúntalo al chat.")
+	_benchmark_status_label.text = tr("DBG_BENCHMARK_RESULTS").format({
+		"completed": completed,
+		"total": total,
+		"captures": captures,
+		"state": tr("DBG_BENCHMARK_PARTIAL") if was_cancelled else tr("DBG_BENCHMARK_COMPLETE")
+	})
+	_update_debug_status(tr("DBG_BENCHMARK_READY"))
 	_record_debug_event("Benchmark gráfico automático finalizado: %d de %d pruebas." % [completed, total])
 	_open_benchmark_export_dialog()
 
@@ -1041,13 +1043,13 @@ func _copy_benchmark_summary() -> void:
 		return
 	var summary_text: String = str(_benchmark_last_result.get("summary_text", ""))
 	if summary_text.is_empty():
-		_update_debug_status("No hay resumen de benchmark para copiar.")
+		_update_debug_status(tr("DBG_NO_BENCHMARK_SUMMARY"))
 		return
 	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
 		DisplayServer.clipboard_set(summary_text)
-		_update_debug_status("Resumen del benchmark copiado. Pégalo en el chat.")
+		_update_debug_status(tr("DBG_BENCHMARK_SUMMARY_COPIED"))
 	else:
-		_update_debug_status("Portapapeles no disponible; exporta el ZIP.")
+		_update_debug_status(tr("DBG_CLIPBOARD_UNAVAILABLE_EXPORT"))
 
 
 func _open_benchmark_export_dialog() -> void:
@@ -1055,7 +1057,7 @@ func _open_benchmark_export_dialog() -> void:
 		return
 	var zip_path: String = str(_benchmark_last_result.get("zip_path", ""))
 	if zip_path.is_empty() or not FileAccess.file_exists(zip_path):
-		_update_debug_status("No se encuentra el ZIP del benchmark.")
+		_update_debug_status(tr("DBG_BENCHMARK_ZIP_MISSING"))
 		return
 
 	var dialog := FileDialog.new()
@@ -1082,7 +1084,7 @@ func _on_benchmark_export_file_selected(destination_uri: String) -> void:
 	var source_path: String = str(_benchmark_last_result.get("zip_path", ""))
 	var source_file: FileAccess = FileAccess.open(source_path, FileAccess.READ)
 	if source_file == null:
-		_update_debug_status("No se pudo abrir el ZIP temporal del benchmark.")
+		_update_debug_status(tr("DBG_BENCHMARK_ZIP_OPEN_FAILED"))
 		return
 	var package_bytes: PackedByteArray = source_file.get_buffer(source_file.get_length())
 	source_file.close()
@@ -1091,12 +1093,12 @@ func _on_benchmark_export_file_selected(destination_uri: String) -> void:
 	# which FileAccess can write to directly.
 	var destination_file: FileAccess = FileAccess.open(destination_uri, FileAccess.WRITE)
 	if destination_file == null:
-		_update_debug_status("Android no permitió guardar el ZIP en esa ubicación.")
+		_update_debug_status(tr("DBG_BENCHMARK_ZIP_SAVE_FAILED"))
 		return
 	destination_file.store_buffer(package_bytes)
 	destination_file.flush()
 	destination_file.close()
-	_update_debug_status("ZIP exportado correctamente. Adjunta ese archivo al chat.")
+	_update_debug_status(tr("DBG_BENCHMARK_ZIP_EXPORTED"))
 	_record_debug_event("Paquete ZIP del benchmark exportado por el selector de archivos.")
 
 
@@ -1108,7 +1110,7 @@ func _on_resolution_scale_selected(index: int) -> void:
 	get_viewport().scaling_3d_scale = _resolution_3d_scale
 	_save_debug_preferences()
 	_update_debug_status(
-		"Resolución 3D: %d %%." % int(round(_resolution_3d_scale * 100.0))
+		tr("DBG_STATUS_RESOLUTION").format({"value": int(round(_resolution_3d_scale * 100.0))})
 	)
 	_record_debug_event(
 		"Escala 3D cambiada a %d %%." % int(round(_resolution_3d_scale * 100.0))
@@ -1122,7 +1124,7 @@ func _on_antialiasing_mode_selected(index: int) -> void:
 	_apply_antialiasing_mode()
 	_save_debug_preferences()
 	var label: String = _get_antialiasing_label()
-	_update_debug_status("Suavizado 3D: " + label)
+	_update_debug_status(tr("DBG_STATUS_AA").format({"value": label}))
 	_record_debug_event("Suavizado 3D cambiado a " + label + ".")
 
 
