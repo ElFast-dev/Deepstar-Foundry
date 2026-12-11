@@ -160,7 +160,7 @@ Este arco ya tiene elegidas la máquina inicial, su orientación vertical, la ca
 
 ### Propuesta de logística inicial — R-007, pendiente de aprobación
 
-El propietario propone que el menú de fabricación manual muestre desde el comienzo las recetas de perforadoras mineras de combustión, hornos de piedra, cintas transportadoras básicas e insertadores a combustión. El jugador podría fabricar tantas perforadoras como permitan sus materiales. El insertador de combustión sería el único modelo disponible al principio: orientación fija, recogida por detrás, entrega delante, uso de combustible y velocidad más lenta que los insertadores futuros.
+El propietario propone que el menú de fabricación manual muestre desde el comienzo las recetas de perforadoras mineras de combustión, hornos de piedra, cintas transportadoras básicas e insertadores a combustión. El jugador podría fabricar tantas perforadoras como permitan sus materiales. El Insertador a combustión sería el único modelo disponible al principio: orientación fija, recogida por detrás, entrega delante, uso de combustible y velocidad más lenta que los insertadores futuros.
 
 Esta propuesta permitiría experimentar una cadena temprana de perforadora → insertador → cinta → insertador → horno, manteniendo el buffer interno de la máquina para permitir que siga operando sin logística conectada. Las cintas básicas sin electricidad ni combustible están aprobadas en D-048 y la alimentación de los insertadores está definida en D-049. Siguen pendientes los valores de consumo/capacidad del insertador, la selección de materiales y la clasificación de la piedra y las menas que salen de una misma perforadora.
 
@@ -587,7 +587,7 @@ La instalación, retirada, almacenamiento, compatibilidad entre módulos, mejora
 
 Recomiendo tratar los módulos como **equipamiento corporal instalado**, no como herramientas intercambiables que el robot sostiene. El cambio de forma debe ser automático cuando la acción y el módulo sean compatibles. Esto mantiene la identidad del protagonista y evita añadir al control táctil un botón para cambiar entre pico, hacha y taladro.
 
-Esta recomendación coincide con la regla automática de la despliegue del taladro compacto mediante el Módulo de minería aprobada; los detalles de gestión de módulos siguen abiertos.
+Esta recomendación coincide con la regla aprobada: la extremidad despliega el taladro compacto mediante el Módulo de minería cuando comienza una tarea compatible. Los detalles de gestión de módulos siguen abiertos.
 
 ### Gestión de módulos — decisión registrada D-029
 
