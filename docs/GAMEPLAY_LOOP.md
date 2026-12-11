@@ -160,7 +160,7 @@ Este arco ya tiene elegidas la máquina inicial, su orientación vertical, la ca
 
 ### Propuesta de logística inicial — R-007, pendiente de aprobación
 
-El propietario propone que el menú de fabricación manual muestre desde el comienzo las recetas de perforadoras mineras de combustión, hornos de piedra, cintas transportadoras básicas e insertadores de combustión. El jugador podría fabricar tantas perforadoras como permitan sus materiales. El insertador de combustión sería el único modelo disponible al principio: orientación fija, recogida por detrás, entrega delante, uso de combustible y velocidad más lenta que los insertadores futuros.
+El propietario propone que el menú de fabricación manual muestre desde el comienzo las recetas de perforadoras mineras de combustión, hornos de piedra, cintas transportadoras básicas e insertadores a combustión. El jugador podría fabricar tantas perforadoras como permitan sus materiales. El insertador de combustión sería el único modelo disponible al principio: orientación fija, recogida por detrás, entrega delante, uso de combustible y velocidad más lenta que los insertadores futuros.
 
 Esta propuesta permitiría experimentar una cadena temprana de perforadora → insertador → cinta → insertador → horno, manteniendo el buffer interno de la máquina para permitir que siga operando sin logística conectada. Las cintas básicas sin electricidad ni combustible están aprobadas en D-048 y la alimentación de los insertadores está definida en D-049. Siguen pendientes los valores de consumo/capacidad del insertador, la selección de materiales y la clasificación de la piedra y las menas que salen de una misma perforadora.
 
@@ -565,7 +565,7 @@ La decisión fija la curva de complejidad; las máquinas, minerales, recetas, co
 
 ### Siguiente decisión: sistema modular del robot — D-028
 
-El propietario ha definido que el robot está formado por módulos corporales y no utiliza picos ni hachas convencionales. La mano tiene forma humanoide por defecto y, si se instala un módulo de taladro, se transforma automáticamente al iniciar la minería de hierro.
+El propietario ha definido que el robot está formado por módulos corporales y no utiliza picos ni hachas convencionales. La mano tiene forma humanoide por defecto y, si se instala el Módulo de minería, se transforma automáticamente al iniciar la minería de hierro.
 
 ### Investigación y precedentes
 
@@ -577,7 +577,7 @@ El propietario ha definido que el robot está formado por módulos corporales y 
 
 1. El jugador instala un módulo en una parte compatible del robot.
 2. El robot conserva la mano humanoide en su estado normal para interacciones comunes.
-3. Al iniciar una tarea compatible —por ahora, minar hierro con el módulo de taladro instalado— la mano cambia automáticamente a la forma funcional del módulo.
+3. Al iniciar una tarea compatible —por ahora, minar hierro con el Módulo de minería instalado— la mano cambia automáticamente a la forma funcional del módulo.
 4. La animación muestra el despliegue y funcionamiento de la herramienta integrada.
 5. Al terminar la tarea, la mano vuelve automáticamente a su forma humanoide.
 
@@ -587,7 +587,7 @@ La instalación, retirada, almacenamiento, compatibilidad entre módulos, mejora
 
 Recomiendo tratar los módulos como **equipamiento corporal instalado**, no como herramientas intercambiables que el robot sostiene. El cambio de forma debe ser automático cuando la acción y el módulo sean compatibles. Esto mantiene la identidad del protagonista y evita añadir al control táctil un botón para cambiar entre pico, hacha y taladro.
 
-Esta recomendación coincide con la regla automática de la mano-taladro aprobada; los detalles de gestión de módulos siguen abiertos.
+Esta recomendación coincide con la regla automática de la despliegue del taladro compacto mediante el Módulo de minería aprobada; los detalles de gestión de módulos siguen abiertos.
 
 ### Gestión de módulos — decisión registrada D-029
 
@@ -641,7 +641,7 @@ El propietario eligió **C: madera al principio; otros combustibles se descubren
 - Otros combustibles, como el carbón, se descubren posteriormente mediante exploración y minería.
 - La llegada de nuevos combustibles debe ampliar las opciones y la escala industrial.
 
-Esta decisión conecta los dos módulos iniciales del robot con la primera fundición: el taladro obtiene minerales y el módulo de tala permite obtener el combustible inicial.
+Esta decisión conecta los dos módulos iniciales del robot con la primera fundición: el Módulo de minería permite extraer minerales y el módulo de tala permite obtener el combustible inicial.
 
 ### Referencias y lecciones
 
