@@ -433,6 +433,6 @@ CI Linux y Android ARM64 superada en run `48860585793`; artefacto [APK 0.3.7](ht
 
 ### Próximo entregable: primera rebanada visual del planeta y robot humanoide
 
-Construir una primera región de superficie reconocible, con voxel de terreno 1×1×1 m, y el primer robot humanoide de 1.85 m. Comenzar con dirección visual aprobable y greybox pequeño; mantener módulos preinstalados de taladro/tala y despliegue automático de extremidades. No abarcar todavía múltiples biomas, sistema solar, todo el subsuelo, inventario/drops completos o fábrica avanzada.
+Construir una primera región de superficie reconocible, con voxel de terreno 1×1×1 m, y el primer robot humanoide de 1,85 m siguiendo la dirección visual aprobada en D-063. Comenzar con un greybox pequeño; mantener módulos preinstalados de taladro/tala y despliegue automático de extremidades. No abarcar todavía múltiples biomas, sistema solar, todo el subsuelo, inventario/drops completos o fábrica avanzada.
 
 Usar 70 % + MSAA 2× como referencia inicial de rendimiento, sin bloquear el ajuste ni fijar preset final. Repetir benchmark solo cuando la geometría y carga visual cambien de forma sustancial.
