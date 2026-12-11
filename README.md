@@ -18,16 +18,16 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** prototipo Android; 0.1.0–0.3.1 pasaron pruebas físicas. La APK 0.3.3 incorpora el laboratorio automático de benchmarks y pasó CI Linux/Android ARM64; falta validarla en el teléfono.  
-**Versión del GDD:** 1.45.0.  
+**Fase:** prototipo Android; 0.1.0–0.3.1 pasaron pruebas físicas. La APK 0.3.3 completó su primer benchmark físico. La 0.3.4 corrige la medición de fotogramas y añade tiempos CPU/GPU cuando están disponibles; pasó CI Linux/Android ARM64 y queda pendiente de prueba física.  
+**Versión del GDD:** 1.46.0.  
 **Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
-**Entregable activo:** prueba física de la APK 0.3.3: ejecutar el benchmark automático, exportar el ZIP y comprobar que contiene 17 muestras, 5 capturas y no modifica el mundo.
+**Entregable activo:** probar el benchmark corregido de la APK 0.3.4 y comparar sus fotogramas realmente dibujados, tiempo de renderizado CPU/GPU y capturas PNG.
 
 D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático de benchmarks.
 
-**Estado real:** la APK 0.3.1 fue probada físicamente: selección bajo el dedo, arrastre, joystick, salto, DBG, guardado y minería funcionan. La 0.3.2 añadió el selector de cinco métodos AA. La 0.3.3 incorpora un laboratorio que ejecuta 15 configuraciones + 2 controles, genera CSV/JSON y 5 capturas, y exporta un ZIP. CI Linux y Android ARM64 pasó en el run 48751485250; la prueba física del laboratorio está pendiente.
+**Estado real:** la APK 0.3.3 completó el benchmark físico en SM-A035M (17/17 muestras, cinco capturas, exportación ZIP). El análisis detectó deriva de −9,96 % y una medición de FPS que debía distinguir callbacks de fotogramas realmente dibujados. La 0.3.4 corrige esto, añade métricas CPU/GPU de RenderingServer y capturas PNG sin pérdida. CI Linux y Android ARM64 pasó en el run 48817461275; falta repetir el benchmark físicamente.
 
-**APK Android ARM64 0.3.3:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407).
+**APK Android ARM64 0.3.4:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613).
 
 ## Regla central de desarrollo
 
