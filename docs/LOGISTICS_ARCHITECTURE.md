@@ -3,7 +3,7 @@
 **Estado:** documento de arquitectura en elaboración.
 **Fecha:** 10 de diciembre de 2026.
 **Alcance:** visión del sistema logístico previsto para el juego completo. No determina qué elementos pertenecen a una versión concreta.
-**Decisiones relacionadas:** D-022, D-048, D-049, D-050, D-051, D-052, D-053.
+**Decisiones relacionadas:** D-022, D-048, D-049, D-050, D-051, D-052, D-053, D-069 (nomenclatura canónica).
 **Requisitos relacionados:** R-007, R-009.
 
 ---
@@ -25,14 +25,19 @@ Principios:
 
 ## 2. Vocabulario del sistema
 
-- **Cinta transportadora:** ruta direccional que mueve artículos a lo largo de una trayectoria.
-- **Segmento:** pieza construible de una cinta; varios segmentos conectados forman una ruta.
-- **Carril:** una de las dos vías longitudinales independientes que componen cada cinta, según D-050.
-- **Puerto:** punto físico y lógico por el que una máquina o dispositivo acepta o entrega artículos.
-- **Insertador:** brazo de transferencia de corto alcance, con orientación fija; recoge por detrás y deposita delante.
-- **Divisor:** dispositivo logístico con entradas y salidas que divide, combina, equilibra, filtra o prioriza flujos.
-- **Buffer:** almacenamiento interno limitado de una máquina o dispositivo.
-- **Bloqueo:** condición en la que un objeto no puede avanzar porque el siguiente elemento no admite más artículos o no acepta ese tipo de objeto.
+Los nombres de categoría de los cinco elementos logísticos están aprobados por D-069. Esta aprobación fija la terminología en español e inglés, pero no cierra por sí sola dimensiones, recetas, velocidades, geometría de puertos ni reglas funcionales que sigan pendientes.
+
+- **Cinta transportadora / Conveyor belt:** ruta direccional que mueve objetos a lo largo de una trayectoria.
+- **Segmento de cinta / Belt segment:** pieza construible de una cinta; varios segmentos conectados forman una ruta. Nombre descriptivo de trabajo, pendiente de aprobación formal.
+- **Carril / Lane:** una de las dos vías longitudinales independientes que componen cada cinta (D-050 y D-069).
+- **Puerto / Port:** punto físico y lógico por el que una máquina o dispositivo acepta o entrega objetos.
+- **Insertador / Inserter:** máquina de transferencia de corto alcance, con orientación fija; recoge por detrás y deposita delante. El brazo articulado es su mecanismo, no su nombre de categoría.
+- **Insertador a combustión / Burner inserter:** variante de Insertador que dispone de reserva y entrada independiente de combustible (D-049 y D-069).
+- **Divisor de cintas / Conveyor splitter:** dispositivo logístico con entradas y salidas que puede dividir, combinar y equilibrar flujos; R-009 conserva los requisitos de filtros y prioridades, mientras las reglas detalladas siguen sujetas a validación.
+- **Almacenamiento de salida / Output storage:** expresión recomendada para el jugador. En documentación técnica puede utilizarse «buffer» para describir el inventario interno limitado de una máquina o dispositivo.
+- **Bloqueo / Blockage:** condición en la que un objeto no puede avanzar porque el siguiente elemento no admite más objetos o no acepta ese tipo de objeto.
+- **Red logística / Logistics network:** conjunto conectado de cintas, insertadores, divisores, puertos y almacenes compatibles.
+- **Red eléctrica / Power grid:** red que suministra potencia a máquinas eléctricas; no confundir con la red logística.
 
 ## 3. Elementos de la arquitectura
 
