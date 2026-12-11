@@ -14,11 +14,11 @@ GitHub Actions generó el artefacto:
 
 - **Nombre:** `deepstar-foundry-prototype-android-arm64`
 - **Tipo:** ZIP de artefacto que contiene el APK de depuración
-- **Tamaño:** 31.528.081 bytes
-- **Artefacto:** [Descargar desde GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658)
+- **Tamaño:** 31.534.352 bytes
+- **Artefacto:** [Descargar desde GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680882366/artifacts/16470874562)
 - **Ejecución:** [Ver las pruebas completas de CI](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180)
-- **Identificador del artefacto:** `16471297658`
-- **SHA-256 del ZIP del artefacto:** `a098ecbdc178cdd98721ea7c9dd87b634d459c2c72b385773e991868835dd57b`
+- **Identificador del artefacto:** `16470874562`
+- **SHA-256 del ZIP del artefacto:** `dfbe0955a09faafa63d085e7dd207d5dce98cfb74eda4622f4f1cacddedceca5`
 
 Descarga el ZIP, extráelo y localiza `deepstar-foundry-prototype-arm64.apk`.
 
