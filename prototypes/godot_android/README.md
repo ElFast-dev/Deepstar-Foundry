@@ -32,8 +32,8 @@ El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para
 - Personaje provisional con cápsula de 2 m y cámara en primera persona.
 - `VoxelViewer` para solicitar las regiones cercanas.
 - Joystick táctil visible a la izquierda; el diseño final queda abierto.
-- Contorno del bloque al que apunta la cámara, configurable desde DBG.
-- Mantener el dedo en la zona derecha inicia minería; arrastrar el mismo dedo gira la cámara sin detener la minería ni perder la continuidad del contacto.
+- Contorno del bloque bajo el punto táctil real, configurable desde DBG; durante el arrastre sigue al dedo mientras la cámara gira.
+- Tocar un bloque del mundo 3D inicia minería; arrastrar el mismo dedo actualiza el bloque bajo el toque y gira la cámara sin detener la minería ni perder la continuidad del contacto.
 - Avance de minería independiente por voxel, conservado 5 segundos desde la última interacción.
 - No hay botón MINAR ni barra de progreso permanente.
 - Botón SALTAR.
@@ -43,9 +43,9 @@ La escena solo genera piedra ID 1. Los perfiles de tierra, grava, carbón, cobre
 
 ## Comprobaciones
 
-El workflow CI verifica las clases nativas, el arranque y el HUD, simula la pulsación derecha para minar y el arrastre para mirar, valida la serialización/guardado del informe JSON DBG y prueba la generación, excavación y persistencia SQLite.
+El workflow CI verifica las clases nativas, el arranque y el HUD, simula un toque del mundo fuera de la antigua zona fija derecha, comprueba que la selección parte de la posición del dedo y sigue el arrastre sin soltar la minería, verifica MSAA 2×, serialización/guardado JSON DBG y generación, excavación y persistencia SQLite.
 
-La APK 0.3.0 fue probada físicamente y confirmó minería táctil, progreso por bloque, retención, colisión, persistencia, salto, DBG y estabilidad. El propietario aclaró que la selección debe seguir el punto del dedo y reportó dientes de sierra. La APK correctiva [0.3.1](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722868112/artifacts/16490852901) usa rayo desde la coordenada táctil, MSAA 2× y firma de depuración estable. CI Linux y Android ARM64 pasó en run 48722868112. Se instala como segunda app con package ID `org.deepstarfoundry.prototype.touchdebug031` para preservar el mundo de 0.3.0.
+La APK 0.3.0 fue probada físicamente y confirmó minería táctil, progreso por bloque, retención, colisión, persistencia, salto, DBG y estabilidad; su selección estaba centrada en cámara. El propietario aclaró que la selección debe seguir el punto del dedo y reportó dientes de sierra. La APK correctiva [0.3.1](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722868112/artifacts/16490852901) usa rayo desde la coordenada táctil, MSAA 2× y firma de depuración estable. CI Linux y Android ARM64 pasó en run 48722868112. Se instala como segunda app con package ID `org.deepstarfoundry.prototype.touchdebug031` para preservar el mundo de 0.3.0.
 
 ## Estado
 
