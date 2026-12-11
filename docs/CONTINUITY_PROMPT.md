@@ -319,7 +319,7 @@ CI Linux y exportación ARM64 están aprobados (run 48722868112; artefacto 16490
 - El mismo dedo actualiza la selección durante el arrastre y la minería no se interrumpe.
 - MSAA 2× reduce dientes de sierra 3D sin una caída inaceptable de rendimiento.
 - No hay botón MINAR ni barra de progreso.
-- Mantener el contacto derecho inicia la minería.
+- Tocar un bloque del mundo 3D inicia la minería; no limitar la selección a la antigua zona derecha.
 - Arrastrar el mismo dedo gira la cámara y permite cambiar de bloque sin soltar ni cancelar el contacto de minería.
 - Cada bloque conserva su propio avance durante cinco segundos; volver dentro del plazo lo reanuda, incluso después de soltar temporalmente.
 - Pasados más de cinco segundos sin trabajarlo, ese bloque reinicia su avance.
