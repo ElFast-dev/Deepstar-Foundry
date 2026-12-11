@@ -23,7 +23,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 **Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
 **Entregable activo:** prueba física de la APK 0.3.3: ejecutar el benchmark automático, exportar el ZIP y comprobar que contiene 17 muestras, 5 capturas y no modifica el mundo.
 
-D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección en la coordenada real del dedo.
+D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático de benchmarks.
 
 **Estado real:** la APK 0.3.1 fue probada físicamente: selección bajo el dedo, arrastre, joystick, salto, DBG, guardado y minería funcionan. La 0.3.2 añadió el selector de cinco métodos AA. La 0.3.3 incorpora un laboratorio que ejecuta 15 configuraciones + 2 controles, genera CSV/JSON y 5 capturas, y exporta un ZIP. CI Linux y Android ARM64 pasó en el run 48751485250; la prueba física del laboratorio está pendiente.
 
