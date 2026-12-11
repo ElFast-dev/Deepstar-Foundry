@@ -55,14 +55,14 @@ func _create_environment() -> void:
 	add_child(sun)
 
 
-func _instantiate_voxel_class(class_name: String) -> Object:
-	if not ClassDB.class_exists(class_name):
-		push_error("Voxel Tools class is not registered: " + class_name)
+func _instantiate_voxel_class(class_id: String) -> Object:
+	if not ClassDB.class_exists(class_id):
+		push_error("Voxel Tools class is not registered: " + class_id)
 		return null
 
-	var instance: Object = ClassDB.instantiate(class_name)
+	var instance: Object = ClassDB.instantiate(class_id)
 	if instance == null:
-		push_error("Could not instantiate Voxel Tools class: " + class_name)
+		push_error("Could not instantiate Voxel Tools class: " + class_id)
 	return instance
 
 
