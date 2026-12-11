@@ -109,7 +109,7 @@ Esta sección propone una separación terminológica para que el mundo voxel, la
 | Mundo voxel | Material no mineralizado | Roca común | Common rock | Material del terreno que puede cubrir un depósito. |
 | Mundo voxel | Celda mineralizada de hierro | Bloque de mineral de hierro | Iron ore block | Bloque destruible con reserva interna; no es el objeto de inventario. |
 | Mundo voxel | Celda mineralizada de cobre | Bloque de mineral de cobre | Copper ore block | Igual distinción entre bloque y producto. |
-| Mundo voxel | Celda mineralizada de carbón | Bloque de carbón | Coal block | Bloque del depósito; no debe llamarse «mineral de carbón». |
+| Mundo voxel | Celda natural con reserva de carbón | Carbón (si la celda representa carbón sólido) / Roca carbonífera (si representa carbón dentro de roca) | Coal / Coal-bearing rock | El nombre depende de lo que represente el modelo visual; no usar «Mineral de carbón / Coal ore». El objeto extraído es Carbón / Coal. Si se fabrica carbón comprimido, usar «Bloque compacto de carbón / Compressed coal block». |
 | Inventario | Producto de hierro extraído | Mineral de hierro | Iron ore | Objeto apilable que sale del bloque y entra al inventario, cinta o buffer. |
 | Inventario | Producto de cobre extraído | Mineral de cobre | Copper ore | Objeto apilable que sale del bloque y entra al inventario, cinta o buffer. |
 | Inventario/combustible | Producto de carbón extraído | Carbón | Coal | Objeto apilable y combustible; no usar «Mineral de carbón». |
@@ -123,7 +123,7 @@ Esta sección propone una separación terminológica para que el mundo voxel, la
 1. El bloque del mundo y el objeto que deja caer pueden tener nombres distintos. Si en el futuro se fabrica un bloque comprimido con carbón, debe llamarse «Bloque compacto de carbón / Compressed coal block» para no confundirlo con la celda natural del depósito. Por ejemplo, «Bloque de mineral de hierro» deja caer «Mineral de hierro».
 2. «Depósito mineral» es el término general para la formación geológica completa. «Veta» solo se utiliza si la forma geológica corresponde a una veta; la geometría de los depósitos de Deepstar Foundry puede ser más variada.
 3. «Afloramiento» nombra únicamente la parte visible del depósito, no la reserva subterránea completa.
-4. «Carbón» es el nombre del recurso y del combustible. El bloque del mundo puede llamarse «Bloque de carbón»; el objeto de inventario es «Carbón».
+4. «Carbón» es el nombre del recurso y del combustible. Si la celda voxel representa carbón sólido, su etiqueta corta puede ser «Carbón»; si muestra una matriz de roca con inclusiones, «Roca carbonífera» es más descriptivo. El objeto de inventario es «Carbón». Si en el futuro se fabrica una forma comprimida, se llamará «Bloque compacto de carbón» para distinguirla del depósito natural.
 5. «Roca común» es el material del terreno; «Piedra» es el producto que se obtiene al extraerla, de acuerdo con D-045.
 6. «Mineral de hierro/cobre» identifica el producto sin procesar; «Lingote de hierro/cobre» identifica el material obtenido después de la fundición.
 7. «Mena» es una alternativa técnica válida en español para ciertos contextos mineros, pero la interfaz debe escoger una sola forma. La recomendación es «Mineral de hierro» y «Mineral de cobre» por claridad general en español latinoamericano.
