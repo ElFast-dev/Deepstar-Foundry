@@ -41,6 +41,9 @@ func _run_test() -> void:
 	if jump_button.size.x < 120.0:
 		_fail("The jump button is smaller than the minimum comfortable target.")
 		return
+	if not jump_button.text.contains("\n"):
+		_fail("The jump button icon and label must be displayed on separate lines.")
+		return
 
 	main.call("_build_menu_page", "controls")
 	var menu_content: VBoxContainer = main.get("_menu_content") as VBoxContainer
