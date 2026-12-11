@@ -295,6 +295,8 @@ El cobre tendrá dos usos tempranos complementarios antes de desbloquear la red 
 
 Esta tabla establece una dirección de catálogo, no obliga a implementar todos los candidatos en la versión 1.0.0. Cada recurso debe justificar su lugar mediante una función industrial, una mecánica o una necesidad de progresión.
 
+Los términos «mena de hierro» y «mena de cobre» de la tabla describen la clasificación geológica de los recursos metálicos en este apartado. R-019 propone que la interfaz utilice «Mineral de hierro / Iron ore» y «Mineral de cobre / Copper ore» para mejorar la comprensión general en español latinoamericano; los nombres visibles aún no se han aprobado. El término «Carbón / Coal» se recomienda para el combustible fósil. Esta normalización no modifica las decisiones históricas ni el CSV de 118 claves.
+
 #### Nomenclatura de recursos, bloques y materiales — propuesta R-019
 
 El catálogo debe distinguir cuatro niveles:
