@@ -21,34 +21,48 @@ Las versiones se planificarán como etapas de una misma visión, pero el diseño
 
 En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
 
-**Entregable activo actual:** validar físicamente la APK 0.3.6 en el Samsung SM-A035M. La 0.3.5 introdujo el menú principal provisional y los controles táctiles personalizables. La 0.3.6 añade `window/stretch/aspect=expand` al lienzo `canvas_items` de 1280×720 y amplía CI para simular 1280×720 y 1600×720, comprobar que los controles no salen del viewport, que el menú cabe y que tamaños, sensibilidad y posiciones se guardan y recuperan.
+**Entregable activo actual:** validar físicamente la APK 0.3.7 en el Samsung SM-A035M, cerrando la mejora de usabilidad de los menús.
 
-CI Linux y Android ARM64 superada en run 48839651406; artefacto [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355). La prueba física sigue pendiente; no afirmar que las franjas laterales ya desaparecieron hasta verlo en el teléfono.
+### Resultado de la prueba física 0.3.6
 
-### Alcance de la prueba física 0.3.6
+El propietario confirmó que el menú inicial, entrar al mundo, pausa/reanudación, tamaños y posiciones del joystick/SALTAR, sensibilidad, persistencia al reiniciar, restauración, pantalla panorámica 1600×720, controles de juego, minería, salto, cámara, guardado, DBG y botón Atrás funcionan correctamente. El único punto señalado es que determinadas acciones de los menús quedan debajo de contenido desplazable; en especial TERMINAR Y GUARDAR en el editor de posiciones.
 
-1. Instalar la 0.3.6 como actualización de la aplicación de pruebas 0.3.5, conservando el mismo package ID y la firma estable. No desinstalar ni borrar datos.
-2. Confirmar que el menú provisional aparece al iniciar; entrar al mundo, abrir MENÚ, navegar por AJUSTES y reanudar sin perder el mundo ni dejar controles bloqueados.
-3. En CONTROLES TÁCTILES, cambiar el tamaño del joystick y de SALTAR; confirmar que SALTAR permanece cuadrado y cómodo.
-4. Abrir EDITAR POSICIONES EN PANTALLA; mover joystick y SALTAR, terminar y guardar. Cerrar completamente y reabrir la app; verificar que tamaño, posición y sensibilidad se conservan.
-5. Cambiar la sensibilidad, reanudar y comprobar que el arrastre de cámara responde al valor nuevo.
-6. Confirmar RESTABLECER CONTROLES y que tamaño, posición y sensibilidad vuelven a valores predeterminados.
-7. En el Samsung 1600×720, confirmar que no hay franjas negras laterales, que HUD/menú/controles no están cortados y que el campo visual se amplía sin deformar la imagen.
-8. Repetir movimiento con joystick, salto, cámara táctil, minería y guardado; probar Atrás de Android y comprobar que no queda ningún input atascado.
-9. Abrir DBG y copiar el JSON para revisar `screen_pixels`, `viewport_pixels`, `content_scale_mode` y `content_scale_aspect`.
+### Corrección incluida en 0.3.7
+
+CI Linux y Android ARM64 superadas en run 48860585793; APK [Android ARM64 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865). La barra fija se coloca como hermana de `ScrollContainer`, no como parte del contenido que se desplaza.
+
+- Menú principal: SALIR DEL PROTOTIPO fijo.
+- Ajustes: VOLVER AL MENÚ PRINCIPAL fijo.
+- Controles: RESTABLECER CONTROLES y VOLVER A AJUSTES fijos.
+- Pantalla y gráficos: VOLVER A AJUSTES fijo.
+- Editor de posiciones: TERMINAR Y GUARDAR fijo; el ScrollContainer se oculta durante la edición.
+- Al cambiar de página, el contenido vuelve al inicio.
+- Los botones de la barra tienen una altura mínima de 52 unidades de interfaz.
+
+### Prueba física de aceptación 0.3.7
+
+1. Instalar 0.3.7 como actualización de 0.3.6, sin desinstalar ni borrar datos.
+2. Abrir el menú principal y confirmar que SALIR DEL PROTOTIPO permanece visible.
+3. Entrar a AJUSTES y confirmar que VOLVER AL MENÚ PRINCIPAL está siempre visible.
+4. Abrir CONTROLES TÁCTILES; comprobar que RESTABLECER CONTROLES y VOLVER A AJUSTES permanecen visibles aunque se desplace el contenido.
+5. Abrir EDITAR POSICIONES EN PANTALLA: TERMINAR Y GUARDAR debe aparecer inmediatamente y poder pulsarse sin deslizar hacia abajo.
+6. Arrastrar joystick y SALTAR, terminar y comprobar que posiciones y tamaños se siguen guardando.
+7. Abrir PANTALLA Y GRÁFICOS y comprobar VOLVER A AJUSTES fijo.
+8. Verificar que el desplazamiento del contenido sigue funcionando cuando sea necesario y que el footer permanece inmóvil.
+9. Comprobar que cada página nueva abre desde el principio del contenido.
+10. Comprobar otra vez que SALTAR, joystick, cámara, minería, guardado, pausa y Atrás de Android no presentan regresiones.
 
 ### Criterios de cierre
 
-- El menú, pausa y reanudación son utilizables en el teléfono.
-- Ambos controles pueden redimensionarse y moverse; sus preferencias sobreviven al reinicio.
-- La cámara usa la sensibilidad guardada.
-- La pantalla horizontal panorámica se aprovecha sin barras ni controles recortados.
-- Minería, colisión, persistencia y DBG no presentan regresiones.
-- APK estable durante una sesión; no aparece un problema de rendimiento o calentamiento que no existiera antes.
+- Todas las acciones críticas se ven sin desplazarse.
+- El editor permite guardar/salir del modo de edición inmediatamente.
+- Desplazar las opciones no mueve ni oculta la barra inferior.
+- Los contenidos largos siguen siendo desplazables y no quedan cortados.
+- No hay regresiones en controles, persistencia ni pantalla panorámica.
 
-### Siguiente entregable después de cerrar 0.3.6
+### Siguiente entregable después de cerrar 0.3.7
 
-Retomar la primera rebanada visual jugable del planeta inicial y el robot humanoide de 2 m: pequeña región voxel 1×1×1 m, robot con módulos preinstalados de taladro y tala y controles ya validados. Ese trabajo no se abre en paralelo hasta cerrar la prueba de interfaz.
+Retomar la primera rebanada visual jugable del planeta inicial y el robot humanoide de 2 m: pequeña región voxel 1×1×1 m, robot con módulos iniciales de taladro y tala y controles ya validados. No abrir ese trabajo en paralelo hasta cerrar la prueba de 0.3.7.
 
 ## 3. Método de decisiones compartidas
 
