@@ -114,3 +114,30 @@ STATUS_MATERIAL_TOO_HARD,Material demasiado duro,Material too hard
 STATUS_OUTPUT_BLOCKED,Salida bloqueada,Output blocked
 STATUS_WORKING,Trabajando,Working
 STATUS_IDLE,En espera,Idle
+DBG_FPS_READOUT,FPS: {fps} | Fotograma: {frame} ms | VRAM: {vram} | RAM de la app: {ram},FPS: {fps} | Frame: {frame} ms | VRAM: {vram} | App RAM: {ram}
+DBG_BENCHMARK_DIALOG_TITLE,Guardar resultados de Deepstar Foundry,Save Deepstar Foundry results
+DBG_ZIP_FILTER,Paquete ZIP,ZIP package
+DBG_DEVICE_INFO_REPORT,"Dispositivo: {model}
+Sistema: {os} {os_version}
+CPU: {cpu} ({cpu_cores} núcleos lógicos)
+GPU: {gpu}
+Render: {render_method} / {render_driver}
+Suavizado 3D: {aa}
+Pantalla: {screen} | {dpi} DPI | {refresh_rate} Hz
+FPS: {fps} | Fotograma: {frame_ms} ms | Física: {physics_ms} ms
+RAM del juego: {ram} | Pico: {peak}
+Memoria gráfica: {vram}
+Posición del jugador: {position}
+Sesión: {uptime} s | Eventos: {events}","Device: {model}
+System: {os} {os_version}
+CPU: {cpu} ({cpu_cores} logical cores)
+GPU: {gpu}
+Render: {render_method} / {render_driver}
+3D anti-aliasing: {aa}
+Display: {screen} | {dpi} DPI | {refresh_rate} Hz
+FPS: {fps} | Frame: {frame_ms} ms | Physics: {physics_ms} ms
+Game RAM: {ram} | Peak: {peak}
+Video memory: {vram}
+Player position: {position}
+Session: {uptime} s | Events: {events}"
+DBG_NOT_AVAILABLE,no disponible,not available
