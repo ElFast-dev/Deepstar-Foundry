@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.48.0  
+> **Versión:** 1.49.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** validar físicamente el menú provisional y la personalización de controles de la APK 0.3.6, incluida la adaptación a pantallas horizontales anchas; después se retoma la primera rebanada del planeta y el robot de 2 metros.
+> **Entregable activo:** validar físicamente la barra fija inferior del menú en la APK 0.3.7; la 0.3.6 ya confirmó menú, controles personalizables y adaptación panorámica en el SM-A035M. Después se retoma la primera rebanada del planeta y el robot de 2 metros.
 
 ## 1. Visión del juego
 
@@ -887,6 +887,15 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.49.0 — 11 de diciembre de 2026
+
+- Se registra D-061 a partir de la prueba física 0.3.6: las acciones importantes no deben quedar al final de un panel desplazable.
+- En APK 0.3.7, salir, volver, restablecer controles y TERMINAR Y GUARDAR pasan a una barra fija inferior separada del contenido de `ScrollContainer`.
+- El contenido extenso conserva el desplazamiento táctil vertical, pero la barra inferior permanece en su sitio. Al abrir otra página, el desplazamiento vuelve al inicio.
+- El editor de posiciones deja de utilizar el contenedor desplazable y muestra TERMINAR Y GUARDAR de forma permanente en la barra fija.
+- CI Linux y Android ARM64 superadas en run 48860585793; artefacto 16560684865. La verificación física de la nueva distribución queda pendiente.
+- La APK 0.3.6 se considera validada físicamente en el SM-A035M en los puntos informados por el propietario; la única mejora pendiente de validar es la navegación fija de 0.3.7.
 
 ### Revisión 1.48.0 — 11 de diciembre de 2026
 
