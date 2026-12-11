@@ -12,11 +12,10 @@ func _enter_tree() -> void:
 		get_tree().quit(1)
 		return
 
-	var absolute_path: String = ProjectSettings.globalize_path(EXTENSION_RESOURCE_PATH)
-	if GDExtensionManager.is_extension_loaded(absolute_path):
+	if GDExtensionManager.is_extension_loaded(EXTENSION_RESOURCE_PATH):
 		return
 
-	var status: int = GDExtensionManager.load_extension(absolute_path)
+	var status: int = GDExtensionManager.load_extension(EXTENSION_RESOURCE_PATH)
 	if status != GDExtensionManager.LOAD_STATUS_OK and status != GDExtensionManager.LOAD_STATUS_ALREADY_LOADED:
 		push_error(
 			"Could not load Voxel Tools before starting the world. Status="
