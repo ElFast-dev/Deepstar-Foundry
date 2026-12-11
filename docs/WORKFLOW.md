@@ -21,32 +21,43 @@ Las versiones se planificarán como etapas de una misma visión, pero el diseño
 
 En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
 
-**Entregable activo actual:** definir y aprobar la dirección visual global de Deepstar Foundry para el planeta, el robot y la maquinaria industrial. La dirección visual todavía no está decidida. La hoja del robot aportada por el propietario es una referencia conceptual, no el diseño final.
+**Entregable activo actual:** construir la primera rebanada visual jugable del planeta y del robot, aplicando la dirección voxel industrial estilizada aprobada en D-063.
+
+### Decisiones visuales ya aprobadas
+
+- **D-063:** voxel industrial estilizado. El terreno conservará su lectura voxel; los elementos construidos podrán utilizar formas submétricas elaboradas, placas, biseles y piezas mecánicas. El acabado será limpio, estilizado y reconocible, con una influencia industrial de ciencia ficción moderada, no semi-realista completa.
+- **D-062:** el robot humanoide medirá 1,85 m. El terreno mantiene bloques base de 1 × 1 × 1 m.
+- La hoja de ocho vistas aportada por el propietario es la referencia conceptual inicial del robot, no un asset aprobado ni un diseño definitivo. Su paleta amarilla/naranja, grafito, grises y azul/cian es provisional.
+- **docs/ART_DIRECTION.md** contiene las reglas de aplicación y las referencias de investigación. Debe consultarse antes de crear assets nuevos.
 
 ### Cierre de la APK 0.3.7
 
-El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien. Se cierra la validación física de la mejora de usabilidad: las acciones principales del menú utilizan una barra fija separada del contenido desplazable. La CI Linux y Android ARM64 ya había superado la compilación en el run 48860585793. No se añaden métricas ni resultados específicos que el propietario no haya comunicado.
+El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien. Se cierra la validación física de la mejora de usabilidad: las acciones principales del menú utilizan una barra fija separada del contenido desplazable. La CI Linux y Android ARM64 ya había superado la compilación en el run 48860585793.
 
 La 0.3.6 permanece como la versión cuya prueba física confirmó menú, pausa/reanudación, personalización y persistencia de controles, sensibilidad, pantalla panorámica 1600×720, minería, salto, cámara, guardado, DBG y botón Atrás.
 
-### Nueva referencia de escala del protagonista
+### Alcance de la primera rebanada visual
 
-D-062 establece una altura de referencia de **1,85 m** para el robot humanoide, sustituyendo los 2 m originales de D-024. El terreno mantiene bloques de 1 × 1 × 1 m. Las proporciones finales, la altura de cámara y la colisión se definirán al construir el prototipo visual.
+Crear una escena de prueba pequeña, no un bioma completo ni arte final. Debe incluir:
+- Un área representativa de terreno voxel (aproximadamente 16 × 16 m) con bloques de 1 m³, desnivel o corte de excavación y una formación rocosa.
+- Una muestra visual de mineral y una planta o árbol con silueta clara.
+- El robot de 1,85 m, sus módulos iniciales de taladro y tala y una vista de referencia que permita revisar su silueta completa.
+- Un objeto o una máquina industrial sencilla como prueba de contraste visual, sin implementar todavía la cadena industrial.
+- Una vista jugable en primera persona para revisar escala, lectura y materiales en el dispositivo objetivo.
 
-### Alcance del entregable activo: dirección visual
+### Criterios de cierre
 
-La elección debe establecer un lenguaje común para terreno voxel, rocas, vegetación, recursos, robot, herramientas, máquinas, fábricas, iluminación, materiales y efectos. Se compararán opciones que difieran realmente en geometría, nivel de detalle, materiales y paleta; no se elegirá un estilo solo por una imagen atractiva aislada.
+- El terreno se reconoce como voxel modificable y conserva la escala base de 1 m³.
+- El robot tiene una silueta humanoide industrial clara y una escala coherente de 1,85 m.
+- Taladro y tala se entienden como módulos corporales desplegables.
+- Naturaleza y maquinaria contrastan sin parecer assets de juegos diferentes.
+- Rocas y minerales se leen sin depender exclusivamente de luces o brillos.
+- La escena permanece legible en el SM-A035M a 1600 × 720.
+- Se revisan rendimiento, luces, materiales y efectos con una escena representativa. El 70 % + MSAA 2× sigue siendo una referencia de benchmark, no un preset gráfico definitivo.
 
-**Criterios de cierre:**
-- Elegir una dirección visual principal y describir sus reglas de forma comprensible.
-- Aclarar qué elementos mantienen geometría voxel marcada y cuáles pueden utilizar formas submétricas o superficies suavizadas.
-- Definir el tratamiento general de materiales, color, iluminación y densidad de detalle, sin diseñar cada asset.
-- Confirmar que la referencia de robot es compatible con el lenguaje elegido y qué debe simplificarse o modificarse.
-- Fijar una prueba visual pequeña que pueda evaluarse en el teléfono antes de producir arte definitivo.
+### Después de cerrar la primera rebanada
 
-### Siguiente entregable después de aprobar la dirección visual
-
-Crear la primera rebanada visual jugable: una pequeña región de planeta voxel de 1 × 1 × 1 m por bloque y el robot modular de 1,85 m con sus módulos iniciales de taladro y tala. El objetivo será validar coherencia, escala, legibilidad, animación básica y rendimiento Android antes de ampliar el mundo o fabricar contenido artístico a gran escala.
+Ajustar el lenguaje visual con la evaluación del propietario y las pruebas Android. Después ampliar el entorno y desarrollar los assets y sistemas jugables necesarios para avanzar hacia la primera cadena industrial, sin construir de una vez el planeta completo.
 
 ## 3. Método de decisiones compartidas
 
