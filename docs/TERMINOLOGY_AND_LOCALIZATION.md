@@ -75,16 +75,16 @@ Los términos de esta tabla son propuestas para mantener una dirección coherent
 | Versión eléctrica futura de la perforadora | Perforadora minera eléctrica | Electric mining drill | Mantiene la raíz de la familia y cambia la tecnología. |
 | Proceso de convertir minerales metálicos en metal | Fundición | Smelting | Nombre del proceso, no de la máquina. |
 | Categoría general de máquina que realiza fundición | Horno de fundición | Smelter | El nombre de cada horno concreto dependerá de su familia y método. |
-| Recurso extraído de hierro | Mineral de hierro | Iron ore | El GDD histórico también utiliza «mena de hierro». Se recomienda unificar la interfaz en «Mineral de hierro» cuando se apruebe el término. |
-| Recurso extraído de cobre | Mineral de cobre | Copper ore | Mantener el paralelismo con hierro. |
-| Combustible sólido de origen geológico | Carbón | Coal | Recomendado para el objeto de inventario. El CSV actual usa «Mineral de carbón / Coal ore»; conviene revisar esa etiqueta porque el carbón funciona como combustible y no es una mena metálica. No cambiarla hasta aprobar la normalización. |
-| Bloque voxel que contiene hierro | Bloque de mineral de hierro | Iron ore block | Distinguirlo del objeto extraído que entra al inventario. |
-| Bloque voxel que contiene cobre | Bloque de mineral de cobre | Copper ore block | Igual que el bloque de hierro. |
-| Bloque o concentración voxel de carbón | Bloque de carbón | Coal block | El nombre exacto dependerá de cómo se represente la veta y de si el bloque puede contener reservas. |
-| Cuerpo geológico con recursos | Depósito mineral | Ore deposit | Concepto geológico que puede contener muchos bloques. |
-| Formación alargada de mineral | Veta de hierro / veta de cobre | Iron ore vein / copper ore vein | Usar «veta» para la formación geológica, no para una unidad de inventario. |
-| Roca no mineralizada del terreno | Roca común | Common rock | Distinguirla del producto de inventario «Piedra». |
-| Producto obtenido al extraer roca común | Piedra | Stone | Nombre de inventario y de receta. |
+| Recurso de inventario obtenido de bloques de hierro | Mineral de hierro | Iron ore | Recomendación principal para español latinoamericano claro. «Mena de hierro» es una alternativa técnica válida, pero no conviene alternar ambas. Pendiente de aprobación. |
+| Recurso de inventario obtenido de bloques de cobre | Mineral de cobre | Copper ore | Mantener el paralelismo con Mineral de hierro. Pendiente de aprobación. |
+| Recurso geológico y combustible | Carbón | Coal | Recomendación firme: no usar «Mineral de carbón / Coal ore». En el juego el objeto es carbón y puede servir como combustible; no necesita llamarse mineral. Pendiente de aprobación y de actualización coordinada de la clave CSV. |
+| Bloque voxel mineralizado de hierro | Bloque de mineral de hierro | Iron ore block | Nombre del bloque del mundo. El objeto extraído se llama Mineral de hierro / Iron ore. |
+| Bloque voxel mineralizado de cobre | Bloque de mineral de cobre | Copper ore block | Nombre del bloque del mundo. El objeto extraído se llama Mineral de cobre / Copper ore. |
+| Bloque voxel mineralizado de carbón | Bloque de carbón | Coal block | Nombre provisional del bloque del mundo; el objeto extraído es Carbón / Coal. La forma geológica del depósito no tiene por qué ser un bloque cúbico. |
+| Cuerpo geológico con concentración aprovechable de recursos | Depósito mineral | Mineral deposit | Término general recomendado para el cuerpo 3D que contiene bloques mineralizados y roca encajante. No implica que su forma sea una veta. |
+| Formación tabular o alargada que ocupa fracturas de la roca | Veta mineral / Veta de hierro / Veta de cobre | Mineral vein / Iron vein / Copper vein | Reservar «veta» para esa morfología concreta. No llamar veta a todo depósito 3D ramificado o masivo. |
+| Material rocoso no mineralizado del terreno | Roca común | Common rock | Nombre de material/bloque del mundo; el producto extraído puede ser Piedra / Stone según D-045. |
+| Objeto de inventario obtenido al extraer roca común | Piedra | Stone | Producto de minería según D-045; no debe confundirse con el bloque voxel que se extrae. |
 | Metal procesado de hierro | Lingote de hierro | Iron ingot | Producto de fundición. |
 | Metal procesado de cobre | Lingote de cobre | Copper ingot | Producto de fundición. |
 | Recurso vegetal que puede servir como combustible | Madera | Wood | Reservar «Tronco de madera / Log» para un objeto que represente un tronco completo, si el juego lo incorpora. |
@@ -97,7 +97,42 @@ Los términos de esta tabla son propuestas para mantener una dirección coherent
 | Impacto ambiental generado por una máquina | Contaminación | Pollution | Reservar «Emisiones / Emissions» para describir la tasa o los gases emitidos si el sistema los distingue. |
 | Objeto transportable en una cinta o inventario | Objeto | Item | En la interfaz preferir «objeto», «producto» o «unidad» según el contexto; reservar «item» para datos y documentación técnica inglesa. |
 
-### 4.3 Reglas para términos históricos
+### 4.3 Modelo de nombres para geología, bloques y objetos
+
+Esta sección propone una separación terminológica para que el mundo voxel, la geología y la logística no utilicen la misma palabra para entidades distintas. **Es una recomendación de diseño, no una decisión aprobada ni una autorización para cambiar las traducciones actuales.**
+
+| Capa del juego | Concepto | Español recomendado | English recomendado | Qué identifica |
+|---|---|---|---|---|
+| Geología | Cuerpo subterráneo general | Depósito mineral | Mineral deposit | Formación 3D completa que contiene recursos; puede ser ramificada, masiva, irregular o estar parcialmente enterrada. |
+| Geología | Formación tabular/fractura | Veta mineral | Mineral vein | Morfología concreta de depósito; no es sinónimo de cualquier depósito. |
+| Geología | Parte visible en superficie | Afloramiento | Outcrop | Porción expuesta que puede dar pistas sobre lo que continúa bajo tierra. |
+| Mundo voxel | Material no mineralizado | Roca común | Common rock | Material del terreno que puede cubrir un depósito. |
+| Mundo voxel | Celda mineralizada de hierro | Bloque de mineral de hierro | Iron ore block | Bloque destruible con reserva interna; no es el objeto de inventario. |
+| Mundo voxel | Celda mineralizada de cobre | Bloque de mineral de cobre | Copper ore block | Igual distinción entre bloque y producto. |
+| Mundo voxel | Celda mineralizada de carbón | Bloque de carbón | Coal block | Bloque del depósito; no debe llamarse «mineral de carbón». |
+| Inventario | Producto de hierro extraído | Mineral de hierro | Iron ore | Objeto apilable que sale del bloque y entra al inventario, cinta o buffer. |
+| Inventario | Producto de cobre extraído | Mineral de cobre | Copper ore | Objeto apilable que sale del bloque y entra al inventario, cinta o buffer. |
+| Inventario/combustible | Producto de carbón extraído | Carbón | Coal | Objeto apilable y combustible; no usar «Mineral de carbón». |
+| Inventario | Producto de roca común | Piedra | Stone | Objeto producido al extraer roca común, conforme a D-045. |
+| Inventario/combustible | Recurso vegetal inicial | Madera | Wood | Recurso obtenido mediante el módulo de tala y combustible inicial según D-033. |
+| Procesamiento | Producto de hierro fundido | Lingote de hierro | Iron ingot | Material procesado; no es mineral sin procesar. |
+| Procesamiento | Producto de cobre fundido | Lingote de cobre | Copper ingot | Material procesado; no es mineral sin procesar. |
+
+**Reglas que se desprenden de este modelo:**
+
+1. El bloque del mundo y el objeto que deja caer pueden tener nombres distintos. Por ejemplo, «Bloque de mineral de hierro» deja caer «Mineral de hierro».
+2. «Depósito mineral» es el término general para la formación geológica completa. «Veta» solo se utiliza si la forma geológica corresponde a una veta; la geometría de los depósitos de Deepstar Foundry puede ser más variada.
+3. «Afloramiento» nombra únicamente la parte visible del depósito, no la reserva subterránea completa.
+4. «Carbón» es el nombre del recurso y del combustible. El bloque del mundo puede llamarse «Bloque de carbón»; el objeto de inventario es «Carbón».
+5. «Roca común» es el material del terreno; «Piedra» es el producto que se obtiene al extraerla, de acuerdo con D-045.
+6. «Mineral de hierro/cobre» identifica el producto sin procesar; «Lingote de hierro/cobre» identifica el material obtenido después de la fundición.
+7. «Mena» es una alternativa técnica válida en español para ciertos contextos mineros, pero la interfaz debe escoger una sola forma. La recomendación es «Mineral de hierro» y «Mineral de cobre» por claridad general en español latinoamericano.
+
+**Compatibilidad con el prototipo actual:** el CSV 0.4.0 contiene `BLOCK_STONE_NAME = Piedra`, `ORE_COAL_NAME = Mineral de carbón`, `ORE_COPPER_NAME = Mineral de cobre` y `ORE_IRON_NAME = Mineral de hierro`. Estas son etiquetas del prototipo visual/minero actual; no resuelven por sí solas el catálogo final de objetos, ni demuestran que el inventario completo esté implementado. En particular, la etiqueta de carbón es provisional y no debe propagarse a nuevos documentos o sistemas.
+
+**Fundamento externo:** el USGS distingue mineral, roca y depósito mineral, y reserva «veta» para una forma geológica específica; Factorio en español usa «Carbón», «Mena de hierro» y «Mena de cobre», mientras que el GDD de Deepstar Foundry debe priorizar su propio español latinoamericano neutral y mantener consistencia interna. Las fuentes son referencias terminológicas, no reglas que obliguen a copiar el vocabulario de otro juego.
+
+### 4.4 Reglas para términos históricos
 
 Las decisiones aprobadas antiguas pueden conservar la terminología utilizada cuando se escribieron. No se reescribirán para simular que siempre usaron los nombres nuevos. En cambio, los documentos descriptivos vigentes, las fichas nuevas, las recetas y la interfaz deben usar los nombres canónicos aprobados.
 
@@ -267,7 +302,8 @@ Antes de ampliar el catálogo se debe mantener separada la identidad geológica,
 - **Veta de mineral de hierro / Iron ore vein:** formación geológica de hierro; mantener «veta» para la formación, no para cada unidad.
 - **Bloque de mineral de hierro / Iron ore block:** celda voxel que el jugador puede excavar.
 - **Mineral de hierro / Iron ore:** objeto extraído que puede transportarse y procesarse.
-- **Piedra / Stone:** bloque común del mundo o producto extraído, según el contexto; si ambos tienen propiedades diferentes, sus IDs deben ser distintos aunque el nombre visible pueda coincidir en contextos distintos.
+- **Roca común / Common rock:** material de los bloques no mineralizados del mundo.
+- **Piedra / Stone:** objeto de inventario que resulta de extraer roca común, según D-045. No usar este nombre para el bloque del mundo en el catálogo definitivo.
 
 ### Recomendación pendiente: carbón
 
@@ -331,6 +367,10 @@ Todavía no aprobado:
 - Factorio Wiki — Splitter: https://wiki.factorio.com/Splitter (un divisor puede dividir, combinar y equilibrar flujos).
 - Satisfactory Wiki — Conveyor Splitter: https://satisfactory.wiki.gg/wiki/Conveyor_Splitter (referencia de nombre explícito en inglés).
 - Factorio Wiki — Coal (es): https://wiki.factorio.com/Coal/es (usa «Carbón», no «Mineral de carbón»).
+- U.S. Geological Survey — Minerals 101: https://www.usgs.gov/science/science-explorer/minerals/minerals-101 (distingue mineral y roca).
+- U.S. Geological Survey — Introduction to Mineral Deposit Models: https://pubs.usgs.gov/bul/b1693/html/bull1nzi.htm (distingue ocurrencia, depósito mineral y depósito de mena).
+- Swedish Geological Survey — Ore deposit geology: https://www.sgu.se/en/itp308/knowledge-platform/chapter-9-ore-deposit-geology/ (distingue depósito, cuerpo mineralizado y reserva).
+- U.S. Geological Survey — definición y morfología de vetas: https://pubs.usgs.gov/tei/486/report.pdf#page=9.
 - Factorio Wiki — Quick start guide (es): https://wiki.factorio.com/Tutorial%3AQuick_start_guide/es (distingue carbón, mineral de cobre, mineral de hierro y piedra).
 - Unicode CLDR — locale identifiers: https://www.unicode.org/reports/tr35/
 - Unicode CLDR — Spanish locale data: https://www.unicode.org/cldr/charts/50/summary/es.html
