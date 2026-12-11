@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.47.0  
+> **Versión:** 1.48.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** diseñar y construir la primera rebanada visual jugable del planeta inicial y el robot humanoide de 2 metros, preservando los controles/minería y el presupuesto de rendimiento validado en SM-A035M.
+> **Entregable activo:** validar físicamente el menú provisional y la personalización de controles de la APK 0.3.6, incluida la adaptación a pantallas horizontales anchas; después se retoma la primera rebanada del planeta y el robot de 2 metros.
 
 ## 1. Visión del juego
 
@@ -887,6 +887,15 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.48.0 — 11 de diciembre de 2026
+
+- Se registra D-060: menú principal provisional al iniciar, pausa/reanudación y ajustes para tamaño/posición del joystick y del botón cuadrado SALTAR, sensibilidad de cámara y restauración de controles; preferencias guardadas localmente.
+- La APK 0.3.5 implementa el primer menú y los controles editables. CI Linux y Android ARM64 pasó en run 48836290566; validación física pendiente.
+- La APK 0.3.6 configura `canvas_items + expand` para admitir relaciones de aspecto panorámicas y evitar las franjas laterales observadas en 1600×720; amplía las pruebas automáticas para 16:9 y 20:9, ambos controles, persistencia y sensibilidad.
+- CI Linux y Android ARM64 de 0.3.6 superada en run 48839651406; artefacto 16553457355. La validación física en el Samsung SM-A035M queda pendiente.
+- El menú y el diseño actual son provisionales: no definen todavía ranuras de guardado, selección de partidas ni la interfaz artística final.
+- Tras cerrar la prueba física de 0.3.6, el siguiente entregable vuelve a ser la primera rebanada visual jugable del planeta y el robot humanoide de 2 m.
 
 ### Revisión 1.47.0 — 11 de diciembre de 2026
 
