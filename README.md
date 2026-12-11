@@ -22,7 +22,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** prototipo Android 0.3.7; CI Linux y Android ARM64 superadas y validación física aceptada por el propietario.  
+**Fase:** primera rebanada visual 0.4.0; CI Linux y Android ARM64 superadas; validación física en el SM-A035M pendiente.  
 **Versión del GDD:** 1.54.0.  
 **Motor base del prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
 **Dirección visual:** voxel industrial estilizado, aprobada por D-063. Las reglas están en docs/ART_DIRECTION.md; los tonos exactos y los assets finales se ajustarán con pruebas.
@@ -32,7 +32,7 @@ D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la
 
 **Estado real:** la APK 0.3.4 completó el benchmark físico en SM-A035M (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 incorporó el menú y los controles personalizables. La 0.3.6 fue probada físicamente: menú, pausa/reanudación, tamaños, posiciones, sensibilidad, restablecimiento, pantalla completa 1600×720 y sistemas principales funcionaron; se identificó que algunos botones importantes quedaban debajo del área desplazable. La 0.3.7 mueve salir, volver, restablecer y TERMINAR Y GUARDAR a una barra inferior fija, dejando desplazable únicamente el contenido. CI Linux y Android ARM64 superadas en run 48860585793; el propietario confirmó que la versión está bien y se cierra su validación física.
 
-**APK Android ARM64 0.3.7:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865).
+**APK Android ARM64 0.4.0:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48877558233/artifacts/16570556261). La APK 0.3.7 fue la última versión aceptada físicamente; la 0.4.0 aún requiere esa validación.
 
 ## Regla central de desarrollo
 
