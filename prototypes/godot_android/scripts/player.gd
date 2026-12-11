@@ -60,8 +60,9 @@ func cancel_active_input() -> void:
 	_mobile_move_vector = Vector2.ZERO
 	_jump_requested = false
 	_look_touch_index = -1
+	var had_mining_touch: bool = _has_mining_touch
 	_has_mining_touch = false
-	if _has_mining_touch:
+	if had_mining_touch:
 		mining_hold_changed.emit(false)
 	aim_changed.emit()
 
