@@ -3,7 +3,7 @@
 > **Versión:** 1.39.0  
 > **Estado:** documento de diseño del ciclo de juego y progresión; el estado de las builds y la tarea técnica activa se rastrean en `docs/WORKFLOW.md`.  
 > **Fecha:** 11 de diciembre de 2026  
-> **Entregable activo:** consultar `docs/WORKFLOW.md`; la APK 0.3.7 ya fue aceptada físicamente y la definición de la dirección visual es la prioridad actual.
+> **Entregable activo:** consultar `docs/WORKFLOW.md`; la dirección visual D-063 está aprobada y la primera rebanada jugable es la prioridad actual.
 
 ## 1. Objetivo
 
@@ -123,7 +123,7 @@ No propongo que todas las tecnologías tengan que usar exactamente la misma rece
 
 El ciclo principal acordado para continuar desarrollando es:
 
-1. **Explorar:** recorrer el mundo en primera persona como el robot humanoide de dos metros.
+1. **Explorar:** recorrer el mundo en primera persona como el robot humanoide de 1,85 metros.
 2. **Descubrir:** localizar vetas, recursos, muestras y puntos de interés.
 3. **Extraer:** minar manualmente por ciclos/lotes o construir maquinaria que excava físicamente por etapas.
 4. **Recoger:** los recursos manuales entran directamente al inventario si hay espacio; los que no caben quedan como objetos en el mundo y se recogen al acercarse cuando exista espacio.
@@ -139,7 +139,7 @@ El ciclo principal acordado para continuar desarrollando es:
 
 ### Inicio de partida aprobado
 
-La partida comienza con una cinemática: una cápsula aterriza en el planeta, se abre y de ella sale el robot humanoide de dos metros. En cuanto el robot sale de la cápsula, la cámara pasa al control del jugador y comienza el gameplay.
+La partida comienza con una cinemática: una cápsula aterriza en el planeta, se abre y de ella sale el robot humanoide de 1,85 metros. En cuanto el robot sale de la cápsula, la cámara pasa al control del jugador y comienza el gameplay.
 
 La cinemática presenta la premisa sin convertir el comienzo en una secuencia larga de historia. No se han definido diálogos ni personajes adicionales.
 
@@ -540,7 +540,7 @@ La regla concreta para un lote que excede parcialmente la capacidad disponible (
 
 ## 14. Personaje, introducción y lore — D-024 y D-025
 
-El personaje jugable es un robot humanoide de dos metros. La partida comienza con una cinemática corta: una cápsula aterriza, se abre y el robot sale; a continuación el jugador toma el control.
+El personaje jugable es un robot humanoide de 1,85 metros. La partida comienza con una cinemática corta: una cápsula aterriza, se abre y el robot sale; a continuación el jugador toma el control.
 
 El trasfondo es el siguiente: Madre es una inteligencia artificial que controla un planeta en una galaxia muy lejana. Envió a sus Hijos —robots humanoides— a numerosas galaxias para reunir recursos y enviarlos a la galaxia donde ella vive. En la galaxia de la partida, el protagonista es el único Hijo.
 
