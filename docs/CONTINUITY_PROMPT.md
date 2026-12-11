@@ -22,14 +22,15 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.50.0.
-- `docs/GDD.md`: versión 1.50.0.
+- `README.md`: GDD 1.51.0.
+- `docs/GDD.md`: versión 1.51.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.39.0.
-- `docs/DECISIONS.md`: decisiones confirmadas hasta D-062 y recomendaciones técnicas R-015/R-016/R-017 sobre benchmark, calidad visual y adaptación panorámica.
-- `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
+- `docs/DECISIONS.md`: decisiones confirmadas hasta D-063, incluida la dirección voxel industrial estilizada.
+- `docs/WORKFLOW.md`: desarrollo incremental; primera rebanada visual jugable como entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
 - `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.7; la APK 0.3.7 fue aceptada físicamente por el propietario.
+- `docs/ART_DIRECTION.md`: guía aprobada de dirección voxel industrial estilizada D-063.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
@@ -45,8 +46,9 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/LOGISTICS_ARCHITECTURE.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ART_DIRECTION.md
 
-**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú y controles personalizables. La 0.3.6 fue validada físicamente en SM-A035M: menú, controles, persistencia, pantalla completa 1600×720, minería y sistemas principales funcionan; se detectó que algunos botones quedaban debajo del contenido desplazable. La 0.3.7 coloca las acciones de navegación, restauración y confirmación en una barra fija inferior. CI Linux y Android ARM64 superada en run 48860585793; el propietario la aceptó físicamente el 11 de diciembre de 2026. D-062 fija la altura del robot en 1,85 m. La dirección visual global sigue pendiente de elección.
+**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú y controles personalizables. La 0.3.6 fue validada físicamente en el SM-A035M. La 0.3.7 incorpora la barra fija de acciones; CI Linux y Android ARM64 superadas y aceptación física del propietario el 11 de diciembre de 2026. D-062 fija la altura del robot en 1,85 m y D-063 aprueba la dirección voxel industrial estilizada. El siguiente entregable es la primera rebanada visual jugable.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -312,17 +314,23 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: definir la dirección visual global
+### Entregable activo: primera rebanada visual jugable
 
-La APK 0.3.7 ya fue aceptada por el propietario el 11 de diciembre de 2026. La mejora de navegación mediante barra fija queda cerrada; no hay que volver a pedir la prueba de esa versión.
+La dirección visual ya fue elegida por el propietario y está registrada en D-063: **voxel industrial estilizado**, con terreno voxel claramente reconocible y elementos construidos de formas más elaboradas, limpias y robustas. Se incorpora una influencia de ciencia ficción industrial moderada, sin perseguir el semi-realismo completo.
 
-La siguiente decisión creativa es elegir el lenguaje visual que unificará el planeta voxel, el robot humanoide, las herramientas y las instalaciones industriales. El GDD no tenía una dirección artística aprobada. La hoja de ocho vistas del robot aportada por el propietario es una referencia conceptual inicial, no un diseño definitivo.
+La guía de trabajo es **docs/ART_DIRECTION.md**. La hoja de ocho vistas del robot aportada por el propietario sigue siendo una referencia conceptual, no un modelo definitivo. La paleta amarilla/naranja, grafito, grises y azul/cian es provisional.
 
-El robot tendrá **1,85 m de altura** (D-062), frente a los 2 m iniciales de D-024. El terreno conserva bloques de 1 × 1 × 1 m. Se deben comparar opciones de estilo, sus implicaciones para coherencia del mundo/personaje/maquinaria y su viabilidad visual en Android antes de construir la primera rebanada artística.
+El protagonista mide **1,85 m** (D-062); el terreno conserva bloques de 1 × 1 × 1 m. La primera escena debe comprobar conjuntamente terreno, roca/mineral, vegetación, robot, módulos de taladro/tala y un objeto industrial sencillo. La escena inicial será pequeña, aproximadamente 16 × 16 m, y se evaluará en el SM-A035M.
 
-#### Después de aprobar la dirección visual
+#### Criterios de aceptación
 
-Construir una pequeña rebanada jugable del planeta y del robot de 1,85 m, con geometría voxel legible, los módulos iniciales de taladro y tala y los controles ya validados. Empezar con greybox y una prueba visual pequeña, no con un bioma completo ni con arte final.
+- Terreno voxel legible, excavable y con bloques de 1 m³.
+- Robot de 1,85 m con silueta industrial clara y módulos iniciales comprensibles.
+- Contraste coherente entre mundo natural y tecnología construida.
+- Lectura correcta de rocas/recursos y vegetación en la pantalla del teléfono.
+- Revisión de materiales, luces, efectos y rendimiento con geometría representativa. El 70 % + MSAA 2× permanece como referencia, no como ajuste definitivo.
+
+No se debe producir un planeta completo ni una colección grande de assets antes de comprobar esta primera rebanada.
 
 ### Tecnología aprobada
 
@@ -363,7 +371,7 @@ El desarrollo técnico ya está iniciado con proyecto, escenas, scripts y APKs A
 
 ### Hito 7 — Primera rebanada visual del planeta y el robot
 
-Después de aceptar físicamente la 0.3.7, definir la dirección visual. Una vez aprobada, crear una pequeña región de superficie reconocible y el primer robot humanoide de 1,85 m, manteniendo minería/controles táctiles y módulos preinstalados de taladro y tala. Empezar con greybox y assets iterables; no producir arte final antes de validar la coherencia del conjunto.
+Dirección visual aprobada en D-063. Crear la primera rebanada jugable con una pequeña región de superficie y el robot humanoide de 1,85 m, manteniendo minería/controles táctiles y módulos preinstalados de taladro y tala. Empezar con greybox y assets iterables; validar coherencia visual y rendimiento antes de ampliar el contenido.
 
 ### Hito 8 — Primera cadena industrial
 
@@ -378,13 +386,12 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD 1.50.0, DECISIONS hasta D-062, WORKFLOW y PROTOTYPE_TESTING para recuperar el estado actualizado.
-2. No repitas la prueba física de 0.3.7: el propietario ya aceptó la versión.
-3. Presenta y compara las alternativas de dirección visual del planeta, el robot y las máquinas; recomienda una, pero espera la elección creativa del propietario.
-4. Conserva la altura de 1,85 m del robot (D-062), el voxel de terreno de 1 m³ y los módulos iniciales de taladro/tala.
-5. Una vez elegida la dirección visual, construye primero una rebanada/greybox pequeña, jugable y medible; preserva minería, controles, salto, colisión y persistencia.
-6. Usa 70 % + MSAA 2× como referencia de rendimiento, no como preset definitivo, hasta probar geometría real.
-7. Distingue siempre qué está validado por CI y qué se ha probado físicamente.
+1. Consulta README, GDD 1.51.0, DECISIONS hasta D-063, WORKFLOW, ART_DIRECTION y PROTOTYPE_TESTING.
+2. No repitas la validación de APK 0.3.7: el propietario ya aceptó esa versión.
+3. Construye la primera rebanada visual jugable según docs/ART_DIRECTION.md y D-063: terreno voxel de 1 m³, robot de 1,85 m, módulos de taladro/tala y muestras de roca/mineral, vegetación y una pieza industrial.
+4. Empieza con un greybox/escena pequeña, jugable y medible; conserva controles, minería, salto, colisión y persistencia.
+5. Evalúa la legibilidad y el rendimiento en el SM-A035M antes de ampliar contenido. Mantén 70 % + MSAA 2× como referencia, no como preset definitivo.
+6. Distingue siempre qué está validado por CI y qué se ha probado físicamente.
 
 ## 13. Estado Android, minería, benchmark y comienzo del mundo/personaje
 
@@ -399,7 +406,7 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 - **0.3.4:** benchmark corregido y validado físicamente; 17/17 muestras, cinco PNG, tiempos CPU/GPU disponibles y deriva +1,02 %.
 - **0.3.5:** menú principal provisional, pausa/reanudación, ajustes y controles personalizables; CI pasada, prueba física pendiente.
 - **0.3.6:** adaptación horizontal `expand` y pruebas ampliadas; CI Linux/Android ARM64 y validación física en SM-A035M superadas.
-- **0.3.7:** barra fija para acciones de navegación/confirmación; CI Linux/Android ARM64 pasada, validación física pendiente.
+- **0.3.7:** barra fija para acciones de navegación/confirmación; CI Linux/Android ARM64 pasada y validación física aceptada por el propietario.
 
 ### Resultados físicos del benchmark 0.3.4
 
@@ -420,11 +427,11 @@ Las capturas de MSAA 2× y AA desactivado a 85 % son idénticas byte por byte; M
 
 CI Linux y Android ARM64 superada en run `48839651406`; artefacto [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355). Versión `0.3.6`, versionCode `9`, package ID `org.deepstarfoundry.prototype.touchdebug031`. El propietario confirmó menú, pausa, controles personalizables, persistencia, pantalla completa 1600×720, minería y sistemas principales. Identificó la necesidad de fijar las acciones inferiores del menú.
 
-### APK 0.3.7 — barra fija de acciones, validación física pendiente
+### APK 0.3.7 — barra fija de acciones, validación física completada
 
-CI Linux y Android ARM64 superada en run `48860585793`; artefacto [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865). Versión `0.3.7`, versionCode `10`, mismo package ID. Probar que salir, volver, restablecer y TERMINAR Y GUARDAR permanecen siempre visibles mientras el contenido puede seguir desplazándose.
+CI Linux y Android ARM64 superada en run `48860585793`; artefacto [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865). Versión `0.3.7`, versionCode `10`, mismo package ID. El propietario aceptó físicamente la barra fija de acciones el 11 de diciembre de 2026.
 
-### Próximo entregable después de validar 0.3.7: planeta inicial y robot humanoide
+### Próximo entregable: primera rebanada visual del planeta y robot humanoide
 
 Construir una primera región de superficie reconocible, con voxel de terreno 1×1×1 m, y el primer robot humanoide de 1.85 m. Comenzar con dirección visual aprobable y greybox pequeño; mantener módulos preinstalados de taladro/tala y despliegue automático de extremidades. No abarcar todavía múltiples biomas, sistema solar, todo el subsuelo, inventario/drops completos o fábrica avanzada.
 
