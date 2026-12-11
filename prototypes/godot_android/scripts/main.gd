@@ -57,6 +57,7 @@ var _status_label: Label
 var _mining_label: Label
 var _mining_progress: ProgressBar
 var _fps_label: Label
+var _look_hint: Label
 var _hud_root: Control
 var _debug_panel: PanelContainer
 var _debug_info_label: Label
@@ -266,6 +267,18 @@ func _create_hud() -> void:
 	_fps_label.visible = false
 	_hud_root.add_child(_fps_label)
 
+	_look_hint = Label.new()
+	_look_hint.text = "DESLIZA PARA MIRAR"
+	_look_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_look_hint.add_theme_font_size_override("font_size", 13)
+	_look_hint.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 0.82))
+	_look_hint.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.95))
+	_look_hint.add_theme_constant_override("shadow_offset_x", 1)
+	_look_hint.add_theme_constant_override("shadow_offset_y", 1)
+	_look_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_look_hint.visible = OS.has_feature("mobile")
+	_hud_root.add_child(_look_hint)
+
 	_create_mobile_controls()
 	_create_debug_panel()
 	_hud_root.resized.connect(_layout_hud)
@@ -448,6 +461,9 @@ func _layout_hud() -> void:
 	if _mining_label != null:
 		_mining_label.position = Vector2(viewport_size.x * 0.5 - 180.0, viewport_size.y - 82.0)
 		_mining_label.size = Vector2(360.0, 24.0)
+	if _look_hint != null:
+		_look_hint.position = Vector2(viewport_size.x * 0.66, viewport_size.y * 0.50)
+		_look_hint.size = Vector2(minf(220.0, viewport_size.x * 0.30), 22.0)
 	if _mining_progress != null:
 		_mining_progress.position = Vector2(viewport_size.x * 0.5 - 145.0, viewport_size.y - 54.0)
 		_mining_progress.size = Vector2(290.0, 18.0)
