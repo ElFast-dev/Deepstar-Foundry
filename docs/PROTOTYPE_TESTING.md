@@ -434,3 +434,24 @@ Las pruebas UI comprueban que los botones de salida/navegación/restauración/co
 El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien. Se da por aceptada la corrección de la barra fija de acciones del menú y se cierra este entregable. Esta anotación conserva el alcance de la confirmación recibida; no agrega métricas de rendimiento ni resultados detallados que no se hayan comunicado.
 
 **La versión 0.3.7 está exportada, ha superado CI Linux/Android ARM64 y ha sido aceptada físicamente por el propietario.**
+
+
+## 17. Primera rebanada visual — APK 0.4.0
+
+**Estado de esta rama:** implementación propuesta; pendiente de CI Linux, exportación Android ARM64 y validación física. No debe considerarse una APK aprobada hasta superar esas comprobaciones.
+
+- Versión propuesta: `0.4.0`, versionCode `11`; se conserva el package ID y la firma de depuración de CI para permitir la actualización sin borrar preferencias o partidas.
+- Escala del jugador: cápsula de colisión de 1,85 m, centro a 0,925 m y cámara a 1,68 m. La altura de cámara es un parámetro inicial del prototipo, no una decisión definitiva sobre la anatomía del robot.
+- Biblioteca voxel: IDs 1–6 corresponden a piedra, tierra, grava, carbón, cobre e hierro. La generación base sigue siendo plana y determinista.
+- Al entrar por primera vez al mundo en una sesión, se espera a que la región cercana esté editable. Se añade una muestra pequeña de tierra, grava, un afloramiento de roca y cobre reemplazando únicamente piedra base intacta o aire; después se guarda por el flujo SQLite existente. Si el jugador ya excavó o cambió esas posiciones, no se restaura ni se sobrescribe su trabajo.
+- Referencias visuales decorativas y provisionales: formación rocosa/cobre, árbol estilizado, robot procedural de 1,85 m y silueta industrial. Son meshes de muestra sin colisión ni gameplay; no son los assets finales ni el modelo 3D que controla al jugador.
+- CI añadirá una prueba que inspecciona los elementos de la escena, mide el volumen renderizado del robot de referencia y comprueba la cápsula del jugador.
+
+### Validación física requerida para 0.4.0
+
+1. Instalar la APK como actualización sobre 0.3.7, sin desinstalar ni borrar datos.
+2. Entrar al mundo y comprobar que el personaje ya no tiene una cápsula de 2 m; revisar movimiento, colisión, salto y altura visual de cámara.
+3. Comprobar la composición de prueba: afloramiento, cobre, parche de suelo, árbol, robot de referencia y silueta industrial.
+4. Extraer algunos bloques de la muestra y salir/volver a entrar para comprobar que la modificación se conserva y que el contenido no reaparece sobre el trabajo del jugador.
+5. Evaluar la lectura desde primera persona a corta y media distancia en 1600 × 720.
+6. Registrar FPS, tiempos de CPU/GPU y memoria mediante DBG; no fijar aún preset gráfico ni aceptar el benchmark sin una escena representativa.
