@@ -2,6 +2,7 @@ extends CharacterBody3D
 ## Provisional first-person controller for the Android voxel prototype.
 
 signal mining_hold_changed(active: bool)
+signal aim_changed
 
 const MOVE_SPEED: float = 4.5
 const JUMP_SPEED: float = 4.8
@@ -83,13 +84,15 @@ func _handle_screen_touch(event: InputEventScreenTouch) -> void:
 			_look_touch_index = event.index
 			_mining_touch_position = event.position
 			_has_mining_touch = true
-			# The voxel is selected under the finger, not at the camera center.
+			# Resolve the touched voxel immediately; never wait for the desktop refresh timer.
+			aim_changed.emit()
 			# Camera dragging may continue without releasing the mining contact.
 			mining_hold_changed.emit(true)
 	else:
 		if event.index == _look_touch_index:
 			_look_touch_index = -1
 			_has_mining_touch = false
+			aim_changed.emit()
 			mining_hold_changed.emit(false)
 
 
@@ -99,6 +102,8 @@ func _handle_screen_drag(event: InputEventScreenDrag) -> void:
 		# the camera. Moving between blocks does not release the mining contact.
 		_mining_touch_position = event.position
 		_apply_look(event.screen_relative)
+		# Recompute the target after updating both the finger and camera.
+		aim_changed.emit()
 
 
 func _apply_look(relative_motion: Vector2) -> void:

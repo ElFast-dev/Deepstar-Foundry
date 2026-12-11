@@ -6,6 +6,13 @@ const VIEW_DISTANCE: int = 32
 const AUTOSAVE_INTERVAL: float = 20.0
 const EXCAVATION_RANGE: float = 7.0
 const MINING_PROGRESS_RETENTION_MSEC: int = 5000
+const ANTIALIASING_OPTIONS: Array[String] = [
+	"MSAA 2× — actual",
+	"MSAA 4× — mayor calidad/coste",
+	"SMAA 1× — bordes claros",
+	"FXAA — rápido, algo borroso",
+	"Desactivado"
+]
 const MINING_PROFILES: Dictionary = {
 	1: {
 		"name": "Piedra",
@@ -75,6 +82,7 @@ var _selection_refresh_clock: float = 0.0
 var _work_prune_clock: float = 0.0
 var _block_outline_enabled: bool = true
 var _resolution_3d_scale: float = 1.0
+var _antialiasing_mode_index: int = 0
 var _debug_recording: bool = true
 var _show_performance_hud: bool = false
 var _debug_events: Array[String] = []
@@ -104,8 +112,7 @@ func _process(delta: float) -> void:
 	_selection_refresh_clock -= delta
 	if _selection_refresh_clock <= 0.0:
 		_selection_refresh_clock = 0.06
-		_current_aimed_voxel = _get_aimed_voxel()
-		_update_selection_outline(_current_aimed_voxel)
+		_refresh_selection_target()
 
 	if _mining_active:
 		_update_mining(delta, _current_aimed_voxel)
@@ -219,6 +226,7 @@ func _create_player() -> void:
 	_player.name = "Player"
 	_player.position = Vector3(0.0, 8.0, 0.0)
 	_player.connect("mining_hold_changed", Callable(self, "_set_mining_active"))
+	_player.connect("aim_changed", Callable(self, "_refresh_selection_target"))
 	add_child(_player)
 	_camera = _player.get_node("Camera3D") as Camera3D
 
@@ -436,6 +444,18 @@ func _create_debug_panel() -> void:
 	scale_option.item_selected.connect(_on_resolution_scale_selected)
 	panel_column.add_child(scale_option)
 
+	var antialiasing_label := Label.new()
+	antialiasing_label.text = "Suavizado de bordes 3D"
+	antialiasing_label.add_theme_color_override("font_color", Color(0.86, 0.91, 0.95))
+	panel_column.add_child(antialiasing_label)
+
+	var antialiasing_option := OptionButton.new()
+	for option_label in ANTIALIASING_OPTIONS:
+		antialiasing_option.add_item(option_label)
+	antialiasing_option.select(_antialiasing_mode_index)
+	antialiasing_option.item_selected.connect(_on_antialiasing_mode_selected)
+	panel_column.add_child(antialiasing_option)
+
 	var fps_toggle := CheckButton.new()
 	fps_toggle.text = "Mostrar FPS y memoria en pantalla"
 	fps_toggle.button_pressed = false
@@ -599,6 +619,14 @@ func _prune_mining_work(now_msec: int = -1) -> void:
 			_mining_work.erase(position)
 
 
+func _refresh_selection_target() -> void:
+	# Touch input and drag events trigger this immediately; desktop keeps the
+	# lightweight timed refresh in _process().
+	_current_aimed_voxel = _get_aimed_voxel()
+	_update_selection_outline(_current_aimed_voxel)
+	_selection_refresh_clock = 0.06
+
+
 func _get_current_aim_screen_position() -> Vector2:
 	if _player != null and bool(_player.call("has_mining_touch")):
 		return _player.call("get_mining_touch_position")
@@ -713,6 +741,61 @@ func _on_resolution_scale_selected(index: int) -> void:
 	)
 
 
+func _on_antialiasing_mode_selected(index: int) -> void:
+	if index < 0 or index >= ANTIALIASING_OPTIONS.size():
+		return
+	_antialiasing_mode_index = index
+	_apply_antialiasing_mode()
+	_save_debug_preferences()
+	var label: String = _get_antialiasing_label()
+	_update_debug_status("Suavizado 3D: " + label)
+	_record_debug_event("Suavizado 3D cambiado a " + label + ".")
+
+
+func _apply_antialiasing_mode() -> void:
+	var viewport: Viewport = get_viewport()
+	match _antialiasing_mode_index:
+		0:
+			viewport.msaa_3d = Viewport.MSAA_2X
+			viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+		1:
+			viewport.msaa_3d = Viewport.MSAA_4X
+			viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+		2:
+			viewport.msaa_3d = Viewport.MSAA_DISABLED
+			viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA
+		3:
+			viewport.msaa_3d = Viewport.MSAA_DISABLED
+			viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+		_:
+			viewport.msaa_3d = Viewport.MSAA_DISABLED
+			viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+
+
+func _get_antialiasing_label() -> String:
+	return ANTIALIASING_OPTIONS[clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTIONS.size() - 1)]
+
+
+func _get_msaa_3d_label(value: int) -> String:
+	match value:
+		Viewport.MSAA_2X:
+			return "2x"
+		Viewport.MSAA_4X:
+			return "4x"
+		_:
+			return "desactivado"
+
+
+func _get_screen_space_aa_label(value: int) -> String:
+	match value:
+		Viewport.SCREEN_SPACE_AA_SMAA:
+			return "SMAA 1x"
+		Viewport.SCREEN_SPACE_AA_FXAA:
+			return "FXAA"
+		_:
+			return "desactivado"
+
+
 func _load_debug_preferences() -> void:
 	var config := ConfigFile.new()
 	if config.load("user://deepstar_settings.cfg") == OK:
@@ -722,14 +805,20 @@ func _load_debug_preferences() -> void:
 		_resolution_3d_scale = float(
 			config.get_value("graphics", "resolution_3d_scale", 1.0)
 		)
+		_antialiasing_mode_index = int(
+			config.get_value("graphics", "antialiasing_mode_index", 0)
+		)
 	_resolution_3d_scale = clampf(_resolution_3d_scale, 0.70, 1.0)
+	_antialiasing_mode_index = clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTIONS.size() - 1)
 	get_viewport().scaling_3d_scale = _resolution_3d_scale
+	_apply_antialiasing_mode()
 
 
 func _save_debug_preferences() -> void:
 	var config := ConfigFile.new()
 	config.set_value("debug", "block_outline_enabled", _block_outline_enabled)
 	config.set_value("graphics", "resolution_3d_scale", _resolution_3d_scale)
+	config.set_value("graphics", "antialiasing_mode_index", _antialiasing_mode_index)
 	var error: Error = config.save("user://deepstar_settings.cfg")
 	if error != OK:
 		push_warning("Could not save Deepstar debug preferences: " + str(error))
@@ -834,6 +923,7 @@ func _refresh_debug_panel() -> void:
 			RenderingServer.get_current_rendering_method(),
 			RenderingServer.get_current_rendering_driver_name()
 		]
+		+ "Suavizado 3D: %s\n" % _get_antialiasing_label()
 		+ "Pantalla: %s | %d DPI | %.0f Hz\n" % [
 			str(DisplayServer.screen_get_size()),
 			DisplayServer.screen_get_dpi(),
@@ -900,7 +990,10 @@ func _build_debug_report() -> Dictionary:
 		"rendering_driver": RenderingServer.get_current_rendering_driver_name(),
 		"driver_info": OS.get_video_adapter_driver_info(),
 		"msaa_3d": int(get_viewport().msaa_3d),
-		"msaa_3d_label": "2x" if get_viewport().msaa_3d == Viewport.MSAA_2X else "otro"
+		"msaa_3d_label": _get_msaa_3d_label(int(get_viewport().msaa_3d)),
+		"screen_space_aa": int(get_viewport().screen_space_aa),
+		"screen_space_aa_label": _get_screen_space_aa_label(int(get_viewport().screen_space_aa)),
+		"antialiasing_mode": _get_antialiasing_label()
 	}
 
 	var performance_info: Dictionary = {
@@ -945,7 +1038,7 @@ func _build_debug_report() -> Dictionary:
 		"generated_at_utc": Time.get_datetime_string_from_system(true),
 		"game": {
 			"name": str(ProjectSettings.get_setting("application/config/name")),
-			"prototype_build": "android-voxel-direct-touch-aa-031",
+			"prototype_build": "android-voxel-direct-touch-aa-032",
 			"debug_build": OS.is_debug_build(),
 			"session_uptime_seconds": _get_uptime_seconds(),
 			"mining_active": _mining_active,
@@ -969,7 +1062,9 @@ func _build_debug_report() -> Dictionary:
 			"performance_hud": _show_performance_hud,
 			"event_recording": _debug_recording,
 			"block_outline_enabled": _block_outline_enabled,
-			"resolution_3d_scale": _resolution_3d_scale
+			"resolution_3d_scale": _resolution_3d_scale,
+			"antialiasing_mode_index": _antialiasing_mode_index,
+			"antialiasing_mode": _get_antialiasing_label()
 		},
 		"recent_events": _debug_events.duplicate(),
 		"privacy": {

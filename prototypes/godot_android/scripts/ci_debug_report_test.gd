@@ -70,9 +70,45 @@ func _run_test() -> void:
 		push_error("The project does not report the expected 2x 3D MSAA setting.")
 		quit(1)
 		return
+	if int(graphics_report.get("screen_space_aa", -1)) != int(Viewport.SCREEN_SPACE_AA_DISABLED):
+		push_error("The default screen-space AA mode should be disabled with MSAA 2x.")
+		quit(1)
+		return
+	main.call("_on_antialiasing_mode_selected", 1)
+	if int(main.get_viewport().msaa_3d) != int(Viewport.MSAA_4X):
+		push_error("Selecting the 4x MSAA test mode did not apply it.")
+		quit(1)
+		return
+	main.call("_on_antialiasing_mode_selected", 2)
+	if int(main.get_viewport().msaa_3d) != int(Viewport.MSAA_DISABLED) or int(main.get_viewport().screen_space_aa) != int(Viewport.SCREEN_SPACE_AA_SMAA):
+		push_error("Selecting SMAA did not apply the expected screen-space AA mode.")
+		quit(1)
+		return
+	main.call("_on_antialiasing_mode_selected", 3)
+	if int(main.get_viewport().screen_space_aa) != int(Viewport.SCREEN_SPACE_AA_FXAA):
+		push_error("Selecting FXAA did not apply the expected screen-space AA mode.")
+		quit(1)
+		return
+	main.call("_on_antialiasing_mode_selected", 4)
+	if int(main.get_viewport().msaa_3d) != int(Viewport.MSAA_DISABLED) or int(main.get_viewport().screen_space_aa) != int(Viewport.SCREEN_SPACE_AA_DISABLED):
+		push_error("Selecting disabled AA did not turn off both AA methods.")
+		quit(1)
+		return
+	main.call("_on_antialiasing_mode_selected", 0)
+	var aa_report: Dictionary = main.call("_build_debug_report").get("graphics", {})
+	if str(aa_report.get("antialiasing_mode", "")) != "MSAA 2× — actual":
+		push_error("The diagnostic report did not restore/report the default MSAA 2x mode.")
+		quit(1)
+		return
 
 	var player: Node = main.get_node("Player")
 	var mining_events: Array[bool] = []
+	var aim_change_events: Array[bool] = []
+	player.connect(
+		"aim_changed",
+		func() -> void:
+			aim_change_events.append(true)
+	)
 	player.connect(
 		"mining_hold_changed",
 		func(active: bool) -> void:
@@ -87,6 +123,10 @@ func _run_test() -> void:
 	player.call("_handle_screen_touch", right_touch)
 	if mining_events.size() != 1 or not mining_events[0]:
 		push_error("Touching the world did not activate mining.")
+		quit(1)
+		return
+	if aim_change_events.size() != 1:
+		push_error("Touch-down did not immediately refresh the voxel selection.")
 		quit(1)
 		return
 	if not bool(player.call("has_mining_touch")):
@@ -119,6 +159,10 @@ func _run_test() -> void:
 		push_error("Camera dragging released the mining hold; contact should remain active.")
 		quit(1)
 		return
+	if aim_change_events.size() != 2:
+		push_error("Camera dragging did not immediately refresh the voxel selection.")
+		quit(1)
+		return
 	var dragged_aim_position: Vector2 = main.call("_get_current_aim_screen_position")
 	if dragged_aim_position != right_drag.position:
 		push_error("Dragging did not move the selected voxel position with the finger.")
@@ -132,6 +176,10 @@ func _run_test() -> void:
 	player.call("_handle_screen_touch", right_release)
 	if mining_events.size() != 2 or mining_events[1]:
 		push_error("Releasing the mining touch did not end the mining hold.")
+		quit(1)
+		return
+	if aim_change_events.size() != 3:
+		push_error("Touch release did not clear the active voxel selection immediately.")
 		quit(1)
 		return
 	if bool(player.call("has_mining_touch")):
