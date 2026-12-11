@@ -806,6 +806,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - Se incorpora en DBG la opción de contorno y escalas de resolución 3D de 100/85/70 % para medir rendimiento en dispositivos modestos.
 - Se registra el primer perfil de rendimiento comunicado por el propietario para Samsung SM-A035M: muestras de 31 y 37 FPS, renderer Mobile/Vulkan y Mali-G57; aún no es una media de sesión.
 - Se amplían las pruebas CI para cubrir el contacto simultáneo con el giro de cámara, la retención y caducidad de avance, la presencia del contorno y la ausencia del botón/barra.
+- El workflow 48716651901 pasa en Linux y Android ARM64 y genera el APK 0.3.0; queda pendiente la segunda prueba física con las nuevas reglas de minería.
 
 ### Revisión 1.40.0 — 10 de diciembre de 2026
 
