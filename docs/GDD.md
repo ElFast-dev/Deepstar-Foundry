@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.44.0  
+> **Versión:** 1.45.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** prueba física de la APK 0.3.2 en el Samsung SM-A035M: confirmar respuesta inmediata del contorno y comparar MSAA 2×/4×, SMAA 1×, FXAA y desactivado.
+> **Entregable activo:** validar físicamente el laboratorio automático de la APK 0.3.3: 15 combinaciones gráficas, mediciones repetibles, capturas comparables y exportación de un único ZIP.
 
 ## 1. Visión del juego
 
@@ -703,6 +703,23 @@ En Android, el rayo de selección parte de la coordenada de pantalla donde el de
 
 Para reducir los dientes de sierra visibles en los bordes de la geometría 3D se activa inicialmente MSAA 2× en el renderer Mobile. En la APK 0.3.1 el propietario confirmó su activación, pero observó escalonado residual en el horizonte. La APK 0.3.2 permite comparar MSAA 2×/4×, SMAA 1×, FXAA y desactivado; el método definitivo se elegirá después de probarlos en el dispositivo. Estos ajustes son independientes de las escalas de resolución 3D 100/85/70 %.
 
+### 7.31 Laboratorio de benchmark gráfico reproducible — decisión D-059
+
+El panel DBG incorpora un laboratorio de diagnóstico para evitar que el propietario tenga que cambiar manualmente cada escala y método de antialiasing. La prueba recorre las 15 combinaciones posibles:
+
+- Resolución 3D: 100 %, 85 % y 70 %.
+- Antialiasing: MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado.
+
+El orden de las combinaciones se aleatoriza con una semilla registrada en el informe. Se ejecuta una medición de control a 85 % + MSAA 2× antes y después de la matriz, para advertir de una posible deriva durante la sesión. Cada configuración se estabiliza durante 2 segundos y se mide durante 5 segundos. El personaje y la cámara quedan temporalmente bloqueados para conservar el mismo encuadre; al terminar se restauran sus controles y las preferencias gráficas originales.
+
+La prueba no mueve al jugador, no excava, no crea bloques y no escribe en la base de datos SQLite del mundo. Se capturan imágenes comparables de los cinco métodos de antialiasing con escala 3D de 85 %, usando la misma cámara congelada. Los datos de rendimiento cubren las 15 combinaciones.
+
+Cada muestra registra fotogramas contados y tiempo monotónico transcurrido para calcular FPS promedio; tiempos de fotograma del monitor del motor con media, mediana, p95 y p99; tiempos de física; FPS mínimo por intervalos aproximados de un segundo; draw calls, objetos renderizados, memoria gráfica y memoria estática consultable. Se aclara que TIME_PROCESS es una medida del motor, no una medida directa de tiempo GPU dedicado. La plataforma tampoco expone por esta vía la temperatura física del SoC ni la RAM total del dispositivo.
+
+El laboratorio produce results.json, results.csv y cinco capturas JPG dentro de un ZIP. En Android, el selector nativo de archivos permite guardarlo en una carpeta compartida, por ejemplo Descargas, de modo que el propietario pueda adjuntar un único archivo al chat. También permite copiar un resumen textual al portapapeles.
+
+La primera implementación está en el prototipo Android 0.3.3. La prueba automatizada de la matriz, estadísticas y empaquetado ZIP debe pasar CI; después debe validarse físicamente que la ejecución no interrumpe controles, no modifica el mundo, guarda correctamente el ZIP y produce resultados coherentes. El laboratorio será reutilizable cuando se añadan nuevos materiales, máquinas, generación geológica y mayor complejidad del mundo.
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -804,6 +821,14 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.45.0 — 11 de diciembre de 2026
+
+- Se registra D-059: laboratorio automático integrado en DBG para comparar las 15 combinaciones de resolución 3D y antialiasing, con orden aleatorio registrado y referencia de control antes/después.
+- La prueba congela temporalmente personaje/cámara, deja intactos el terreno voxel y SQLite, mide 2 segundos de estabilización y 5 segundos por configuración, y toma cinco capturas comparables al 85 %.
+- Se generan JSON, CSV y capturas JPG dentro de un ZIP; Android permite guardarlo mediante el selector nativo de archivos (Storage Access Framework).
+- Se especifican límites honestos: no se informará tiempo GPU dedicado ni temperatura física si no están disponibles por las API utilizadas.
+- La implementación inicial está en APK 0.3.3; CI y validación física quedan pendientes al publicar esta revisión.
 
 ### Revisión 1.44.0 — 11 de diciembre de 2026
 
