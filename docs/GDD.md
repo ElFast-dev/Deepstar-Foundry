@@ -926,7 +926,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - La APK 0.3.6 configura `canvas_items + expand` para admitir relaciones de aspecto panorámicas y evitar las franjas laterales observadas en 1600×720; amplía las pruebas automáticas para 16:9 y 20:9, ambos controles, persistencia y sensibilidad.
 - CI Linux y Android ARM64 de 0.3.6 superada en run 48839651406; artefacto 16553457355. La validación física en el Samsung SM-A035M queda pendiente.
 - El menú y el diseño actual son provisionales: no definen todavía ranuras de guardado, selección de partidas ni la interfaz artística final.
-- Tras cerrar la prueba física de 0.3.6, el siguiente entregable vuelve a ser la primera rebanada visual jugable del planeta y el robot humanoide de 2 m.
+- En esta revisión histórica, el siguiente entregable se describía con un robot de 2 m; D-062 sustituyó después esa referencia por 1,85 m y D-063 aprobó la dirección voxel industrial estilizada.
 
 ### Revisión 1.47.0 — 11 de diciembre de 2026
 
