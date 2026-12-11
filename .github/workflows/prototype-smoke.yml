@@ -44,8 +44,11 @@ jobs:
       - name: Verify Godot version
         run: godot --version
 
-      - name: Verify native Voxel Tools classes and project scripts
+      - name: Verify native Voxel Tools classes
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
+
+      - name: Start the real project scene in headless mode
+        run: godot --headless --path prototypes/godot_android --quit-after 5
 
   android-arm64-export:
     name: Android ARM64 debug APK
