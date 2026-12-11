@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. La 0.3.1 valida selección bajo el dedo, arrastre, minería y controles; el propietario pide pulir la inmediatez del contorno y comparar otros métodos de antialiasing. La 0.3.2 implementa estos experimentos y pasó CI Linux y Android ARM64; está pendiente su prueba física.
+> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. La 0.3.2 está exportada y pendiente de prueba física. La 0.3.3 incorpora el laboratorio automático de benchmarks; CI y prueba física pendientes al registrar esta sección.
 
 ---
 
@@ -221,3 +221,35 @@ Los tres informes confirman MSAA 2× (valor msaa_3d=1). Las imágenes aún muest
 - [ ] Repetir controles, minería, colisión, guardado y JSON.
 
 **Instalación:** la 0.3.2 conserva el package ID de la app paralela 0.3.1. Debe actualizar esa app, sin desinstalar 0.3.1 ni tocar las aplicaciones 0.3.0 y 0.1.0.
+
+## 11. APK 0.3.3 — laboratorio automático de benchmark
+
+**Implementación en el repositorio; CI y prueba física pendientes al momento de redactar esta sección.**
+
+La APK 0.3.3 añade el botón **INICIAR PRUEBA AUTOMÁTICA** en DBG. Al pulsarlo:
+1. Congela temporalmente el personaje y la cámara en la vista actual.
+2. Prepara dos controles de referencia (85 % + MSAA 2×), uno antes y otro después de la matriz.
+3. Ejecuta las 15 combinaciones únicas de resolución 3D (100/85/70 %) y antialiasing (MSAA 2×/4×, SMAA 1×, FXAA y desactivado), en orden aleatorio registrado.
+4. Estabiliza cada configuración durante 2 s y mide durante 5 s.
+5. Captura cinco imágenes comparables al 85 %: una por método de antialiasing.
+6. Restaura las preferencias originales y permite exportar un único ZIP.
+
+Tiempo nominal: unos 2 minutos más las capturas y el empaquetado. Puede cancelarse; los resultados parciales se conservan y se marcan como cancelados.
+
+### Métricas recogidas
+
+Cada configuración registra frames contados, duración medida con reloj monotónico, FPS promedio calculados como frames/duración, FPS mínimo por intervalos de aproximadamente un segundo, distribución del tiempo de fotograma (media, mediana, p95, p99 y máximo), tiempo de física, draw calls, objetos renderizados, memoria gráfica y memoria estática consultable. Se registra el método AA y la escala realmente aplicados.
+
+No se presenta TIME_PROCESS como tiempo GPU dedicado. La API portable utilizada no expone la temperatura física del SoC ni la RAM física total. La memoria estática puede ser 0 en ciertos tipos de build. La comparación de referencia antes/después sirve para detectar deriva superior al 10 %, pero no constituye una medición térmica.
+
+### Paquete exportado
+
+El botón **EXPORTAR ZIP A DESCARGAS** abre el selector nativo de archivos Android. El paquete contiene:
+- `results.json`: informe técnico, dispositivo, metodología, controles y las 17 muestras.
+- `results.csv`: una fila por muestra, lista para comparar.
+- `captures/`: cinco imágenes JPG de las configuraciones de AA a 85 %.
+- `README.txt`: explicación de la prueba y de sus límites.
+
+También hay un botón para copiar un resumen de texto al portapapeles y pegarlo en el chat. El ZIP se guarda primero en el almacenamiento privado del juego y después se copia a la ubicación escogida mediante el selector nativo; el mundo voxel y SQLite no se modifican.
+
+**Condición para comparar ejecuciones distintas:** iniciar desde una posición/orientación y una zona de mundo parecidas, dejar que el mundo se estabilice y mantener el teléfono quieto. Dentro de una misma ejecución, personaje, cámara y escena permanecen fijos para todas las combinaciones.
