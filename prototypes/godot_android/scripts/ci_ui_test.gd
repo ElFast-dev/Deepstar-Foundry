@@ -37,6 +37,7 @@ func _run_test() -> void:
 		return
 
 	var menu_footer: HBoxContainer = main.get("_menu_footer") as HBoxContainer
+	var menu_content: VBoxContainer = main.get("_menu_content") as VBoxContainer
 	if menu_footer == null or menu_footer.get_child_count() != 1:
 		_fail("The main menu must place its exit action in a fixed footer.")
 		return
@@ -162,7 +163,7 @@ func _run_test() -> void:
 	if menu_footer.get_global_rect().position.distance_to(footer_position_before_scroll) > 1.0:
 		_fail("Scrolling menu content must not move the fixed footer actions.")
 		return
-	var menu_content: VBoxContainer = main.get("_menu_content") as VBoxContainer
+	menu_content = main.get("_menu_content") as VBoxContainer
 	var sliders: Array[Node] = menu_content.find_children("*", "HSlider", true, false)
 	if sliders.size() != 3:
 		_fail("The controls page must expose joystick size, jump size and camera sensitivity sliders.")
