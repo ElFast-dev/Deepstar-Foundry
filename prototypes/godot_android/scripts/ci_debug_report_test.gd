@@ -62,10 +62,10 @@ func _run_test() -> void:
 
 	var right_drag := InputEventScreenDrag.new()
 	right_drag.index = 3
-	right_drag.screen_relative = Vector2(10.0, 0.0)
+	right_drag.screen_relative = Vector2(10.0, -10.0)
 	player.call("_handle_screen_drag", right_drag)
-	if mining_events.size() != 2 or mining_events[1]:
-		push_error("Dragging the right side did not switch from mining to camera look.")
+	if mining_events.size() != 1:
+		push_error("Camera dragging released the mining hold; contact should remain active.")
 		quit(1)
 		return
 
@@ -74,8 +74,48 @@ func _run_test() -> void:
 	right_release.position = right_touch.position
 	right_release.pressed = false
 	player.call("_handle_screen_touch", right_release)
-	if mining_events.size() != 3 or mining_events[2]:
+	if mining_events.size() != 2 or mining_events[1]:
 		push_error("Releasing the right side did not end the mining hold.")
+		quit(1)
+		return
+
+	var block_a := Vector3i(10, -1, 10)
+	var block_b := Vector3i(11, -1, 10)
+	var first_effort: Dictionary = main.call("_apply_mining_effort", block_a, 1, 0.6, 1000)
+	main.call("_apply_mining_effort", block_b, 1, 0.25, 2000)
+	var resumed_effort: Dictionary = main.call("_apply_mining_effort", block_a, 1, 0.7, 4000)
+	if not is_equal_approx(float(resumed_effort.get("elapsed", 0.0)), 1.3):
+		push_error("Returning to a voxel within five seconds did not resume its mining progress.")
+		quit(1)
+		return
+	if bool(resumed_effort.get("completed", true)):
+		push_error("The stone voxel completed too early after resuming progress.")
+		quit(1)
+		return
+
+	var completed_effort: Dictionary = main.call("_apply_mining_effort", block_a, 1, 0.3, 5200)
+	if not bool(completed_effort.get("completed", false)):
+		push_error("Mining did not complete after cumulative work reached the stone threshold.")
+		quit(1)
+		return
+
+	var expired_first: Dictionary = main.call("_apply_mining_effort", block_a, 1, 0.4, 10000)
+	var expired_second: Dictionary = main.call("_apply_mining_effort", block_a, 1, 0.3, 15001)
+	if not is_equal_approx(float(expired_second.get("elapsed", 0.0)), 0.3):
+		push_error("Mining progress was not reset after more than five seconds of inactivity.")
+		quit(1)
+		return
+
+	main.call("_set_block_outline_enabled", false)
+	if bool(main.get("_block_outline_enabled")):
+		push_error("The block selection outline toggle could not be disabled.")
+		quit(1)
+		return
+	main.call("_set_block_outline_enabled", true)
+
+	main.call("_on_resolution_scale_selected", 1)
+	if not is_equal_approx(float(main.get_viewport().scaling_3d_scale), 0.85):
+		push_error("The 3D resolution scaling debug option did not apply 85 percent.")
 		quit(1)
 		return
 
