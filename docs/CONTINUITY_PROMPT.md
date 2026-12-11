@@ -357,7 +357,7 @@ Añadir fabricación básica, fundición, perforadora y logística en una secci�
 
 Ampliar mundo, sistemas y progresión mediante entregas jugables verificables. Si la base técnica no supera las pruebas, cambiar de integración voxel o motor antes de acumular contenido dependiente.
 
-**Estado real:** D-056 está aprobada y la evaluación técnica está documentada; todavía no se ha creado ni ejecutado el proyecto Godot, no existe un APK ni se ha probado en teléfono. No afirmar que el prototipo está funcionando hasta superar esas pruebas.
+**Estado real:** D-056 está aprobada y el esqueleto inicial del proyecto Godot ya está en `prototypes/godot_android/`. GitHub Actions confirmó que Godot 4.7.2 carga Voxel Tools 1.7x y registra las clases requeridas en Linux. La exportación Android ARM64 está en proceso de validación; todavía no hay APK confirmado ni prueba en un teléfono. No afirmar que el prototipo es jugable hasta probar la escena, controles, terreno y persistencia en ejecución.
 
 ## 12. Primera acción en el nuevo chat
 
