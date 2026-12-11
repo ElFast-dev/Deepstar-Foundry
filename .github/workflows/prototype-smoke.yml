@@ -65,7 +65,11 @@ jobs:
           fi
           grep -F "Deepstar Foundry: Voxel Tools initialized before the main scene." "$log_file"
           grep -F "Deepstar Foundry: prototype world and player initialized." "$log_file"
+          grep -F "Deepstar Foundry: voxel industrial visual slice initialized." "$log_file"
           grep -F "Deepstar Foundry: visible touch controls and diagnostics initialized." "$log_file"
+
+      - name: Verify visual slice composition and 1.85 m robot scale
+        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_visual_slice_test.gd
 
       - name: Verify main menu, pause/resume and customizable touch controls
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_ui_test.gd
