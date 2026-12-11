@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.49.0  
+> **Versión:** 1.50.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** validar físicamente la barra fija inferior del menú en la APK 0.3.7; la 0.3.6 ya confirmó menú, controles personalizables y adaptación panorámica en el SM-A035M. Después se retoma la primera rebanada del planeta y el robot de 2 metros.
+> **Entregable activo:** definir y aprobar la dirección visual global antes de producir la primera rebanada artística. La APK 0.3.7 ya fue aceptada por el propietario; el robot tendrá 1,85 m de altura. La hoja de referencia aportada por el propietario es conceptual, no un diseño definitivo.
 
 ## 1. Visión del juego
 
@@ -17,7 +17,7 @@ La experiencia se inspira en la libertad de exploración y construcción de Mine
 
 ## 2. Fantasía y experiencia del jugador
 
-El jugador controla a un robot humanoide de dos metros de altura, enviado a un planeta para explorar, extraer recursos y desarrollar una infraestructura industrial. Comienza trabajando de forma manual y puede convertirse progresivamente en el ingeniero que diseña, conecta y administra una enorme fábrica.
+El jugador controla a un robot humanoide de 1,85 metros de altura, enviado a un planeta para explorar, extraer recursos y desarrollar una infraestructura industrial. Comienza trabajando de forma manual y puede convertirse progresivamente en el ingeniero que diseña, conecta y administra una enorme fábrica.
 
 La experiencia debe combinar:
 - La cercanía e inmersión de recorrer el mundo en primera persona.
@@ -60,13 +60,21 @@ Que Android sea la única plataforma objetivo no limita la ambición creativa. S
 
 ### 4.1 Personaje jugable
 
-El protagonista es un robot humanoide de **2 metros de altura**. Esta dimensión es una referencia aprobada para el diseño del personaje, el entorno y la escala de interacción. La altura de cámara, proporciones corporales, velocidad de movimiento y tamaño de colisión se definirán durante el diseño y el prototipo.
+El protagonista es un robot humanoide de **1,85 metros de altura**. Esta dimensión es una referencia aprobada para el diseño del personaje, el entorno y la escala de interacción. La altura de cámara, proporciones corporales, velocidad de movimiento y tamaño de colisión se definirán durante el diseño y el prototipo.
 
 ### 4.2 Inicio de la partida
 
 La partida comienza con una cinemática breve: una cápsula aterriza en el planeta, se abre y el robot humanoide sale de ella. Cuando el robot termina de salir, el control pasa al jugador y comienza la experiencia interactiva. Esta secuencia introduce la premisa sin transformar el juego en una experiencia narrativa.
 
 Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: un módulo de taladro para picar/minar y un módulo de tala para cortar árboles (D-030 y D-032). El jugador puede extraer hierro, cobre, carbón y piedra, además de talar árboles, desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
+
+### 4.3 Dirección visual
+
+**Estado: pendiente de aprobación.** El proyecto ya define un mundo voxel con bloques de terreno de 1 × 1 × 1 m, una experiencia principal en primera persona, un robot humanoide modular de 1,85 m y una progresión industrial. Sin embargo, todavía no se ha elegido el lenguaje visual global: no están aprobados el grado de geometría cúbica o suavizada, el nivel de estilización, el tratamiento de materiales, la paleta, la iluminación ni la densidad de detalle.
+
+La hoja de vistas del robot aportada por el propietario el 11 de diciembre de 2026 se conserva como **referencia conceptual provisional**. No convierte sus proporciones, colores, piezas ni acabado en diseño definitivo. La dirección visual deberá coordinar planeta, vegetación, recursos, robot, herramientas, máquinas, fábricas y efectos para que pertenezcan al mismo universo.
+
+La primera rebanada visual se realizará después de aprobar esa dirección y servirá para comprobar su coherencia y legibilidad en Android antes de producir arte definitivo.
 
 ## 5. El escáner y el mapa
 
@@ -887,6 +895,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.50.0 — 11 de diciembre de 2026
+
+- Se cierra la validación física de la APK 0.3.7: el propietario confirmó que la barra fija de acciones del menú está bien.
+- D-062 sustituye la altura histórica de 2 m de D-024 por una altura de referencia de **1,85 m** para el robot protagonista.
+- Se incorpora la hoja de vistas del robot aportada por el propietario como referencia conceptual provisional, no como diseño definitivo.
+- Se declara explícitamente que la dirección visual global aún no está elegida; el siguiente trabajo es comparar y aprobar un lenguaje coherente para planeta, robot y maquinaria antes de la primera rebanada artística.
 
 ### Revisión 1.49.0 — 11 de diciembre de 2026
 
