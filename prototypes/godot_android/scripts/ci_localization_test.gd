@@ -4,7 +4,7 @@ extends SceneTree
 const EXPECTED_HEADERS := PackedStringArray(["keys", "es", "en"])
 var _csv_entry_count: int = 0
 
-const REQUIRED_KEYS := PackedStringArray([
+const REQUIRED_KEYS :=
 	"GAME_TITLE",
 	"MENU_SETTINGS",
 	"SETTINGS_LANGUAGE_LABEL",
@@ -105,6 +105,23 @@ func _validate_csv() -> bool:
 		if not seen.has(required_key):
 			_fail("Required localization key is missing from CSV: " + required_key)
 			return false
+
+	# Scan uppercase string literals used by the Godot prototype. Localization
+	# identifiers are uppercase; these four are non-UI technical constants.
+	var main_source: String = FileAccess.get_file_as_string("res://scripts/main.gd")
+	var key_regex := RegEx.new()
+	if key_regex.compile('"([A-Z][A-Z0-9_]{2,})"') != OK:
+		_fail("Could not compile localization-key validation expression.")
+		return false
+	var non_translation_tokens := PackedStringArray(["CHANNEL_TYPE", "DBG", "FXAA", "CPU"])
+	for result in key_regex.search_all(main_source):
+		var source_key: String = result.get_string(1)
+		if non_translation_tokens.has(source_key):
+			continue
+		if not seen.has(source_key):
+			_fail("A localization-like identifier used in main.gd is missing from CSV: " + source_key)
+			return false
+
 	if count < REQUIRED_KEYS.size():
 		_fail("Localization CSV unexpectedly contains too few rows.")
 		return false
