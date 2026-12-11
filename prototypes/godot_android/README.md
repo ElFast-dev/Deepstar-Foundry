@@ -41,8 +41,8 @@ La cápsula representa la escala de prueba del robot de 2 metros; no es su model
 
 El smoke test de CI verifica que la extensión registra las clases necesarias. La escena también debe abrirse y ejecutarse en el editor para validar generación, colisiones, excavación y persistencia.
 
-GitHub Actions tiene dos comprobaciones: carga de las clases nativas en Linux y exportación de un APK Android ARM64 de depuración. El APK generado se publica como artefacto de CI durante 14 días. Una exportación correcta confirma el empaquetado, no el rendimiento ni la ejecución real en un teléfono; esas dos cosas requieren pruebas físicas.
+GitHub Actions verifica la carga de las clases nativas en Linux, el arranque de la escena principal sin errores y la exportación de un APK Android ARM64 de depuración. El último artefacto correcto es [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658), de 31.528.081 bytes, con la biblioteca nativa bajo `lib/arm64-v8a/`. El artefacto se conserva 14 días. La exportación confirma el empaquetado, no el rendimiento ni la ejecución en un teléfono; esas pruebas físicas siguen pendientes.
 
 ## Estado
 
-Los archivos de este prototipo constituyen el primer código fuente del proyecto. GitHub Actions ya ha verificado en Linux la instalación de Voxel Tools 1.7x, la carga de la GDExtension y el registro de sus clases. La exportación Android ARM64 y la ejecución de la escena en un dispositivo real siguen pendientes de confirmación.
+Los archivos de este prototipo constituyen el primer código fuente del proyecto. GitHub Actions ha verificado la instalación de Voxel Tools 1.7x, el registro de sus clases, el arranque de la escena principal en Linux, la exportación del APK Android ARM64 y la inclusión de la biblioteca nativa. Sigue pendiente instalarlo y probarlo en un teléfono real, especialmente controles táctiles, visualización del terreno, excavación, colisiones y guardado/carga.
