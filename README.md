@@ -18,16 +18,16 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** prototipo Android; 0.1.0–0.3.1 pasaron pruebas físicas. La 0.3.2 superó CI completa y está pendiente de validación en el teléfono.  
-**Versión del GDD:** 1.44.0.  
+**Fase:** prototipo Android; 0.1.0–0.3.1 pasaron pruebas físicas. La APK 0.3.3 incorpora el laboratorio automático de benchmarks y pasó CI Linux/Android ARM64; falta validarla en el teléfono.  
+**Versión del GDD:** 1.45.0.  
 **Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
-**Entregable activo:** prueba física de la APK 0.3.2: respuesta inmediata del contorno y comparación de MSAA 2×/4×, SMAA 1×, FXAA y desactivado.
+**Entregable activo:** prueba física de la APK 0.3.3: ejecutar el benchmark automático, exportar el ZIP y comprobar que contiene 17 muestras, 5 capturas y no modifica el mundo.
 
 D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección en la coordenada real del dedo.
 
-**Estado real:** la APK 0.3.1 fue probada físicamente: selección bajo el dedo, arrastre, joystick, salto, DBG, guardado y minería funcionan; el propietario considera mejorables la respuesta del contorno y el antialiasing. La 0.3.2 implementa refresco táctil inmediato y un selector de cinco métodos AA. CI Linux y Android ARM64 pasó en el run 48741809855; falta la prueba física de 0.3.2.
+**Estado real:** la APK 0.3.1 fue probada físicamente: selección bajo el dedo, arrastre, joystick, salto, DBG, guardado y minería funcionan. La 0.3.2 añadió el selector de cinco métodos AA. La 0.3.3 incorpora un laboratorio que ejecuta 15 configuraciones + 2 controles, genera CSV/JSON y 5 capturas, y exporta un ZIP. CI Linux y Android ARM64 pasó en el run 48751485250; la prueba física del laboratorio está pendiente.
 
-**APK Android ARM64 0.3.2:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48741809855/artifacts/16499032861).
+**APK Android ARM64 0.3.3:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407).
 
 ## Regla central de desarrollo
 
