@@ -37,6 +37,14 @@ func _run_test() -> void:
 
 	main.call("_refresh_debug_panel")
 	var hud_root: Node = main.get_node("PrototypeHUD/HUDRoot")
+	var benchmark_button_found: bool = false
+	for hud_button in hud_root.find_children("*", "Button", true, false):
+		if String(hud_button.text).contains("INICIAR PRUEBA AUTOMÁTICA"):
+			benchmark_button_found = true
+	if not benchmark_button_found:
+		push_error("The automatic benchmark button is missing from the DBG panel.")
+		quit(1)
+		return
 	for button in hud_root.find_children("*", "Button", true, false):
 		if String(button.text).contains("MINAR"):
 			push_error("The MINAR button must not be present in the new touch-mining interface.")
@@ -186,6 +194,18 @@ func _run_test() -> void:
 		push_error("The mining touch position remained active after releasing the finger.")
 		quit(1)
 		return
+
+	player.call("set_benchmark_locked", true)
+	var blocked_touch := InputEventScreenTouch.new()
+	blocked_touch.index = 4
+	blocked_touch.position = Vector2(440.0, 360.0)
+	blocked_touch.pressed = true
+	player.call("_unhandled_input", blocked_touch)
+	if mining_events.size() != 2:
+		push_error("The benchmark lock allowed world touch input to start mining.")
+		quit(1)
+		return
+	player.call("set_benchmark_locked", false)
 
 	var released_block := Vector3i(12, -1, 10)
 	main.call("_apply_mining_effort", released_block, 1, 0.8, 20000)
