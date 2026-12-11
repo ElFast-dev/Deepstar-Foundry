@@ -20,12 +20,15 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 ## 2. Estado documental y técnico verificado al 11 de diciembre de 2026 (hora de Panamá)
 
-En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
+**Rama de trabajo de este estado:** `feature/visual-slice-040`. No asumir que estos cambios ya están integrados en `main`; comprobar la rama y el estado de la PR antes de continuar.
 
-- `README.md`: GDD 1.51.0.
-- `docs/GDD.md`: versión 1.51.0.
-- `docs/GAMEPLAY_LOOP.md`: versión 1.39.0.
-- `docs/DECISIONS.md`: decisiones confirmadas hasta D-063, incluida la dirección voxel industrial estilizada.
+Archivos principales verificados en esta rama:
+
+- `README.md`: GDD 1.54.0.
+- `docs/GDD.md`: versión 1.54.0.
+- `docs/DECISIONS.md`: decisiones confirmadas hasta D-068.
+- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe; D-068 aprueba Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace.
+- `docs/GAMEPLAY_LOOP.md`: ciclo de juego y progresión; revisar su versión actual al iniciar.
 - `docs/WORKFLOW.md`: desarrollo incremental; primera rebanada visual jugable como entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
@@ -33,6 +36,7 @@ En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 - `docs/ART_DIRECTION.md`: guía aprobada de dirección voxel industrial estilizada D-063.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
+- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: reglas de nomenclatura y localización.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
 
 Enlaces principales:
@@ -46,11 +50,12 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/LOGISTICS_ARCHITECTURE.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ART_DIRECTION.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/ART_DIRECTION.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/TERMINOLOGY_AND_LOCALIZATION.md
 
-**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú y controles personalizables. La 0.3.6 fue validada físicamente en el SM-A035M. La 0.3.7 incorpora la barra fija de acciones; CI Linux y Android ARM64 superadas y aceptación física del propietario el 11 de diciembre de 2026. D-062 fija la altura del robot en 1,85 m y D-063 aprueba la dirección voxel industrial estilizada. El siguiente entregable es la primera rebanada visual jugable.
+**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú y controles personalizables. La 0.3.6 fue validada físicamente en el SM-A035M. La 0.3.7 incorpora la barra fija de acciones; CI Linux y Android ARM64 superadas y aceptación física del propietario el 11 de diciembre de 2026. D-062 fija la altura del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-066 confirma el reparto rotativo de la perforadora; D-067 establece español latinoamericano e inglés; y D-068 aprueba los tres primeros nombres bilingües. El entregable activo continúa siendo la primera rebanada visual jugable 0.4.0, cuya APK superó CI pero requiere validación física en el SM-A035M.
 
-Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
+Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, TERMINOLOGY_AND_LOCALIZATION, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ART_DIRECTION, ASSET_PRODUCTION_PIPELINE, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama de trabajo vigente. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
 ---
 
