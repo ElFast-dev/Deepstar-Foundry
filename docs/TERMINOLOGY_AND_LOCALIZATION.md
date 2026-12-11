@@ -1,6 +1,6 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; ocho términos canónicos aprobados por D-068 y D-069; primera base de localización implementada en la rama 0.4.0. El resto del catálogo sigue siendo propuesto hasta su aprobación.
+> **Estado:** requisito bilingüe confirmado; ocho términos canónicos aprobados por D-068 y D-069; primera base de localización implementada parcialmente en 0.4.0 (118 claves). El resto del catálogo sigue siendo propuesto hasta su aprobación.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
@@ -48,49 +48,60 @@ Unicode CLDR reconoce `es-419` como Spanish (Latin America). Deepstar guarda la 
 
 ## 4. Glosario bilingüe inicial
 
-Los ocho términos siguientes están **aprobados por D-068 y D-069** y son los nombres canónicos que deben utilizarse en contenido nuevo:
+Los siguientes ocho términos están **aprobados por D-068 y D-069**. Deben utilizarse de forma uniforme en contenido nuevo, documentación, fichas de máquina y futuras interfaces.
 
-| Concepto | Español latinoamericano aprobado | English aprobado |
-|---|---|---|
-| Capacidad modular del robot para minar | **Módulo de minería** | **Mining module** |
-| Primera máquina minera industrial | **Perforadora minera de combustión** | **Combustion mining drill** |
-| Primera máquina de fundición | **Horno de piedra** | **Stone furnace** |
-| Transporte de objetos | **Cinta transportadora** | **Conveyor belt** |
-| Máquina de transferencia de objetos entre puntos | **Insertador** | **Inserter** |
-| Máquina que divide/combina flujos de cintas | **Divisor de cintas** | **Conveyor splitter** |
-| Carril longitudinal de una cinta | **Carril** | **Lane** |
-| Versión de insertador que utiliza combustible | **Insertador a combustión** | **Burner inserter** |
+### 4.1 Nombres canónicos aprobados
 
-Los demás términos de la tabla siguiente son candidatos recomendados, no decisiones definitivas. No sustituyen silenciosamente las expresiones que aparecen en decisiones históricas; las referencias antiguas se conservarán cuando describan el contexto de una decisión ya aprobada.
-
-| Concepto | Español latinoamericano recomendado | English recomendado | Observaciones |
+| Concepto | Español latinoamericano | English | Regla de uso |
 |---|---|---|---|
-| Herramienta integrada del robot para extraer minerales | Módulo de minería | Mining module | **Aprobado por D-068.** La descripción explica que despliega un taladro compacto. |
-| Módulo corporal para cortar árboles | Módulo de tala | Woodcutting module | Mantiene la función clara; no confundirlo con una herramienta manual separada. |
-| Máquina de extracción inicial | Perforadora minera de combustión | Combustion mining drill | **Aprobado por D-068.** Distingue la máquina industrial del taladro compacto del robot. |
-| Versión industrial eléctrica futura | Perforadora minera eléctrica | Electric mining drill | Mantiene la raíz de la familia y cambia solo la tecnología. |
-| Máquina inicial fabricada principalmente con piedra | Horno de piedra | Stone furnace | **Aprobado por D-068.** Reservar «fundición» para el proceso. |
-| Proceso de convertir mineral en metal | Fundición | Smelting | Nombre del proceso, no nombre de la máquina. |
-| Máquina/categoría que realiza fundición | Horno de fundición / fundición | Smelter | La traducción y el nombre final dependen de la familia de hornos que se diseñe. |
-| Transporte de objetos | Cinta transportadora | Conveyor belt | **Aprobado por D-069.** Usar siempre el mismo término en recetas, puertos y tutoriales. |
-| Máquina de transferencia de objetos entre puntos | Insertador | Inserter | **Aprobado por D-069.** El objeto puede describirse como un brazo articulado, pero el nombre de categoría es «Insertador». |
-| Máquina que divide/combina flujos de cintas | Divisor de cintas | Conveyor splitter | **Aprobado por D-069.** Puede dividir, combinar y balancear flujos según su configuración; el término completo evita ambigüedad. |
-| Mineral de hierro como objeto del inventario | Mineral de hierro | Iron ore | Evitar alternarlo con «mena de hierro» en la interfaz. |
-| Mineral de cobre como objeto del inventario | Mineral de cobre | Copper ore | Mantener paralelismo con hierro. |
-| Bloque voxel que contiene hierro | Bloque de mineral de hierro | Iron ore block | Distinguir del objeto extraído que se guarda en inventario. |
+| Capacidad modular del robot para minar | **Módulo de minería** | **Mining module** | Módulo corporal. «Taladro compacto» describe la herramienta física que despliega; no es el nombre del módulo. |
+| Primera máquina minera industrial | **Perforadora minera de combustión** | **Combustion mining drill** | Máquina fija de extracción vertical. Distinguirla del módulo del robot. |
+| Primera máquina de fundición | **Horno de piedra** | **Stone furnace** | Nombre del aparato. «Fundición / Smelting» identifica el proceso. |
+| Transporte de objetos | **Cinta transportadora** | **Conveyor belt** | Nombre de la familia de transporte. «Cinta» puede usarse como forma corta cuando el contexto sea claro. |
+| Máquina de transferencia entre puntos | **Insertador** | **Inserter** | Nombre de la máquina completa. «Brazo articulado» describe su mecanismo físico, no una categoría alternativa. |
+| Dispositivo de división y combinación de flujos | **Divisor de cintas** | **Conveyor splitter** | Nombre completo de la máquina. Sus reglas de filtrado, prioridad y balanceo se rigen por la arquitectura logística y sus decisiones funcionales. |
+| Una de las dos vías de la cinta | **Carril** | **Lane** | Cada cinta tiene dos carriles longitudinales independientes (D-050). |
+| Variante de insertador que quema combustible | **Insertador a combustión** | **Burner inserter** | Variante tecnológica del Insertador. No usar «insertador de combustión» en contenido nuevo. |
+
+La aprobación de un nombre no aprueba automáticamente recetas, dimensiones, velocidades, geometría de puertos, reglas de conexión ni otras mecánicas que sigan pendientes en sus respectivos documentos.
+
+### 4.2 Candidatos recomendados, todavía no aprobados
+
+Los términos de esta tabla son propuestas para mantener una dirección coherente. No deben presentarse como nombres definitivos hasta que el propietario los confirme.
+
+| Concepto | Español latinoamericano propuesto | English propuesto | Observaciones |
+|---|---|---|---|
+| Módulo corporal para cortar árboles | Módulo de tala | Woodcutting module | Nombre claro y paralelo a Módulo de minería. Pendiente de aprobación. |
+| Versión eléctrica futura de la perforadora | Perforadora minera eléctrica | Electric mining drill | Mantiene la raíz de la familia y cambia la tecnología. |
+| Proceso de convertir minerales metálicos en metal | Fundición | Smelting | Nombre del proceso, no de la máquina. |
+| Categoría general de máquina que realiza fundición | Horno de fundición | Smelter | El nombre de cada horno concreto dependerá de su familia y método. |
+| Recurso extraído de hierro | Mineral de hierro | Iron ore | El GDD histórico también utiliza «mena de hierro». Se recomienda unificar la interfaz en «Mineral de hierro» cuando se apruebe el término. |
+| Recurso extraído de cobre | Mineral de cobre | Copper ore | Mantener el paralelismo con hierro. |
+| Combustible sólido de origen geológico | Carbón | Coal | Recomendado para el objeto de inventario. El CSV actual usa «Mineral de carbón / Coal ore»; conviene revisar esa etiqueta porque el carbón funciona como combustible y no es una mena metálica. No cambiarla hasta aprobar la normalización. |
+| Bloque voxel que contiene hierro | Bloque de mineral de hierro | Iron ore block | Distinguirlo del objeto extraído que entra al inventario. |
 | Bloque voxel que contiene cobre | Bloque de mineral de cobre | Copper ore block | Igual que el bloque de hierro. |
-| Depósito geológico | Depósito mineral | Ore deposit | Concepto geológico, puede contener muchos bloques. |
-| Formación geológica de un mineral | Veta de hierro / veta de cobre | Iron deposit / copper deposit | Usar «veta» para el cuerpo geológico; no para un solo ítem. |
-| Roca ordinaria del terreno | Roca común | Common rock | Distinguir de «piedra», que es el producto extraído. |
-| Producto de roca extraída | Piedra | Stone | Nombre de inventario y de receta. |
-| Lingote de hierro | Lingote de hierro | Iron ingot | Forma de metal ya procesado. |
-| Lingote de cobre | Lingote de cobre | Copper ingot | Forma de metal ya procesado. |
-| Madera usada como combustible/producto | Madera | Wood | «Tronco» / «Log» se reservaría para un objeto que represente un tronco completo, si el juego lo incorpora. |
-| Almacenamiento interno lógico de productos | Almacenamiento de salida | Output storage | En documentación técnica puede llamarse buffer de salida; en UI evitar «buffer». |
-| Carril longitudinal de una cinta | Carril | Lane | **Aprobado por D-069.** Término espacial para cada uno de los dos flujos independientes de una cinta. |
-| Versión de insertador que utiliza combustible | Insertador a combustión | Burner inserter | **Aprobado por D-069.** No forzar la traducción literal «combustion inserter». |
-| Energía restante de la unidad de combustible actual | Energía restante | Fuel energy remaining | Más claro que «desgaste del combustible», que puede confundirse con daño o durabilidad. |
-| Producto(s) almacenado(s) en la salida | Productos de salida | Output products | Etiqueta de interfaz. |
+| Bloque o concentración voxel de carbón | Bloque de carbón | Coal block | El nombre exacto dependerá de cómo se represente la veta y de si el bloque puede contener reservas. |
+| Cuerpo geológico con recursos | Depósito mineral | Ore deposit | Concepto geológico que puede contener muchos bloques. |
+| Formación alargada de mineral | Veta de hierro / veta de cobre | Iron ore vein / copper ore vein | Usar «veta» para la formación geológica, no para una unidad de inventario. |
+| Roca no mineralizada del terreno | Roca común | Common rock | Distinguirla del producto de inventario «Piedra». |
+| Producto obtenido al extraer roca común | Piedra | Stone | Nombre de inventario y de receta. |
+| Metal procesado de hierro | Lingote de hierro | Iron ingot | Producto de fundición. |
+| Metal procesado de cobre | Lingote de cobre | Copper ingot | Producto de fundición. |
+| Recurso vegetal que puede servir como combustible | Madera | Wood | Reservar «Tronco de madera / Log» para un objeto que represente un tronco completo, si el juego lo incorpora. |
+| Pieza modular de una ruta de cinta | Segmento de cinta | Belt segment | Distinguir la pieza construible de la ruta logística completa. |
+| Inventario lógico de productos de una máquina | Almacenamiento de salida | Output storage | En documentación técnica puede llamarse «buffer de salida»; en la interfaz usar el nombre claro para el jugador. |
+| Fuente que alimenta máquinas eléctricas | Red eléctrica | Power grid | No confundir con la red logística o de cintas. |
+| Conjunto conectado de transporte | Red logística | Logistics network | Puede incluir cintas, insertadores, divisores, puertos y almacenes compatibles. |
+| Magnitud de suministro o consumo instantáneo | Potencia | Power | Se expresa en W, kW o MW. No confundir con energía acumulada. |
+| Cantidad de trabajo o combustible disponible | Energía | Energy | Se expresa en J o MJ. |
+| Impacto ambiental generado por una máquina | Contaminación | Pollution | Reservar «Emisiones / Emissions» para describir la tasa o los gases emitidos si el sistema los distingue. |
+| Objeto transportable en una cinta o inventario | Objeto | Item | En la interfaz preferir «objeto», «producto» o «unidad» según el contexto; reservar «item» para datos y documentación técnica inglesa. |
+
+### 4.3 Reglas para términos históricos
+
+Las decisiones aprobadas antiguas pueden conservar la terminología utilizada cuando se escribieron. No se reescribirán para simular que siempre usaron los nombres nuevos. En cambio, los documentos descriptivos vigentes, las fichas nuevas, las recetas y la interfaz deben usar los nombres canónicos aprobados.
+
+Cuando una expresión histórica sea necesaria para rastrear una decisión, se puede indicar una sola vez la equivalencia, por ejemplo: «el antiguo “módulo de picar” se denomina ahora **Módulo de minería** según D-068».
 
 ## 5. Distinciones importantes: taladro, perforadora y minería
 
@@ -130,6 +141,10 @@ Ejemplo de identificadores técnicos estables:
 - `resource.copper_ore`
 - `resource.coal`
 - `resource.stone`
+- `logistics.conveyor_belt.basic`
+- `logistics.inserter.basic`
+- `logistics.inserter.burner`
+- `logistics.conveyor_splitter.basic`
 
 Los identificadores son ejemplos de esquema; el formato definitivo puede ser mayúsculas con guiones bajos para claves de traducción. Una vez utilizado en partidas guardadas o datos persistentes, un ID no debe cambiar solo porque cambie el nombre visible.
 
@@ -149,6 +164,11 @@ Ejemplos:
 - `UI_FUEL_ENERGY_REMAINING`
 - `UI_OUTPUT_BLOCKED`
 - `STATUS_NO_ACCESSIBLE_RESOURCE`
+- `LOGISTICS_CONVEYOR_BELT_NAME`
+- `LOGISTICS_INSERTER_NAME`
+- `LOGISTICS_CONVEYOR_SPLITTER_NAME`
+- `LOGISTICS_BELT_LANE_NAME`
+- `LOGISTICS_INSERTER_BURNER_NAME`
 
 No se utilizará el texto visible en pantalla como lógica de recetas, clasificación de recursos, guardado o identificación de máquinas.
 
@@ -192,7 +212,7 @@ La versión del juego implementa una primera base que:
 - cambia los textos visibles del menú y HUD al instante, sin reiniciar la partida;
 - mantiene separados los IDs técnicos de los nombres traducidos.
 
-La cobertura actual es una primera fase: menú principal, ajustes, controles, gráficos, panel DBG, benchmark, informes y nombres de los bloques minables están conectados. Los futuros menús de máquinas, recetas, inventario, tutoriales, tecnologías y lore deberán añadir sus propias claves antes de considerarse localizados.
+La cobertura actual es una primera fase: menú principal, ajustes, controles, gráficos, panel DBG, benchmark, informes y nombres de los bloques minables están conectados. Los cinco nombres logísticos aprobados por D-069 ya forman parte del glosario, pero sus claves no se añaden todavía al CSV de 118 entradas porque el prototipo no tiene aún catálogo ni interfaz funcional de esas máquinas. Se incorporarán al CSV cuando esos elementos se integren, junto con sus descripciones y estados. Los futuros menús de máquinas, recetas, inventario, tutoriales, tecnologías y lore deberán añadir sus propias claves antes de considerarse localizados.
 
 La opción de idioma debe tener los nombres mostrados «Español (Latinoamérica)» y «English».
 
