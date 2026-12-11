@@ -1,9 +1,9 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.37.0  
-> **Estado:** decisiones fundacionales registradas; primer prototipo técnico exportado para Android; validación física pendiente.  
-> **Fecha:** 10 de diciembre de 2026  
-> **Entregable activo:** validar en un teléfono Android ARM64 el primer APK de depuración exportado por CI: terreno, personaje, controles táctiles, excavación y persistencia.
+> **Versión:** 1.38.0  
+> **Estado:** documento de diseño del ciclo de juego y progresión; el estado de las builds y la tarea técnica activa se rastrean en `docs/WORKFLOW.md`.  
+> **Fecha:** 11 de diciembre de 2026  
+> **Entregable activo:** consultar `docs/WORKFLOW.md`; la validación física actual corresponde a la APK 0.3.6.
 
 ## 1. Objetivo
 
