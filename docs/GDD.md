@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.45.0  
+> **Versión:** 1.46.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** validar físicamente el laboratorio automático de la APK 0.3.3: 15 combinaciones gráficas, mediciones repetibles, capturas comparables y exportación de un único ZIP.
+> **Entregable activo:** validar físicamente la corrección del benchmark de la APK 0.3.4: fotogramas realmente dibujados, métricas CPU/GPU disponibles y capturas PNG sin pérdida.
 
 ## 1. Visión del juego
 
@@ -714,11 +714,31 @@ El orden de las combinaciones se aleatoriza con una semilla registrada en el inf
 
 La prueba no mueve al jugador, no excava, no crea bloques y no escribe en la base de datos SQLite del mundo. Se capturan imágenes comparables de los cinco métodos de antialiasing con escala 3D de 85 %, usando la misma cámara congelada. Los datos de rendimiento cubren las 15 combinaciones.
 
-Cada muestra registra fotogramas contados y tiempo monotónico transcurrido para calcular FPS promedio; tiempos de fotograma del monitor del motor con media, mediana, p95 y p99; tiempos de física; FPS mínimo por intervalos aproximados de un segundo; draw calls, objetos renderizados, memoria gráfica y memoria estática consultable. Se aclara que TIME_PROCESS es una medida del motor, no una medida directa de tiempo GPU dedicado. La plataforma tampoco expone por esta vía la temperatura física del SoC ni la RAM total del dispositivo.
+Cada muestra calcula FPS con el delta de Engine.get_frames_drawn() dividido por el tiempo monotónico. Los callbacks de SceneTree.process_frame se registran aparte y no se presentan como FPS dibujados. Se recopilan tiempos de fotograma de Performance.TIME_PROCESS, física, intervalos de un segundo, draw calls, objetos, memoria gráfica y memoria estática consultable. La herramienta activa RenderingServer.viewport_set_measure_render_time() y guarda tiempos de renderizado CPU/GPU cuando el dispositivo/controlador los devuelve; los valores cero se tratan como no disponibles. La temperatura física del SoC y la RAM total no se afirman si Android no las expone.
 
-El laboratorio produce results.json, results.csv y cinco capturas JPG dentro de un ZIP. En Android, el selector nativo de archivos permite guardarlo en una carpeta compartida, por ejemplo Descargas, de modo que el propietario pueda adjuntar un único archivo al chat. También permite copiar un resumen textual al portapapeles.
+El laboratorio produce results.json, results.csv y cinco capturas PNG sin pérdida dentro de un ZIP. En Android, el selector nativo de archivos permite guardarlo en una carpeta compartida, por ejemplo Descargas, de modo que el propietario pueda adjuntar un único archivo al chat. También permite copiar un resumen textual al portapapeles.
 
-La primera implementación está en el prototipo Android 0.3.3. La prueba automatizada de la matriz, estadísticas y empaquetado ZIP pasó CI Linux y la exportación Android ARM64 en el run 48751485250 (artefacto 16503333407). Falta validar físicamente que la ejecución no interrumpe controles, no modifica el mundo, guarda correctamente el ZIP y produce resultados coherentes. El laboratorio será reutilizable cuando se añadan nuevos materiales, máquinas, generación geológica y mayor complejidad del mundo.
+La primera implementación se realizó en APK 0.3.3. El primer benchmark físico en el SM-A035M completó las 17 muestras, pero reveló una deriva de −9,96 % entre controles y una diferencia entre los callbacks de proceso y los fotogramas que se debían contar como dibujados. La corrección metodológica está en APK 0.3.4: usa Engine.get_frames_drawn(), separa la tasa de callbacks, habilita medición CPU/GPU del viewport cuando está disponible y utiliza capturas PNG sin pérdida. CI Linux y Android ARM64 superada en run 48817461275 (artefacto 16540506613); falta validar físicamente la nueva medición.
+
+### 7.32 Corrección de la medición del benchmark — análisis de APK 0.3.3 y corrección 0.3.4
+
+El primer benchmark físico del Samsung SM-A035M (Mali-G57, Android 13, Vulkan/Mobile) terminó correctamente con 17 muestras. Los controles de referencia registraron 60,07 FPS al inicio y 54,09 FPS al final (−9,96 %). Es una deriva cercana al umbral del 10 % y puede reflejar cambios de carga o rendimiento durante la ejecución; no demuestra por sí sola calentamiento ni identifica su causa.
+
+El análisis del CSV detectó que la primera versión calculaba FPS mediante la cantidad de señales/callbacks SceneTree.process_frame, mientras que el monitor TIME_PROCESS registraba tiempos de fotograma que no concordaban de forma estable con ese promedio en varias configuraciones. La comparación visual también mostró dos capturas JPEG (MSAA 2× y desactivado) idénticas píxel por píxel; debido a la compresión JPEG y a la geometría muy sencilla de la escena, esa observación no basta para declarar que MSAA 2× carezca de efecto.
+
+La APK 0.3.4 corrige el procedimiento:
+- Usa el delta de Engine.get_frames_drawn() dividido por el tiempo monotónico para calcular FPS realmente dibujados.
+- Registra por separado los callbacks process_frame y su frecuencia, de modo que no se confundan con FPS mostrados.
+- Activa RenderingServer.viewport_set_measure_render_time() y recopila tiempo de renderizado CPU/GPU del viewport cuando el controlador los proporciona; cero se informa como no disponible.
+- Mantiene TIME_PROCESS como monitor separado de tiempo por fotograma, junto a física, draw calls, objetos y memoria.
+- Guarda las cinco capturas de antialiasing en PNG sin pérdida, para comparar píxeles sin artefactos de compresión JPEG.
+- Advierte tanto de deriva igual/superior al 10 % como de una deriva cercana al umbral (8–10 %).
+
+La 0.3.4 conserva las 15 combinaciones, dos controles, 2 s de estabilización y 5 s de medida por configuración; el personaje y la cámara siguen bloqueados y SQLite permanece fuera de las operaciones de benchmark. El dispositivo puede no ofrecer tiempos GPU; la disponibilidad se decide por los datos recibidos, no se presupone.
+
+No se ha elegido todavía una escala ni un método de antialiasing definitivo. En la 0.3.3, 70 % produjo alrededor de 59,5–60,1 FPS con todos los métodos excepto SMAA (50,1 FPS); 85 % y 100 % mostraron resultados irregulares. La deriva y la discrepancia de medición impiden convertir esas diferencias en una conclusión de rendimiento. En 0.3.4 se repetirá el ensayo antes de escoger ajustes predeterminados.
+
+CI Linux y Android ARM64 de 0.3.4 superada en el run 48817461275, artefacto 16540506613. La validación física del nuevo procedimiento queda pendiente.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
@@ -822,6 +842,13 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
+### Revisión 1.46.0 — 11 de diciembre de 2026
+
+- Se analiza el primer benchmark físico 0.3.3 en el SM-A035M: 17/17 muestras, pero controles 60,07→54,09 FPS (−9,96 %) y discrepancias entre señales de proceso y tiempo de fotograma.
+- Se registra R-015 para corregir el método sin elegir todavía una escala ni un AA predeterminados.
+- La APK 0.3.4 calcula FPS con fotogramas realmente dibujados (Engine.get_frames_drawn()), separa la frecuencia de callbacks, activa medición CPU/GPU de RenderingServer cuando está disponible y sustituye capturas JPG por PNG sin pérdida.
+- El aviso de deriva distingue umbral alcanzado (10 %) y proximidad al umbral (8–10 %).
+- CI Linux y exportación Android ARM64 0.3.4 superadas en run 48817461275; artefacto 16540506613. La validación física de la nueva medición queda pendiente.
 ### Revisión 1.45.0 — 11 de diciembre de 2026
 
 - Se registra D-059: laboratorio automático integrado en DBG para comparar las 15 combinaciones de resolución 3D y antialiasing, con orden aleatorio registrado y referencia de control antes/después.
