@@ -128,7 +128,7 @@ Los nombres canónicos iniciales son **Módulo de minería / Mining module**, **
 
 #### Idiomas iniciales — D-067
 
-El juego tendrá español latinoamericano e inglés como idiomas iniciales. La localización debe cubrir los nombres y descripciones de máquinas, módulos, recursos, bloques, objetos, recetas, menús, interfaz, tutoriales, avisos y demás textos de juego. El glosario y las reglas de nomenclatura se mantienen en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. Los nombres de ejemplo del glosario siguen siendo candidatos hasta que el propietario los apruebe.
+El juego tendrá español latinoamericano e inglés como idiomas iniciales. La localización debe cubrir los nombres y descripciones de máquinas, módulos, recursos, bloques, objetos, recetas, menús, interfaz, tutoriales, avisos y demás textos de juego. El glosario y las reglas de nomenclatura se mantienen en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. Los tres primeros nombres canónicos se aprobaron mediante D-068; los demás términos del glosario siguen siendo candidatos.
 
 ### 6.2 Representación desde el espacio
 
@@ -919,7 +919,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 - Se registra D-066: la perforadora inicial reparte su trabajo entre las cuatro columnas mediante turnos rotativos deterministas, con un caudal total de referencia de 0,25 ítems/s para recursos con 1 s de tiempo base.
 - Se registra D-067: el juego tendrá español latinoamericano e inglés como idiomas iniciales.
-- Se incorpora `docs/TERMINOLOGY_AND_LOCALIZATION.md` como glosario central propuesto y guía de nomenclatura, claves estables, localización y control de calidad. Los nombres individuales continúan pendientes de aprobación.
+- Se incorpora `docs/TERMINOLOGY_AND_LOCALIZATION.md` como glosario central propuesto y guía de nomenclatura, claves estables, localización y control de calidad. En ese momento los nombres individuales estaban pendientes; D-068 aprobó posteriormente los tres nombres iniciales.
 
 ### Revisión 1.52.0 — 11 de diciembre de 2026
 
