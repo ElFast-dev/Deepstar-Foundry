@@ -225,7 +225,11 @@ Sí se preservará la dirección de los sistemas ya aprobados y se evitarán dec
 
 **Aprobado:** Godot 4.7.2 + Voxel Tools 1.7 GDExtension como base del primer prototipo, con Unity 6.7 LTS como respaldo (D-056).
 
-**Todavía no realizado:** el proyecto ejecutable, la instalación real del plugin, la exportación APK, la ejecución en un teléfono, el personaje, el terreno, la persistencia y las mediciones de rendimiento.
+**Implementado en el repositorio:** estructura inicial del proyecto Godot, escena principal, controlador provisional de primera persona, escena del jugador, terreno cúbico de prueba, excavación por raycast, guardado SQLite, instalador de Voxel Tools fijado a `v1.7x`, preset Android ARM64 y CI.
+
+**Verificado:** GitHub Actions ejecutó Godot 4.7.2 en Linux, instaló el paquete oficial `v1.7x`, cargó la GDExtension explícitamente y confirmó el registro de las clases voxel requeridas.
+
+**Pendiente:** completar exportación APK Android ARM64, ejecutar el APK en un dispositivo real, validar la escena y controles en tiempo real, probar edición y persistencia en ejecución y medir rendimiento.
 
 La próxima entrega debe contener un proyecto que abra en Godot y una primera escena comprobable, no otro documento general.
 
