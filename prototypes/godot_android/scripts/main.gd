@@ -835,10 +835,6 @@ func _apply_benchmark_settings(scale_value: float, aa_index: int) -> void:
 	_antialiasing_mode_index = clampi(aa_index, 0, ANTIALIASING_OPTIONS.size() - 1)
 	get_viewport().scaling_3d_scale = _resolution_3d_scale
 	_apply_antialiasing_mode()
-	if _player != null:
-		_player.call("set_look_sensitivity", _look_sensitivity)
-	if _hud_root != null:
-		_apply_mobile_controls_layout()
 
 
 func _get_antialiasing_label_for_index(index: int) -> String:
@@ -1047,6 +1043,10 @@ func _load_debug_preferences() -> void:
 	_jump_center_ratio = _jump_center_ratio.clamp(Vector2.ZERO, Vector2.ONE)
 	get_viewport().scaling_3d_scale = _resolution_3d_scale
 	_apply_antialiasing_mode()
+	if _player != null:
+		_player.call("set_look_sensitivity", _look_sensitivity)
+	if _hud_root != null:
+		_apply_mobile_controls_layout()
 
 
 func _save_debug_preferences() -> void:
