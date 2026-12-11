@@ -368,19 +368,22 @@ El desarrollo técnico ya está iniciado con proyecto, escenas, scripts y APKs A
 
 ### Hito 6 — Menú provisional y controles táctiles personalizables
 
-**0.3.5:** menú principal, pausa/reanudación, tamaños, sensibilidad y edición de posiciones implementados; CI pasó. **0.3.6:** añade aspecto horizontal `expand` y pruebas CI para 1280×720/1600×720, persistencia, sensibilidad y ambos tiradores. La validación física de 0.3.6 queda pendiente.
+**0.3.5:** menú principal, pausa/reanudación, tamaños, sensibilidad y edición de posiciones implementados; CI pasó. **0.3.6:** añade aspecto horizontal `expand` y pruebas CI para 1280×720/1600×720, persistencia, sensibilidad y ambos tiradores. El propietario validó físicamente la 0.3.6 en el SM-A035M: los puntos funcionales se confirmaron y se detectó una mejora pendiente en la ubicación de acciones al final de algunos menús.
+
+**0.3.7:** las acciones de salida, navegación, restablecimiento y confirmación pasan a una barra inferior fija fuera del contenido desplazable. CI Linux y Android ARM64 superadas en run 48860585793; validación física pendiente.
 
 ### Hito 7 — Primera rebanada visual del planeta y el robot
 
-Después de cerrar la 0.3.6, crear una pequeña región de superficie reconocible y el primer robot humanoide de 2 m, manteniendo minería/controles táctiles y módulos preinstalados de taladro y tala. Empezar con greybox y assets iterables; aprobar dirección visual antes de arte final.
+Después de cerrar la prueba física de 0.3.7, crear una pequeña región de superficie reconocible y el primer robot humanoide de 2 m, manteniendo minería/controles táctiles y módulos preinstalados de taladro y tala. Empezar con greybox y assets iterables; aprobar dirección visual antes de arte final.
 
-### Hito 7 — Primera cadena industrial
+### Hito 8 — Primera cadena industrial
 
 Integrar gradualmente la perforadora, horno de piedra, cintas y el insertador de combustión inicial, respetando las decisiones logísticas aprobadas.
 
-### Hito 8 — Producción incremental
+### Hito 9 — Producción incremental
 
 Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o integración voxel solo ante bloqueos reproducibles que justifiquen el coste.
+
 
 **Estado honesto:** la APK 0.3.6 fue validada físicamente en el SM-A035M. La APK 0.3.7 pasó CI Linux/Android ARM64 y está lista para la prueba de su barra fija del menú; no afirmar que 0.3.7 está validada físicamente hasta recibir la comprobación del propietario.
 
