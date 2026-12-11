@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** APK 0.1.0–0.3.4 con validaciones físicas descritas en este documento. La 0.3.5 añade menú provisional y personalización de controles; la 0.3.6 añade adaptación horizontal `expand` y pruebas CI adicionales. CI Linux y Android ARM64 de 0.3.6 superada en run 48839651406; la validación física de menú/controles/pantalla ancha está pendiente.
+> **Estado:** APK 0.1.0–0.3.6 con validaciones físicas descritas en este documento. El propietario confirmó la 0.3.6 en SM-A035M; la 0.3.7 mueve las acciones críticas a un footer fijo fuera del contenido desplazable. CI Linux y Android ARM64 de 0.3.7 superada en run 48860585793; su validación física está pendiente.
 
 ---
 
@@ -408,3 +408,43 @@ Linux pasó arranque sin errores, menú/pausa, pruebas de UI ampliadas, DBG/JSON
 9. Copiar el informe DBG y adjuntarlo si hay problemas; revisar `screen_pixels`, `viewport_pixels`, `content_scale_mode` y `content_scale_aspect`.
 
 **La CI no sustituye esta prueba física.** La versión 0.3.6 está lista para instalar, pero el menú y el ajuste panorámico no se declaran validados en el Samsung hasta recibir los resultados del propietario.
+
+## 16. APK 0.3.7 — barra fija de acciones del menú
+
+**CI Linux y Android ARM64 superadas** en el run 48860585793.
+
+- Versión: `0.3.7`, versionCode `10`.
+- Package ID: `org.deepstarfoundry.prototype.touchdebug031`; actualiza la 0.3.6 con la misma identidad de aplicación y firma estable.
+- Artefacto Android ARM64: [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865).
+- Artefacto ID `16560684865`, tamaño 31.632.562 bytes.
+- Creado el 11 de diciembre de 2026 a las 14:41:15 y caduca el 25 de diciembre de 2026 a las 14:41:13, hora de Panamá.
+
+### Cambios
+
+1. Se añade una barra inferior fija como hermana del `ScrollContainer`, no dentro del contenido que se desplaza.
+2. Menú principal: SALIR DEL PROTOTIPO queda fijo.
+3. Ajustes: VOLVER AL MENÚ PRINCIPAL queda fijo.
+4. Controles táctiles: RESTABLECER CONTROLES y VOLVER A AJUSTES quedan fijos.
+5. Pantalla y gráficos: VOLVER A AJUSTES queda fijo.
+6. Editor de posiciones: TERMINAR Y GUARDAR queda fijo; se oculta el ScrollContainer mientras se mueven los controles.
+7. Las páginas nuevas reinician el desplazamiento a la parte superior.
+8. La barra fija incluye una separación visual del contenido y botones de 52 unidades de interfaz como mínimo.
+
+### Pruebas CI
+
+Linux pasó el arranque sin errores, las pruebas de menús/footer, pausa/reanudación, controles táctiles, tamaños, sensibilidad, persistencia, DBG/JSON, benchmark y generación/excavación/guardado voxel en SQLite. Android ARM64 exportó correctamente el APK y verificó que contiene la biblioteca nativa de Voxel Tools.
+
+Las pruebas UI comprueban que los botones de salida/navegación/restauración/confirmación estén en el footer fijo, que el botón TERMINAR Y GUARDAR esté dentro del panel visible y que desplazar el contenido no mueva el footer.
+
+### Validación física pendiente — Samsung SM-A035M
+
+1. Actualizar 0.3.6 a 0.3.7; no desinstalar la app ni borrar datos.
+2. Verificar que SALIR DEL PROTOTIPO, VOLVER AL MENÚ PRINCIPAL y VOLVER A AJUSTES permanezcan visibles sin desplazamiento.
+3. En CONTROLES TÁCTILES, comprobar que RESTABLECER CONTROLES y VOLVER A AJUSTES están fijos mientras los deslizadores e instrucciones se pueden desplazar si el área no basta.
+4. En EDITAR POSICIONES EN PANTALLA, comprobar que TERMINAR Y GUARDAR aparece sin deslizar, se puede pulsar y termina la edición.
+5. Mover los dos controles y confirmar que el guardado de posiciones sigue funcionando.
+6. Desplazar el contenido central y verificar que la barra fija no se mueve ni desaparece.
+7. Cambiar entre páginas y confirmar que cada una empieza arriba.
+8. Repetir brevemente cámara, joystick, salto, minería, pausa, persistencia y botón Atrás de Android.
+
+**La versión 0.3.7 está exportada y ha pasado CI.** La nueva distribución solo se declarará validada cuando se compruebe físicamente en el Samsung.
