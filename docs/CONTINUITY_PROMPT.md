@@ -395,9 +395,11 @@ La primera APK fue probada físicamente y el propietario confirmó que todas las
 
 El panel DBG puede copiar un JSON al portapapeles de Android o guardarlo en `user://deepstar_debug_report.json`. Incluye modelo/versión OS, CPU, GPU, pantalla, renderer, FPS, tiempos de frame/física, memoria consultable, jugador, terreno y eventos propios. No incluye identificadores personales, ubicación, RAM física total o temperatura SoC/batería. El registro de eventos no es `logcat`.
 
+La prueba CI adicional de gestos simula toque derecho sostenido (inicia minería), arrastre derecho (detiene minería y mueve cámara) y suelta (detiene minería). La prueba DBG comprueba refresco de panel, serialización JSON y guardado/lectura del archivo. Ambas pasan en el run completo.
+
 Los perfiles de tierra/grava/carbón/cobre/hierro están definidos, pero el mundo de esta build sigue generando solo piedra ID 1; drops, herramientas e inventario no existen aún. Los tiempos son provisionales.
 
-**No afirmar que la nueva build está terminada:** primero debe completar el workflow CI, exportarse el APK Android ARM64 y probarse físicamente el joystick, la minería mantenida y copiar/guardar el informe. El artefacto anterior run32 no contiene estas mejoras.
+**Estado actual:** la APK 0.2.0 de controles/DBG ya pasó el workflow completo CI y está exportada; la segunda prueba física del joystick, minería mantenida y portapapeles sigue pendiente. La primera APK 0.1.0 se mantiene instalada como respaldo; la nueva APK usa otro package ID para instalarse en paralelo sin borrar sus datos.
 
 ## REGLA FINAL
 
