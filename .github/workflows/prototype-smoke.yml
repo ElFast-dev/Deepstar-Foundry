@@ -47,8 +47,18 @@ jobs:
       - name: Verify native Voxel Tools classes
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
 
-      - name: Start the real project scene in headless mode
-        run: godot --headless --path prototypes/godot_android --quit-after 5
+      - name: Start the real project scene and reject script/runtime errors
+        shell: bash
+        run: |
+          set -o pipefail
+          log_file="$RUNNER_TEMP/deepstar-project-startup.log"
+          godot --headless --path prototypes/godot_android --quit-after 5 2>&1 | tee "$log_file"
+          if grep -E "SCRIPT ERROR:|ERROR:" "$log_file"; then
+            echo "Godot reported errors while starting the prototype scene."
+            exit 1
+          fi
+          grep -F "Deepstar Foundry: Voxel Tools initialized before the main scene." "$log_file"
+          grep -F "Deepstar Foundry: prototype world and player initialized." "$log_file"
 
   android-arm64-export:
     name: Android ARM64 debug APK
