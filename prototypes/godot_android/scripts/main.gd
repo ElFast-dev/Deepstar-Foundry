@@ -72,6 +72,7 @@ const MINING_PROFILES: Dictionary = {
 var _terrain: Node3D
 var _visual_slice_root: Node3D
 var _visual_slice_voxel_seed_started: bool = false
+var _visual_slice_voxel_seeded: bool = false
 var _player: CharacterBody3D
 var _camera: Camera3D
 var _status_label: Label
@@ -317,6 +318,7 @@ func _seed_visual_slice_voxels() -> void:
 		await get_tree().process_frame
 
 	if not area_ready:
+		_visual_slice_voxel_seed_started = false
 		push_warning("Visual slice voxel sample region did not become editable; decorative reference meshes remain available.")
 		return
 
@@ -362,6 +364,8 @@ func _seed_visual_slice_voxels() -> void:
 			voxel_tool.call("set_voxel", gravel_position, 3)
 			changed_voxels += 1
 
+	_visual_slice_voxel_seeded = true
+	_save_debug_preferences()
 	if changed_voxels > 0:
 		_save_modified_blocks()
 		_record_debug_event(
@@ -1131,6 +1135,7 @@ func _get_screen_space_aa_label(value: int) -> String:
 func _load_debug_preferences() -> void:
 	var config := ConfigFile.new()
 	if config.load("user://deepstar_settings.cfg") == OK:
+		_visual_slice_voxel_seeded = bool(config.get_value("world", "visual_slice_voxel_seeded", false))
 		_block_outline_enabled = bool(
 			config.get_value("debug", "block_outline_enabled", true)
 		)
@@ -1162,6 +1167,7 @@ func _load_debug_preferences() -> void:
 
 func _save_debug_preferences() -> void:
 	var config := ConfigFile.new()
+	config.set_value("world", "visual_slice_voxel_seeded", _visual_slice_voxel_seeded)
 	config.set_value("debug", "block_outline_enabled", _block_outline_enabled)
 	config.set_value("graphics", "resolution_3d_scale", _resolution_3d_scale)
 	config.set_value("graphics", "antialiasing_mode_index", _antialiasing_mode_index)
@@ -1405,7 +1411,7 @@ func _resume_game() -> void:
 	if _debug_panel != null:
 		_debug_panel.visible = false
 	get_tree().paused = false
-	if not _visual_slice_voxel_seed_started:
+	if not _visual_slice_voxel_seeded and not _visual_slice_voxel_seed_started:
 		_visual_slice_voxel_seed_started = true
 		call_deferred("_seed_visual_slice_voxels")
 	_has_entered_world = true
