@@ -64,7 +64,7 @@ La escala seleccionada se guarda localmente. Es un control de diagnóstico y aju
 
 La APK 0.3.1 aplicó **MSAA 2× en 3D**. El propietario confirmó que está activo, pero las capturas aún muestran escalonado residual en el horizonte; falta comparar contra un método alternativo en la misma escena. La APK 0.3.2 añade modos DBG MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado. Es independiente del escalado de resolución. Godot documenta que MSAA suaviza bordes geométricos; SMAA/FXAA son postprocesos con otras características y posible desenfoque. Referencias: [Godot 4.7 — antialiasing 3D](https://docs.godotengine.org/en/4.7/tutorials/3d/3d_antialiasing.html) y [Viewport](https://docs.godotengine.org/en/4.7/classes/class_viewport.html).
 
-### Perfil físico y comparación de escalas
+### Perfil inicial físico y comparación de escalas — APK 0.3.0
 
 Dispositivo: **Samsung SM-A035M**, Android 13, GPU Mali-G57, Vulkan con renderer Mobile, pantalla 1600 × 720 y refresco de 60 Hz. Los informes se generaron el 11 de diciembre de 2026 a las 00:04:30, 00:07:17 y 00:08:54, hora de Panamá.
 
@@ -77,6 +77,22 @@ Dispositivo: **Samsung SM-A035M**, Android 13, GPU Mali-G57, Vulkan con renderer
 La tendencia de estas capturas favorece el 70 % y sitúa 100 % como la opción más costosa, pero los informes no corresponden a posiciones/orientaciones idénticas ni a un benchmark repetido en una escena congelada. Por ello no son promedios ni permiten atribuir toda la diferencia a la resolución. La métrica TIME_PROCESS registra el tiempo de un fotograma concreto, mientras FPS cuenta fotogramas durante el último segundo; no se deben tratar como medidas recíprocas de la misma ventana. En las tres escalas, el propietario observó dientes de sierra en los bordes 3D; por eso la APK 0.3.1 introduce MSAA 2×. El propietario no reportó calentamiento excesivo ni inestabilidad.
 
 La memoria estática del juego estuvo alrededor de 49,6–49,7 MiB en las tres muestras. El informe identifica el renderer y la GPU, pero no permite conocer la RAM física total ni la temperatura física del SoC/batería. La RAM exacta del teléfono sigue sin confirmarse.
+### Validación gráfica de APK 0.3.1 — 11 de diciembre de 2026
+
+El propietario compartió tres capturas con 56, 58 y 59 FPS; 32,3, 32,4 y 30,4 ms de fotograma; VRAM de 57,9, 62,3 y 66,1 MiB; RAM estática de la app cercana a 49,5 MiB. Por la VRAM, el orden parece corresponder a escalas 70 %, 85 % y 100 %, pero las capturas no muestran el ajuste activo. Esta correspondencia es una inferencia y no se usa como benchmark confirmado.
+
+Los informes JSON registran en orden 100 %, 85 % y 70 %:
+
+| Escala 3D | FPS | TIME_PROCESS (ms) | Física (ms) | VRAM (bytes) |
+|---:|---:|---:|---:|---:|
+| 100 % | 54 | 32,451 | 2,766 | 68.509.424 |
+| 85 % | 60 | 15,888 | 2,609 | 64.777.456 |
+| 70 % | 59 | 32,264 | 2,763 | 60.221.680 |
+
+Los tres informes confirman MSAA 2× activo (`msaa_3d=1`). El usuario confirmó que selección bajo el dedo, arrastre, minería y controles funcionan, aunque la respuesta del contorno puede mejorar. Las imágenes todavía muestran algo de escalonado en el horizonte. Sin una captura equivalente con AA desactivado no se puede cuantificar cuánto suavizó MSAA 2×.
+
+La APK 0.3.2 permite comparar desde DBG MSAA 2×/4×, SMAA 1×, FXAA y desactivado. La comparación física de estos métodos en una misma escena queda pendiente.
+
 ## 5. Panel DBG e informe copiable
 
 El panel permite:
