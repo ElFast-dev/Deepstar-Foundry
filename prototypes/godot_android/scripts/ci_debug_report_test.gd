@@ -36,6 +36,30 @@ func _run_test() -> void:
 		return
 
 	main.call("_refresh_debug_panel")
+	var hud_root: Node = main.get_node("PrototypeHUD/HUDRoot")
+	for button in hud_root.find_children("*", "Button", true, false):
+		if String(button.text).contains("MINAR"):
+			push_error("The MINAR button must not be present in the new touch-mining interface.")
+			quit(1)
+			return
+	for progress_bar in hud_root.find_children("*", "ProgressBar", true, false):
+		push_error("The mining progress bar must not be present in the new interface.")
+		quit(1)
+		return
+	var selection_outline: MeshInstance3D = main.get_node_or_null("VoxelSelectionOutline") as MeshInstance3D
+	if selection_outline == null:
+		push_error("The block selection outline was not created.")
+		quit(1)
+		return
+	main.call(
+		"_update_selection_outline",
+		{"position": Vector3i(0, -1, 0), "id": 1}
+	)
+	if not selection_outline.visible:
+		push_error("The block selection outline did not become visible for an aimed voxel.")
+		quit(1)
+		return
+
 	var report: Dictionary = main.call("_build_debug_report")
 	if report.is_empty():
 		push_error("The diagnostic report is empty.")
