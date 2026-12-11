@@ -1461,7 +1461,7 @@ func _add_menu_slider(
 func _format_control_slider_value(value: float, decimals: int) -> String:
 	if decimals <= 0:
 		return str(int(round(value)))
-	return ("%.*f" % [decimals, value])
+	return ("%.5f" % value)
 
 
 func _on_joystick_size_changed(value: float) -> void:
@@ -1552,7 +1552,7 @@ func _create_layout_drag_handle(target: Control, label_text: String) -> Control:
 	style.set_corner_radius_all(16)
 	handle.add_theme_stylebox_override("panel", style)
 	var label := Label.new()
-	label.text = "↕\\n" + label_text
+	label.text = "↕\n" + label_text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 15)
