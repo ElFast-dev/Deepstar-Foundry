@@ -2,7 +2,7 @@
 
 > **Estado:** propuesta en evaluación; D-066 confirma el reparto rotativo determinista entre las cuatro columnas y el caudal total de referencia. El resto de valores e interpretaciones siguen siendo propuestas hasta que se aprueben.
 > **Propósito:** definir el papel, las reglas funcionales, las fórmulas, las interfaces y las necesidades técnicas de la primera máquina de extracción automatizada.
-> **Decisiones relacionadas:** D-017 a D-023, D-031, D-033, D-039, D-041 a D-046, D-050 a D-054, D-064 y D-065.
+> **Decisiones relacionadas:** D-017 a D-023, D-031, D-033, D-039, D-041 a D-046, D-050 a D-054 y D-064 a D-066.
 > **Dirección visual:** D-063, voxel industrial estilizado.
 
 ## 1. Resumen de la propuesta del propietario
@@ -384,7 +384,8 @@ La propuesta mantiene la coherencia con las decisiones existentes:
 - D-043 a D-045: perforación vertical descendente; puede atravesar roca común y produce piedra y minerales.
 - D-047: los recursos profundos no deben quedar revelados por una lectura global de reservas antes de la prospección/encuentro.
 - D-050 a D-054: cintas de dos carriles, puertos fijos, buffers compartidos y arbitraje determinista.
-- D-064 y D-065: cuadrícula de construcción de 1 m y rotaciones normales de 90 grados.\n- D-066: reparto rotativo justo entre las cuatro columnas.
+- D-064 y D-065: cuadrícula de construcción de 1 m y rotaciones normales de 90 grados.
+- D-066: reparto rotativo justo entre las cuatro columnas.
 
 ## 14. Preguntas y parámetros pendientes
 
