@@ -166,7 +166,7 @@ Esta propuesta permitiría experimentar una cadena temprana de perforadora → i
 
 
 
-**Arquitectura logística global:** consultar [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md). D-050 confirma dos carriles independientes por cinta; D-051 establece conexiones híbridas; D-052 fija puertos específicos y visibles por máquina; D-053 define que cada puerto conecta la cinta completa y ambos carriles transfieren al mismo inventario lógico, manteniendo el tipo y cantidad del artículo pero no su identidad de carril dentro de la máquina. Siguen pendientes el número y la ubicación exacta de puertos, el arbitraje y la política de orden/salida de los carriles.
+**Arquitectura logística global:** consultar [`LOGISTICS_ARCHITECTURE.md`](LOGISTICS_ARCHITECTURE.md). D-050 confirma dos carriles independientes por cinta; D-051 establece conexiones híbridas; D-052 fija puertos específicos y visibles por máquina; D-053 define que cada puerto conecta la cinta completa y ambos carriles transfieren al mismo inventario lógico, manteniendo el tipo y cantidad del artículo pero no su identidad de carril dentro de la máquina; D-054 aprueba arbitraje rotativo inteligente entre carriles en ambos sentidos. Siguen pendientes el caudal/capacidad de los puertos y la competencia entre puertos directos e insertadores, no el arbitraje básico de carriles.
 
 **Divisor de cintas — requisito R-009:** deberá dividir una cinta en dos, unir dos en una y equilibrar el flujo 1:1. Debe ofrecer filtros y prioridades de entrada/salida. Su configuración exacta, comportamiento ante bloqueos, relación entre filtro y prioridad, carriles y capacidad se resolverán como parte de la arquitectura logística completa; no se ha asignado a una versión.
 
