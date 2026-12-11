@@ -23,7 +23,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 ## Estado del proyecto
 
 **Fase:** primera rebanada visual 0.4.0; CI Linux y Android ARM64 superadas; validación física en el SM-A035M pendiente.  
-**Versión del GDD:** 1.55.0.  
+**Versión del GDD:** 1.56.0.  
 **Motor base del prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
 **Dirección visual:** voxel industrial estilizado, aprobada por D-063. Las reglas están en docs/ART_DIRECTION.md; los tonos exactos y los assets finales se ajustarán con pruebas.
 **Entregable activo:** completar y validar la primera rebanada visual 0.4.0 y su primera base bilingüe. La hoja de referencia del robot sigue siendo conceptual, no definitiva.
