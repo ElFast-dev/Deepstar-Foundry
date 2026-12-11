@@ -22,14 +22,14 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.44.0.
-- `docs/GDD.md`: versión 1.44.0.
+- `README.md`: GDD 1.45.0.
+- `docs/GDD.md`: versión 1.45.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.37.0.
-- `docs/DECISIONS.md`: decisiones aprobadas hasta D-058; contiene además recomendaciones y requisitos pendientes.
+- `docs/DECISIONS.md`: decisiones aprobadas hasta D-059; contiene además recomendaciones y requisitos pendientes.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: resultados físicos 0.1.0–0.3.1 y artefacto/criterios de la APK 0.3.2.
+- `docs/PROTOTYPE_TESTING.md`: pruebas físicas 0.1.0–0.3.1 y artefactos/criterios de 0.3.2 y 0.3.3.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
@@ -46,7 +46,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
-**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. El propietario probó físicamente 0.1.0, 0.2.0, 0.3.0 y 0.3.1. En 0.3.1 funcionan selección bajo el dedo, arrastre, minería y controles; el propietario considera mejorables la inmediatez del contorno y el antialiasing. La 0.3.2 recalcula el objetivo en cada evento táctil y ofrece cinco métodos AA. CI Linux y Android ARM64 pasaron en run 48741809855; artefacto 16499032861; falta su prueba física.
+**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. El propietario probó físicamente 0.1.0–0.3.1. La 0.3.2 añade respuesta táctil inmediata y cinco modos AA; la 0.3.3 añade un laboratorio automático de benchmark con 15 combinaciones + 2 controles, cinco capturas, JSON/CSV y ZIP exportable. CI Linux y Android ARM64 pasaron en run 48751485250; artefacto 16503333407; la prueba física del laboratorio queda pendiente.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -199,7 +199,7 @@ Siguen pendientes dispositivo físico, receta, alcance, interfaz, resolución, t
 
 ---
 
-## 8. Decisiones aprobadas D-001 a D-058
+## 8. Decisiones aprobadas D-001 a D-059
 
 No reabras estas decisiones salvo que aparezca una razón técnica o creativa importante, explicando por qué debe revisarse.
 
@@ -268,6 +268,7 @@ No reabras estas decisiones salvo que aparezca una razón técnica o creativa im
 - **D-056:** Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) es la base aprobada del primer prototipo Android ARM64; Unity 6.7 LTS + URP queda como alternativa de respaldo. La selección para prototipo está condicionada a pruebas, no es irreversible para producción.
 - **D-057:** minería táctil mantenida, sin botón MINAR ni barra; cada voxel conserva el progreso cinco segundos. El mismo dedo arrastra la cámara y cambia de bloque sin interrumpir la minería.
 - **D-058:** el bloque se selecciona en la coordenada real donde toca el dedo, no desde el centro de cámara. El contorno sigue esa posición durante el arrastre; HUD y joystick conservan prioridad. MSAA 2× se añade para suavizar aristas 3D.
+- **D-059:** laboratorio de benchmark integrado en DBG: 15 combinaciones de escala 3D/AA en orden aleatorio, dos controles 85 % + MSAA 2× antes/después, bloqueo de personaje/cámara, sin modificar SQLite, cinco capturas AA a 85 %, JSON/CSV/ZIP exportable por SAF; sin afirmar medidas de GPU/temperatura que no estén disponibles.
 
 Pendiente después de D-054: caudal y capacidad de los puertos, agrupación temporal de transferencias y competencia entre puertos directos e insertadores. D-054 no reabre D-053.
 
@@ -311,14 +312,17 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: prueba física de la APK 0.3.2
+### Entregable activo: prueba física del laboratorio automático de la APK 0.3.3
 
-CI Linux y exportación ARM64 están aprobados (run 48741809855; artefacto 16499032861). El siguiente hito es actualizar la app paralela 0.3.1 a la APK 0.3.2 en el Samsung SM-A035M y comprobar físicamente:
+CI Linux y exportación ARM64 de 0.3.3 están aprobados (run 48751485250; artefacto 16503333407). El siguiente hito es actualizar la app paralela 0.3.2 a la APK 0.3.3 en el Samsung SM-A035M y ejecutar el laboratorio automático:
 
-- El contorno aparece en el voxel bajo el punto real del dedo y puede activarse/desactivarse desde DBG; no debe usar el centro de la cámara.
-- El mismo dedo actualiza la selección durante el arrastre y la minería no se interrumpe.
-- Comparar MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado, observando suavizado, nitidez, desenfoque y FPS.
-- No hay botón MINAR ni barra de progreso.
+- Pulsar una sola vez **INICIAR PRUEBA AUTOMÁTICA**; no se deben cambiar manualmente escala ni AA.
+- Confirmar las 17 muestras: 15 combinaciones + 2 controles, con cinco capturas comparables al 85 %.
+- Exportar `Deepstar_Benchmark_*.zip` mediante el selector nativo a Descargas y adjuntarlo al chat.
+- Comprobar JSON/CSV, dispositivo, configuraciones, FPS, p95/p99, VRAM, muestras de física y avisos de deriva.
+- Confirmar que el juego restaura la escala y el AA originales y que personaje/cámara vuelven a responder.
+- Verificar que el mundo voxel y SQLite no se modificaron.
+- Confirmar que el botón de copiar resumen al portapapeles funciona.
 - Tocar un bloque del mundo 3D inicia la minería; no limitar la selección a la antigua zona derecha.
 - Arrastrar el mismo dedo gira la cámara y permite cambiar de bloque sin soltar ni cancelar el contacto de minería.
 - Cada bloque conserva su propio avance durante cinco segundos; volver dentro del plazo lo reanuda, incluso después de soltar temporalmente.
@@ -327,14 +331,14 @@ CI Linux y exportación ARM64 están aprobados (run 48741809855; artefacto 16499
 - El joystick provisional, salto, panel DBG, copiar/guardar informe y estabilidad siguen funcionando.
 - Comparar escalas de resolución 3D 100 %, 85 % y 70 % en una escena equivalente, registrando FPS y sensación visual. La interfaz 2D debe seguir nítida.
 
-Instalación: 0.3.2 mantiene `org.deepstarfoundry.prototype.touchdebug031` y la misma firma estable que la app 0.3.1; debe actualizar esa aplicación. No desinstalar 0.3.1, 0.3.0 ni la original 0.1.0.
+Instalación: 0.3.3 mantiene `org.deepstarfoundry.prototype.touchdebug031` y la misma firma estable que la app 0.3.2; debe actualizar esa aplicación. No desinstalar 0.3.2, 0.3.1, 0.3.0 ni la original 0.1.0.
 
 Guía, hash, dispositivo y criterios completos: `docs/PROTOTYPE_TESTING.md`. Diseño técnico: `docs/ANDROID_CONTROLS_AND_DEBUG.md`.
 
-### Después de validar 0.3.2 físicamente
+### Después de validar 0.3.3 físicamente
 
-- Elegir una escala 3D predeterminada según las mediciones del mismo teléfono, sin perder la opción de cambiarla.
-- Elegir el método de antialiasing predeterminado con evidencia del SM-A035M, conservando la posibilidad de cambiarlo si tiene valor.
+- Analizar las métricas y capturas del benchmark 0.3.3; determinar qué escala/AA ofrece mejor equilibrio en SM-A035M y repetir si aparece una deriva superior al 10 %.
+- Mantener el benchmark reutilizable cuando se añadan máquinas, vetas y contenido.
 - Rediseñar progresivamente el joystick; su aspecto actual es provisional y el propietario ya indicó que todavía no es el diseño definitivo.
 - Validar streaming y persistencia con sesiones más largas.
 - Probar coordenadas globales enteras, origen desplazable y regiones alejadas.
