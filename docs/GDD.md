@@ -116,6 +116,16 @@ La cuadrícula determina la posición y el volumen reservado, no la forma visual
 
 Por D-065, las máquinas y construcciones normales rotan horizontalmente en incrementos de 90 grados (norte, este, sur y oeste). El metro es la resolución base del terreno y de la cuadrícula de colocación; no impide que los modelos, componentes, efectos y detalles visuales utilicen geometría más fina.
 
+#### Extracción uniforme de la primera perforadora — D-066
+
+La primera perforadora minera de combustión distribuye el trabajo mediante turnos rotativos deterministas entre las cuatro columnas verticales de su área 2×2. Tras completar una unidad de extracción, selecciona la siguiente columna con un bloque accesible y compatible. Las columnas agotadas o bloqueadas por dureza se omiten. Si ninguna columna tiene un objetivo válido, la máquina se detiene por falta de recurso.
+
+La velocidad 0,25 es el caudal total de referencia cuando el recurso tiene un tiempo base de minería de 1 segundo; no es una tasa independiente por columna. El progreso parcial y el índice de la siguiente columna deben persistir al guardar y cargar la partida.
+
+#### Idiomas iniciales — D-067
+
+El juego tendrá español latinoamericano e inglés como idiomas iniciales. La localización debe cubrir los nombres y descripciones de máquinas, módulos, recursos, bloques, objetos, recetas, menús, interfaz, tutoriales, avisos y demás textos de juego. El glosario y las reglas de nomenclatura se mantienen en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. Los nombres de ejemplo del glosario siguen siendo candidatos hasta que el propietario los apruebe.
+
 ### 6.2 Representación desde el espacio
 
 Al salir al espacio, el planeta debe poder verse como un cuerpo esférico. La representación exterior y el mundo jugable deben pertenecer al mismo planeta y compartir una identidad y datos coherentes —por ejemplo, semilla, regiones, biomas, recursos, exploración y cambios relevantes— aunque no tengan que ser una única malla geométrica.
