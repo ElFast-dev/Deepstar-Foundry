@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.50.0  
+> **Versión:** 1.51.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** definir y aprobar la dirección visual global antes de producir la primera rebanada artística. La APK 0.3.7 ya fue aceptada por el propietario; el robot tendrá 1,85 m de altura. La hoja de referencia aportada por el propietario es conceptual, no un diseño definitivo.
+> **Entregable activo:** construir la primera rebanada visual jugable siguiendo la dirección voxel industrial estilizada aprobada en D-063. La APK 0.3.7 ya fue aceptada y el robot tendrá 1,85 m. La hoja de referencia aportada por el propietario sigue siendo conceptual, no un diseño definitivo.
 
 ## 1. Visión del juego
 
@@ -68,13 +68,13 @@ La partida comienza con una cinemática breve: una cápsula aterriza en el plane
 
 Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: un módulo de taladro para picar/minar y un módulo de tala para cortar árboles (D-030 y D-032). El jugador puede extraer hierro, cobre, carbón y piedra, además de talar árboles, desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
 
-### 4.3 Dirección visual
+### 4.3 Dirección visual — D-063
 
-**Estado: pendiente de aprobación.** El proyecto ya define un mundo voxel con bloques de terreno de 1 × 1 × 1 m, una experiencia principal en primera persona, un robot humanoide modular de 1,85 m y una progresión industrial. Sin embargo, todavía no se ha elegido el lenguaje visual global: no están aprobados el grado de geometría cúbica o suavizada, el nivel de estilización, el tratamiento de materiales, la paleta, la iluminación ni la densidad de detalle.
+**Estado: aprobada.** Deepstar Foundry utilizará una dirección **voxel industrial estilizada**. El terreno conservará una lectura voxel clara y modificable con bloques base de 1 × 1 × 1 m; el robot, las herramientas y la maquinaria podrán utilizar geometría submétrica más elaborada, placas, biseles y piezas mecánicas, con siluetas limpias, robustas y reconocibles. El entorno natural y los objetos industriales deben contrastar, pero parecer parte del mismo universo.
 
-La hoja de vistas del robot aportada por el propietario el 11 de diciembre de 2026 se conserva como **referencia conceptual provisional**. No convierte sus proporciones, colores, piezas ni acabado en diseño definitivo. La dirección visual deberá coordinar planeta, vegetación, recursos, robot, herramientas, máquinas, fábricas y efectos para que pertenezcan al mismo universo.
+La dirección incorpora una influencia moderada de ciencia ficción industrial, sin perseguir el semi-realismo completo. La hoja de ocho vistas aportada por el propietario se conserva como referencia conceptual para el robot de 1,85 m. Su paleta amarilla/naranja, grafito, grises y acentos azul/cian es provisional; no se considera todavía el diseño final del personaje ni una paleta definitiva de todo el juego.
 
-La primera rebanada visual se realizará después de aprobar esa dirección y servirá para comprobar su coherencia y legibilidad en Android antes de producir arte definitivo.
+Las reglas de geometría, silueta, color, materiales, iluminación, animación y rendimiento quedan descritas en [docs/ART_DIRECTION.md](ART_DIRECTION.md). Los tonos exactos, los biomas, los materiales definitivos, las proporciones finales del robot y la apariencia de cada máquina se validarán mediante la primera rebanada visual jugable, no se fijan por anticipado.
 
 ## 5. El escáner y el mapa
 
@@ -895,6 +895,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.51.0 — 11 de diciembre de 2026
+
+- Se registra D-063: el propietario aprueba la dirección voxel industrial estilizada para Deepstar Foundry.
+- Se crea **docs/ART_DIRECTION.md** como guía de aplicación para terreno, vegetación, robot, maquinaria, color, materiales, iluminación, animación y rendimiento Android.
+- La hoja del robot se mantiene como referencia conceptual; la paleta del personaje es provisional y no define los colores de todo el planeta.
+- El siguiente entregable pasa a ser la primera rebanada visual jugable del planeta y el robot de 1,85 m, según la dirección aprobada.
 
 ### Revisión 1.50.0 — 11 de diciembre de 2026
 
