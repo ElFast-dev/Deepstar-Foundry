@@ -1,6 +1,6 @@
 # Propuesta de diseño — primera perforadora minera de combustión
 
-> **Estado:** propuesta en evaluación; los valores e interpretaciones de este documento no se consideran decisiones aprobadas hasta que el propietario las confirme.
+> **Estado:** propuesta en evaluación; D-066 confirma el reparto rotativo determinista entre las cuatro columnas y el caudal total de referencia. El resto de valores e interpretaciones siguen siendo propuestas hasta que se aprueben.
 > **Propósito:** definir el papel, las reglas funcionales, las fórmulas, las interfaces y las necesidades técnicas de la primera máquina de extracción automatizada.
 > **Decisiones relacionadas:** D-017 a D-023, D-031, D-033, D-039, D-041 a D-046, D-050 a D-054, D-064 y D-065.
 > **Dirección visual:** D-063, voxel industrial estilizado.
@@ -73,7 +73,7 @@ La perforadora no debe atravesar un bloque demasiado duro para alcanzar un miner
 
 ### 3.3 Reparto uniforme entre las cuatro casillas
 
-La recomendación es emplear un **turno rotativo determinista** entre las columnas elegibles:
+D-066 confirma emplear un **turno rotativo determinista** entre las columnas elegibles:
 
 - Una sola operación de extracción se completa cada vez.
 - Después de cada producto, la máquina selecciona la siguiente columna elegible.
@@ -84,7 +84,7 @@ La recomendación es emplear un **turno rotativo determinista** entre las column
 
 El rendimiento de 0,25 ítems/s es el rendimiento total de la máquina, no 0,25 por columna. Con cuatro columnas elegibles iguales, cada una recibe en promedio una cuarta parte del trabajo: 0,0625 ítems/s por columna, mientras el caudal total sigue siendo 0,25 ítems/s. De este modo se mantiene la cuenta energética propuesta de unos 6,67 productos por carbón.
 
-Esta regla evita que las columnas centrales o una coordenada concreta reciban siempre prioridad y hace que la excavación sea visualmente uniforme.
+Esta regla evita que las columnas centrales o una coordenada concreta reciban siempre prioridad y hace que la excavación sea visualmente uniforme. El estado del próximo turno debe persistir al guardar/cargar. D-066 confirma que 0,25 ítems/s es el caudal total de referencia para los recursos con tiempo base de 1 s.
 
 ## 4. Fórmulas de minería
 
@@ -384,7 +384,7 @@ La propuesta mantiene la coherencia con las decisiones existentes:
 - D-043 a D-045: perforación vertical descendente; puede atravesar roca común y produce piedra y minerales.
 - D-047: los recursos profundos no deben quedar revelados por una lectura global de reservas antes de la prospección/encuentro.
 - D-050 a D-054: cintas de dos carriles, puertos fijos, buffers compartidos y arbitraje determinista.
-- D-064 y D-065: cuadrícula de construcción de 1 m y rotaciones normales de 90 grados.
+- D-064 y D-065: cuadrícula de construcción de 1 m y rotaciones normales de 90 grados.\n- D-066: reparto rotativo justo entre las cuatro columnas.
 
 ## 14. Preguntas y parámetros pendientes
 
