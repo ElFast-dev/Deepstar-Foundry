@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. La 0.3.2 está exportada y pendiente de prueba física. La APK 0.3.3 añade el laboratorio automático; CI Linux y Android ARM64 superadas en run 48751485250; validación física pendiente.
+> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. El benchmark automático 0.3.3 se ejecutó físicamente en el SM-A035M; se detectaron problemas de validez en la medición y deriva cercana al 10 %. La APK 0.3.4 corrige el método; CI Linux y Android ARM64 superadas en run 48817461275; prueba física de la corrección pendiente.
 
 ---
 
@@ -201,61 +201,96 @@ Los tres informes confirman MSAA 2× (valor msaa_3d=1). Las imágenes aún muest
 ## 10. APK 0.3.2 — refinamiento del tacto y comparación de antialiasing
 
 **CI Linux y Android ARM64 superadas** en el run 48741809855.
+
 - El jugador emite un evento de objetivo al tocar, arrastrar y soltar.
 - El contorno se recalcula inmediatamente en respuesta a esos eventos, en lugar de esperar el temporizador de 0,06 segundos. El refresco temporizado permanece como respaldo para escritorio.
 - DBG ofrece cinco métodos: MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado.
 - El ajuste se guarda localmente y el JSON registra MSAA, Screen-space AA y la opción elegida.
-- Versión del paquete: 0.3.3 (versionCode=6); mantiene el package ID `org.deepstarfoundry.prototype.touchdebug031` y la firma estable para actualizar la app 0.3.2 sin borrar sus datos.
-- CI completa: [run 48751485250](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250).
-- Artefacto Android ARM64: [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407).
-- Artefacto ID: `16503333407`; ZIP de 31.609.051 bytes.
-- Creación: 11 de diciembre de 2026, 04:11:09 hora de Panamá.
-- Caducidad: 25 de diciembre de 2026, 04:11:07 hora de Panamá.
-- Linux validó matriz, estadísticas, CSV, ZIP, proyecto y persistencia voxel/SQLite; Android exportó el APK y verificó la biblioteca nativa Voxel Tools.
-- Artefacto ZIP Android ARM64: [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48741809855/artifacts/16499032861).
-- Artefacto ID: 16499032861; tamaño ZIP: 31.573.486 bytes.
+- Versión del paquete: 0.3.2 (versionCode=5); mantiene el package ID org.deepstarfoundry.prototype.touchdebug031.
+- CI completa: [run 48741809855](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48741809855).
+- Artefacto Android ARM64: [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48741809855/artifacts/16499032861).
+- Artefacto ID: 16499032861; tamaño ZIP 31.573.486 bytes.
 - Creación: 11 de diciembre de 2026, 03:08:46 hora de Panamá.
 - Caducidad: 25 de diciembre de 2026, 03:08:42 hora de Panamá.
 - Ambos trabajos CI terminaron correctamente: Linux validó la escena, DBG, selección y persistencia; Android ARM64 exportó el APK y verificó la biblioteca nativa Voxel Tools.
 
-### Próxima prueba física — APK 0.3.2
-- [ ] Comprobar si el contorno responde inmediatamente al tocar y arrastrar.
-- [ ] Comparar los cinco métodos en el mismo bloque, cámara, escala de resolución y luz.
-- [ ] Observar nitidez, suavizado, posible desenfoque y FPS.
-- [ ] Confirmar que cambiar de método desde DBG no provoca cuelgues ni regresiones.
-- [ ] Confirmar que la preferencia sobrevive al cerrar y reabrir.
-- [ ] Repetir controles, minería, colisión, guardado y JSON.
+El propietario había confirmado en la 0.3.1 que la selección bajo el dedo y el arrastre funcionaban, aunque la respuesta del contorno todavía era mejorable. No consta una prueba física separada de la 0.3.2.
 
-**Instalación:** la 0.3.2 conserva el package ID de la app paralela 0.3.1. Debe actualizar esa app, sin desinstalar 0.3.1 ni tocar las aplicaciones 0.3.0 y 0.1.0.
+## 11. APK 0.3.3 — primer benchmark físico
 
-## 11. APK 0.3.3 — laboratorio automático de benchmark
+**CI Linux y Android ARM64 superadas** en el run 48751485250; posteriormente, el propietario ejecutó el benchmark en el Samsung SM-A035M.
 
-**CI Linux y Android ARM64 superadas** en el run 48751485250; pendiente prueba física en Samsung SM-A035M.
+La APK 0.3.3 añade el botón INICIAR PRUEBA AUTOMÁTICA en DBG. El primer benchmark físico completó correctamente las 17 muestras (15 combinaciones + 2 controles), generó cinco capturas JPG y exportó el ZIP. El archivo recibido fue Deepstar_Benchmark_20261211_152906.zip.
 
-La APK 0.3.3 añade el botón **INICIAR PRUEBA AUTOMÁTICA** en DBG. Al pulsarlo:
-1. Congela temporalmente el personaje y la cámara en la vista actual.
-2. Prepara dos controles de referencia (85 % + MSAA 2×), uno antes y otro después de la matriz.
-3. Ejecuta las 15 combinaciones únicas de resolución 3D (100/85/70 %) y antialiasing (MSAA 2×/4×, SMAA 1×, FXAA y desactivado), en orden aleatorio registrado.
-4. Estabiliza cada configuración durante 2 s y mide durante 5 s.
-5. Captura cinco imágenes comparables al 85 %: una por método de antialiasing.
-6. Restaura las preferencias originales y permite exportar un único ZIP.
+### Datos de la primera ejecución
 
-Tiempo nominal: unos 2 minutos más las capturas y el empaquetado. Puede cancelarse; los resultados parciales se conservan y se marcan como cancelados.
+- Dispositivo: SM-A035M, Mali-G57, Android 13, Vulkan/Mobile, 1280×720 de viewport.
+- Control inicial: 60,07 FPS a 85 % + MSAA 2×.
+- Control final: 54,09 FPS con la misma configuración.
+- Deriva entre controles: −9,96 %. El indicador original no marcó warning porque el valor exacto quedó ligeramente por debajo del 10 %, aunque el texto redondeado mostró −10,0 %.
+- La ejecución completó 15 combinaciones y cinco capturas; el paquete contenía results.json, results.csv, captures/ y README.txt.
 
-### Métricas recogidas
+| Escala 3D | AA | FPS promedio informado | p95 de TIME_PROCESS (ms) |
+|---:|---|---:|---:|
+| 70 % | Desactivado | 60,1 | 17,86 |
+| 70 % | MSAA 2× | 59,9 | 18,80 |
+| 70 % | MSAA 4× | 59,5 | 31,55 |
+| 70 % | FXAA | 59,9 | 32,62 |
+| 70 % | SMAA 1× | 50,1 | 34,67 |
+| 85 % | Desactivado | 59,7 | 18,60 |
+| 85 % | MSAA 2× | 52,7 | 33,29 |
+| 85 % | MSAA 4× | 59,7 | 33,62 |
+| 85 % | FXAA | 43,1 | 36,85 |
+| 85 % | SMAA 1× | 40,0 | 34,56 |
+| 100 % | Desactivado | 39,9 | 33,91 |
+| 100 % | MSAA 2× | 57,9 | 33,49 |
+| 100 % | MSAA 4× | 42,5 | 36,57 |
+| 100 % | FXAA | 39,9 | 39,09 |
+| 100 % | SMAA 1× | 39,9 | 35,92 |
 
-Cada configuración registra frames contados, duración medida con reloj monotónico, FPS promedio calculados como frames/duración, FPS mínimo por intervalos de aproximadamente un segundo, distribución del tiempo de fotograma (media, mediana, p95, p99 y máximo), tiempo de física, draw calls, objetos renderizados, memoria gráfica y memoria estática consultable. Se registra el método AA y la escala realmente aplicados.
+Las cifras muestran variación irregular. La escala 70 % quedó cerca de 60 FPS con cuatro de los cinco métodos, mientras SMAA registró 50,1 FPS. Sin embargo, el 85 % y el 100 % presentan combinaciones con promedios de FPS que no concuerdan bien con los percentiles/medias de TIME_PROCESS. La deriva de −9,96 % además indica que la referencia cambió de forma relevante durante la misma sesión.
 
-No se presenta TIME_PROCESS como tiempo GPU dedicado. La API portable utilizada no expone la temperatura física del SoC ni la RAM física total. La memoria estática puede ser 0 en ciertos tipos de build. La comparación de referencia antes/después sirve para detectar deriva superior al 10 %, pero no constituye una medición térmica.
+### Revisión de las cinco capturas
 
-### Paquete exportado
+Las capturas se tomaron con escala 85 %. Las imágenes MSAA 2× y desactivado son idénticas píxel por píxel en los JPG recibidos. MSAA 4× modifica una pequeña parte de los bordes; SMAA/FXAA modifican algo más de píxeles y muestran una transición ligeramente más suave/borrosa en el horizonte. La escena es una superficie muy plana con pocos bordes geométricos; además, JPEG puede ocultar diferencias pequeñas. No es suficiente para determinar qué método produce el mejor resultado en el juego real.
 
-El botón **EXPORTAR ZIP A DESCARGAS** abre el selector nativo de archivos Android. El paquete contiene:
-- `results.json`: informe técnico, dispositivo, metodología, controles y las 17 muestras.
-- `results.csv`: una fila por muestra, lista para comparar.
-- `captures/`: cinco imágenes JPG de las configuraciones de AA a 85 %.
-- `README.txt`: explicación de la prueba y de sus límites.
+### Conclusión de la primera ejecución
 
-También hay un botón para copiar un resumen de texto al portapapeles y pegarlo en el chat. El ZIP se guarda primero en el almacenamiento privado del juego y después se copia a la ubicación escogida mediante el selector nativo; el mundo voxel y SQLite no se modifican.
+El benchmark 0.3.3 demuestra que el flujo automático, el informe y la exportación funcionan. No permite elegir todavía una escala ni un antialiasing definitivos. El cálculo de FPS se basaba en callbacks process_frame en vez del contador explícito de fotogramas dibujados, y el sistema no había habilitado la medición CPU/GPU del viewport disponible en Godot 4.7. La deriva quedó justo por debajo del umbral del 10 % y no se advirtió por el redondeo mostrado.
 
-**Condición para comparar ejecuciones distintas:** iniciar desde una posición/orientación y una zona de mundo parecidas, dejar que el mundo se estabilice y mantener el teléfono quieto. Dentro de una misma ejecución, personaje, cámara y escena permanecen fijos para todas las combinaciones.
+Estos hallazgos originan R-015 y la corrección técnica de la APK 0.3.4. No se debe tomar la tabla anterior como selección definitiva de ajustes.
+
+## 12. APK 0.3.4 — corrección del benchmark
+
+**CI Linux y Android ARM64 superadas** en el run 48817461275.
+
+- Versión del paquete: 0.3.4 (versionCode=7).
+- Mantiene el package ID org.deepstarfoundry.prototype.touchdebug031 y la firma estable; actualiza la aplicación de prueba 0.3.3 sin borrar sus datos.
+- Nombre visible: Deepstar Foundry — Prueba 0.3.4.
+- CI completa: [run 48817461275](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275).
+- Artefacto Android ARM64: [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613).
+- Artefacto ID: 16540506613; ZIP de 31.612.604 bytes.
+- Creación: 11 de diciembre de 2026 a las 10:48:34 hora de Panamá.
+- Caducidad: 25 de diciembre de 2026 a las 10:48:31 hora de Panamá.
+
+### Correcciones
+
+1. FPS promedio calculado con Engine.get_frames_drawn() delta / tiempo monotónico.
+2. Conteo y tasa de callbacks SceneTree.process_frame registrados por separado.
+3. Activación de RenderingServer.viewport_set_measure_render_time() para recopilar tiempo de renderizado CPU/GPU cuando el controlador lo admite. Si el valor GPU es cero, se declara no disponible.
+4. Se mantienen separados TIME_PROCESS y los tiempos específicos de renderizado CPU/GPU.
+5. Capturas PNG sin pérdida, en lugar de JPG.
+6. Se añade una advertencia cuando la deriva se aproxima al umbral (8–10 %), además de la advertencia al alcanzar el 10 %.
+
+CI Linux comprobó la matriz, estadísticas, CSV, generación del ZIP y capturas PNG; también pasó el arranque, DBG y la integración voxel/SQLite. Android ARM64 se exportó correctamente y verificó Voxel Tools. La disponibilidad efectiva del temporizador GPU en el Mali-G57 solo puede confirmarse en el teléfono.
+
+### Siguiente prueba física — APK 0.3.4
+
+1. Instalar la APK 0.3.4 como actualización de la aplicación de prueba 0.3.3. No desinstalar ni borrar datos.
+2. Abrir la misma zona representativa y dejar el teléfono estable.
+3. Abrir DBG y pulsar INICIAR PRUEBA AUTOMÁTICA una sola vez. No cambiar manualmente escalas ni AA.
+4. Al terminar, guardar el ZIP en Descargas con el selector nativo de Android y adjuntarlo al chat.
+5. Comprobar que el CSV incluye rendered_frames, process_frame_callbacks, GPU/CPU rendering times y que results.json indica si GPU timing estuvo disponible.
+6. Revisar las cinco capturas PNG y confirmar que las preferencias originales y el mundo SQLite permanecen intactos.
+
+**No desinstalar:** la 0.3.4 actualiza org.deepstarfoundry.prototype.touchdebug031, la aplicación paralela de pruebas. Mantener la original 0.1.0 y las apps históricas; no borrar sus datos.
