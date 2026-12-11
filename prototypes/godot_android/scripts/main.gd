@@ -578,7 +578,7 @@ func _apply_mining_effort(
 	record["last_work_msec"] = now_msec
 	_mining_work[position] = record
 
-	var completed: bool = elapsed >= required_seconds
+	var completed: bool = elapsed >= required_seconds - 0.001
 	return {
 		"name": str(profile.get("name", "Bloque")),
 		"elapsed": elapsed,
