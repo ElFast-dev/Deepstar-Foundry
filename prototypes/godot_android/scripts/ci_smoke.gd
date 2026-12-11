@@ -50,6 +50,37 @@ func _initialize() -> void:
 		quit(1)
 		return
 
+	# Load all first-scene scripts/resources to catch parser and dependency errors.
+	var required_resources: Array[String] = [
+		"res://scripts/player.gd",
+		"res://scripts/main.gd",
+		"res://scenes/player.tscn",
+		"res://scenes/main.tscn"
+	]
+	var resource_errors: Array[String] = []
+	for resource_path in required_resources:
+		var resource = load(resource_path)
+		if resource == null:
+			resource_errors.append(resource_path)
+
+	if not resource_errors.is_empty():
+		push_error("Prototype scripts or scenes failed to load: " + str(resource_errors))
+		quit(1)
+		return
+
+	var main_scene := load("res://scenes/main.tscn") as PackedScene
+	if main_scene == null:
+		push_error("Main scene is not a PackedScene.")
+		quit(1)
+		return
+
+	var main_instance := main_scene.instantiate()
+	if main_instance == null:
+		push_error("Main scene could not be instantiated.")
+		quit(1)
+		return
+	main_instance.free()
+
 	print(
 		"Deepstar Foundry prototype smoke test passed. "
 		+ "Voxel Tools classes are registered. Loaded extensions: "
