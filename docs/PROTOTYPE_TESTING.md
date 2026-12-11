@@ -144,6 +144,7 @@ El CI no puede demostrar la calidad táctil, la legibilidad de los botones, el f
 - [ ] El joystick visible responde y permite mover al personaje en todas las direcciones.
 - [ ] Deslizar por la zona derecha cambia la cámara de forma fluida.
 - [ ] Mantener MINAR muestra el progreso y rompe la piedra al completarse.
+- [ ] Mantener quieto el dedo en el área derecha inicia la minería; arrastrar en esa área cancela la minería y mueve la cámara.
 - [ ] Soltar MINAR cancela el progreso provisional.
 - [ ] Apuntar a otro bloque reinicia el progreso para el nuevo objetivo.
 - [ ] La colisión desaparece al romper el bloque.
