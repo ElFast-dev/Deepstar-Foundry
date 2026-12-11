@@ -36,7 +36,6 @@ Archivos principales verificados en esta rama:
 - `docs/ART_DIRECTION.md`: guía aprobada de dirección voxel industrial estilizada D-063.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
-- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: reglas de nomenclatura y localización.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
 
 Enlaces principales:
