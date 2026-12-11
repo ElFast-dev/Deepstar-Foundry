@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.52.0  
+> **Versión:** 1.53.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -895,6 +895,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.53.0 — 11 de diciembre de 2026
+
+- Se registra D-066: la perforadora inicial reparte su trabajo entre las cuatro columnas mediante turnos rotativos deterministas, con un caudal total de referencia de 0,25 ítems/s para recursos con 1 s de tiempo base.
+- Se registra D-067: el juego tendrá español latinoamericano e inglés como idiomas iniciales.
+- Se incorpora `docs/TERMINOLOGY_AND_LOCALIZATION.md` como glosario central propuesto y guía de nomenclatura, claves estables, localización y control de calidad. Los nombres individuales continúan pendientes de aprobación.
 
 ### Revisión 1.52.0 — 11 de diciembre de 2026
 
