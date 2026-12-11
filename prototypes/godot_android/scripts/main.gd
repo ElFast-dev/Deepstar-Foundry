@@ -17,51 +17,54 @@ const MAX_JUMP_BUTTON_SIZE: float = 200.0
 const DEFAULT_JOYSTICK_CENTER_RATIO: Vector2 = Vector2(0.12, 0.84)
 const DEFAULT_JUMP_CENTER_RATIO: Vector2 = Vector2(0.91, 0.86)
 const DEFAULT_LOOK_SENSITIVITY: float = 0.0025
-const ANTIALIASING_OPTIONS: Array[String] = [
-	"MSAA 2× — actual",
-	"MSAA 4× — mayor calidad/coste",
-	"SMAA 1× — bordes claros",
-	"FXAA — rápido, algo borroso",
-	"Desactivado"
+const ANTIALIASING_OPTION_KEYS: Array[String] = [
+	"AA_OPTION_MSAA_2X",
+	"AA_OPTION_MSAA_4X",
+	"AA_OPTION_SMAA_1X",
+	"AA_OPTION_FXAA",
+	"AA_OPTION_DISABLED"
 ]
+const LANGUAGE_PREFERENCE_AUTOMATIC: String = "auto"
+const LANGUAGE_PREFERENCE_SPANISH_LATAM: String = "es-419"
+const LANGUAGE_PREFERENCE_ENGLISH: String = "en"
 const MINING_PROFILES: Dictionary = {
 	1: {
-		"name": "Piedra",
+		"name_key": "BLOCK_STONE_NAME",
 		"seconds": 1.6,
 		"hardness": 1.6,
 		"required_tool": "manual",
 		"drop_profile": "stone"
 	},
 	2: {
-		"name": "Tierra",
+		"name_key": "BLOCK_DIRT_NAME",
 		"seconds": 0.55,
 		"hardness": 0.55,
 		"required_tool": "manual",
 		"drop_profile": "dirt"
 	},
 	3: {
-		"name": "Grava",
+		"name_key": "BLOCK_GRAVEL_NAME",
 		"seconds": 0.9,
 		"hardness": 0.9,
 		"required_tool": "manual",
 		"drop_profile": "gravel"
 	},
 	4: {
-		"name": "Mena de carbón",
+		"name_key": "ORE_COAL_NAME",
 		"seconds": 2.0,
 		"hardness": 2.0,
 		"required_tool": "manual",
 		"drop_profile": "coal"
 	},
 	5: {
-		"name": "Mena de cobre",
+		"name_key": "ORE_COPPER_NAME",
 		"seconds": 2.2,
 		"hardness": 2.2,
 		"required_tool": "manual",
 		"drop_profile": "copper_ore"
 	},
 	6: {
-		"name": "Mena de hierro",
+		"name_key": "ORE_IRON_NAME",
 		"seconds": 2.6,
 		"hardness": 2.6,
 		"required_tool": "manual",
@@ -117,6 +120,7 @@ var _jump_button_size: float = DEFAULT_JUMP_BUTTON_SIZE
 var _joystick_center_ratio: Vector2 = DEFAULT_JOYSTICK_CENTER_RATIO
 var _jump_center_ratio: Vector2 = DEFAULT_JUMP_CENTER_RATIO
 var _look_sensitivity: float = DEFAULT_LOOK_SENSITIVITY
+var _language_preference: String = LANGUAGE_PREFERENCE_AUTOMATIC
 var _layout_edit_button: Button
 var _is_exiting: bool = false
 
@@ -432,7 +436,8 @@ func _create_hud() -> void:
 
 	_status_label = Label.new()
 	_status_label.position = Vector2(18.0, 14.0)
-	_status_label.text = "DEEPSTAR FOUNDRY  |  PROTOTIPO ANDROID"
+	_status_label.text = tr("HUD_GAME_STATUS")
+	_status_label.set_meta("localization_key", "HUD_GAME_STATUS")
 	_status_label.add_theme_font_size_override("font_size", 17)
 	_status_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
 	_status_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.95))
@@ -449,7 +454,8 @@ func _create_hud() -> void:
 	_hud_root.add_child(_fps_label)
 
 	_look_hint = Label.new()
-	_look_hint.text = "MANTÉN SOBRE UN BLOQUE · ARRASTRA PARA MIRAR"
+	_look_hint.text = tr("HUD_LOOK_HINT")
+	_look_hint.set_meta("localization_key", "HUD_LOOK_HINT")
 	_look_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_look_hint.add_theme_font_size_override("font_size", 12)
 	_look_hint.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 0.82))
@@ -464,10 +470,9 @@ func _create_hud() -> void:
 	_create_debug_panel()
 	_hud_root.resized.connect(_layout_hud)
 	call_deferred("_layout_hud")
-	_update_status_message(
-		"Joystick izquierdo: mover. Toca un bloque y mantén; arrastra para mirar o cambiar de objetivo."
-		if OS.has_feature("mobile")
-		else "WASD: mover  |  Ratón: mirar  |  Mantén clic izquierdo: excavar  |  ESC: liberar ratón"
+	_set_localized_control_text(
+		_status_label,
+		"STATUS_MOBILE_HELP" if OS.has_feature("mobile") else "STATUS_DESKTOP_HELP"
 	)
 
 
@@ -487,7 +492,8 @@ func _create_mobile_controls() -> void:
 	)
 
 	_movement_caption = Label.new()
-	_movement_caption.text = "MOVER"
+	_movement_caption.text = tr("HUD_MOVE")
+	_movement_caption.set_meta("localization_key", "HUD_MOVE")
 	_movement_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_movement_caption.add_theme_font_size_override("font_size", 13)
 	_movement_caption.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
@@ -498,7 +504,8 @@ func _create_mobile_controls() -> void:
 	_movement_caption.visible = is_mobile
 	_hud_root.add_child(_movement_caption)
 
-	_jump_button = _make_hud_button("▲\nSALTAR", Vector2(_jump_button_size, _jump_button_size), Color(0.12, 0.34, 0.50))
+	_jump_button = _make_hud_button(tr("HUD_JUMP_BUTTON"), Vector2(_jump_button_size, _jump_button_size), Color(0.12, 0.34, 0.50))
+	_jump_button.set_meta("localization_key", "HUD_JUMP_BUTTON")
 	_jump_button.name = "JumpButton"
 	_jump_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_jump_button.visible = is_mobile
@@ -538,7 +545,8 @@ func _make_hud_button(label_text: String, minimum_size: Vector2, color: Color) -
 
 
 func _create_debug_panel() -> void:
-	_menu_button = _make_hud_button("MENÚ", Vector2(84.0, 48.0), Color(0.13, 0.20, 0.30))
+	_menu_button = _make_hud_button(tr("HUD_MENU"), Vector2(84.0, 48.0), Color(0.13, 0.20, 0.30))
+	_menu_button.set_meta("localization_key", "HUD_MENU")
 	_menu_button.name = "MainMenuButton"
 	_menu_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_menu_button.offset_left = -194.0
@@ -587,7 +595,8 @@ func _create_debug_panel() -> void:
 	panel_scroll.add_child(panel_column)
 
 	var title := Label.new()
-	title.text = "DEPURACIÓN Y DIAGNÓSTICO"
+	title.text = tr("DBG_PANEL_TITLE")
+	_set_localized_control_text(title, "DBG_PANEL_TITLE")
 	title.add_theme_font_size_override("font_size", 18)
 	title.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0))
 	panel_column.add_child(title)
@@ -600,20 +609,20 @@ func _create_debug_panel() -> void:
 	panel_column.add_child(_debug_info_label)
 
 	var outline_toggle := CheckButton.new()
-	outline_toggle.text = "Marcar contorno del bloque apuntado"
+	outline_toggle.text = tr("DBG_BLOCK_OUTLINE")
+	_set_localized_control_text(outline_toggle, "DBG_BLOCK_OUTLINE")
 	outline_toggle.button_pressed = _block_outline_enabled
 	outline_toggle.toggled.connect(_set_block_outline_enabled)
 	panel_column.add_child(outline_toggle)
 
 	var scale_label := Label.new()
-	scale_label.text = "Resolución 3D (menor puede mejorar FPS)"
+	scale_label.text = tr("DBG_RESOLUTION_HELP")
+	_set_localized_control_text(scale_label, "DBG_RESOLUTION_HELP")
 	scale_label.add_theme_color_override("font_color", Color(0.86, 0.91, 0.95))
 	panel_column.add_child(scale_label)
 
 	var scale_option := OptionButton.new()
-	scale_option.add_item("100 % — nativa", 0)
-	scale_option.add_item("85 % — equilibrada", 1)
-	scale_option.add_item("70 % — rendimiento", 2)
+	_set_localized_option_items(scale_option, PackedStringArray(["GRAPHICS_RESOLUTION_NATIVE", "GRAPHICS_RESOLUTION_BALANCED", "GRAPHICS_RESOLUTION_PERFORMANCE"]), 0)
 	var scale_index: int = 0
 	if is_equal_approx(_resolution_3d_scale, 0.85):
 		scale_index = 1
@@ -624,12 +633,13 @@ func _create_debug_panel() -> void:
 	panel_column.add_child(scale_option)
 
 	var antialiasing_label := Label.new()
-	antialiasing_label.text = "Suavizado de bordes 3D"
+	antialiasing_label.text = tr("DBG_AA_LABEL")
+	_set_localized_control_text(antialiasing_label, "DBG_AA_LABEL")
 	antialiasing_label.add_theme_color_override("font_color", Color(0.86, 0.91, 0.95))
 	panel_column.add_child(antialiasing_label)
 
 	var antialiasing_option := OptionButton.new()
-	for option_label in ANTIALIASING_OPTIONS:
+	for option_label in ANTIALIASING_OPTION_KEYS:
 		antialiasing_option.add_item(option_label)
 	antialiasing_option.select(_antialiasing_mode_index)
 	antialiasing_option.item_selected.connect(_on_antialiasing_mode_selected)
@@ -639,77 +649,88 @@ func _create_debug_panel() -> void:
 	panel_column.add_child(benchmark_separator)
 
 	var benchmark_title := Label.new()
-	benchmark_title.text = "LABORATORIO DE PRUEBAS AUTOMÁTICAS"
+	benchmark_title.text = tr("DBG_BENCHMARK_TITLE")
+	_set_localized_control_text(benchmark_title, "DBG_BENCHMARK_TITLE")
 	benchmark_title.add_theme_font_size_override("font_size", 15)
 	benchmark_title.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0))
 	panel_column.add_child(benchmark_title)
 
 	var benchmark_help := Label.new()
-	benchmark_help.text = "Mide las 15 combinaciones de escala y suavizado sin cambiar nada manualmente. Congela personaje/cámara y conserva el mundo."
+	benchmark_help.text = tr("DBG_BENCHMARK_HELP")
+	_set_localized_control_text(benchmark_help, "DBG_BENCHMARK_HELP")
 	benchmark_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	benchmark_help.add_theme_font_size_override("font_size", 12)
 	benchmark_help.add_theme_color_override("font_color", Color(0.72, 0.82, 0.90))
 	panel_column.add_child(benchmark_help)
 
 	_benchmark_button = _make_hud_button(
-		"INICIAR PRUEBA AUTOMÁTICA",
+		tr("DBG_BENCHMARK_START"),
 		Vector2(0.0, 48.0),
 		Color(0.12, 0.36, 0.42)
 	)
+	_set_localized_control_text(_benchmark_button, "DBG_BENCHMARK_START")
 	_benchmark_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_benchmark_button.pressed.connect(_start_automatic_benchmark)
 	panel_column.add_child(_benchmark_button)
 
 	_benchmark_export_button = _make_hud_button(
-		"EXPORTAR ZIP A DESCARGAS",
+		tr("DBG_BENCHMARK_EXPORT"),
 		Vector2(0.0, 44.0),
 		Color(0.12, 0.36, 0.28)
 	)
+	_set_localized_control_text(_benchmark_export_button, "DBG_BENCHMARK_EXPORT")
 	_benchmark_export_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_benchmark_export_button.disabled = true
 	_benchmark_export_button.pressed.connect(_open_benchmark_export_dialog)
 	panel_column.add_child(_benchmark_export_button)
 
 	_benchmark_copy_button = _make_hud_button(
-		"COPIAR RESUMEN PARA EL CHAT",
+		tr("DBG_BENCHMARK_COPY"),
 		Vector2(0.0, 44.0),
 		Color(0.18, 0.28, 0.40)
 	)
+	_set_localized_control_text(_benchmark_copy_button, "DBG_BENCHMARK_COPY")
 	_benchmark_copy_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_benchmark_copy_button.disabled = true
 	_benchmark_copy_button.pressed.connect(_copy_benchmark_summary)
 	panel_column.add_child(_benchmark_copy_button)
 
 	_benchmark_status_label = Label.new()
-	_benchmark_status_label.text = "Aún no se ha ejecutado ningún benchmark."
+	_benchmark_status_label.text = tr("DBG_BENCHMARK_NOT_RUN")
+	_benchmark_status_label.set_meta("localization_key", "DBG_BENCHMARK_NOT_RUN")
 	_benchmark_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_benchmark_status_label.add_theme_font_size_override("font_size", 12)
 	_benchmark_status_label.add_theme_color_override("font_color", Color(0.70, 0.86, 0.76))
 	panel_column.add_child(_benchmark_status_label)
 
 	var fps_toggle := CheckButton.new()
-	fps_toggle.text = "Mostrar FPS y memoria en pantalla"
+	fps_toggle.text = tr("DBG_SHOW_FPS")
+	_set_localized_control_text(fps_toggle, "DBG_SHOW_FPS")
 	fps_toggle.button_pressed = false
 	fps_toggle.toggled.connect(_on_performance_hud_toggled)
 	panel_column.add_child(fps_toggle)
 
 	var events_toggle := CheckButton.new()
-	events_toggle.text = "Registrar historial de eventos"
+	events_toggle.text = tr("DBG_RECORD_EVENTS")
+	_set_localized_control_text(events_toggle, "DBG_RECORD_EVENTS")
 	events_toggle.button_pressed = true
 	events_toggle.toggled.connect(_on_debug_recording_toggled)
 	panel_column.add_child(events_toggle)
 
-	var copy_button := _make_hud_button("COPIAR INFORME DEL TELÉFONO", Vector2(0.0, 48.0), Color(0.12, 0.36, 0.28))
+	var copy_button := _make_hud_button(tr("DBG_COPY_REPORT"), Vector2(0.0, 48.0), Color(0.12, 0.36, 0.28))
+	_set_localized_control_text(copy_button, "DBG_COPY_REPORT")
 	copy_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	copy_button.pressed.connect(_copy_debug_report)
 	panel_column.add_child(copy_button)
 
-	var save_button := _make_hud_button("GUARDAR INFORME EN EL JUEGO", Vector2(0.0, 46.0), Color(0.18, 0.28, 0.40))
+	var save_button := _make_hud_button(tr("DBG_SAVE_REPORT"), Vector2(0.0, 46.0), Color(0.18, 0.28, 0.40))
+	_set_localized_control_text(save_button, "DBG_SAVE_REPORT")
 	save_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	save_button.pressed.connect(_save_debug_report)
 	panel_column.add_child(save_button)
 
-	var close_button := _make_hud_button("CERRAR", Vector2(0.0, 42.0), Color(0.27, 0.29, 0.32))
+	var close_button := _make_hud_button(tr("DBG_CLOSE"), Vector2(0.0, 42.0), Color(0.27, 0.29, 0.32))
+	_set_localized_control_text(close_button, "DBG_CLOSE")
 	close_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	close_button.pressed.connect(_toggle_debug_panel)
 	panel_column.add_child(close_button)
@@ -808,6 +829,7 @@ func _apply_mining_effort(
 		now_msec = Time.get_ticks_msec()
 
 	var profile: Dictionary = _get_mining_profile(voxel_id)
+	var profile_name: String = _get_mining_profile_name(profile, voxel_id)
 	var record: Dictionary = _mining_work.get(position, {})
 	var is_new_record: bool = record.is_empty()
 	if not is_new_record:
@@ -823,7 +845,7 @@ func _apply_mining_effort(
 		}
 		_record_debug_event(
 			"Se inició o reinició el avance de %s en %s."
-			% [str(profile.get("name", "Bloque")), str(position)]
+			% [profile_name, str(position)]
 		)
 
 	var elapsed: float = float(record.get("elapsed", 0.0)) + maxf(delta, 0.0)
@@ -835,7 +857,7 @@ func _apply_mining_effort(
 
 	var completed: bool = elapsed >= required_seconds - 0.001
 	return {
-		"name": str(profile.get("name", "Bloque")),
+		"name": profile_name,
 		"elapsed": elapsed,
 		"required_seconds": required_seconds,
 		"progress_fraction": clampf(elapsed / required_seconds, 0.0, 1.0),
@@ -964,13 +986,13 @@ func _set_block_outline_enabled(enabled: bool) -> void:
 func _apply_benchmark_settings(scale_value: float, aa_index: int) -> void:
 	# Benchmark-only override: do not save temporary settings into the user's preferences.
 	_resolution_3d_scale = clampf(scale_value, 0.70, 1.0)
-	_antialiasing_mode_index = clampi(aa_index, 0, ANTIALIASING_OPTIONS.size() - 1)
+	_antialiasing_mode_index = clampi(aa_index, 0, ANTIALIASING_OPTION_KEYS.size() - 1)
 	get_viewport().scaling_3d_scale = _resolution_3d_scale
 	_apply_antialiasing_mode()
 
 
 func _get_antialiasing_label_for_index(index: int) -> String:
-	return ANTIALIASING_OPTIONS[clampi(index, 0, ANTIALIASING_OPTIONS.size() - 1)]
+	return ANTIALIASING_OPTION_KEYS[clampi(index, 0, ANTIALIASING_OPTION_KEYS.size() - 1)]
 
 
 func _start_automatic_benchmark() -> void:
@@ -1095,7 +1117,7 @@ func _on_resolution_scale_selected(index: int) -> void:
 
 
 func _on_antialiasing_mode_selected(index: int) -> void:
-	if index < 0 or index >= ANTIALIASING_OPTIONS.size():
+	if index < 0 or index >= ANTIALIASING_OPTION_KEYS.size():
 		return
 	_antialiasing_mode_index = index
 	_apply_antialiasing_mode()
@@ -1126,7 +1148,95 @@ func _apply_antialiasing_mode() -> void:
 
 
 func _get_antialiasing_label() -> String:
-	return ANTIALIASING_OPTIONS[clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTIONS.size() - 1)]
+	return ANTIALIASING_OPTION_KEYS[clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTION_KEYS.size() - 1)]
+
+
+func _normalize_language_preference(value: String) -> String:
+	var normalized: String = value.strip_edges().to_lower().replace("_", "-")
+	if normalized in ["en", "en-us", "en-gb"]:
+		return LANGUAGE_PREFERENCE_ENGLISH
+	if normalized in ["es", "es-419", "es-mx", "es-ar", "es-cl", "es-co", "es-pe"]:
+		return LANGUAGE_PREFERENCE_SPANISH_LATAM
+	return LANGUAGE_PREFERENCE_AUTOMATIC
+
+
+func _resolve_language_preference(preference: String) -> String:
+	if preference != LANGUAGE_PREFERENCE_AUTOMATIC:
+		return preference
+	var device_language: String = OS.get_locale_language().to_lower().replace("_", "-")
+	return LANGUAGE_PREFERENCE_ENGLISH if device_language.begins_with("en") else LANGUAGE_PREFERENCE_SPANISH_LATAM
+
+
+func _get_language_option_index() -> int:
+	match _language_preference:
+		LANGUAGE_PREFERENCE_SPANISH_LATAM:
+			return 1
+		LANGUAGE_PREFERENCE_ENGLISH:
+			return 2
+		_:
+			return 0
+
+
+func _set_localized_control_text(control: Control, key: String) -> void:
+	if control == null:
+		return
+	control.set_meta("localization_key", key)
+	if control is Button:
+		(control as Button).text = tr(key)
+	elif control is Label:
+		(control as Label).text = tr(key)
+
+
+func _set_localized_option_items(option: OptionButton, keys: PackedStringArray, selected_index: int) -> void:
+	option.clear()
+	option.set_meta("localization_item_keys", keys)
+	for key in keys:
+		option.add_item(tr(key))
+	if selected_index >= 0 and selected_index < option.item_count:
+		option.select(selected_index)
+
+
+func _refresh_localized_controls(node: Node) -> void:
+	if node.has_meta("localization_key") and node is Control:
+		_set_localized_control_text(node as Control, str(node.get_meta("localization_key")))
+	if node is OptionButton and node.has_meta("localization_item_keys"):
+		var option := node as OptionButton
+		var keys: PackedStringArray = option.get_meta("localization_item_keys")
+		_set_localized_option_items(option, keys, option.selected)
+	for child in node.get_children():
+		_refresh_localized_controls(child)
+
+
+func _apply_game_language(preference: String, save_preference: bool = true, rebuild_menu: bool = true) -> void:
+	_language_preference = _normalize_language_preference(preference)
+	var resolved: String = _resolve_language_preference(_language_preference)
+	# The game stores the Latin American Spanish preference as es-419.
+	# Godot 4.7 uses its generic Spanish locale internally ("es").
+	TranslationServer.set_locale("en" if resolved == LANGUAGE_PREFERENCE_ENGLISH else "es")
+	if save_preference:
+		_save_debug_preferences()
+	if _hud_root != null:
+		_refresh_localized_controls(_hud_root)
+	if rebuild_menu and _menu_visible and _menu_layer != null and _menu_layer.visible:
+		_build_menu_page(_menu_page)
+
+
+func _on_language_selected(index: int) -> void:
+	var preferences: Array[String] = [
+		LANGUAGE_PREFERENCE_AUTOMATIC,
+		LANGUAGE_PREFERENCE_SPANISH_LATAM,
+		LANGUAGE_PREFERENCE_ENGLISH
+	]
+	if index < 0 or index >= preferences.size():
+		return
+	_apply_game_language(preferences[index])
+
+
+func _get_mining_profile_name(profile: Dictionary, voxel_id: int = -1) -> String:
+	var name_key: String = str(profile.get("name_key", "BLOCK_UNKNOWN_NAME"))
+	if name_key == "BLOCK_UNKNOWN_NAME":
+		return tr(name_key).format({"id": voxel_id})
+	return tr(name_key)
 
 
 func _get_msaa_3d_label(value: int) -> String:
@@ -1167,8 +1277,9 @@ func _load_debug_preferences() -> void:
 		_joystick_center_ratio = config.get_value("controls", "joystick_center_ratio", DEFAULT_JOYSTICK_CENTER_RATIO)
 		_jump_center_ratio = config.get_value("controls", "jump_center_ratio", DEFAULT_JUMP_CENTER_RATIO)
 		_look_sensitivity = float(config.get_value("controls", "look_sensitivity", DEFAULT_LOOK_SENSITIVITY))
+		_language_preference = _normalize_language_preference(str(config.get_value("language", "preferred_language", LANGUAGE_PREFERENCE_AUTOMATIC)))
 	_resolution_3d_scale = clampf(_resolution_3d_scale, 0.70, 1.0)
-	_antialiasing_mode_index = clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTIONS.size() - 1)
+	_antialiasing_mode_index = clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTION_KEYS.size() - 1)
 	_joystick_size = clampf(_joystick_size, MIN_JOYSTICK_SIZE, MAX_JOYSTICK_SIZE)
 	_jump_button_size = clampf(_jump_button_size, MIN_JUMP_BUTTON_SIZE, MAX_JUMP_BUTTON_SIZE)
 	_look_sensitivity = clampf(_look_sensitivity, 0.0010, 0.0050)
@@ -1176,6 +1287,7 @@ func _load_debug_preferences() -> void:
 	_jump_center_ratio = _jump_center_ratio.clamp(Vector2.ZERO, Vector2.ONE)
 	get_viewport().scaling_3d_scale = _resolution_3d_scale
 	_apply_antialiasing_mode()
+	_apply_game_language(_language_preference, false, false)
 	if _player != null:
 		_player.call("set_look_sensitivity", _look_sensitivity)
 	if _hud_root != null:
@@ -1184,6 +1296,7 @@ func _load_debug_preferences() -> void:
 
 func _save_debug_preferences() -> void:
 	var config := ConfigFile.new()
+	config.set_value("language", "preferred_language", _language_preference)
 	config.set_value("world", "visual_slice_voxel_seeded", _visual_slice_voxel_seeded)
 	config.set_value("debug", "block_outline_enabled", _block_outline_enabled)
 	config.set_value("graphics", "resolution_3d_scale", _resolution_3d_scale)
@@ -1314,14 +1427,14 @@ func _create_main_menu() -> void:
 	_menu_panel.add_child(panel_column)
 
 	_menu_title = Label.new()
-	_menu_title.text = "DEEPSTAR FOUNDRY"
+	_menu_title.text = tr("GAME_TITLE")
 	_menu_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_menu_title.add_theme_font_size_override("font_size", 29)
 	_menu_title.add_theme_color_override("font_color", Color(0.92, 0.96, 1.0))
 	panel_column.add_child(_menu_title)
 
 	_menu_subtitle = Label.new()
-	_menu_subtitle.text = "PROTOTIPO JUGABLE · MENÚ PROVISIONAL"
+	_menu_subtitle.text = tr("MENU_PROTOTYPE_SUBTITLE")
 	_menu_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_menu_subtitle.add_theme_font_size_override("font_size", 12)
 	_menu_subtitle.add_theme_color_override("font_color", Color(0.63, 0.77, 0.88))
@@ -1454,45 +1567,53 @@ func _build_menu_page(page: String) -> void:
 
 	match page:
 		"main":
-			_menu_title.text = "DEEPSTAR FOUNDRY"
-			_menu_subtitle.text = "EXPLORACIÓN · CONSTRUCCIÓN · AUTOMATIZACIÓN"
+			_menu_title.text = tr("GAME_TITLE")
+			_menu_subtitle.text = tr("MENU_WORLD_TAGLINE")
 			_add_menu_button(
-				"ENTRAR AL MUNDO" if not _has_entered_world else "CONTINUAR",
+				tr("MENU_ENTER_WORLD") if not _has_entered_world else tr("MENU_CONTINUE"),
 				_resume_game,
 				Color(0.10, 0.39, 0.54)
 			)
 			_add_menu_button(
-				"AJUSTES",
+				tr("MENU_SETTINGS"),
 				func() -> void: _build_menu_page("settings"),
 				Color(0.15, 0.26, 0.38)
 			)
-			_add_menu_footer_button("SALIR DEL PROTOTIPO", _save_and_exit, Color(0.28, 0.20, 0.22))
+			_add_menu_footer_button(tr("MENU_EXIT_PROTOTYPE"), _save_and_exit, Color(0.28, 0.20, 0.22))
 			var note := Label.new()
-			note.text = "Prototipo técnico. El mundo se guarda automáticamente en este dispositivo."
+			note.text = tr("MENU_TECHNICAL_NOTE")
 			note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			note.add_theme_font_size_override("font_size", 12)
 			note.add_theme_color_override("font_color", Color(0.66, 0.77, 0.84))
 			_menu_content.add_child(note)
 		"settings":
-			_menu_title.text = "AJUSTES"
-			_menu_subtitle.text = "PERSONALIZA TU EXPERIENCIA"
+			_menu_title.text = tr("SETTINGS_TITLE")
+			_menu_subtitle.text = tr("SETTINGS_SUBTITLE")
+			var language_label := Label.new()
+			language_label.text = tr("SETTINGS_LANGUAGE_LABEL")
+			_menu_content.add_child(language_label)
+			var language_option := OptionButton.new()
+			_set_localized_option_items(language_option, PackedStringArray(["LANGUAGE_AUTOMATIC", "LANGUAGE_SPANISH_LATAM", "LANGUAGE_ENGLISH"]), _get_language_option_index())
+			language_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			language_option.item_selected.connect(_on_language_selected)
+			_menu_content.add_child(language_option)
 			_add_menu_button(
-				"CONTROLES TÁCTILES",
+				tr("SETTINGS_TOUCH_CONTROLS"),
 				func() -> void: _build_menu_page("controls"),
 				Color(0.10, 0.36, 0.48)
 			)
 			_add_menu_button(
-				"PANTALLA Y GRÁFICOS",
+				tr("SETTINGS_SCREEN_GRAPHICS"),
 				func() -> void: _build_menu_page("graphics"),
 				Color(0.15, 0.26, 0.38)
 			)
-			_add_menu_footer_button("VOLVER AL MENÚ PRINCIPAL", func() -> void: _build_menu_page("main"), Color(0.25, 0.29, 0.34))
+			_add_menu_footer_button(tr("MENU_BACK_MAIN"), func() -> void: _build_menu_page("main"), Color(0.25, 0.29, 0.34))
 		"controls":
-			_menu_title.text = "CONTROLES TÁCTILES"
-			_menu_subtitle.text = "TAMAÑO · POSICIÓN · SENSIBILIDAD"
+			_menu_title.text = tr("CONTROLS_TITLE")
+			_menu_subtitle.text = tr("CONTROLS_SUBTITLE")
 			_add_menu_slider(
-				"Tamaño del joystick",
+				tr("CONTROL_JOYSTICK_SIZE"),
 				_joystick_size,
 				MIN_JOYSTICK_SIZE,
 				MAX_JOYSTICK_SIZE,
@@ -1502,7 +1623,7 @@ func _build_menu_page(page: String) -> void:
 				Callable(self, "_on_joystick_size_changed")
 			)
 			_add_menu_slider(
-				"Tamaño del botón SALTAR (cuadrado)",
+				tr("CONTROL_JUMP_BUTTON_SIZE"),
 				_jump_button_size,
 				MIN_JUMP_BUTTON_SIZE,
 				MAX_JUMP_BUTTON_SIZE,
@@ -1512,7 +1633,7 @@ func _build_menu_page(page: String) -> void:
 				Callable(self, "_on_jump_button_size_changed")
 			)
 			_add_menu_slider(
-				"Sensibilidad de cámara",
+				tr("CONTROL_CAMERA_SENSITIVITY"),
 				_look_sensitivity,
 				0.0010,
 				0.0050,
@@ -1522,28 +1643,26 @@ func _build_menu_page(page: String) -> void:
 				Callable(self, "_on_look_sensitivity_changed")
 			)
 			_layout_edit_button = _add_menu_button(
-				"EDITAR POSICIONES EN PANTALLA",
+				tr("CONTROL_EDIT_POSITIONS"),
 				_begin_controls_layout_editing,
 				Color(0.10, 0.39, 0.48)
 			)
-			_add_menu_footer_button("RESTABLECER CONTROLES", _reset_controls_layout, Color(0.25, 0.29, 0.34))
-			_add_menu_footer_button("VOLVER A AJUSTES", func() -> void: _build_menu_page("settings"), Color(0.25, 0.29, 0.34))
+			_add_menu_footer_button(tr("CONTROL_RESET"), _reset_controls_layout, Color(0.25, 0.29, 0.34))
+			_add_menu_footer_button(tr("CONTROL_BACK_SETTINGS"), func() -> void: _build_menu_page("settings"), Color(0.25, 0.29, 0.34))
 			var hint := Label.new()
-			hint.text = "Puedes cambiar el tamaño y arrastrar cada control hasta una posición cómoda. Los cambios se guardan en este dispositivo."
+			hint.text = tr("CONTROL_HINT")
 			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			hint.add_theme_font_size_override("font_size", 12)
 			hint.add_theme_color_override("font_color", Color(0.68, 0.79, 0.86))
 			_menu_content.add_child(hint)
 		"graphics":
-			_menu_title.text = "PANTALLA Y GRÁFICOS"
-			_menu_subtitle.text = "OPCIONES DEL PROTOTIPO"
+			_menu_title.text = tr("GRAPHICS_TITLE")
+			_menu_subtitle.text = tr("GRAPHICS_SUBTITLE")
 			var scale_label := Label.new()
-			scale_label.text = "Resolución 3D"
+			scale_label.text = tr("GRAPHICS_RESOLUTION")
 			_menu_content.add_child(scale_label)
 			var scale_option := OptionButton.new()
-			scale_option.add_item("100 % — nativa", 0)
-			scale_option.add_item("85 % — equilibrada", 1)
-			scale_option.add_item("70 % — rendimiento", 2)
+			_set_localized_option_items(scale_option, PackedStringArray(["GRAPHICS_RESOLUTION_NATIVE", "GRAPHICS_RESOLUTION_BALANCED", "GRAPHICS_RESOLUTION_PERFORMANCE"]), 0)
 			var scale_index: int = 0
 			if is_equal_approx(_resolution_3d_scale, 0.85):
 				scale_index = 1
@@ -1553,16 +1672,16 @@ func _build_menu_page(page: String) -> void:
 			scale_option.item_selected.connect(_on_resolution_scale_selected)
 			_menu_content.add_child(scale_option)
 			var aa_label := Label.new()
-			aa_label.text = "Suavizado de bordes"
+			aa_label.text = tr("GRAPHICS_AA_LABEL")
 			_menu_content.add_child(aa_label)
 			var aa_option := OptionButton.new()
-			for option_label in ANTIALIASING_OPTIONS:
-				aa_option.add_item(option_label)
-			aa_option.select(_antialiasing_mode_index)
+			_set_localized_option_items(aa_option, PackedStringArray(ANTIALIASING_OPTION_KEYS), _antialiasing_mode_index)
 			aa_option.item_selected.connect(_on_antialiasing_mode_selected)
 			_menu_content.add_child(aa_option)
-			_add_menu_footer_button("VOLVER A AJUSTES", func() -> void: _build_menu_page("settings"), Color(0.25, 0.29, 0.34))
+			_add_menu_footer_button(tr("GRAPHICS_BACK_SETTINGS"), func() -> void: _build_menu_page("settings"), Color(0.25, 0.29, 0.34))
 	_layout_menu_panel()
+
+
 
 
 func _add_menu_button(label_text: String, callback: Callable, color: Color) -> Button:
@@ -1674,11 +1793,11 @@ func _begin_controls_layout_editing() -> void:
 	for child in _menu_content.get_children():
 		_menu_content.remove_child(child)
 		child.queue_free()
-	_menu_subtitle.text = "MUEVE LOS CONTROLES · TERMINAR PARA GUARDAR"
+	_menu_subtitle.text = tr("CONTROL_EDIT_SUBTITLE")
 	_menu_scroll.visible = false
 	_clear_menu_footer()
 	var finish_button := _add_menu_footer_button(
-		"TERMINAR Y GUARDAR",
+		tr("CONTROL_FINISH_SAVE"),
 		_finish_controls_layout_editing,
 		Color(0.10, 0.39, 0.48)
 	)
@@ -1702,9 +1821,9 @@ func _finish_controls_layout_editing() -> void:
 func _create_layout_drag_handles() -> void:
 	_remove_layout_handles()
 	if _joystick != null:
-		_joystick_layout_handle = _create_layout_drag_handle(_joystick, "MOVER JOYSTICK")
+		_joystick_layout_handle = _create_layout_drag_handle(_joystick, tr("CONTROL_MOVE_JOYSTICK"))
 	if _jump_button != null:
-		_jump_layout_handle = _create_layout_drag_handle(_jump_button, "MOVER SALTAR")
+		_jump_layout_handle = _create_layout_drag_handle(_jump_button, tr("CONTROL_MOVE_JUMP"))
 
 
 func _create_layout_drag_handle(target: Control, label_text: String) -> Control:
@@ -1800,7 +1919,7 @@ func _get_mining_profile(voxel_id: int) -> Dictionary:
 	if MINING_PROFILES.has(voxel_id):
 		return MINING_PROFILES[voxel_id]
 	return {
-		"name": "Bloque %d" % voxel_id,
+		"name_key": "BLOCK_UNKNOWN_NAME",
 		"seconds": 2.0,
 		"hardness": 2.0,
 		"required_tool": "manual",
@@ -1827,7 +1946,7 @@ func _finish_mining_block(
 			"Bloque excavado: %s (ID %d) en %s."
 			% [profile_name, voxel_id, str(position)]
 		)
-		_update_status_message("Bloque excavado: " + profile_name)
+		_update_status_message(tr("STATUS_BLOCK_MINED").format({"resource": profile_name}))
 		_save_modified_blocks()
 
 	_mining_work.erase(position)
@@ -1836,6 +1955,7 @@ func _finish_mining_block(
 
 func _update_status_message(message: String) -> void:
 	if _status_label != null:
+		_status_label.remove_meta("localization_key")
 		_status_label.text = message
 
 
