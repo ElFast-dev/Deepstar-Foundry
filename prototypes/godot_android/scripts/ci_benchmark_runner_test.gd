@@ -61,7 +61,8 @@ func _run_test() -> void:
 		_fail("The frame-time p99 percentile is incorrect.")
 		return
 
-	var empty_distribution: Dictionary = runner.call("calculate_distribution", [])
+	var empty_samples: Array[float] = []
+	var empty_distribution: Dictionary = runner.call("calculate_distribution", empty_samples)
 	if int(empty_distribution.get("samples", -1)) != 0:
 		_fail("An empty sample set must return a safe empty distribution.")
 		return
@@ -90,7 +91,8 @@ func _run_test() -> void:
 		"video_memory_peak_bytes": 61000000.0,
 		"app_static_memory_peak_bytes": 50000000.0
 	}
-	var csv: String = runner.call("build_csv", [sample_record])
+	var sample_rows: Array[Dictionary] = [sample_record]
+	var csv: String = runner.call("build_csv", sample_rows)
 	if not csv.contains("average_fps") or not csv.contains("60.00000"):
 		_fail("The benchmark CSV is missing the expected header or values.")
 		return
