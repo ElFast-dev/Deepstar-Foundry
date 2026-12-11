@@ -268,9 +268,9 @@ func _create_hud() -> void:
 	_hud_root.add_child(_fps_label)
 
 	_look_hint = Label.new()
-	_look_hint.text = "DESLIZA PARA MIRAR"
+	_look_hint.text = "DESLIZA PARA MIRAR · MANTÉN PARA MINAR"
 	_look_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_look_hint.add_theme_font_size_override("font_size", 13)
+	_look_hint.add_theme_font_size_override("font_size", 12)
 	_look_hint.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 0.82))
 	_look_hint.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.95))
 	_look_hint.add_theme_constant_override("shadow_offset_x", 1)
@@ -284,7 +284,7 @@ func _create_hud() -> void:
 	_hud_root.resized.connect(_layout_hud)
 	call_deferred("_layout_hud")
 	_update_status_message(
-		"Desliza a la derecha para mirar. Mantén MINAR para excavar."
+		"Joystick izquierdo: mover. Derecha: desliza para mirar o mantén para minar."
 		if OS.has_feature("mobile")
 		else "WASD: mover  |  Ratón: mirar  |  Mantén clic izquierdo: excavar  |  ESC: liberar ratón"
 	)
@@ -402,9 +402,15 @@ func _create_debug_panel() -> void:
 	_debug_panel.add_theme_stylebox_override("panel", panel_style)
 	_hud_root.add_child(_debug_panel)
 
+	var panel_scroll := ScrollContainer.new()
+	panel_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_debug_panel.add_child(panel_scroll)
+
 	var panel_column := VBoxContainer.new()
+	panel_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel_column.add_theme_constant_override("separation", 8)
-	_debug_panel.add_child(panel_column)
+	panel_scroll.add_child(panel_column)
 
 	var title := Label.new()
 	title.text = "DEPURACIÓN Y DIAGNÓSTICO"
