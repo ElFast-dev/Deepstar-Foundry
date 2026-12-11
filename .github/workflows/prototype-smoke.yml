@@ -50,8 +50,15 @@ jobs:
       - name: Verify Godot version
         run: godot --version
 
+      - name: Import project resources and CSV translations
+        run: godot --headless --editor --path prototypes/godot_android --import --quit
+
+
       - name: Verify native Voxel Tools classes
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
+
+      - name: Verify Spanish and English localization
+        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_localization_test.gd
 
       - name: Start the real project scene and reject script/runtime errors
         shell: bash
@@ -133,6 +140,9 @@ jobs:
 
       - name: Install pinned Voxel Tools GDExtension
         run: python tools/setup_voxel_tools.py --project prototypes/godot_android
+
+      - name: Import Android project resources and translations
+        run: godot --headless --editor --path prototypes/godot_android --import --quit
 
       - name: Configure Godot Android SDK paths
         shell: bash
