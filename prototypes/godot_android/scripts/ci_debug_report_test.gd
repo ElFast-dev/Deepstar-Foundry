@@ -65,6 +65,11 @@ func _run_test() -> void:
 		push_error("The diagnostic report is empty.")
 		quit(1)
 		return
+	var graphics_report: Dictionary = report.get("graphics", {})
+	if int(graphics_report.get("msaa_3d", -1)) != int(Viewport.MSAA_2X):
+		push_error("The project does not report the expected 2x 3D MSAA setting.")
+		quit(1)
+		return
 
 	var player: Node = main.get_node("Player")
 	var mining_events: Array[bool] = []
@@ -77,20 +82,46 @@ func _run_test() -> void:
 
 	var right_touch := InputEventScreenTouch.new()
 	right_touch.index = 3
-	right_touch.position = Vector2(1000.0, 360.0)
+	right_touch.position = Vector2(320.0, 360.0)
 	right_touch.pressed = true
 	player.call("_handle_screen_touch", right_touch)
 	if mining_events.size() != 1 or not mining_events[0]:
-		push_error("Holding the right side did not activate mining.")
+		push_error("Touching the world did not activate mining.")
+		quit(1)
+		return
+	if not bool(player.call("has_mining_touch")):
+		push_error("The player did not retain the active mining touch position.")
+		quit(1)
+		return
+	var initial_aim_position: Vector2 = main.call("_get_current_aim_screen_position")
+	if initial_aim_position != right_touch.position:
+		push_error("The selected voxel ray did not originate at the finger touch position.")
+		quit(1)
+		return
+	var center_ray: Dictionary = main.call(
+		"_get_selection_ray",
+		get_viewport().get_visible_rect().size * 0.5
+	)
+	var touch_ray: Dictionary = main.call("_get_selection_ray", initial_aim_position)
+	var center_direction: Vector3 = center_ray["direction"]
+	var touch_direction: Vector3 = touch_ray["direction"]
+	if center_direction.is_equal_approx(touch_direction):
+		push_error("Touch selection still uses the camera-center ray.")
 		quit(1)
 		return
 
 	var right_drag := InputEventScreenDrag.new()
 	right_drag.index = 3
-	right_drag.screen_relative = Vector2(10.0, -10.0)
+	right_drag.position = Vector2(380.0, 330.0)
+	right_drag.screen_relative = Vector2(60.0, -30.0)
 	player.call("_handle_screen_drag", right_drag)
 	if mining_events.size() != 1:
 		push_error("Camera dragging released the mining hold; contact should remain active.")
+		quit(1)
+		return
+	var dragged_aim_position: Vector2 = main.call("_get_current_aim_screen_position")
+	if dragged_aim_position != right_drag.position:
+		push_error("Dragging did not move the selected voxel position with the finger.")
 		quit(1)
 		return
 
@@ -100,7 +131,11 @@ func _run_test() -> void:
 	right_release.pressed = false
 	player.call("_handle_screen_touch", right_release)
 	if mining_events.size() != 2 or mining_events[1]:
-		push_error("Releasing the right side did not end the mining hold.")
+		push_error("Releasing the mining touch did not end the mining hold.")
+		quit(1)
+		return
+	if bool(player.call("has_mining_touch")):
+		push_error("The mining touch position remained active after releasing the finger.")
 		quit(1)
 		return
 

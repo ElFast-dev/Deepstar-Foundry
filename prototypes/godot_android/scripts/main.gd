@@ -266,7 +266,7 @@ func _create_hud() -> void:
 	_hud_root.add_child(_fps_label)
 
 	_look_hint = Label.new()
-	_look_hint.text = "MANTÉN PARA ROMPER · MUEVE PARA APUNTAR"
+	_look_hint.text = "MANTÉN SOBRE UN BLOQUE · ARRASTRA PARA MIRAR"
 	_look_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_look_hint.add_theme_font_size_override("font_size", 12)
 	_look_hint.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 0.82))
@@ -282,7 +282,7 @@ func _create_hud() -> void:
 	_hud_root.resized.connect(_layout_hud)
 	call_deferred("_layout_hud")
 	_update_status_message(
-		"Joystick izquierdo: mover. Derecha: desliza para mirar o mantén para minar."
+		"Joystick izquierdo: mover. Toca un bloque y mantén; arrastra para mirar o cambiar de objetivo."
 		if OS.has_feature("mobile")
 		else "WASD: mover  |  Ratón: mirar  |  Mantén clic izquierdo: excavar  |  ESC: liberar ratón"
 	)
@@ -599,16 +599,37 @@ func _prune_mining_work(now_msec: int = -1) -> void:
 			_mining_work.erase(position)
 
 
+func _get_current_aim_screen_position() -> Vector2:
+	if _player != null and bool(_player.call("has_mining_touch")):
+		return _player.call("get_mining_touch_position")
+	if OS.has_feature("mobile"):
+		# On mobile, there is no selected block until the player touches the world.
+		return Vector2(-1.0, -1.0)
+	return get_viewport().get_visible_rect().size * 0.5
+
+
+func _get_selection_ray(screen_position: Vector2) -> Dictionary:
+	return {
+		"origin": _camera.project_ray_origin(screen_position),
+		"direction": _camera.project_ray_normal(screen_position)
+	}
+
+
 func _get_aimed_voxel() -> Dictionary:
 	if _terrain == null or _camera == null:
 		return {}
 
+	var screen_position: Vector2 = _get_current_aim_screen_position()
+	if screen_position.x < 0.0 or screen_position.y < 0.0:
+		return {}
+
+	var selection_ray: Dictionary = _get_selection_ray(screen_position)
 	var voxel_tool: Object = _terrain.call("get_voxel_tool")
 	var type_channel: int = ClassDB.class_get_integer_constant("VoxelBuffer", "CHANNEL_TYPE")
 	voxel_tool.set("channel", type_channel)
 
-	var ray_origin: Vector3 = _camera.global_position
-	var ray_direction: Vector3 = -_camera.global_basis.z
+	var ray_origin: Vector3 = selection_ray["origin"]
+	var ray_direction: Vector3 = selection_ray["direction"]
 	var hit: Variant = voxel_tool.call("raycast", ray_origin, ray_direction, EXCAVATION_RANGE)
 	if hit == null:
 		return {}
@@ -877,7 +898,9 @@ func _build_debug_report() -> Dictionary:
 		"adapter_name": RenderingServer.get_video_adapter_name(),
 		"rendering_method": RenderingServer.get_current_rendering_method(),
 		"rendering_driver": RenderingServer.get_current_rendering_driver_name(),
-		"driver_info": OS.get_video_adapter_driver_info()
+		"driver_info": OS.get_video_adapter_driver_info(),
+		"msaa_3d": int(get_viewport().msaa_3d),
+		"msaa_3d_label": "2x" if get_viewport().msaa_3d == Viewport.MSAA_2X else "otro"
 	}
 
 	var performance_info: Dictionary = {
@@ -922,7 +945,7 @@ func _build_debug_report() -> Dictionary:
 		"generated_at_utc": Time.get_datetime_string_from_system(true),
 		"game": {
 			"name": str(ProjectSettings.get_setting("application/config/name")),
-			"prototype_build": "android-voxel-select-mine-03",
+			"prototype_build": "android-voxel-direct-touch-aa-031",
 			"debug_build": OS.is_debug_build(),
 			"session_uptime_seconds": _get_uptime_seconds(),
 			"mining_active": _mining_active,

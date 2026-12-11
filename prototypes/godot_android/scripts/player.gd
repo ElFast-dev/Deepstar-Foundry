@@ -6,12 +6,13 @@ signal mining_hold_changed(active: bool)
 const MOVE_SPEED: float = 4.5
 const JUMP_SPEED: float = 4.8
 const LOOK_SENSITIVITY: float = 0.0025
-const RIGHT_LOOK_ZONE_RATIO: float = 0.38
 
 @onready var camera: Camera3D = $Camera3D
 
 var _mobile_move_vector: Vector2 = Vector2.ZERO
 var _look_touch_index: int = -1
+var _mining_touch_position: Vector2 = Vector2.ZERO
+var _has_mining_touch: bool = false
 var _jump_requested: bool = false
 
 
@@ -46,6 +47,14 @@ func request_jump() -> void:
 	_jump_requested = true
 
 
+func has_mining_touch() -> bool:
+	return _has_mining_touch
+
+
+func get_mining_touch_position() -> Vector2:
+	return _mining_touch_position
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
@@ -69,23 +78,26 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _handle_screen_touch(event: InputEventScreenTouch) -> void:
-	var screen_width: float = get_viewport().get_visible_rect().size.x
-
 	if event.pressed:
-		if event.position.x >= screen_width * RIGHT_LOOK_ZONE_RATIO and _look_touch_index == -1:
+		if _look_touch_index == -1:
 			_look_touch_index = event.index
-			# Holding begins mining; camera dragging may continue without releasing.
+			_mining_touch_position = event.position
+			_has_mining_touch = true
+			# The voxel is selected under the finger, not at the camera center.
+			# Camera dragging may continue without releasing the mining contact.
 			mining_hold_changed.emit(true)
 	else:
 		if event.index == _look_touch_index:
 			_look_touch_index = -1
+			_has_mining_touch = false
 			mining_hold_changed.emit(false)
 
 
 func _handle_screen_drag(event: InputEventScreenDrag) -> void:
 	if event.index == _look_touch_index:
-		# Keep mining active while the camera moves: the targeted voxel can change
-		# without releasing the finger, and every voxel keeps its own short-term work.
+		# The finger position selects the voxel while the same gesture rotates
+		# the camera. Moving between blocks does not release the mining contact.
+		_mining_touch_position = event.position
 		_apply_look(event.screen_relative)
 
 
