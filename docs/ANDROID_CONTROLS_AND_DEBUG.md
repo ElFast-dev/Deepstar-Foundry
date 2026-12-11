@@ -124,17 +124,19 @@ La API portable usada no expone la RAM física total ni la temperatura de la bat
 
 El panel DBG incluye una herramienta para ejecutar las pruebas gráficas sin cambiar manualmente escalas y métodos.
 
-**Uso:** abre DBG y pulsa **INICIAR PRUEBA AUTOMÁTICA**. El juego congela temporalmente el personaje y la cámara, ejecuta los 15 ajustes únicos (3 escalas × 5 métodos AA), añade un control 85 % + MSAA 2× antes y después, y muestra el progreso. La ejecución nominal tarda aproximadamente 2 minutos más las capturas y el empaquetado. Puedes cancelarla; los datos parciales quedan identificados como tales.
+**Uso:** abre DBG y pulsa **INICIAR PRUEBA AUTOMÁTICA**. El juego congela temporalmente el personaje y la cámara, ejecuta los 15 ajustes únicos (3 escalas × 5 métodos AA), añade un control 85 % + MSAA 2× antes y después, y muestra el progreso. La ejecución nominal tarda aproximadamente 2 minutos más las capturas y el empaquetado. Puedes cancelarla; los datos parciales quedan identificados como tales. La APK 0.3.4 es la versión con el método de medición corregido.
 
-Las 15 combinaciones se recorren en orden aleatorio registrado. Cada una tiene 2 segundos de estabilización y 5 segundos de medida. La herramienta toma cinco capturas comparables de antialiasing al 85 % y mide:
-- FPS promedio (frames contados / tiempo monotónico).
+Las 15 combinaciones se recorren en orden aleatorio registrado. Cada una tiene 2 segundos de estabilización y 5 segundos de medida. La herramienta toma cinco capturas PNG sin pérdida de antialiasing al 85 % y mide:
+- FPS promedio con fotogramas realmente dibujados (delta de Engine.get_frames_drawn / tiempo monotónico).
+- Frecuencia de callbacks process_frame por separado; no se confunde con FPS mostrados.
 - FPS mínimo por intervalos aproximados de un segundo.
 - Tiempo de fotograma: media, mediana, p95, p99 y máximo.
+- Tiempo de renderizado CPU/GPU del viewport cuando RenderingServer/driver lo proporcionan.
 - Tiempo de física, draw calls, objetos renderizados y memoria gráfica/estática disponible.
 
-La herramienta no afirma medir el tiempo GPU dedicado ni la temperatura física del teléfono. La diferencia entre los controles inicial y final sirve como advertencia de deriva, no como termómetro. El personaje, la cámara y la base SQLite no se modifican.
+La herramienta activa la medición CPU/GPU del viewport; si el driver devuelve cero, el informe lo declara no disponible. Tampoco mide la temperatura física ni la RAM total del teléfono. La diferencia entre los controles inicial y final sirve como advertencia de deriva, no como termómetro. En la 0.3.4 se avisa al acercarse al 10 % de deriva (8–10 %) y al alcanzarlo. El personaje, la cámara y la base SQLite no se modifican.
 
-Al terminar, el selector de archivos nativo permite guardar el ZIP en Descargas u otra carpeta elegida. El paquete incluye `results.json`, `results.csv`, cinco capturas JPG y `README.txt`. También se puede copiar un resumen textual al portapapeles para pegarlo en el chat.
+Al terminar, el selector de archivos nativo permite guardar el ZIP en Descargas u otra carpeta elegida. El paquete incluye `results.json`, `results.csv`, cinco capturas PNG sin pérdida y `README.txt`. También se puede copiar un resumen textual al portapapeles para pegarlo en el chat.
 
 Para comparar ejecuciones distintas, inicia desde una zona y orientación similares y deja estabilizar el mundo antes de pulsar. La cámara queda fija durante toda la prueba.
 ## 7. Estado técnico y pruebas
@@ -153,8 +155,9 @@ Para comparar ejecuciones distintas, inicia desde una zona y orientación simila
 - [x] Selección bajo el dedo y arrastre probados físicamente en 0.3.1; el propietario solicita mejorar la inmediatez del contorno.
 - [x] MSAA 2× activo en los tres informes 0.3.1; las capturas aún muestran escalonado residual.
 - [x] CI Linux y exportación Android ARM64 0.3.2 (run 48741809855).
-- [x] Laboratorio automático 0.3.3: matriz de 15 combinaciones, métricas, CSV y ZIP pasaron CI Linux; exportación Android ARM64 superada (run 48751485250; [APK 0.3.3](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407)).
-- [ ] Prueba física en SM-A035M: ejecutar el benchmark, exportar el ZIP por el selector Android y adjuntarlo al chat.
+- [x] Laboratorio automático 0.3.3: matriz de 15 combinaciones, métricas, CSV y ZIP pasaron CI Linux; exportación Android ARM64 superada (run 48751485250). Primer benchmark físico recibido: 17/17 muestras y cinco JPG, pero deriva −9,96 % y método de FPS necesita corrección.
+- [x] Corrección de benchmark 0.3.4: fotogramas dibujados, callbacks separados, métricas CPU/GPU cuando están disponibles y capturas PNG; CI Linux y Android ARM64 superada (run 48817461275; [APK 0.3.4](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613)).
+- [ ] Prueba física en SM-A035M de la medición corregida 0.3.4: exportar el ZIP y adjuntarlo al chat.
 - [x] DBG 0.3.2 ofrece MSAA 2×/4×, SMAA 1×, FXAA y desactivado; la opción se guarda y se registra en JSON.
 - [ ] Prueba física de la respuesta táctil inmediata y comparación visual/rendimiento de los cinco métodos en 0.3.2.
 - [x] Informe JSON, guardado local y copia al portapapeles.
