@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.58.0  
+> **Versión:** 1.59.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -233,13 +233,13 @@ El robot humanoide no utiliza picos, hachas ni herramientas manuales convenciona
 
 - **Manos base:** tienen una forma humanoide y permiten las interacciones normales que no requieren una herramienta especializada.
 - **Módulos corporales:** se instalan en partes compatibles del cuerpo para añadir o sustituir funciones. La lista de partes modificables, los tipos de módulo, sus compatibilidades y sus mejoras todavía deben diseñarse.
-- **Módulo de minería — D-039 (nombre canónico D-068; la decisión histórica usa «Módulo de minería»):** al tener instalado el módulo básico, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador extrae mena de hierro, mena de cobre, carbón o piedra común.
+- **Módulo de minería — D-039 (nombre canónico D-068; la decisión histórica utiliza «módulo de picar»):** al tener instalado el módulo básico, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador extrae mena de hierro, mena de cobre, carbón o piedra común.
 - **Configuración inicial — D-030, D-032 y D-039:** al tomar el control después de la cinemática, el robot ya tiene instalado un Módulo de minería y un módulo para la tala. Puede picar hierro, cobre, carbón y piedra, y cortar árboles desde el comienzo.
 - **Módulo para la tala — D-032:** una extremidad compatible despliega automáticamente el módulo para la tala cuando el jugador realiza la acción de cortar un árbol y vuelve a su forma normal al terminar.
 - **Transformación automática:** el jugador no tiene que seleccionar manualmente un pico ni activar el taladro cada vez. El sistema detecta la acción y despliega el módulo instalado; al terminar la tarea, la extremidad vuelve automáticamente a su forma humanoide normal.
 - **Identidad visual y funcional:** las herramientas forman parte del propio robot. La progresión de herramientas se expresa mediante módulos corporales, no mediante una colección convencional de picos y hachas.
 
-La regla automática está confirmada para el módulo básico de picar al extraer hierro, cobre, carbón y piedra (D-039). La compatibilidad con minerales avanzados y las funciones de futuros módulos se decidirán por separado.
+La regla automática está confirmada para el **Módulo de minería** al extraer hierro, cobre, carbón y piedra (D-039 y D-068). La compatibilidad con minerales avanzados y las funciones de futuros módulos se decidirán por separado.
 
 Fuentes técnicas de referencia:
 - Godot Skeleton3D — https://docs.godotengine.org/en/4.7/classes/class_skeleton3d.html
@@ -920,6 +920,14 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.59.0 — 11 de diciembre de 2026
+
+- Se amplía la propuesta de nomenclatura para distinguir depósito geológico, veta, afloramiento, bloque voxel, objeto extraído y material procesado.
+- Se documenta la recomendación de usar «Carbón / Coal» para el recurso combustible, en lugar de «Mineral de carbón / Coal ore», sin cambiar todavía el CSV.
+- Se distingue «Roca común / Common rock» como material del terreno de «Piedra / Stone» como producto extraído, siguiendo D-045.
+- Se corrige una referencia accidental que atribuía «Módulo de minería» a la decisión histórica D-039; el nombre histórico era «módulo de picar».
+- No se aprueban nuevos términos ni se modifican las 118 claves del prototipo.
 
 ### Revisión 1.58.0 — 11 de diciembre de 2026
 
