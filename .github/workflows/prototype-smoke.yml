@@ -61,6 +61,9 @@ jobs:
           grep -F "Deepstar Foundry: prototype world and player initialized." "$log_file"
           grep -F "Deepstar Foundry: visible touch controls and diagnostics initialized." "$log_file"
 
+      - name: Verify diagnostics panel, JSON report and local save
+        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_debug_report_test.gd
+
       - name: Verify voxel generation, excavation and SQLite persistence
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_voxel_integration_test.gd
 
