@@ -22,14 +22,14 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.46.0.
-- `docs/GDD.md`: versión 1.46.0.
+- `README.md`: GDD 1.47.0.
+- `docs/GDD.md`: versión 1.47.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.37.0.
-- `docs/DECISIONS.md`: decisiones aprobadas hasta D-059; incluye la recomendación técnica R-015 para corregir mediciones del benchmark.
+- `docs/DECISIONS.md`: decisiones confirmadas hasta D-059 y recomendaciones técnicas R-015/R-016 sobre medición y evaluación visual representativa.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.3, análisis del primer benchmark físico y criterios de la APK 0.3.4.
+- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.4, resultados completos del benchmark 0.3.4 y límites de medición.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
@@ -46,7 +46,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
-**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. El propietario probó físicamente las builds 0.1.0–0.3.1. El benchmark 0.3.3 ya se ejecutó en el SM-A035M: completó 17 muestras, pero los controles cayeron −9,96 % y el método de FPS necesitaba distinguir callbacks de fotogramas dibujados. La APK 0.3.4 incorpora la corrección (Engine.get_frames_drawn, callbacks separados, tiempo CPU/GPU cuando esté disponible y capturas PNG). CI Linux y Android ARM64 pasaron en run 48817461275; artefacto 16540506613. La validación física de 0.3.4 queda pendiente.
+**Estado real:** D-056 aprueba Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. Builds 0.1.0–0.3.1 validadas físicamente; el benchmark 0.3.3 detectó una deriva de −9,96 %. La APK 0.3.4 corrigió la medición y completó su prueba física: 17/17 muestras, controles 59,05→59,66 FPS (+1,02 %), tiempos CPU/GPU disponibles y cinco PNG. CI Linux y Android ARM64 pasaron en run 48817461275; artefacto 16540506613. El mejor candidato de rendimiento fue 70 % + MSAA 2×; 70 % + MSAA 4× también rondó 60 FPS con más memoria gráfica. No se fija preset definitivo hasta probar geometría real del planeta y robot.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -312,42 +312,35 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: prueba física de la corrección del benchmark en la APK 0.3.4
+### Entregable activo: primera rebanada visual jugable del planeta inicial y del robot
 
-CI Linux y exportación ARM64 de 0.3.4 están aprobados (run 48817461275; artefacto 16540506613). El siguiente hito es actualizar la app paralela 0.3.3 a la APK 0.3.4 en el Samsung SM-A035M y repetir el benchmark corregido:
+La validación del laboratorio automático 0.3.4 está cerrada. No se debe pedir otra ejecución sobre la misma escena vacía salvo que cambie sustancialmente la carga gráfica.
 
-- Pulsar una sola vez **INICIAR PRUEBA AUTOMÁTICA**; no se deben cambiar manualmente escala ni AA.
-- Confirmar las 17 muestras: 15 combinaciones + 2 controles, con cinco capturas PNG sin pérdida a 85 %.
-- Exportar `Deepstar_Benchmark_*.zip` mediante el selector nativo a Descargas y adjuntarlo al chat.
-- Comprobar que `rendered_frames` calcula FPS y que `process_frame_callbacks` aparece como indicador separado.
-- Comprobar disponibilidad de tiempos CPU/GPU en JSON/CSV; si GPU devuelve cero, se identifica como no disponible.
-- Revisar p95/p99, VRAM, tiempos de física y avisos de deriva cercana al 10 %.
-- Confirmar que el juego restaura la escala y el AA originales y que personaje/cámara vuelven a responder.
-- Verificar que el mundo voxel y SQLite no se modificaron.
-- Confirmar que el botón de copiar resumen al portapapeles funciona.
-- Tocar un bloque del mundo 3D inicia la minería; no limitar la selección a la antigua zona derecha.
-- Arrastrar el mismo dedo gira la cámara y permite cambiar de bloque sin soltar ni cancelar el contacto de minería.
-- Cada bloque conserva su propio avance durante cinco segundos; volver dentro del plazo lo reanuda, incluso después de soltar temporalmente.
-- Pasados más de cinco segundos sin trabajarlo, ese bloque reinicia su avance.
-- La rotura actualiza la colisión y SQLite conserva el cambio al cerrar/reabrir.
-- El joystick provisional, salto, panel DBG, copiar/guardar informe y estabilidad siguen funcionando.
-- Comparar escalas de resolución 3D 100 %, 85 % y 70 % en una escena equivalente, registrando FPS y sensación visual. La interfaz 2D debe seguir nítida.
+El siguiente hito es convertir el terreno de prueba en una región inicial reconocible y sustituir el marcador del jugador por el robot humanoide de 2 metros, manteniendo el ciclo táctil ya validado.
 
-Instalación: 0.3.4 mantiene `org.deepstarfoundry.prototype.touchdebug031` y la misma firma estable que la app 0.3.3; debe actualizar esa aplicación. No desinstalar la original 0.1.0 ni borrar los datos de las versiones históricas.
+#### Alcance
 
-Guía, hash, dispositivo y criterios completos: `docs/PROTOTYPE_TESTING.md`. Diseño técnico: `docs/ANDROID_CONTROLS_AND_DEBUG.md`.
+1. Investigar y proponer una dirección visual coherente para el planeta inicial y el robot (silueta, proporciones, materiales, paleta, iluminación, vegetación/rocas y legibilidad en pantalla móvil). El propietario conserva la aprobación de la identidad visual.
+2. Construir una zona pequeña de superficie con terreno voxel de escala base 1×1×1 m. Debe reemplazar el plano vacío, ofrecer horizonte/relieve y puntos de referencia, pero no desarrollar todos los biomas ni el planeta entero.
+3. Crear el primer robot humanoide de 2 m con cámara, colisión y locomoción coherentes. Las proporciones de la cámara y las animaciones se probarán en juego.
+4. Mantener los dos módulos iniciales preinstalados: taladro/minería y tala. Las extremidades deben desplegar automáticamente el módulo compatible sin exigir seleccionar pico o hacha. Se probará la minería existente y se incorporará la interacción de tala cuando haya árboles.
+5. Preservar joystick provisional, cámara táctil, salto, selección por contacto, minería progresiva, retención por bloque y persistencia.
+6. Usar 70 % + MSAA 2× como referencia de rendimiento inicial y conservar MSAA 4×/85 % como alternativas en DBG. Ninguna es un preset final aprobado.
 
-### Después de validar 0.3.4 físicamente
+#### Fuera de alcance
 
-- Analizar las métricas y capturas PNG del benchmark 0.3.4; solo entonces determinar qué escala/AA ofrece mejor equilibrio en SM-A035M. Repetir si la deriva vuelve a acercarse al 10 %.
-- Mantener el benchmark reutilizable cuando se añadan máquinas, vetas y contenido.
-- Rediseñar progresivamente el joystick; su aspecto actual es provisional y el propietario ya indicó que todavía no es el diseño definitivo.
-- Validar streaming y persistencia con sesiones más largas.
-- Probar coordenadas globales enteras, origen desplazable y regiones alejadas.
-- Integrar progresivamente recogida, extracción manual e inventario.
-- Añadir la primera cadena industrial y sus reglas logísticas aprobadas cuando la base del mundo/personaje sea estable.
+Inventario y drops completos, múltiples biomas, generación de todo el subsuelo, planeta esférico exterior, sistema solar, enemigos, supervivencia y cadena industrial completa. Siguen en el GDD y se añaden incrementalmente después de cerrar la primera rebanada.
 
-Los sistemas completos de supervivencia, combate, multijugador, electricidad, fluidos, vehículos, progresión tecnológica, mapa y objetivos finales siguen en el mapa global. No son requisitos para validar los controles y la minería de esta APK.
+#### Criterios de aceptación
+
+- APK instalable y estable en SM-A035M.
+- El entorno se lee como una región planetaria jugable, no como un plano técnico vacío.
+- El robot conserva una escala corporal de 2 m, una silueta legible y controles apropiados para primera persona.
+- Minería, colisión, persistencia y controles móviles siguen funcionando sin regresiones.
+- Los dos módulos iniciales forman parte del diseño y el taladro se muestra durante la minería; la tala se valida cuando el árbol esté integrado.
+- Se registra el rendimiento en la escena representativa; el benchmark se repite solo si cambia de manera importante la carga gráfica.
+
+El análisis y los resultados detallados del benchmark están en `docs/PROTOTYPE_TESTING.md`; la dirección general en `docs/GDD.md` y la secuencia activa en `docs/WORKFLOW.md`.
 
 ### Tecnología aprobada
 
@@ -376,70 +369,64 @@ El desarrollo técnico ya está iniciado con proyecto, escenas, scripts y APKs A
 
 **Superado en APK 0.2.0, según el propietario:** joystick (funcional, pero provisional), cámara fluida, minería mantenida, salto, panel DBG, copia/guardado del informe y estabilidad.
 
-### Hito 5 — Selección por contorno, minería persistente y laboratorio de pruebas
+### Hito 5 — Selección táctil, minería persistente y benchmark
 
-**APK 0.3.0 y 0.3.1 validadas físicamente:** minería, selección bajo el dedo, arrastre y controles confirmados. **APK 0.3.2:** refresco táctil inmediato y cinco modos AA implementados; su prueba física no se ha comunicado. **APK 0.3.3:** laboratorio automático de benchmarks con 15 combinaciones + 2 controles, cinco capturas, JSON/CSV y ZIP exportable. CI Linux y Android ARM64 superada; prueba física pendiente.
+**0.3.0 y 0.3.1:** minería, selección bajo el dedo, arrastre y controles validados físicamente. **0.3.2:** respuesta táctil inmediata y cinco modos AA implementados. **0.3.3:** laboratorio automático integrado y probado físicamente, aunque el primer informe reveló la necesidad de corregir el método. **0.3.4:** benchmark corregido y validado físicamente (17/17 muestras; deriva +1,02 %; cinco PNG; tiempos CPU/GPU disponibles). La comparación inicial está cerrada; no hay preset gráfico definitivo.
 
-### Hito 6 — Mundo y primera cadena industrial
+### Hito 6 — Primera rebanada visual del planeta y el robot
 
-Después de validar controles y minería se ampliarán generación geológica, regiones, vetas y persistencia; luego fabricación, fundición, perforadora y logística integrada.
+Crear una pequeña región de superficie reconocible y el primer robot humanoide de 2 m, manteniendo minería/controles táctiles y los módulos preinstalados de taladro y tala. Empezar con greybox y assets iterables; aprobar dirección visual antes de arte final. Este es el entregable activo.
 
-### Hito 7 — Producción incremental
+### Hito 7 — Primera cadena industrial
+
+Integrar gradualmente la perforadora, horno de piedra, cintas y el insertador de combustión inicial, respetando las decisiones logísticas aprobadas.
+
+### Hito 8 — Producción incremental
 
 Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o integración voxel solo ante bloqueos reproducibles que justifiquen el coste.
 
-**Estado honesto:** 0.3.1 pasó CI y prueba física. Sus tres capturas muestran 56–59 FPS, pero no identifican la escala en pantalla y no son un benchmark controlado. La APK 0.3.3 pasó CI Linux y Android ARM64 (run 48751485250; artefacto 16503333407); el laboratorio aún requiere prueba física.
+**Estado honesto:** la APK 0.3.4 pasó CI Linux/Android ARM64 y fue probada físicamente. El benchmark inicial permite perfilar el rendimiento, pero no elige un preset gráfico definitivo porque las capturas corresponden a una escena sencilla.
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD, DECISIONS, WORKFLOW, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub.
-2. Comprueba D-054 a D-059 y las propuestas R-013/R-014: minería continua, selección táctil, respuesta inmediata del contorno, comparación AA y laboratorio automático.
-3. Reconoce que la APK 0.3.3 pasó CI Linux y Android ARM64; artefacto: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407.
-4. El siguiente entregable es ejecutar el laboratorio de la APK 0.3.3 en el Samsung SM-A035M, exportar el ZIP a Descargas y compartirlo. Comprobar 17 muestras, cinco capturas, restauración de ajustes y que el mundo SQLite no cambia.
-5. Comparar las escalas 3D 100/85/70 % con el mismo lugar/ángulo y registrar FPS, frame time y percepción visual. No afirmar que una escala mejora rendimiento hasta medirlo.
-6. Mantener instalada la aplicación original 0.1.0 y la app de pruebas 0.3.0. La instalación paralela que comenzó como 0.3.1 y ahora está en 0.3.2 se actualiza a 0.3.3 con el mismo ID `org.deepstarfoundry.prototype.touchdebug031` y firma estable; no desinstalarla ni borrar sus datos.
-7. Tras completar esta validación, continuar ampliando la experiencia jugable, el mundo y la primera cadena industrial, sin convertir la documentación en bloqueo.
+1. Consulta README, GDD, DECISIONS, WORKFLOW, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub; confirma que todos reflejan GDD 1.47.0 y el benchmark físico 0.3.4.
+2. Reconoce R-015 como validada físicamente y R-016 como recomendación para no fijar preset gráfico desde una escena simple.
+3. El siguiente entregable es la primera rebanada visual jugable del planeta inicial y el robot humanoide de 2 m.
+4. Antes de producir arte final, prepara referencias y una propuesta concreta de dirección visual: planeta inicial, terreno, atmósfera/iluminación, vegetación/rocas, silueta y materiales del robot. Mantén la escala voxel 1 m³, el taladro y la tala preinstalados.
+5. Propón un greybox pequeño, jugable y medible en Android. Preserva controles táctiles, minería, salto, colisión y persistencia.
+6. Usa 70 % + MSAA 2× como referencia de rendimiento, no como ajuste definitivo. Mantén las alternativas en DBG; no repitas benchmark hasta que la escena cambie de forma importante.
+7. No abras todavía inventario/drops completos, varios biomas, todo el subsuelo, sistema solar o cadena industrial completa. Seguir el alcance de `docs/WORKFLOW.md`.
 8. Informar siempre qué está probado en CI y qué está probado físicamente; no confundir ambos.
 
-## 13. Estado de la iteración Android, minería y diagnóstico (11 de diciembre de 2026, Panamá)
+## 13. Estado Android, minería, benchmark y comienzo del mundo/personaje
 
-### Validación física histórica
+### Pruebas físicas históricas
 
 - **0.1.0:** instalación/arranque, mundo, colisiones, movimiento, cámara, salto, excavación, guardado y estabilidad básica confirmados.
-- **0.2.0:** joystick visible (funcional, diseño provisional), cámara, minería mantenida, salto, panel DBG, copiar/guardar informe y estabilidad confirmados.
-- **0.3.0:** minería mantenida, cambio de objetivo sin levantar, progreso por voxel retenido cinco segundos, colisión, persistencia SQLite, salto, DBG, JSON y estabilidad confirmados.
-- **0.3.1:** selección bajo el dedo y arrastre confirmados; joystick, salto, DBG, guardado y minería sin regresiones. El usuario considera mejorables la respuesta del contorno y el antialiasing.
-- **0.3.2:** añade refresco táctil inmediato y cinco modos AA; no consta prueba física separada.
-- **0.3.3:** primer laboratorio de benchmark ejecutado físicamente en SM-A035M; 17/17 muestras, cinco capturas JPG y ZIP generado/adjuntado.
+- **0.2.0:** joystick visible (diseño provisional), cámara, minería mantenida, salto, DBG, copia/guardado y estabilidad confirmados.
+- **0.3.0:** minería mantenida, cambio de objetivo sin levantar, retención de cinco segundos por voxel, colisión, persistencia SQLite, salto, DBG y estabilidad confirmados.
+- **0.3.1:** selección bajo el dedo, arrastre y controles sin regresiones confirmados.
+- **0.3.2:** refinamiento táctil y selector de cinco métodos AA; no consta prueba física separada.
+- **0.3.3:** primer benchmark físico completado, pero con deriva −9,96 % y cálculo de FPS por callbacks.
+- **0.3.4:** benchmark corregido y validado físicamente; 17/17 muestras, cinco PNG, tiempos CPU/GPU disponibles y deriva +1,02 %.
 
-### Análisis físico de benchmark 0.3.3
+### Resultados físicos del benchmark 0.3.4
 
-Dispositivo: SM-A035M, Mali-G57, Android 13, Vulkan/Mobile, 1280×720 de viewport.
+SM-A035M, Mali-G57, Android 13, Vulkan/Mobile, pantalla 1600×720 a 60 Hz y viewport 1280×720. Control inicial 59,05 FPS; control final 59,66 FPS (+1,02 %).
 
-Controles a 85 % + MSAA 2×: 60,07 FPS al inicio y 54,09 al final, deriva −9,96 %. El primer laboratorio calculaba FPS usando callbacks process_frame, en vez de separar de forma explícita los frames realmente dibujados. Las mediciones de TIME_PROCESS tampoco concordaban uniformemente con los promedios de callbacks. Las capturas JPG de MSAA 2× y AA desactivado eran idénticas píxel a píxel; esto no basta para declarar que MSAA no tiene efecto, dado el carácter simple de la escena y la compresión JPG.
+Mejor resultado de rendimiento: **70 % + MSAA 2×**, 60,26 FPS, GPU media 10,48 ms, GPU p95 10,91 ms y VRAM media 67,35 MiB. **70 % + MSAA 4×**: 60,07 FPS, GPU p95 12,10 ms y VRAM media 77,78 MiB. A 100 %, FXAA/SMAA/desactivado rondaron 40 FPS; MSAA 2× alcanzó 55,27 FPS.
 
-No se ha fijado todavía una escala ni un AA definitivos. 70 % fue la escala más prometedora en esa primera pasada, con cuatro métodos cerca de 60 FPS y SMAA alrededor de 50 FPS, pero la deriva y los problemas de métrica impiden convertirlo en una conclusión.
+Las capturas de MSAA 2× y AA desactivado a 85 % son idénticas byte por byte; MSAA4 cambia 0,994 % de píxeles y SMAA/FXAA cambian cerca del 9 %. El entorno visual todavía es demasiado sencillo para declarar un preset definitivo. `TIME_PROCESS` presenta percentiles que no concuerdan siempre con el FPS dibujado; usar como referencias principales `Engine.get_frames_drawn` y los tiempos de renderizado CPU/GPU. No se mide temperatura física.
 
-### APK 0.3.4 — benchmark corregido
+### APK 0.3.4
 
-CI Linux y Android ARM64 superada en run **48817461275**. Artefacto: [APK 0.3.4](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613).
+- CI Linux y Android ARM64 superada en run `48817461275`.
+- Artefacto Android ARM64: [APK 0.3.4](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613).
+- Versión `0.3.4`, versionCode `7`, package ID `org.deepstarfoundry.prototype.touchdebug031`.
+- Actualiza la aplicación de prueba 0.3.3 con la misma firma; no desinstalar la aplicación original 0.1.0 ni borrar los datos de prueba.
 
-- Versión `0.3.4`, versionCode `7`.
-- Package ID `org.deepstarfoundry.prototype.touchdebug031`; actualiza la app de prueba 0.3.3 con la misma firma estable.
-- Artefacto ID `16540506613`, ZIP de 31.612.604 bytes.
-- Creado el 11 de diciembre de 2026 a las 10:48:34 y expira el 25 de diciembre de 2026 a las 10:48:31, hora de Panamá.
+### Próximo entregable: planeta inicial y robot humanoide
 
-La 0.3.4 calcula FPS con el contador de fotogramas realmente dibujados (Engine.get_frames_drawn), registra por separado el ritmo de callbacks process_frame, activa métricas CPU/GPU de RenderingServer cuando el driver las proporciona y guarda las cinco capturas en PNG sin pérdida. La advertencia de deriva se muestra al acercarse al umbral (8–10 %) además de marcarlo al llegar al 10 %.
+Crear una primera región de superficie reconocible, con voxel de terreno de 1×1×1 m, y el primer robot humanoide de 2 m. Comenzar por una dirección visual aprobable y un greybox pequeño; mantener módulos preinstalados de taladro y tala, con despliegue automático de extremidades. No abarcar todavía múltiples biomas, sistema solar, todo el subsuelo, inventario/drops completos o fábrica avanzada.
 
-CI Linux validó matriz, estadísticas, CSV, ZIP, PNG, inicio, DBG e integración voxel/SQLite. Android ARM64 exportó el APK y verificó la biblioteca nativa Voxel Tools. Que el Mali-G57 suministre tiempos GPU efectivos solo podrá confirmarse en el dispositivo.
-
-### Siguiente prueba física — APK 0.3.4
-
-1. Actualizar la aplicación paralela 0.3.3 a la 0.3.4. No desinstalar ni borrar datos.
-2. Abrir una zona representativa, dejar estabilizar el mundo y mantener quieto el teléfono.
-3. Abrir DBG y pulsar **INICIAR PRUEBA AUTOMÁTICA** una sola vez; no cambiar manualmente escalas ni AA.
-4. Guardar el ZIP en Descargas usando el selector nativo y adjuntarlo al chat.
-5. Confirmar 17 muestras, cinco PNG, `rendered_frames`, `process_frame_callbacks` y estado de disponibilidad GPU/CPU.
-6. Confirmar advertencia cuando la deriva se acerque al 10 %, restauración de preferencias y persistencia intacta de SQLite.
-
-**No desinstalar:** la 0.3.4 actualiza `org.deepstarfoundry.prototype.touchdebug031`, que es la app paralela de prueba. Mantener la original 0.1.0 y no borrar datos históricos.
+Usar 70 % + MSAA 2× como referencia inicial de rendimiento, sin bloquear el ajuste ni fijar el preset final. Repetir el benchmark solo cuando la geometría y carga visual del mundo/personaje sean representativas.
