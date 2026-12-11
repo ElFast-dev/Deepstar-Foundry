@@ -1,6 +1,6 @@
 # Deepstar Foundry — prototipo técnico Godot
 
-Este proyecto es la primera prueba ejecutable de la base tecnológica del juego. No es todavía una versión jugable completa ni representa el arte final.
+Este proyecto es el prototipo jugable incremental de Deepstar Foundry. La versión 0.4.0 incorpora la primera rebanada visual según D-063; sus assets son placeholders de prueba, no arte final.
 
 ## Versiones fijadas
 
@@ -27,9 +27,10 @@ El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para
 
 ## Qué contiene la escena actual
 
-- Terreno plano de bloques cúbicos mediante `VoxelTerrain` y `VoxelMesherBlocky`.
+- Terreno plano de bloques cúbicos mediante `VoxelTerrain` y `VoxelMesherBlocky`, con catálogo visual de piedra, tierra, grava, carbón, cobre e hierro (IDs 1–6).
+- Primera rebanada visual: muestra escalonada de roca/cobre, parche de tierra, vegetación estilizada, referencia procedural del robot de 1,85 m y una silueta industrial de prueba. Los meshes de muestra son decorativos; los bloques semillados en el terreno sí conservan la interacción y persistencia voxel.
 - Generación CPU, colisiones y persistencia en SQLite.
-- Personaje provisional con cápsula de 2 m y cámara en primera persona.
+- Personaje provisional en primera persona con cápsula de colisión de 1,85 m y cámara a 1,68 m.
 - `VoxelViewer` para solicitar las regiones cercanas.
 - Menú principal provisional al iniciar, con entrada al mundo, ajustes y salida; botón MENÚ para pausar durante la partida y reanudar sin perder el mundo. El botón Atrás de Android abre el menú de pausa.
 - En la APK 0.3.7, salir, volver, restablecer y terminar la edición de controles aparecen en una barra inferior fija, separada del contenido desplazable.
@@ -44,14 +45,14 @@ El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para
 - Panel DBG con HUD de rendimiento, resolución 3D 100/85/70 %, eventos, informe JSON y comparación de AA: MSAA 2×/4×, SMAA 1×, FXAA y desactivado.
 - MSAA 2× en 3D para reducir dientes de sierra; validar su coste visual y de rendimiento en el dispositivo.
 
-La escena solo genera piedra ID 1. Los perfiles de tierra, grava, carbón, cobre y hierro son datos preparados, pero no aparecen todavía como bloques del mundo. Tampoco están implementados drops, herramientas, inventario o mejoras. La cápsula sigue siendo un marcador visual, no el robot artístico definitivo.
+La generación base sigue produciendo piedra ID 1; los IDs 2–6 están registrados en la biblioteca y la primera entrada al mundo añade una pequeña muestra superficial de tierra, grava y cobre solo donde detecta bloques base intactos o aire, guardándola en SQLite. Esto no implementa todavía drops, inventario, mejoras ni la cadena industrial. El robot visible en la escena es una referencia procedural de arte, no el modelo final ni el cuerpo 3D del jugador.
 
 ## Comprobaciones
 
 El workflow CI verifica las clases nativas, el arranque, el menú principal, pausa/reanudación, el tamaño cuadrado mínimo del botón SALTAR, deslizadores, arrastre táctil de los controles y persistencia de sus preferencias; también simula un toque del mundo, comprueba que la selección parte de la posición del dedo y sigue el arrastre sin soltar la minería, verifica MSAA 2×, serialización/guardado JSON DBG y generación, excavación y persistencia SQLite.
 
-La APK 0.3.0 confirmó físicamente minería, progreso por bloque, retención, colisión, persistencia, salto, DBG y estabilidad. La 0.3.1 confirmó selección bajo el dedo, arrastre y controles sin regresiones. La 0.3.2 añadió respuesta táctil inmediata y cinco modos AA. La APK 0.3.3 incorporó el laboratorio automático. La [APK 0.3.4](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613) corrigió y validó físicamente el benchmark (17/17 muestras; deriva +1,02 %; tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú principal y los controles configurables. La [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355) añade `canvas_items + expand`, pruebas CI de 1280×720/1600×720, persistencia de tamaños/sensibilidad y arrastre de joystick/SALTAR; el propietario la validó físicamente en el SM-A035M. La [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865) mantiene las acciones de navegación/confirmación en una barra fija, prueba por CI que el footer no se desplaza con el contenido, y se encuentra pendiente de validación física. Conserva `org.deepstarfoundry.prototype.touchdebug031` y la firma estable para actualizar sin borrar datos.
+La APK 0.3.0 confirmó físicamente minería, progreso por bloque, retención, colisión, persistencia, salto, DBG y estabilidad. La 0.3.1 confirmó selección bajo el dedo, arrastre y controles sin regresiones. La 0.3.2 añadió respuesta táctil inmediata y cinco modos AA. La APK 0.3.3 incorporó el laboratorio automático. La [APK 0.3.4](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613) corrigió y validó físicamente el benchmark (17/17 muestras; deriva +1,02 %; tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú principal y los controles configurables. La [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355) añade `canvas_items + expand`, pruebas CI de 1280×720/1600×720, persistencia de tamaños/sensibilidad y arrastre de joystick/SALTAR; el propietario la validó físicamente en el SM-A035M. La [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865) mantiene las acciones de navegación/confirmación en una barra fija; el propietario la aceptó físicamente el 11 de diciembre de 2026. La 0.4.0 incrementa versionCode a 11 y conserva `org.deepstarfoundry.prototype.touchdebug031` y la firma estable para instalarse como actualización.
 
 ## Estado
 
-Los archivos de este prototipo constituyen el código fuente del prototipo Android. La APK 0.3.6 fue probada físicamente en el SM-A035M. La APK 0.3.7 está exportada y pasó CI Linux/Android ARM64; ahora debe probarse físicamente para confirmar que las acciones del menú permanecen siempre visibles mientras el contenido se desplaza cuando sea necesario. El siguiente gran bloque después de cerrar esta prueba será el planeta y el robot.
+Los archivos de este prototipo constituyen el código fuente del prototipo Android. La APK 0.3.7 fue aceptada físicamente por el propietario. La primera rebanada visual 0.4.0 está en preparación: debe superar CI Linux y exportación Android ARM64 antes de solicitar su prueba física en el SM-A035M. La referencia del robot mide 1,85 m; su modelo procedural es provisional.
