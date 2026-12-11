@@ -24,10 +24,10 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 Archivos principales verificados en esta rama:
 
-- `README.md`: GDD 1.56.0.
-- `docs/GDD.md`: versión 1.56.0.
-- `docs/DECISIONS.md`: decisiones confirmadas hasta D-068.
-- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con tres nombres canónicos iniciales aprobados por D-068.
+- `README.md`: GDD 1.57.0.
+- `docs/GDD.md`: versión 1.57.0.
+- `docs/DECISIONS.md`: decisiones confirmadas hasta D-069.
+- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con ocho nombres canónicos aprobados por D-068 y D-069.
 - `docs/ASSET_PRODUCTION_PIPELINE.md`: flujo profesional de producción de assets.
 - `docs/FIRST_MINING_DRILL_PROPOSAL.md`: propuesta de la primera perforadora; el reparto rotativo de cuatro columnas está confirmado por D-066.
 - `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe; D-068 aprueba Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace.
