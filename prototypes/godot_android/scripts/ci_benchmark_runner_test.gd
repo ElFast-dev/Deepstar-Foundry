@@ -120,11 +120,12 @@ func _run_test() -> void:
 		_fail("Could not create the screenshot fixture.")
 		return
 
+	var capture_entries: Array[String] = ["captures/sample.jpg"]
 	var package_error: Error = runner.call(
 		"create_package",
 		TEST_DIRECTORY,
 		ZIP_PATH,
-		["captures/sample.jpg"]
+		capture_entries
 	)
 	if package_error != OK:
 		_fail("The benchmark ZIP package could not be created.")
