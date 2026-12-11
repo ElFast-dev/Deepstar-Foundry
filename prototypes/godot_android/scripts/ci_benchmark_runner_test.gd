@@ -84,6 +84,14 @@ func _run_test() -> void:
 			"maximum": 25.0
 		},
 		"physics_time_ms": {"average": 2.0, "p95": 2.5},
+		"render_cpu_time_ms": {"average": 4.0, "p95": 4.5},
+		"render_gpu_time_ms": {"average": 3.0, "p95": 3.5},
+		"frame_setup_cpu_time_ms": {"average": 0.5},
+		"rendered_frames": 300,
+		"process_frame_callbacks": 302,
+		"process_loop_rate": 60.4,
+		"engine_reported_fps_at_end": 60.0,
+		"gpu_time_available": true,
 		"draw_calls_average": 50.0,
 		"draw_calls_maximum": 55.0,
 		"rendered_objects_average": 900.0,
@@ -93,8 +101,13 @@ func _run_test() -> void:
 	}
 	var sample_rows: Array[Dictionary] = [sample_record]
 	var csv: String = runner.call("build_csv", sample_rows)
-	if not csv.contains("average_fps") or not csv.contains("60.00000"):
-		_fail("The benchmark CSV is missing the expected header or values.")
+	if (
+		not csv.contains("average_fps")
+		or not csv.contains("render_gpu_time_average_ms")
+		or not csv.contains("rendered_frames")
+		or not csv.contains("60.00000")
+	):
+		_fail("The benchmark CSV is missing the expected frame/GPU timing fields or values.")
 		return
 
 	var directory_path: String = ProjectSettings.globalize_path(TEST_DIRECTORY)
@@ -115,12 +128,12 @@ func _run_test() -> void:
 
 	var sample_image: Image = Image.create(32, 32, false, Image.FORMAT_RGB8)
 	sample_image.fill(Color(0.2, 0.4, 0.6))
-	var image_error: Error = sample_image.save_jpg(TEST_DIRECTORY.path_join("captures/sample.jpg"), 0.9)
+	var image_error: Error = sample_image.save_png(TEST_DIRECTORY.path_join("captures/sample.png"))
 	if image_error != OK:
-		_fail("Could not create the screenshot fixture.")
+		_fail("Could not create the lossless screenshot fixture.")
 		return
 
-	var capture_entries: Array[String] = ["captures/sample.jpg"]
+	var capture_entries: Array[String] = ["captures/sample.png"]
 	var package_error: Error = runner.call(
 		"create_package",
 		TEST_DIRECTORY,
@@ -136,7 +149,7 @@ func _run_test() -> void:
 		_fail("The created benchmark ZIP could not be opened.")
 		return
 	var entries: PackedStringArray = reader.get_files()
-	for required_entry in ["README.txt", "results.json", "results.csv", "captures/sample.jpg"]:
+	for required_entry in ["README.txt", "results.json", "results.csv", "captures/sample.png"]:
 		if not entries.has(required_entry):
 			reader.close()
 			_fail("The benchmark ZIP is missing " + required_entry)
@@ -158,7 +171,7 @@ func _cleanup_test_files() -> void:
 	for path in [
 		TEST_DIRECTORY.path_join("results.json"),
 		TEST_DIRECTORY.path_join("results.csv"),
-		TEST_DIRECTORY.path_join("captures/sample.jpg"),
+		TEST_DIRECTORY.path_join("captures/sample.png"),
 		ZIP_PATH
 	]:
 		var absolute_path: String = ProjectSettings.globalize_path(path)
