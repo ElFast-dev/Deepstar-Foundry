@@ -118,7 +118,7 @@ La API portable usada no expone la RAM física total ni la temperatura de la bat
 - [x] Ajustes de resolución 3D 100/85/70 %.
 - [x] Informe JSON, guardado local y copia al portapapeles.
 - [x] Pruebas CI de gestos, retención temporal, visibilidad del contorno y opciones de diagnóstico.
-- [ ] Exportación Android de esta nueva iteración.
+- [x] CI de Linux y exportación Android ARM64 0.3.0 (run 48716651901).
 - [ ] Segunda prueba física de contorno, minería al mantener, cambio de objetivo sin soltar y ajuste de resolución.
 - [ ] Drops, inventario, herramientas y balance final de minería.
 
