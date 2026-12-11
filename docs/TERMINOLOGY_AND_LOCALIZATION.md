@@ -263,3 +263,13 @@ Todavía no aprobado:
 - Godot — TranslationServer: https://docs.godotengine.org/en/latest/classes/class_translationserver.html
 - Unicode CLDR — locale identifiers: https://www.unicode.org/reports/tr35/
 - Unicode CLDR — Spanish locale data, including Latin American Spanish: https://www.unicode.org/cldr/charts/47/summary/es.html
+
+## 12. Estado de implementación y prioridad
+
+D-067 y D-068 fijan el requisito y los nombres iniciales, pero **la localización todavía no está implementada en el prototipo Godot**. La revisión del proyecto `prototypes/godot_android/project.godot` y su README no encontró un archivo CSV/PO registrado ni una capa de traducción en uso.
+
+No se debe interrumpir la primera rebanada visual 0.4.0 para introducir ahora una tarea secundaria de localización: su validación física en el SM-A035M sigue pendiente. Una vez cerrada esa prueba, se incorporará el sistema de traducción como trabajo planificado, comenzando por una prueba mínima en Godot 4.7.2-stable que confirme el locale de español latinoamericano, la importación de CSV, el cambio en ejecución, la persistencia de la selección y el ajuste de textos en pantallas Android.
+
+La recomendación de formato sigue siendo CSV UTF-8 con IDs estables. Antes de fijar la cabecera definitiva se comprobará en el motor real si la columna de idioma debe usar `es-419` o su forma normalizada `es_419`. CLDR identifica `es-419` como español de Latinoamérica; Godot normaliza etiquetas BCP 47 conocidas, pero la etiqueta exacta admitida por el importador CSV debe verificarse en la versión fijada.
+
+La detección automática del idioma del dispositivo será una preferencia inicial, no una imposición: si el sistema no está en español latinoamericano ni inglés, se usará inglés como respaldo. Una selección manual guardada siempre tendrá prioridad sobre la detección automática. El jugador podrá cambiar de idioma desde Ajustes sin reiniciar la partida.
