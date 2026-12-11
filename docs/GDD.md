@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.54.0  
+> **Versión:** 1.55.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** construir la primera rebanada visual jugable siguiendo la dirección voxel industrial estilizada aprobada en D-063. La APK 0.3.7 ya fue aceptada y el robot tendrá 1,85 m. La hoja de referencia aportada por el propietario sigue siendo conceptual, no un diseño definitivo.
+> **Entregable activo:** completar y validar la primera rebanada visual 0.4.0, incluida su primera base de localización español latinoamericano/inglés, antes de ampliar los assets y sistemas. La APK 0.3.7 ya fue aceptada y el robot tendrá 1,85 m. La hoja de referencia aportada por el propietario sigue siendo conceptual, no un diseño definitivo.
 
 ## 1. Visión del juego
 
@@ -909,6 +909,14 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.55.0 — 11 de diciembre de 2026
+
+- Se incorpora una primera base real de localización en `prototypes/godot_android/translations/game.csv`, con 118 claves bilingües.
+- Se conecta el selector Automático / Español (Latinoamérica) / English en Ajustes, con preferencia persistente y cambio inmediato de textos.
+- Se localizan el menú, controles, opciones gráficas, HUD, panel DBG, benchmark, informes y nombres de bloques minables; los sistemas futuros deberán añadir sus propias claves antes de considerarse localizados.
+- Godot 4.7.2 carga recursos `es` y `en`; el juego conserva `es-419` como preferencia semántica de español latinoamericano y lo mapea al locale interno `es`.
+- CI importa las traducciones, comprueba claves duplicadas/vacías y referencias ausentes, valida los nombres aprobados y prueba el cambio de idioma en la interfaz.
 
 ### Revisión 1.54.0 — 11 de diciembre de 2026
 
