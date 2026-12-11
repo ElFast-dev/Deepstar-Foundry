@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** APK 0.1.0–0.3.6 con validaciones físicas descritas en este documento. El propietario confirmó la 0.3.6 en SM-A035M; la 0.3.7 mueve las acciones críticas a un footer fijo fuera del contenido desplazable. CI Linux y Android ARM64 de 0.3.7 superada en run 48860585793; su validación física está pendiente.
+> **Estado:** APK 0.1.0–0.3.7 con validaciones físicas descritas en este documento. El propietario confirmó la 0.3.6 en SM-A035M y aceptó físicamente la 0.3.7 el 11 de diciembre de 2026. La 0.3.7 mantiene las acciones críticas en un footer fijo fuera del contenido desplazable; CI Linux y Android ARM64 superadas en run 48860585793.
 
 ---
 
@@ -429,15 +429,8 @@ Linux pasó el arranque sin errores, las pruebas de menús/footer, pausa/reanuda
 
 Las pruebas UI comprueban que los botones de salida/navegación/restauración/confirmación estén en el footer fijo, que el botón TERMINAR Y GUARDAR esté dentro del panel visible y que desplazar el contenido no mueva el footer.
 
-### Validación física pendiente — Samsung SM-A035M
+### Validación física completada — Samsung SM-A035M
 
-1. Actualizar 0.3.6 a 0.3.7; no desinstalar la app ni borrar datos.
-2. Verificar que SALIR DEL PROTOTIPO, VOLVER AL MENÚ PRINCIPAL y VOLVER A AJUSTES permanezcan visibles sin desplazamiento.
-3. En CONTROLES TÁCTILES, comprobar que RESTABLECER CONTROLES y VOLVER A AJUSTES están fijos mientras los deslizadores e instrucciones se pueden desplazar si el área no basta.
-4. En EDITAR POSICIONES EN PANTALLA, comprobar que TERMINAR Y GUARDAR aparece sin deslizar, se puede pulsar y termina la edición.
-5. Mover los dos controles y confirmar que el guardado de posiciones sigue funcionando.
-6. Desplazar el contenido central y verificar que la barra fija no se mueve ni desaparece.
-7. Cambiar entre páginas y confirmar que cada una empieza arriba.
-8. Repetir brevemente cámara, joystick, salto, minería, pausa, persistencia y botón Atrás de Android.
+El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien. Se da por aceptada la corrección de la barra fija de acciones del menú y se cierra este entregable. Esta anotación conserva el alcance de la confirmación recibida; no agrega métricas de rendimiento ni resultados detallados que no se hayan comunicado.
 
-**La versión 0.3.7 está exportada y ha pasado CI.** La nueva distribución solo se declarará validada cuando se compruebe físicamente en el Samsung.
+**La versión 0.3.7 está exportada, ha superado CI Linux/Android ARM64 y ha sido aceptada físicamente por el propietario.**
