@@ -3,11 +3,30 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo:** teléfono Android ARM64 del propietario; modelo y versión pendientes de recopilar mediante el panel DBG.  
-> **Estado:** primera build probada físicamente y aprobada en los aspectos funcionales básicos. La siguiente iteración añade controles visibles, minería mantenida y diagnóstico del dispositivo; aún debe exportarse y probarse.
+> **Estado:** primera build aprobada en prueba física. Segunda iteración exportada por CI; pendiente de instalar y probar. Se usa un identificador Android independiente para conservar intacta la primera instalación.
 
 ---
 
-## 1. Primera build probada
+## 1. APK de la segunda iteración — pendiente de prueba física
+
+- **Versión:** 0.2.0.
+- **Paquete Android independiente:** `org.deepstarfoundry.prototype.touchdebug`.
+- **Nombre visible:** Deepstar Foundry — Controles.
+- **Ejecución CI completa:** [run 48691737104](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104).
+- **Descarga del nuevo APK:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104/artifacts/16476936384).
+- **Artefacto ID:** `16476936384`.
+- **Tamaño del ZIP:** 31.555.185 bytes.
+- **SHA-256 del ZIP:** `3c1cdfb8045406cfda135513bae935f12c89f64c9fbc7bcacca4ec646bf18af9`.
+- **Creado:** 10 de diciembre de 2026, 20:39:36 (Panamá).
+- **Caduca:** 24 de diciembre de 2026, 20:39:34 (Panamá).
+
+Esta APK se exportó correctamente en CI y contiene la biblioteca nativa Voxel Tools ARM64. También pasó el arranque de escena, la inicialización del HUD y la integración de terreno/excavación/persistencia en Linux. La nueva prueba automática del JSON DBG se ha añadido al CI más reciente y está pendiente de completar la ejecución.
+
+### Instalar sin perder la primera prueba
+
+Esta APK utiliza un identificador Android diferente al de la primera build. Aparecerá como una segunda aplicación y puede instalarse junto a la original. **No desinstales la primera aplicación:** conserva su mundo SQLite y sus datos como respaldo. La nueva aplicación tendrá su propio almacenamiento y empezará con un mundo de prueba separado.
+
+## 2. Primera build probada
 
 - **Artefacto:** `deepstar-foundry-prototype-android-arm64`
 - **Ejecución CI:** [run 48680882366](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680882366)
@@ -18,7 +37,7 @@
 
 Descarga el ZIP de GitHub Actions, extráelo y abre `deepstar-foundry-prototype-arm64.apk`. El artefacto tiene una retención limitada de 14 días; puede volver a generarse desde CI si caduca.
 
-## 2. Resultado comunicado por el propietario
+## 3. Resultado comunicado por el propietario
 
 El propietario instaló y ejecutó la build en su teléfono Android. Resultado registrado:
 
@@ -39,7 +58,7 @@ El propietario instaló y ejecutó la build en su teléfono Android. Resultado r
 
 Esto cierra la validación física inicial de instalación, arranque, terreno, colisiones, excavación, persistencia y estabilidad básica. No constituye todavía una medición de rendimiento cuantitativa ni una certificación para todos los modelos Android.
 
-## 3. Cambios que se están incorporando en la siguiente build
+## 4. Cambios incorporados en la segunda build
 
 La primera build tenía zonas táctiles provisionales poco visibles. La nueva iteración del código introduce:
 
@@ -52,7 +71,7 @@ La primera build tenía zonas táctiles provisionales poco visibles. La nueva it
 
 La nueva build todavía no está exportada. El APK enlazado en la sección 1 es el anterior y no contiene estos cambios.
 
-## 4. Sistema de minería mantenida
+## 5. Sistema de minería mantenida
 
 La excavación consulta por raycast el bloque al que apunta la cámara. Mientras el jugador mantiene pulsado MINAR, el juego acumula el tiempo de extracción del bloque actual y representa el progreso en pantalla. Si el objetivo cambia o se suelta el botón, se reinicia el progreso provisional.
 
@@ -71,7 +90,7 @@ Los perfiles usan propiedades por ID de voxel, incluyendo nombre, dureza/tiempo 
 
 La extracción debe seguir eliminando el voxel real, actualizando su colisión y guardando la edición en SQLite. La nueva build debe volver a comprobar esos tres comportamientos usando la pulsación mantenida.
 
-## 5. Panel DBG e informe copiable
+## 6. Panel DBG e informe copiable
 
 El panel DBG incluye opciones para:
 
@@ -97,7 +116,7 @@ No todas las características del hardware son accesibles desde la API portable 
 
 Por tanto, el informe ofrecerá información técnica detallada y útil para diagnosticar el prototipo, pero no debe describirse como una lectura absoluta de cada dato interno del teléfono.
 
-## 6. Cómo entregar el informe
+## 7. Cómo entregar el informe
 
 Cuando esté instalada la siguiente build:
 
@@ -108,7 +127,7 @@ Cuando esté instalada la siguiente build:
 
 Si el portapapeles falla, pulsa **GUARDAR INFORME EN EL JUEGO**. El archivo quedará en el almacenamiento privado de Deepstar Foundry; ese botón no lo envía automáticamente. Podremos añadir una vía de exportación/compartir del archivo en una iteración posterior si hace falta.
 
-## 7. Verificación automática pendiente para esta iteración
+## 8. Verificación automática de esta iteración
 
 GitHub Actions debe comprobar:
 
@@ -119,7 +138,7 @@ GitHub Actions debe comprobar:
 
 El CI no puede demostrar la calidad táctil, la legibilidad de los botones, el funcionamiento real del portapapeles Android, la temperatura ni el rendimiento en tu teléfono. Eso requiere una segunda prueba física con el nuevo APK.
 
-## 8. Criterios para la próxima prueba física
+## 9. Criterios para la próxima prueba física
 
 - [ ] Los botones MINAR, SALTAR y DBG se ven claramente en Android.
 - [ ] El joystick visible responde y permite mover al personaje en todas las direcciones.
