@@ -60,6 +60,9 @@ jobs:
           grep -F "Deepstar Foundry: Voxel Tools initialized before the main scene." "$log_file"
           grep -F "Deepstar Foundry: prototype world and player initialized." "$log_file"
 
+      - name: Verify voxel generation, excavation and SQLite persistence
+        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_voxel_integration_test.gd
+
   android-arm64-export:
     name: Android ARM64 debug APK
     runs-on: ubuntu-24.04
