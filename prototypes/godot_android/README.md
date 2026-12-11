@@ -25,6 +25,14 @@ Después, abre `prototypes/godot_android/project.godot` con Godot 4.7.2.
 
 El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para comprobar el registro de las clases nativas.
 
+## Localización
+
+- Idiomas iniciales: Español (Latinoamérica) y English.
+- La preferencia del juego se guarda como `auto`, `es-419` o `en`; para cargar las traducciones en Godot 4.7.2 se utiliza el locale interno `es` o `en`.
+- El archivo fuente está en `translations/game.csv`, con columnas `keys,es,en`; las traducciones importadas se registran en `project.godot`.
+- El idioma se puede cambiar desde Ajustes sin reiniciar la partida y la preferencia se conserva en `user://deepstar_settings.cfg`.
+- La cobertura inicial incluye menús, controles, gráficos, HUD, diagnóstico/benchmark, informes y nombres de los bloques minables. Los textos de máquinas, recetas, inventario, tutoriales y lore se añadirán al integrar esos sistemas.
+
 ## Qué contiene la escena actual
 
 - Terreno plano de bloques cúbicos mediante `VoxelTerrain` y `VoxelMesherBlocky`, con catálogo visual de piedra, tierra, grava, carbón, cobre e hierro (IDs 1–6).
@@ -49,7 +57,7 @@ La generación base sigue produciendo piedra ID 1; los IDs 2–6 están registra
 
 ## Comprobaciones
 
-El workflow CI verifica las clases nativas, el arranque, el menú principal, pausa/reanudación, el tamaño cuadrado mínimo del botón SALTAR, deslizadores, arrastre táctil de los controles y persistencia de sus preferencias; también simula un toque del mundo, comprueba que la selección parte de la posición del dedo y sigue el arrastre sin soltar la minería, verifica MSAA 2×, serialización/guardado JSON DBG y generación, excavación y persistencia SQLite.
+El workflow CI importa las traducciones CSV y comprueba claves duplicadas o vacías, IDs usados en el código sin traducción, locales español/inglés y nombres aprobados. La prueba de UI cambia el idioma desde Ajustes durante la sesión y comprueba que la preferencia se conserva. El workflow CI verifica las clases nativas, el arranque, el menú principal, pausa/reanudación, el tamaño cuadrado mínimo del botón SALTAR, deslizadores, arrastre táctil de los controles y persistencia de sus preferencias; también simula un toque del mundo, comprueba que la selección parte de la posición del dedo y sigue el arrastre sin soltar la minería, verifica MSAA 2×, serialización/guardado JSON DBG y generación, excavación y persistencia SQLite.
 
 La APK 0.3.0 confirmó físicamente minería, progreso por bloque, retención, colisión, persistencia, salto, DBG y estabilidad. La 0.3.1 confirmó selección bajo el dedo, arrastre y controles sin regresiones. La 0.3.2 añadió respuesta táctil inmediata y cinco modos AA. La APK 0.3.3 incorporó el laboratorio automático. La [APK 0.3.4](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613) corrigió y validó físicamente el benchmark (17/17 muestras; deriva +1,02 %; tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú principal y los controles configurables. La [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355) añade `canvas_items + expand`, pruebas CI de 1280×720/1600×720, persistencia de tamaños/sensibilidad y arrastre de joystick/SALTAR; el propietario la validó físicamente en el SM-A035M. La [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865) mantiene las acciones de navegación/confirmación en una barra fija; el propietario la aceptó físicamente el 11 de diciembre de 2026. La 0.4.0 incrementa versionCode a 11 y conserva `org.deepstarfoundry.prototype.touchdebug031` y la firma estable para instalarse como actualización.
 
