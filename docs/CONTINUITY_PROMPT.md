@@ -22,14 +22,15 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.39.0.
-- `docs/GDD.md`: versión 1.39.0.
+- `README.md`: GDD 1.40.0.
+- `docs/GDD.md`: versión 1.40.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.37.0.
 - `docs/DECISIONS.md`: decisiones aprobadas hasta D-056; contiene además recomendaciones y requisitos pendientes.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: APK Android ARM64 y prueba física pendiente.
+- `docs/PROTOTYPE_TESTING.md`: primera prueba física completada con resultados comunicados por el propietario; segunda build y prueba de controles/DBG pendientes.
+- `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
 
@@ -382,6 +383,21 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o de 
 
 Artefacto Android ARM64 de CI:
 https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658
+
+## 13. Estado de la iteración de controles y diagnóstico (10 de diciembre de 2026, Panamá)
+
+La primera APK fue probada físicamente y el propietario confirmó que todas las comprobaciones funcionales de la guía se aprobaron; desplazamiento, cámara y salto requieren controles visibles. El código fuente ya incluye:
+- `scripts/virtual_joystick.gd`: joystick visible.
+- `scripts/player.gd`: vector de movimiento táctil, cámara con `screen_relative` en el lado derecho y control de salto/minería.
+- `scripts/main.gd`: botones MINAR/SALTAR, barra de minería, perfiles de dureza por ID y panel DBG.
+- `docs/ANDROID_CONTROLS_AND_DEBUG.md`: descripción y limitaciones.
+- CI exige que el HUD y el panel de diagnóstico se inicialicen.
+
+El panel DBG puede copiar un JSON al portapapeles de Android o guardarlo en `user://deepstar_debug_report.json`. Incluye modelo/versión OS, CPU, GPU, pantalla, renderer, FPS, tiempos de frame/física, memoria consultable, jugador, terreno y eventos propios. No incluye identificadores personales, ubicación, RAM física total o temperatura SoC/batería. El registro de eventos no es `logcat`.
+
+Los perfiles de tierra/grava/carbón/cobre/hierro están definidos, pero el mundo de esta build sigue generando solo piedra ID 1; drops, herramientas e inventario no existen aún. Los tiempos son provisionales.
+
+**No afirmar que la nueva build está terminada:** primero debe completar el workflow CI, exportarse el APK Android ARM64 y probarse físicamente el joystick, la minería mantenida y copiar/guardar el informe. El artefacto anterior run32 no contiene estas mejoras.
 
 ## REGLA FINAL
 
