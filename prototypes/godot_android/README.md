@@ -45,4 +45,4 @@ GitHub Actions tiene dos comprobaciones: carga de las clases nativas en Linux y 
 
 ## Estado
 
-Los archivos de este prototipo son el primer código fuente del proyecto. Su integración con la extensión y su ejecución todavía deben confirmarse mediante CI y pruebas en Android.
+Los archivos de este prototipo constituyen el primer código fuente del proyecto. GitHub Actions ya ha verificado en Linux la instalación de Voxel Tools 1.7x, la carga de la GDExtension y el registro de sus clases. La exportación Android ARM64 y la ejecución de la escena en un dispositivo real siguen pendientes de confirmación.
