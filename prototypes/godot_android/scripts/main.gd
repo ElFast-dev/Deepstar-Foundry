@@ -332,7 +332,9 @@ func _seed_visual_slice_voxels() -> void:
 				voxel_tool.call("set_voxel", soil_position, 2)
 				changed_voxels += 1
 
-	# Small stepped outcrop: add rock only into air cells.
+	# Small stepped outcrop. Before adding it, check its support footprint:
+	# if any supporting surface voxel was mined/modified in an older save,
+	# skip this sample rather than placing rock back over the player's work.
 	var rock_positions: Array[Vector3i] = [
 		Vector3i(-6, 0, -10),
 		Vector3i(-5, 0, -10),
@@ -341,22 +343,37 @@ func _seed_visual_slice_voxels() -> void:
 		Vector3i(-5, 0, -9),
 		Vector3i(-4, 0, -9)
 	]
-	for rock_position in rock_positions:
-		if int(voxel_tool.call("get_voxel", rock_position)) == 0:
-			voxel_tool.call("set_voxel", rock_position, 1)
-			changed_voxels += 1
-
-	# Copper replaces selected untouched stone blocks on the exposed face.
-	# If the player has already excavated or changed a block, preserve it.
-	var copper_positions: Array[Vector3i] = [
-		Vector3i(-6, 0, -10),
-		Vector3i(-5, 1, -10),
-		Vector3i(-5, 0, -9)
+	var outcrop_support_positions: Array[Vector3i] = [
+		Vector3i(-6, -1, -10),
+		Vector3i(-5, -1, -10),
+		Vector3i(-6, -1, -9),
+		Vector3i(-5, -1, -9),
+		Vector3i(-4, -1, -9)
 	]
-	for copper_position in copper_positions:
-		if int(voxel_tool.call("get_voxel", copper_position)) == 1:
-			voxel_tool.call("set_voxel", copper_position, 5)
-			changed_voxels += 1
+	var outcrop_site_pristine: bool = true
+	for support_position in outcrop_support_positions:
+		if int(voxel_tool.call("get_voxel", support_position)) != 1:
+			outcrop_site_pristine = false
+			break
+
+	if outcrop_site_pristine:
+		for rock_position in rock_positions:
+			if int(voxel_tool.call("get_voxel", rock_position)) == 0:
+				voxel_tool.call("set_voxel", rock_position, 1)
+				changed_voxels += 1
+
+		# Copper replaces untouched stone on the exposed face of this new outcrop.
+		var copper_positions: Array[Vector3i] = [
+			Vector3i(-6, 0, -10),
+			Vector3i(-5, 1, -10),
+			Vector3i(-5, 0, -9)
+		]
+		for copper_position in copper_positions:
+			if int(voxel_tool.call("get_voxel", copper_position)) == 1:
+				voxel_tool.call("set_voxel", copper_position, 5)
+				changed_voxels += 1
+	else:
+		_record_debug_event("Muestra de afloramiento omitida para conservar terreno previamente modificado.")
 
 	# Small gravel transition beside the vegetation sample.
 	for gravel_position in [Vector3i(6, -1, -13), Vector3i(7, -1, -13)]:
