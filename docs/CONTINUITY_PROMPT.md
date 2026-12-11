@@ -24,13 +24,12 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 Archivos principales verificados en esta rama:
 
-- `README.md`: GDD 1.57.0.
-- `docs/GDD.md`: versión 1.57.0.
+- `README.md`: GDD 1.58.0.
+- `docs/GDD.md`: versión 1.58.0.
 - `docs/DECISIONS.md`: decisiones confirmadas hasta D-069.
-- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con ocho nombres canónicos aprobados por D-068 y D-069.
+- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con ocho nombres canónicos aprobados por D-068 y D-069; el resto del catálogo sigue siendo candidato.
 - `docs/ASSET_PRODUCTION_PIPELINE.md`: flujo profesional de producción de assets.
 - `docs/FIRST_MINING_DRILL_PROPOSAL.md`: propuesta de la primera perforadora; el reparto rotativo de cuatro columnas está confirmado por D-066.
-- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe; D-068 aprueba Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace.
 - `docs/GAMEPLAY_LOOP.md`: ciclo de juego y progresión; revisar su versión actual al iniciar.
 - `docs/WORKFLOW.md`: desarrollo incremental; primera rebanada visual jugable como entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
@@ -57,7 +56,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/ASSET_PRODUCTION_PIPELINE.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/FIRST_MINING_DRILL_PROPOSAL.md
 
-**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.7 fue aceptada físicamente por el propietario el 11 de diciembre de 2026. D-062 fija el robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 y D-065 establecen la cuadrícula universal de 1 m y rotación en pasos de 90°; D-066 confirma extracción rotativa en cuatro columnas; D-067 define español latinoamericano e inglés; D-068 aprueba los tres primeros nombres bilingües. La rama `feature/visual-slice-040` contiene la primera rebanada visual 0.4.0 y una base de localización de 118 claves. GitHub Actions run `48897520489` pasó CI Linux y Android ARM64; artefacto [APK 0.4.0 bilingüe](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48897520489/artifacts/16580512451), ID `16580512451`, 31.664.543 bytes, caduca el 25 de diciembre de 2026 a las 18:26:01 hora de Panamá. La prueba física en Samsung SM-A035M sigue pendiente. PR #1 permanece abierta en borrador y `main` sigue intacta.
+**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.7 fue aceptada físicamente por el propietario el 11 de diciembre de 2026. D-062 fija el robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 y D-065 establecen la cuadrícula universal de 1 m y rotación en pasos de 90°; D-066 confirma extracción rotativa en cuatro columnas; D-067 define español latinoamericano e inglés; D-068 aprueba Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace; D-069 aprueba Cinta transportadora / Conveyor belt, Insertador / Inserter, Divisor de cintas / Conveyor splitter, Carril / Lane e Insertador a combustión / Burner inserter. La rama `feature/visual-slice-040` contiene la primera rebanada visual 0.4.0 y una base de localización de 118 claves. GitHub Actions run `48897520489` pasó CI Linux y Android ARM64; artefacto [APK 0.4.0 bilingüe](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48897520489/artifacts/16580512451), ID `16580512451`, 31.664.543 bytes, caduca el 25 de diciembre de 2026 a las 18:26:01 hora de Panamá. La prueba física en Samsung SM-A035M sigue pendiente. PR #1 permanece abierta en borrador y `main` sigue intacta.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ART_DIRECTION, ASSET_PRODUCTION_PIPELINE, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama de trabajo vigente. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -131,7 +130,7 @@ El protagonista es un robot humanoide modular de 1,85 metros de altura.
 - No utiliza picos ni hachas convencionales.
 - Sus extremidades cambian automáticamente al realizar tareas compatibles.
 - Empieza con un módulo básico de picar/minería y un módulo básico de tala.
-- El módulo inicial de picar puede extraer hierro, cobre, carbón y piedra.
+- El Módulo de minería puede extraer hierro, cobre, carbón y piedra.
 - Los módulos pueden instalarse, retirarse y cambiarse desde un menú en cualquier lugar si están disponibles en el inventario; no se requiere una estación física.
 
 Lore:
@@ -313,7 +312,7 @@ El propietario propuso que estén disponibles desde el principio para fabricaci�
 - perforadora minera de combustión (se pueden fabricar tantas como permitan materiales);
 - horno de piedra;
 - cinta transportadora básica;
-- insertador de combustión como único modelo inicial de insertador.
+- Insertador a combustión como único modelo inicial de Insertador.
 
 Las cintas sin energía ya están aprobadas (D-048), y el combustible de insertadores está aprobado (D-049), pero R-007 sigue pendiente de integración en la arquitectura logística completa. No la declares una decisión completa hasta resolver las dependencias e interacciones.
 
@@ -384,7 +383,7 @@ Dirección visual aprobada en D-063. Crear la primera rebanada jugable con una p
 
 ### Hito 8 — Primera cadena industrial
 
-Integrar gradualmente la perforadora, horno de piedra, cintas y el insertador de combustión inicial, respetando las decisiones logísticas aprobadas.
+Integrar gradualmente la perforadora, horno de piedra, cintas y el Insertador a combustión inicial, respetando las decisiones logísticas aprobadas.
 
 ### Hito 9 — Producción incremental
 
@@ -395,7 +394,7 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD 1.56.0, DECISIONS hasta D-068, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, ASSET_PRODUCTION_PIPELINE, WORKFLOW, ART_DIRECTION y PROTOTYPE_TESTING.
+1. Consulta README, GDD 1.58.0, DECISIONS hasta D-069, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, ASSET_PRODUCTION_PIPELINE, LOGISTICS_ARCHITECTURE, GAMEPLAY_LOOP, WORKFLOW, ART_DIRECTION y PROTOTYPE_TESTING.
 2. No repitas la prueba física de APK 0.3.7: ya fue aceptada por el propietario.
 3. La rebanada visual 0.4.0 y la base bilingüe inicial ya están implementadas y pasaron CI Linux/Android ARM64 en run 48897520489; no presentarlas como probadas físicamente.
 4. Próximo paso: instalar APK 0.4.0 como actualización sobre 0.3.7 en Samsung SM-A035M, sin borrar datos; comprobar cambio de idioma, reinicio, guardado, legibilidad y controles a 1600×720.
