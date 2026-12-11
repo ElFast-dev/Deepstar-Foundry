@@ -49,7 +49,7 @@ Crear una escena de prueba pequeña, no un bioma completo ni arte final. Debe in
 
 - El terreno se reconoce como voxel modificable y conserva la escala base de 1 m³.
 - El robot tiene una silueta humanoide industrial clara y una escala coherente de 1,85 m.
-- Taladro y tala se entienden como módulos corporales desplegables.
+- El Módulo de minería y el módulo para la tala se entienden como módulos corporales desplegables; el taladro es la forma física que adopta la extremidad al ejecutar la minería.
 - Naturaleza y maquinaria contrastan sin parecer assets de juegos diferentes.
 - Rocas y minerales se leen sin depender exclusivamente de luces o brillos.
 - La escena permanece legible en el SM-A035M a 1600 × 720.
