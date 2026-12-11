@@ -3,10 +3,11 @@ extends CharacterBody3D
 
 signal mining_hold_changed(active: bool)
 signal aim_changed
+signal pause_menu_requested
 
 const MOVE_SPEED: float = 4.5
 const JUMP_SPEED: float = 4.8
-const LOOK_SENSITIVITY: float = 0.0025
+const DEFAULT_LOOK_SENSITIVITY: float = 0.0025
 
 @onready var camera: Camera3D = $Camera3D
 
@@ -16,6 +17,7 @@ var _mining_touch_position: Vector2 = Vector2.ZERO
 var _has_mining_touch: bool = false
 var _jump_requested: bool = false
 var _benchmark_locked: bool = false
+var _look_sensitivity: float = DEFAULT_LOOK_SENSITIVITY
 
 
 func _ready() -> void:
@@ -46,7 +48,22 @@ func set_mobile_move_vector(value: Vector2) -> void:
 
 
 func request_jump() -> void:
-	_jump_requested = true
+	if not _benchmark_locked:
+		_jump_requested = true
+
+
+func set_look_sensitivity(value: float) -> void:
+	_look_sensitivity = clampf(value, 0.0010, 0.0050)
+
+
+func cancel_active_input() -> void:
+	_mobile_move_vector = Vector2.ZERO
+	_jump_requested = false
+	_look_touch_index = -1
+	_has_mining_touch = false
+	if _has_mining_touch:
+		mining_hold_changed.emit(false)
+	aim_changed.emit()
 
 
 func has_mining_touch() -> bool:
@@ -70,7 +87,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			else:
+				pause_menu_requested.emit()
 			return
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -118,8 +138,8 @@ func _handle_screen_drag(event: InputEventScreenDrag) -> void:
 
 
 func _apply_look(relative_motion: Vector2) -> void:
-	rotate_y(-relative_motion.x * LOOK_SENSITIVITY)
-	camera.rotate_x(-relative_motion.y * LOOK_SENSITIVITY)
+	rotate_y(-relative_motion.x * _look_sensitivity)
+	camera.rotate_x(-relative_motion.y * _look_sensitivity)
 	camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
 
 
