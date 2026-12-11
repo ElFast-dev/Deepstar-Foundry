@@ -153,6 +153,8 @@ Para comparar ejecuciones distintas, inicia desde una zona y orientación simila
 - [x] Selección bajo el dedo y arrastre probados físicamente en 0.3.1; el propietario solicita mejorar la inmediatez del contorno.
 - [x] MSAA 2× activo en los tres informes 0.3.1; las capturas aún muestran escalonado residual.
 - [x] CI Linux y exportación Android ARM64 0.3.2 (run 48741809855).
+- [x] Laboratorio automático 0.3.3: matriz de 15 combinaciones, métricas, CSV y ZIP pasaron CI Linux; exportación Android ARM64 superada (run 48751485250).
+- [ ] Prueba física en SM-A035M: ejecutar el benchmark, exportar el ZIP por el selector Android y adjuntarlo al chat.
 - [x] DBG 0.3.2 ofrece MSAA 2×/4×, SMAA 1×, FXAA y desactivado; la opción se guarda y se registra en JSON.
 - [ ] Prueba física de la respuesta táctil inmediata y comparación visual/rendimiento de los cinco métodos en 0.3.2.
 - [x] Informe JSON, guardado local y copia al portapapeles.
