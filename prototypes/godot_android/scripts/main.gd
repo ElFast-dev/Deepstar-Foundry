@@ -98,7 +98,10 @@ var _menu_backdrop: ColorRect
 var _menu_panel: PanelContainer
 var _menu_title: Label
 var _menu_subtitle: Label
+var _menu_scroll: ScrollContainer
 var _menu_content: VBoxContainer
+var _menu_footer_separator: HSeparator
+var _menu_footer: HBoxContainer
 var _menu_page: String = "main"
 var _menu_visible: bool = false
 var _has_entered_world: bool = false
@@ -1196,17 +1199,31 @@ func _create_main_menu() -> void:
 	var separator := HSeparator.new()
 	panel_column.add_child(separator)
 
-	var scroll := ScrollContainer.new()
-	scroll.name = "MenuScroll"
-	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	panel_column.add_child(scroll)
+	_menu_scroll = ScrollContainer.new()
+	_menu_scroll.name = "MenuScroll"
+	_menu_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_menu_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_menu_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_menu_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	panel_column.add_child(_menu_scroll)
 
 	_menu_content = VBoxContainer.new()
 	_menu_content.name = "MenuContent"
 	_menu_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_menu_content.add_theme_constant_override("separation", 10)
-	scroll.add_child(_menu_content)
+	_menu_scroll.add_child(_menu_content)
+
+	_menu_footer_separator = HSeparator.new()
+	_menu_footer_separator.name = "MenuFooterSeparator"
+	_menu_footer_separator.visible = false
+	panel_column.add_child(_menu_footer_separator)
+
+	_menu_footer = HBoxContainer.new()
+	_menu_footer.name = "MenuFooter"
+	_menu_footer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_menu_footer.add_theme_constant_override("separation", 10)
+	_menu_footer.visible = false
+	panel_column.add_child(_menu_footer)
 
 	_menu_root.resized.connect(_layout_menu_panel)
 	_layout_menu_panel()
@@ -1227,11 +1244,12 @@ func _layout_menu_panel() -> void:
 			panel_size = Vector2(620.0, 600.0)
 		"graphics":
 			panel_size = Vector2(600.0, 520.0)
+	var available_height: float = maxf(180.0, viewport_size.y - 28.0)
 	if _controls_layout_editing:
-		panel_size = Vector2(minf(720.0, viewport_size.x - 28.0), 190.0)
+		panel_size = Vector2(minf(720.0, viewport_size.x - 28.0), minf(210.0, available_height))
 	else:
 		panel_size.x = minf(panel_size.x, maxf(300.0, viewport_size.x - 28.0))
-		panel_size.y = minf(panel_size.y, maxf(240.0, viewport_size.y - 28.0))
+		panel_size.y = minf(panel_size.y, available_height)
 	_menu_panel.position = Vector2(
 		(viewport_size.x - panel_size.x) * 0.5,
 		14.0 if _controls_layout_editing else (viewport_size.y - panel_size.y) * 0.5
@@ -1292,9 +1310,13 @@ func _build_menu_page(page: String) -> void:
 	_remove_layout_handles()
 	_menu_page = page
 	_set_gameplay_hud_visible(false)
+	_menu_scroll.visible = true
+	_menu_scroll.scroll_vertical = 0
+	_layout_edit_button = null
 	for child in _menu_content.get_children():
 		_menu_content.remove_child(child)
 		child.queue_free()
+	_clear_menu_footer()
 
 	match page:
 		"main":
@@ -1310,7 +1332,7 @@ func _build_menu_page(page: String) -> void:
 				func() -> void: _build_menu_page("settings"),
 				Color(0.15, 0.26, 0.38)
 			)
-			_add_menu_button("SALIR DEL PROTOTIPO", _save_and_exit, Color(0.28, 0.20, 0.22))
+			_add_menu_footer_button("SALIR DEL PROTOTIPO", _save_and_exit, Color(0.28, 0.20, 0.22))
 			var note := Label.new()
 			note.text = "Prototipo técnico. El mundo se guarda automáticamente en este dispositivo."
 			note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1331,11 +1353,7 @@ func _build_menu_page(page: String) -> void:
 				func() -> void: _build_menu_page("graphics"),
 				Color(0.15, 0.26, 0.38)
 			)
-			_add_menu_button(
-				"VOLVER AL MENÚ PRINCIPAL",
-				func() -> void: _build_menu_page("main"),
-				Color(0.25, 0.29, 0.34)
-			)
+			_add_menu_footer_button("VOLVER AL MENÚ PRINCIPAL", func() -> void: _build_menu_page("main"), Color(0.25, 0.29, 0.34))
 		"controls":
 			_menu_title.text = "CONTROLES TÁCTILES"
 			_menu_subtitle.text = "TAMAÑO · POSICIÓN · SENSIBILIDAD"
@@ -1374,12 +1392,8 @@ func _build_menu_page(page: String) -> void:
 				_begin_controls_layout_editing,
 				Color(0.10, 0.39, 0.48)
 			)
-			_add_menu_button("RESTABLECER CONTROLES", _reset_controls_layout, Color(0.25, 0.29, 0.34))
-			_add_menu_button(
-				"VOLVER A AJUSTES",
-				func() -> void: _build_menu_page("settings"),
-				Color(0.25, 0.29, 0.34)
-			)
+			_add_menu_footer_button("RESTABLECER CONTROLES", _reset_controls_layout, Color(0.25, 0.29, 0.34))
+			_add_menu_footer_button("VOLVER A AJUSTES", func() -> void: _build_menu_page("settings"), Color(0.25, 0.29, 0.34))
 			var hint := Label.new()
 			hint.text = "Puedes cambiar el tamaño y arrastrar cada control hasta una posición cómoda. Los cambios se guardan en este dispositivo."
 			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1413,11 +1427,7 @@ func _build_menu_page(page: String) -> void:
 			aa_option.select(_antialiasing_mode_index)
 			aa_option.item_selected.connect(_on_antialiasing_mode_selected)
 			_menu_content.add_child(aa_option)
-			_add_menu_button(
-				"VOLVER A AJUSTES",
-				func() -> void: _build_menu_page("settings"),
-				Color(0.25, 0.29, 0.34)
-			)
+			_add_menu_footer_button("VOLVER A AJUSTES", func() -> void: _build_menu_page("settings"), Color(0.25, 0.29, 0.34))
 	_layout_menu_panel()
 
 
@@ -1427,6 +1437,28 @@ func _add_menu_button(label_text: String, callback: Callable, color: Color) -> B
 	button.add_theme_font_size_override("font_size", 16)
 	button.pressed.connect(callback)
 	_menu_content.add_child(button)
+	return button
+
+
+func _clear_menu_footer() -> void:
+	if _menu_footer == null:
+		return
+	for child in _menu_footer.get_children():
+		_menu_footer.remove_child(child)
+		child.queue_free()
+	_menu_footer.visible = false
+	_menu_footer_separator.visible = false
+
+
+func _add_menu_footer_button(label_text: String, callback: Callable, color: Color) -> Button:
+	var button := _make_hud_button(label_text, Vector2(0.0, 52.0), color)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.custom_minimum_size = Vector2(0.0, 52.0)
+	button.add_theme_font_size_override("font_size", 15)
+	button.pressed.connect(callback)
+	_menu_footer.add_child(button)
+	_menu_footer.visible = true
+	_menu_footer_separator.visible = true
 	return button
 
 
@@ -1508,18 +1540,15 @@ func _begin_controls_layout_editing() -> void:
 	for child in _menu_content.get_children():
 		_menu_content.remove_child(child)
 		child.queue_free()
-	var hint := Label.new()
-	hint.text = "Arrastra el joystick y el botón SALTAR hasta donde te resulten cómodos. Pulsa TERMINAR para guardar."
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0))
-	_menu_content.add_child(hint)
-	var finish_button := _add_menu_button(
+	_menu_subtitle.text = "MUEVE LOS CONTROLES · TERMINAR PARA GUARDAR"
+	_menu_scroll.visible = false
+	_clear_menu_footer()
+	var finish_button := _add_menu_footer_button(
 		"TERMINAR Y GUARDAR",
 		_finish_controls_layout_editing,
 		Color(0.10, 0.39, 0.48)
 	)
-	finish_button.custom_minimum_size.y = 48.0
+	finish_button.custom_minimum_size.y = 54.0
 	_layout_menu_panel()
 	_create_layout_drag_handles()
 
@@ -1849,7 +1878,7 @@ func _build_debug_report() -> Dictionary:
 		"generated_at_utc": Time.get_datetime_string_from_system(true),
 		"game": {
 			"name": str(ProjectSettings.get_setting("application/config/name")),
-			"prototype_build": "android-menu-controls-responsive-036",
+			"prototype_build": "android-menu-fixed-footer-037",
 			"debug_build": OS.is_debug_build(),
 			"session_uptime_seconds": _get_uptime_seconds(),
 			"mining_active": _mining_active,

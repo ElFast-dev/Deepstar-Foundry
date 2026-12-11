@@ -27,6 +27,14 @@ func _run_test() -> void:
 		_fail("The initial menu must pause the world while remaining visible.")
 		return
 
+	var menu_footer: HBoxContainer = main.get("_menu_footer") as HBoxContainer
+	if menu_footer == null or menu_footer.get_child_count() != 1:
+		_fail("The main menu must place its exit action in a fixed footer.")
+		return
+	if not (menu_footer.get_child(0) as Button).text.contains("SALIR DEL PROTOTIPO"):
+		_fail("The main menu exit action is not in the fixed footer.")
+		return
+
 	var menu_button: Button = main.get("_menu_button") as Button
 	if menu_button == null:
 		_fail("The gameplay HUD is missing its pause/menu button.")
@@ -78,7 +86,35 @@ func _run_test() -> void:
 	main.call("_layout_hud")
 
 
+	main.call("_build_menu_page", "settings")
+	await process_frame
+	menu_footer = main.get("_menu_footer") as HBoxContainer
+	if menu_footer.get_child_count() != 1 or not (menu_footer.get_child(0) as Button).text.contains("VOLVER AL MENÚ PRINCIPAL"):
+		_fail("The settings page main-menu action must stay in its fixed footer.")
+		return
+	main.call("_build_menu_page", "graphics")
+	await process_frame
+	if menu_footer.get_child_count() != 1 or not (menu_footer.get_child(0) as Button).text.contains("VOLVER A AJUSTES"):
+		_fail("The graphics page back action must stay in its fixed footer.")
+		return
 	main.call("_build_menu_page", "controls")
+	await process_frame
+	if menu_footer.get_child_count() != 2:
+		_fail("The controls page must keep reset and back actions in a fixed footer.")
+		return
+	if not (menu_footer.get_child(0) as Button).text.contains("RESTABLECER CONTROLES"):
+		_fail("The controls reset action is not in the fixed footer.")
+		return
+	if not (menu_footer.get_child(1) as Button).text.contains("VOLVER A AJUSTES"):
+		_fail("The controls back action is not in the fixed footer.")
+		return
+	var menu_scroll: ScrollContainer = main.get("_menu_scroll") as ScrollContainer
+	var footer_position_before_scroll: Vector2 = menu_footer.get_global_rect().position
+	menu_scroll.scroll_vertical = 10000
+	await process_frame
+	if menu_footer.get_global_rect().position.distance_to(footer_position_before_scroll) > 1.0:
+		_fail("Scrolling menu content must not move the fixed footer actions.")
+		return
 	var menu_content: VBoxContainer = main.get("_menu_content") as VBoxContainer
 	var sliders: Array[Node] = menu_content.find_children("*", "HSlider", true, false)
 	if sliders.size() != 3:
@@ -118,8 +154,26 @@ func _run_test() -> void:
 		return
 
 	main.call("_begin_controls_layout_editing")
+	await process_frame
 	if not bool(main.get("_controls_layout_editing")):
 		_fail("The control-position editing mode did not activate.")
+		return
+	menu_scroll = main.get("_menu_scroll") as ScrollContainer
+	if menu_scroll.visible:
+		_fail("The control editor should not need scrolling to reach its finish action.")
+		return
+	menu_footer = main.get("_menu_footer") as HBoxContainer
+	if menu_footer.get_child_count() != 1:
+		_fail("The control editor must expose one fixed finish action.")
+		return
+	var finish_action: Button = menu_footer.get_child(0) as Button
+	if not finish_action.text.contains("TERMINAR Y GUARDAR") or finish_action.size.y < 52.0:
+		_fail("The editor finish action must be visible and large enough in the fixed footer.")
+		return
+	var panel_rect: Rect2 = (main.get("_menu_panel") as Control).get_global_rect()
+	var finish_rect: Rect2 = finish_action.get_global_rect()
+	if finish_rect.position.y < panel_rect.position.y or finish_rect.end.y > panel_rect.end.y + 1.0:
+		_fail("The editor finish action is outside the visible menu panel.")
 		return
 	var joystick: Control = main.get("_joystick") as Control
 	var joystick_handle: Control = main.get("_joystick_layout_handle") as Control
@@ -209,7 +263,7 @@ func _run_test() -> void:
 		return
 	main.call("_resume_game")
 	main.queue_free()
-	print("Deepstar Foundry UI tests passed: startup menu, pause/resume, square jump, expandable landscape layout, 16:9/20:9 bounds, control sizes, camera sensitivity, joystick/jump dragging and settings persistence.")
+	print("Deepstar Foundry UI tests passed: startup menu, fixed menu footers, always-visible editor finish action, pause/resume, square jump, expandable landscape layout, 16:9/20:9 bounds, control sizes, camera sensitivity, joystick/jump dragging and settings persistence.")
 	quit(0)
 
 
