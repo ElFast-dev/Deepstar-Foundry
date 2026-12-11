@@ -40,7 +40,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/WORKFLOW.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/LOGISTICS_ARCHITECTURE.md
 
-**Estado real:** la base del primer prototipo está aprobada por D-056 y ya se han añadido al repositorio los primeros archivos de proyecto Godot, escenas y scripts. La instalación de Voxel Tools y la validación mediante CI/Android todavía no se han confirmado; no se debe afirmar que el prototipo funciona hasta superar esas pruebas. El motor base del primer prototipo está aprobado por D-056: Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS + URP queda como respaldo. El entregable activo es crear el proyecto, integrar el plugin y obtener una primera ejecución Android ARM64. D-054 está registrada y D-055 confirma el desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades implementadas.
+**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del primer prototipo; Unity 6.7 LTS + URP queda como respaldo. El proyecto inicial, sus escenas y scripts están en `prototypes/godot_android/`. GitHub Actions confirmó la carga de las clases nativas, el arranque de la escena principal sin errores y la exportación de un APK Android ARM64 que contiene la biblioteca nativa Voxel Tools. El artefacto se llama `deepstar-foundry-prototype-android-arm64` y se puede descargar desde https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658. Todavía no se ha probado en un teléfono físico ni se ha medido el rendimiento móvil. D-054 está registrada y D-055 confirma el desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades que no se han probado.
 
 Al iniciar el nuevo chat, consulta primero los seis documentos anteriores en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -297,80 +297,82 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 ## 10. Preguntas y trabajo pendiente
 
-El proyecto no debe quedar paralizado mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
+El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: primer prototipo Godot para Android
+### Entregable activo: prueba física del primer APK Android ARM64
 
-- Crear proyecto con Godot 4.7.2-stable oficial.
-- Integrar Voxel Tools GDExtension fijado al tag `v1.7x`.
-- Confirmar carga de clases y bibliotecas nativas en el editor.
-- Crear y ejecutar exportación Android ARM64.
-- Crear personaje provisional de 2 metros y cámara en primera persona.
-- Crear terreno de bloques cúbicos con VoxelTerrain + VoxelMesherBlocky.
-- Probar chunks, colisiones, excavación, guardado/carga y streaming.
-- Probar coordenadas globales grandes con enteros y posiciones locales mediante origin shifting.
-- Medir CPU, GPU, memoria, tiempos de generación, estabilidad y temperatura en un Android representativo.
+- Descargar el artefacto de CI `deepstar-foundry-prototype-android-arm64`.
+- Instalar el APK de depuración en un teléfono Android ARM64.
+- Confirmar que abre y que el jugador aparece sobre el terreno.
+- Probar movimiento, salto, cámara táctil y excavación.
+- Comprobar que la excavación actualiza la geometría y las colisiones.
+- Cerrar y volver a abrir el juego para comprobar la persistencia SQLite.
+- Medir FPS, memoria, CPU/GPU, temperatura, estabilidad y tiempos de carga.
+- Probar alejarse y volver a una región modificada.
+- Registrar modelo del teléfono, versión de Android y GPU junto a los resultados.
 
-La secuencia de validación, los riesgos y las fuentes se encuentran en `docs/ENGINE_EVALUATION.md`.
+El enlace y la guía están en `docs/PROTOTYPE_TESTING.md`. El APK demuestra exportación y empaquetado de la biblioteca nativa, no funcionamiento verificado en un teléfono.
 
-### Después de la validación inicial
+### Después de la prueba física
 
-- Integrar mundo y personaje en una pequeña experiencia explorable.
-- Probar extracción manual, inventario y primeras interacciones.
-- Incorporar gradualmente la cadena industrial inicial y las reglas logísticas aprobadas.
-- Reanudar la arquitectura de puertos, divisores, insertadores, buffers y transporte tridimensional conforme la integración de la cadena lo requiera.
+- Corregir problemas de escala, movimiento, controles y generación.
+- Validar streaming y persistencia con sesiones más largas.
+- Probar coordenadas globales enteras, origen desplazable y regiones alejadas.
+- Integrar progresivamente exploración, extracción manual, inventario y recursos.
+- Añadir la primera cadena industrial y sus reglas logísticas aprobadas cuando la base del mundo/personaje sea estable.
 
-Los sistemas completos de supervivencia, combate, multijugador, electricidad, fluidos, vehículos, progresión tecnológica, mapa y objetivos finales siguen en el mapa global. No son requisitos para construir el primer prototipo del personaje y el mundo.
+Los sistemas completos de supervivencia, combate, multijugador, electricidad, fluidos, vehículos, progresión tecnológica, mapa y objetivos finales siguen en el mapa global. No son requisitos para probar el primer APK.
 
 ### Tecnología aprobada para el primer prototipo
 
 - Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension `v1.7x` (D-056).
 - Unity 6.7 LTS + URP como alternativa de respaldo.
-- GDScript como lenguaje inicial; generación de voxels por CPU; renderizador Mobile como primera configuración y Compatibility como alternativa que debe medirse.
-- No actualizar dependencias automáticamente ni usar builds de desarrollo sin una prueba de regresión.
+- GDScript inicial, generación voxel por CPU y renderizador Mobile.
+- CI confirmado: carga de clases nativas, arranque de escena Linux y exportación APK ARM64 con biblioteca voxel incluida.
+- No actualizar dependencias automáticamente ni usar builds de desarrollo sin prueba de regresión.
 
 ## 11. ¿Cuándo comienza el desarrollo?
 
-El desarrollo técnico ya tiene una base aprobada. No debe esperarse a terminar el diseño de todos los sistemas.
+El desarrollo técnico ya está iniciado con el primer proyecto, las escenas, los scripts y una exportación Android ARM64. No debe esperarse a terminar el diseño de todos los sistemas.
 
-### Hito 1 — Proyecto y plugin
+### Hito 1 — Proyecto, motor y plugin
 
-Crear el proyecto con Godot 4.7.2-stable e integrar Voxel Tools GDExtension `v1.7x`. Comprobar que las bibliotecas nativas cargan en escritorio y que el proyecto puede exportarse para Android ARM64.
+**Superado en CI:** Godot 4.7.2-stable, Voxel Tools GDExtension `v1.7x`, carga de clases nativas y arranque de la escena principal en Linux.
 
-### Hito 2 — Personaje y terreno
+### Hito 2 — Exportación Android ARM64
 
-Construir un robot provisional de 2 metros, cámara en primera persona y un terreno cúbico pequeño generado por chunks. Probar colisiones, movimiento, excavación de un bloque y actualización de la malla.
+**Superado en CI:** SDK/NDK, plantillas de exportación, preset Android ARM64, APK de depuración y verificación de la biblioteca nativa bajo `lib/arm64-v8a/`. Artefacto: `deepstar-foundry-prototype-android-arm64`.
 
-### Hito 3 — Persistencia y mundo extenso
+### Hito 3 — Validación en teléfono real
 
-Guardar las ediciones, descargar y volver a cargar regiones y demostrar que los cambios persisten. Validar coordenadas globales enteras y desplazamiento del origen antes de acercarse a distancias en las que la precisión de coma flotante simple sea insuficiente.
+Pendiente: instalar el APK, revisar el terreno, movimiento, cámara táctil, colisiones, excavación, persistencia y rendimiento. No afirmar compatibilidad o FPS satisfactorios hasta esta prueba.
 
-### Hito 4 — Primera experiencia jugable
+### Hito 4 — Mejorar la primera experiencia jugable
 
-Integrar el personaje con un entorno explorable, recursos extraíbles, recogida e inventario. Evaluar controles, escala, lectura visual y diversión.
+Ajustar escala del robot provisional, controles, lectura visual, generación de terreno y flujo de excavación. Integrar después recogida e inventario.
 
-### Hito 5 — Primera cadena industrial
+### Hito 5 — Mundo y primera cadena industrial
 
-Añadir fabricación básica, fundición, perforadora y logística en una sección integrada que demuestre el núcleo industrial.
+Ampliar la generación geológica, regiones, vetas y persistencia; incorporar fabricación, fundición, perforadora y logística en una sección integrada.
 
 ### Hito 6 — Producción incremental
 
-Ampliar mundo, sistemas y progresión mediante entregas jugables verificables. Si la base técnica no supera las pruebas, cambiar de integración voxel o motor antes de acumular contenido dependiente.
+Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o de integración voxel solo ante bloqueos técnicos reproducibles que justifiquen el coste.
 
-**Estado real:** D-056 está aprobada y el esqueleto inicial del proyecto Godot ya está en `prototypes/godot_android/`. GitHub Actions confirmó que Godot 4.7.2 carga Voxel Tools 1.7x y registra las clases requeridas en Linux. La exportación Android ARM64 está en proceso de validación; todavía no hay APK confirmado ni prueba en un teléfono. No afirmar que el prototipo es jugable hasta probar la escena, controles, terreno y persistencia en ejecución.
+**Estado honesto:** tenemos código fuente inicial y un APK exportado por CI, pero aún no hay prueba física de la jugabilidad ni mediciones de rendimiento móvil.
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta los documentos principales en GitHub, incluyendo `docs/ENGINE_EVALUATION.md`.
-2. Verifica D-048 a D-056: D-054 arbitraje rotativo; D-055 desarrollo iterativo; D-056 Godot 4.7.2 + Voxel Tools 1.7 GDExtension como base del primer prototipo.
-3. Reconoce Unity 6.7 LTS + URP como alternativa de respaldo, no como motor seleccionado.
-4. El entregable activo no es volver a comparar motores ni escribir más diseño general: es crear el proyecto inicial, integrar exactamente el plugin `v1.7x` y comprobar carga/exportación Android ARM64.
-5. Después construir personaje provisional, terreno blocky por chunks, excavación, colisión, persistencia, streaming y prueba de coordenadas grandes.
-6. No afirmar que existe una build o que el rendimiento está validado hasta ejecutarlo en Android real.
-7. Mantener las decisiones del propietario y resolver detalles técnicos pequeños y reversibles de forma autónoma.
-8. Reanudar la arquitectura logística después de la primera validación del mundo/personaje, sin reabrir D-048 a D-056.
+1. Consulta los documentos principales en GitHub, incluyendo `docs/ENGINE_EVALUATION.md` y `docs/PROTOTYPE_TESTING.md`.
+2. Verifica D-048 a D-056: D-054 arbitraje rotativo; D-055 desarrollo iterativo; D-056 Godot 4.7.2 + Voxel Tools 1.7 GDExtension.
+3. Reconoce que el smoke test Linux, el arranque de escena y la exportación APK Android ARM64 ya pasaron en GitHub Actions.
+4. El siguiente hito es la validación del APK en un teléfono real; no reabras la selección del motor sin un fallo técnico reproducible.
+5. Continúa mejorando la escena y las pruebas del mundo, personaje, excavación y persistencia. No diseñes sistemas secundarios antes de que aporten valor al prototipo.
+6. No afirmes rendimiento móvil, compatibilidad general ni jugabilidad validada hasta tener pruebas físicas.
+7. Mantén la documentación sincronizada con el código y los resultados reales.
 
-No vuelvas a explicar desde cero qué es Deepstar Foundry. No pidas al propietario que programe. No vuelvas a preguntar decisiones ya aprobadas. No permitas que la documentación sustituya la construcción del videojuego.
+Artefacto Android ARM64 de CI:
+https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658
 
 ## REGLA FINAL
 
