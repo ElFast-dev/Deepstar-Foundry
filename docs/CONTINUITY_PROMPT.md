@@ -24,7 +24,7 @@ En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
 - `README.md`: GDD 1.48.0.
 - `docs/GDD.md`: versión 1.48.0.
-- `docs/GAMEPLAY_LOOP.md`: versión 1.37.0.
+- `docs/GAMEPLAY_LOOP.md`: versión 1.38.0.
 - `docs/DECISIONS.md`: decisiones confirmadas hasta D-060 y recomendaciones técnicas R-015/R-016/R-017 sobre benchmark, calidad visual y adaptación panorámica.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
@@ -199,7 +199,7 @@ Siguen pendientes dispositivo físico, receta, alcance, interfaz, resolución, t
 
 ---
 
-## 8. Decisiones aprobadas D-001 a D-059
+## 8. Decisiones aprobadas D-001 a D-060
 
 No reabras estas decisiones salvo que aparezca una razón técnica o creativa importante, explicando por qué debe revisarse.
 
