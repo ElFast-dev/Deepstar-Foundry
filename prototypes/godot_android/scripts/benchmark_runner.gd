@@ -15,6 +15,7 @@ const CONTROL_SCALE: float = 0.85
 const CONTROL_AA_INDEX: int = 0
 
 var _cancel_requested: bool = false
+var _render_time_measurement_enabled: bool = false
 var _overlay_layer: CanvasLayer
 var _progress_label: Label
 var _progress_bar: ProgressBar
@@ -105,6 +106,16 @@ func build_csv(records: Array[Dictionary]) -> String:
 		"frame_time_maximum_ms",
 		"physics_time_average_ms",
 		"physics_time_p95_ms",
+		"render_cpu_time_average_ms",
+		"render_cpu_time_p95_ms",
+		"render_gpu_time_average_ms",
+		"render_gpu_time_p95_ms",
+		"frame_setup_cpu_average_ms",
+		"rendered_frames",
+		"process_frame_callbacks",
+		"process_loop_rate",
+		"engine_reported_fps_at_end",
+		"gpu_time_available",
 		"draw_calls_average",
 		"draw_calls_maximum",
 		"rendered_objects_average",
@@ -116,6 +127,9 @@ func build_csv(records: Array[Dictionary]) -> String:
 	for record in records:
 		var frame_stats: Dictionary = record.get("frame_time_ms", {})
 		var physics_stats: Dictionary = record.get("physics_time_ms", {})
+		var render_cpu_stats: Dictionary = record.get("render_cpu_time_ms", {})
+		var render_gpu_stats: Dictionary = record.get("render_gpu_time_ms", {})
+		var frame_setup_stats: Dictionary = record.get("frame_setup_cpu_time_ms", {})
 		var values: Array[String] = [
 			str(record.get("sequence", 0)),
 			str(record.get("phase", "")),
@@ -132,6 +146,16 @@ func build_csv(records: Array[Dictionary]) -> String:
 			_format_number(float(frame_stats.get("maximum", 0.0))),
 			_format_number(float(physics_stats.get("average", 0.0))),
 			_format_number(float(physics_stats.get("p95", 0.0))),
+			_format_number(float(render_cpu_stats.get("average", 0.0))),
+			_format_number(float(render_cpu_stats.get("p95", 0.0))),
+			_format_number(float(render_gpu_stats.get("average", 0.0))),
+			_format_number(float(render_gpu_stats.get("p95", 0.0))),
+			_format_number(float(frame_setup_stats.get("average", 0.0))),
+			str(record.get("rendered_frames", record.get("frames", 0))),
+			str(record.get("process_frame_callbacks", 0)),
+			_format_number(float(record.get("process_loop_rate", 0.0))),
+			_format_number(float(record.get("engine_reported_fps_at_end", 0.0))),
+			str(record.get("gpu_time_available", false)),
 			_format_number(float(record.get("draw_calls_average", 0.0))),
 			_format_number(float(record.get("draw_calls_maximum", 0.0))),
 			_format_number(float(record.get("rendered_objects_average", 0.0))),
@@ -159,12 +183,13 @@ func create_package(
 		"",
 		"results.json contiene el informe completo y los datos del dispositivo.",
 		"results.csv contiene una tabla plana con una fila por configuracion.",
-		"captures/ contiene capturas comparables tomadas al 85% de escala 3D.",
+		"captures/ contiene cinco capturas PNG sin perdida a escala 3D 85%.",
 		"",
 		"El benchmark congela temporalmente al personaje y la camara.",
 		"No modifica los bloques ni la base SQLite del mundo.",
-		"El tiempo de GPU dedicado no esta disponible en esta medicion portable.",
-		"Los tiempos de fotograma son los monitores del motor Godot.",
+		"FPS se calcula con el contador de fotogramas realmente dibujados.",
+		"El tiempo CPU/GPU de renderizado se incluye cuando el dispositivo lo proporciona.",
+		"Un tiempo GPU igual a cero significa que el dispositivo/controlador no lo expuso.",
 	])
 	var readme_error: Error = _write_zip_bytes(
 		packer,
@@ -225,6 +250,9 @@ func run_suite(host: Node) -> Dictionary:
 		}
 
 	_create_overlay(host)
+	var benchmark_viewport_rid: RID = host.get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(benchmark_viewport_rid, true)
+	_render_time_measurement_enabled = true
 	if player != null and player.has_method("set_benchmark_locked"):
 		player.call("set_benchmark_locked", true)
 	host.call("_set_mining_active", false)
@@ -281,6 +309,8 @@ func run_suite(host: Node) -> Dictionary:
 
 	var cancelled: bool = _cancel_requested
 	host.call("_apply_benchmark_settings", original_scale, original_aa_index)
+	RenderingServer.viewport_set_measure_render_time(benchmark_viewport_rid, false)
+	_render_time_measurement_enabled = false
 	if player != null and player.has_method("set_benchmark_locked"):
 		player.call("set_benchmark_locked", false)
 	if hud_root != null:
@@ -381,7 +411,7 @@ func _run_configuration(
 		and phase == "matrix"
 		and is_equal_approx(scale_value, CONTROL_SCALE)
 	):
-		var capture_filename: String = "captures/%02d_85pct_%s.jpg" % [
+		var capture_filename: String = "captures/%02d_85pct_%s.png" % [
 			aa_index + 1,
 			_safe_filename(aa_label)
 		]
@@ -396,9 +426,12 @@ func _run_configuration(
 	return record
 
 
-func _measure_configuration(host: Node, configuration: Dictionary) -> Dictionary:
+func _measure_configuration(host: Node, _configuration: Dictionary) -> Dictionary:
 	var frame_times: Array[float] = []
 	var physics_times: Array[float] = []
+	var render_cpu_times: Array[float] = []
+	var render_gpu_times: Array[float] = []
+	var frame_setup_cpu_times: Array[float] = []
 	var draw_calls: Array[float] = []
 	var rendered_objects: Array[float] = []
 	var video_memory: Array[float] = []
@@ -407,11 +440,15 @@ func _measure_configuration(host: Node, configuration: Dictionary) -> Dictionary
 	var app_memory: Array[float] = []
 	var one_second_fps: Array[float] = []
 
+	var viewport_rid: RID = host.get_viewport().get_viewport_rid()
 	var start_usec: int = Time.get_ticks_usec()
 	var end_usec: int = start_usec + int(SAMPLE_SECONDS * 1000000.0)
 	var bucket_start_usec: int = start_usec
-	var bucket_frames: int = 0
-	var frame_count: int = 0
+	var bucket_frames_drawn: int = 0
+	var process_frame_callbacks: int = 0
+	var rendered_frame_count: int = 0
+	var start_drawn_frame_count: int = Engine.get_frames_drawn()
+	var last_drawn_frame_count: int = start_drawn_frame_count
 
 	while Time.get_ticks_usec() < end_usec and not _cancel_requested:
 		await get_tree().process_frame
@@ -419,15 +456,32 @@ func _measure_configuration(host: Node, configuration: Dictionary) -> Dictionary
 		if now_usec >= end_usec:
 			break
 
-		frame_count += 1
-		bucket_frames += 1
+		process_frame_callbacks += 1
+		var current_drawn_frame_count: int = Engine.get_frames_drawn()
+		var newly_drawn_frames: int = maxi(0, current_drawn_frame_count - last_drawn_frame_count)
+		last_drawn_frame_count = current_drawn_frame_count
+		rendered_frame_count += newly_drawn_frames
+		bucket_frames_drawn += newly_drawn_frames
 
 		var frame_ms: float = float(Performance.get_monitor(Performance.TIME_PROCESS)) * 1000.0
 		var physics_ms: float = float(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0
+		var render_cpu_ms: float = 0.0
+		var render_gpu_ms: float = 0.0
+		if _render_time_measurement_enabled:
+			render_cpu_ms = RenderingServer.viewport_get_measured_render_time_cpu(viewport_rid)
+			render_gpu_ms = RenderingServer.viewport_get_measured_render_time_gpu(viewport_rid)
+		var frame_setup_cpu_ms: float = RenderingServer.get_frame_setup_time_cpu()
+
 		if frame_ms > 0.0:
 			frame_times.append(frame_ms)
 		if physics_ms >= 0.0:
 			physics_times.append(physics_ms)
+		if render_cpu_ms > 0.0:
+			render_cpu_times.append(render_cpu_ms)
+		if render_gpu_ms > 0.0:
+			render_gpu_times.append(render_gpu_ms)
+		if frame_setup_cpu_ms >= 0.0:
+			frame_setup_cpu_times.append(frame_setup_cpu_ms)
 		draw_calls.append(float(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 		rendered_objects.append(float(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)))
 		video_memory.append(float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)))
@@ -437,27 +491,45 @@ func _measure_configuration(host: Node, configuration: Dictionary) -> Dictionary
 
 		if now_usec - bucket_start_usec >= 1000000:
 			var bucket_seconds: float = float(now_usec - bucket_start_usec) / 1000000.0
-			one_second_fps.append(float(bucket_frames) / bucket_seconds)
+			one_second_fps.append(float(bucket_frames_drawn) / bucket_seconds)
 			bucket_start_usec = now_usec
-			bucket_frames = 0
+			bucket_frames_drawn = 0
 
 	var elapsed_usec: int = maxi(1, Time.get_ticks_usec() - start_usec)
-	if bucket_frames > 0:
+	var elapsed_seconds: float = float(elapsed_usec) / 1000000.0
+	var final_drawn_frame_count: int = Engine.get_frames_drawn()
+	var actual_rendered_frames: int = maxi(
+		rendered_frame_count,
+		final_drawn_frame_count - start_drawn_frame_count
+	)
+	if bucket_frames_drawn > 0:
 		var tail_seconds: float = float(Time.get_ticks_usec() - bucket_start_usec) / 1000000.0
 		if tail_seconds > 0.0:
-			one_second_fps.append(float(bucket_frames) / tail_seconds)
+			one_second_fps.append(float(bucket_frames_drawn) / tail_seconds)
 
 	var frame_stats: Dictionary = calculate_distribution(frame_times)
 	var physics_stats: Dictionary = calculate_distribution(physics_times)
+	var render_cpu_stats: Dictionary = calculate_distribution(render_cpu_times)
+	var render_gpu_stats: Dictionary = calculate_distribution(render_gpu_times)
+	var frame_setup_cpu_stats: Dictionary = calculate_distribution(frame_setup_cpu_times)
 	return {
-		"frames": frame_count,
-		"elapsed_seconds": float(elapsed_usec) / 1000000.0,
-		"average_fps": float(frame_count) / (float(elapsed_usec) / 1000000.0),
+		"frames": actual_rendered_frames,
+		"rendered_frames": actual_rendered_frames,
+		"process_frame_callbacks": process_frame_callbacks,
+		"process_loop_rate": float(process_frame_callbacks) / elapsed_seconds,
+		"elapsed_seconds": elapsed_seconds,
+		"average_fps": float(actual_rendered_frames) / elapsed_seconds,
+		"engine_reported_fps_at_end": Engine.get_frames_per_second(),
 		"minimum_one_second_fps": _minimum(one_second_fps),
 		"maximum_one_second_fps": _maximum(one_second_fps),
 		"one_second_fps_samples": one_second_fps,
 		"frame_time_ms": frame_stats,
 		"physics_time_ms": physics_stats,
+		"render_cpu_time_ms": render_cpu_stats,
+		"render_gpu_time_ms": render_gpu_stats,
+		"frame_setup_cpu_time_ms": frame_setup_cpu_stats,
+		"gpu_time_available": not render_gpu_stats.is_empty(),
+		"render_cpu_time_available": not render_cpu_stats.is_empty(),
 		"draw_calls_average": _average(draw_calls),
 		"draw_calls_maximum": _maximum(draw_calls),
 		"rendered_objects_average": _average(rendered_objects),
@@ -467,8 +539,7 @@ func _measure_configuration(host: Node, configuration: Dictionary) -> Dictionary
 		"texture_memory_peak_bytes": _maximum(texture_memory),
 		"buffer_memory_peak_bytes": _maximum(buffer_memory),
 		"app_static_memory_average_bytes": _average(app_memory),
-		"app_static_memory_peak_bytes": _maximum(app_memory),
-		"gpu_time_available": false
+		"app_static_memory_peak_bytes": _maximum(app_memory)
 	}
 
 
@@ -498,6 +569,12 @@ func _build_run_report(
 		var after_fps: float = float(baseline_after.get("average_fps", 0.0))
 		if before_fps > 0.0:
 			drift = ((after_fps - before_fps) / before_fps) * 100.0
+
+	var gpu_time_available: bool = false
+	var render_cpu_time_available: bool = false
+	for record in records:
+		gpu_time_available = gpu_time_available or bool(record.get("gpu_time_available", false))
+		render_cpu_time_available = render_cpu_time_available or bool(record.get("render_cpu_time_available", false))
 
 	var completed_matrix_count: int = 0
 	for record in records:
@@ -529,12 +606,19 @@ func _build_run_report(
 			"measurement_seconds_per_configuration": SAMPLE_SECONDS,
 			"player_and_camera_locked": true,
 			"world_and_voxel_database_modified": false,
-			"screenshots": "One capture per AA mode at 85% resolution, same frozen camera",
-			"frame_time_source": "Godot Performance.TIME_PROCESS, milliseconds per frame",
-			"average_fps_source": "Frames counted / monotonic elapsed seconds",
-			"gpu_time_available": false,
+			"screenshots": "One lossless PNG capture per AA mode at 85% resolution, same frozen camera",
+			"frame_time_source": "Godot Performance.TIME_PROCESS, milliseconds per rendered frame as reported by the engine",
+			"average_fps_source": "Engine.get_frames_drawn delta / monotonic elapsed seconds",
+			"process_loop_rate_source": "SceneTree.process_frame callbacks / monotonic elapsed seconds; recorded separately from rendered FPS",
+			"render_cpu_time_source": "RenderingServer.viewport_get_measured_render_time_cpu when available",
+			"render_gpu_time_source": "RenderingServer.viewport_get_measured_render_time_gpu when available",
+			"render_time_measurement_enabled": true,
+			"gpu_time_available": gpu_time_available,
+			"render_cpu_time_available": render_cpu_time_available,
+			"baseline_drift_warning_threshold_percent": 10.0,
+			"near_baseline_drift_threshold_percent": 8.0,
 			"known_measurement_limits": [
-				"Godot's portable performance monitors do not expose dedicated GPU frame time on this path.",
+				"RenderingServer GPU timing can return zero on devices or drivers that do not expose supported measurements.",
 				"Static app memory is unavailable or zero in some release builds.",
 				"The phone's physical RAM total and SoC temperature are not exposed by this portable report.",
 				"A change greater than 10% between the before/after control runs suggests drift or thermal/load effects; it is not a direct temperature measurement."
@@ -547,6 +631,8 @@ func _build_run_report(
 		"baseline_drift": {
 			"average_fps_change_percent": drift,
 			"possible_drift_warning": absf(drift) >= 10.0,
+			"near_threshold_warning": absf(drift) >= 8.0 and absf(drift) < 10.0,
+			"warning_threshold_percent": 10.0,
 			"before_average_fps": float(baseline_before.get("average_fps", 0.0)),
 			"after_average_fps": float(baseline_after.get("average_fps", 0.0))
 		},
@@ -556,25 +642,30 @@ func _build_run_report(
 
 
 func _build_copy_summary(report: Dictionary, records: Array[Dictionary]) -> String:
+	var gpu_available: bool = bool(report.get("methodology", {}).get("gpu_time_available", false))
 	var lines: PackedStringArray = [
 		"DEEPSTAR FOUNDRY - BENCHMARK",
 		"Run: " + str(report.get("run_id", "")),
 		"Dispositivo: " + str(report.get("device", {}).get("model", "no disponible")),
 		"GPU: " + str(report.get("graphics_adapter", {}).get("adapter_name", "no disponible")),
 		"Resultados: " + str(records.size()),
-		"Escala / AA / FPS promedio / p95 frame (ms)"
+		"Escala / AA / FPS dibujados / GPU p95 (ms)"
 	]
 	for record in records:
-		var frame_stats: Dictionary = record.get("frame_time_ms", {})
-		lines.append("%s | %s | %.1f | %.2f" % [
+		var gpu_stats: Dictionary = record.get("render_gpu_time_ms", {})
+		lines.append("%s | %s | %.1f | %s" % [
 			str(record.get("resolution_3d_scale", 1.0)),
 			str(record.get("antialiasing", "")),
 			float(record.get("average_fps", 0.0)),
-			float(frame_stats.get("p95", 0.0))
+			("%.2f" % float(gpu_stats.get("p95", 0.0))) if gpu_available else "no disponible"
 		])
 	var drift: Dictionary = report.get("baseline_drift", {})
-	lines.append("Deriva baseline: %.1f%%" % float(drift.get("average_fps_change_percent", 0.0)))
-	lines.append("El ZIP incluye JSON, CSV y capturas JPG.")
+	lines.append("Deriva baseline: %.2f%%" % float(drift.get("average_fps_change_percent", 0.0)))
+	if bool(drift.get("near_threshold_warning", false)):
+		lines.append("AVISO: la deriva se acerca al umbral del 10%.")
+	elif bool(drift.get("possible_drift_warning", false)):
+		lines.append("AVISO: deriva superior o igual al 10%; repetir en condiciones estables.")
+	lines.append("El ZIP incluye JSON, CSV y capturas PNG sin perdida.")
 	return "\n".join(lines)
 
 
@@ -587,7 +678,7 @@ func _capture_viewport(host: Node, output_path: String) -> bool:
 		if _overlay_layer != null:
 			_overlay_layer.visible = true
 		return false
-	var save_error: Error = image.save_jpg(output_path, 0.92)
+	var save_error: Error = image.save_png(output_path)
 	image = null
 	if _overlay_layer != null:
 		_overlay_layer.visible = true
