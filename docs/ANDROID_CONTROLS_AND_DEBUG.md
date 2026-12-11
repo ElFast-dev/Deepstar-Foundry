@@ -65,7 +65,7 @@ La escala seleccionada se guarda localmente. Es un control de diagnóstico y aju
 
 Dispositivo: **Samsung SM-A035M**, Android 13, Mali-G57, Vulkan con renderer Mobile, pantalla 1600 × 720 y refresco de 60 Hz. El modelo corresponde a la familia Galaxy A03. Samsung documenta variantes de 3 GB de RAM; otras variantes de A03 se comercializaron con diferentes capacidades, por lo que el informe del juego no permite identificar la RAM física de este teléfono solo por el código de modelo. Véase [Samsung Galaxy A03 SM-A035M](https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a03-black-32gb-sm-a035mzkaltm/).
 
-Dos muestras de los informes DBG:
+Dos muestras de los informes DBG (FPS se refiere a la ventana del último segundo; TIME_PROCESS es el tiempo del último fotograma concreto, por lo que ambos valores pueden diferir cuando la carga cambia):
 
 | Métrica | Muestra 1 | Muestra 2 |
 |---|---:|---:|
@@ -77,7 +77,7 @@ Dos muestras de los informes DBG:
 | Memoria estática del juego | 49,2 MiB | 49,2 MiB |
 | Memoria de vídeo reportada | 47,3 MiB | 47,3 MiB |
 
-Son capturas puntuales, no un promedio de una sesión prolongada ni una medición separada de CPU/GPU. El propietario informó que el juego permanece estable y que no observa calentamiento excesivo. Aun así, las muestras quedan por debajo de 60 FPS y se usarán para comparar las escalas 100/85/70 y optimizar el escenario antes de aumentar su complejidad. La variante exacta de RAM sigue sin confirmarse.
+Son capturas puntuales, no un promedio de una sesión prolongada ni una medición separada de CPU/GPU. Godot define TIME_FPS como los fotogramas del último segundo y TIME_PROCESS como el tiempo necesario para completar un fotograma; el primero se actualiza una vez por segundo, así que no se debe exigir que ambos sean recíprocos exactos. El propietario informó que el juego permanece estable y que no observa calentamiento excesivo. Aun así, las muestras quedan por debajo de 60 FPS y se usarán para comparar las escalas 100/85/70 y optimizar el escenario antes de aumentar su complejidad. Referencia: [Godot 4.7 — Performance](https://docs.godotengine.org/en/4.7/classes/class_performance.html). La variante exacta de RAM sigue sin confirmarse.
 
 ## 5. Panel DBG e informe copiable
 
