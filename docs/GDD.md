@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.38.0  
-> **Estado:** Documento fundacional en desarrollo  
+> **Versión:** 1.39.0  
+> **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 10 de diciembre de 2026  
-> **Entregable activo:** definir la arquitectura integral de los sistemas previstos para el juego completo y sus interacciones antes de delimitar las primeras versiones.
+> **Entregable activo:** validar en un teléfono Android ARM64 el primer APK de depuración exportado por CI; después iterar sobre personaje, terreno, controles, excavación y persistencia.
 
 ## 1. Visión del juego
 
@@ -600,7 +600,7 @@ El divisor debe contemplar:
 
 ### 7.20 Arquitectura integral de transporte
 
-Se ha creado `docs/LOGISTICS_ARCHITECTURE.md` para definir el sistema logístico del juego completo antes de delimitar sus versiones. El documento reúne cintas, insertadores, divisores, buffers, interfaces híbridas de máquinas y almacenes, conexiones físicas, transporte tridimensional, reglas de bloqueo, persistencia, rendimiento Android y pruebas de aceptación. D-050 aprueba dos carriles longitudinales independientes por cinta y D-051 aprueba la conexión híbrida mediante puertos directos e insertadores que comparten los mismos buffers lógicos. La geometría y las reglas detalladas de transferencia siguen pendientes.
+Se ha creado docs/LOGISTICS_ARCHITECTURE.md como referencia viva para mantener coherentes las cintas, insertadores, divisores, buffers, conexiones físicas, transporte tridimensional, reglas de bloqueo, persistencia y rendimiento Android. El documento no constituye una barrera que impida desarrollar el mundo o el personaje: fija las reglas fundacionales y las dependencias importantes, mientras los detalles de capacidad, geometría y comportamiento se concretan cuando los prototipos y las cadenas industriales los necesitan. D-050 a D-054 ya definen dos carriles por cinta, conexiones híbridas, puertos fijos, inventario lógico compartido y arbitraje rotativo inteligente. La capacidad de puertos, la competencia entre transferencias directas e insertadores y el transporte tridimensional siguen abiertos.
 
 
 
@@ -646,7 +646,7 @@ Cada puerto fijo de máquina representa la cinta completa de dos carriles (D-050
 
 En sentido de salida, el puerto utiliza la cinta completa y puede colocar los productos disponibles en cualquiera de los dos carriles. Los divisores e insertadores permiten clasificar materiales antes de la entrada o después de la salida. No se requieren conectores independientes por carril ni un modo configurable de puerto.
 
-Siguen pendientes las políticas de admisión simultánea, orden de salida, arbitraje cuando un carril está bloqueado y capacidad/velocidad del puerto. Estos detalles no reabren D-053. El análisis completo está en `docs/LOGISTICS_ARCHITECTURE.md`.
+El orden básico y el arbitraje entre carriles quedaron resueltos por D-054. Siguen pendientes el caudal y la capacidad del puerto, la agrupación temporal de transferencias y la competencia entre puertos directos e insertadores. Estos detalles no reabren D-053 ni D-054. El análisis completo está en docs/LOGISTICS_ARCHITECTURE.md.
 
 
 ### 7.25 Arbitraje rotativo de los dos carriles — decisión D-054
@@ -654,6 +654,19 @@ Siguen pendientes las políticas de admisión simultánea, orden de salida, arbi
 Los puertos de máquina utilizan arbitraje rotativo inteligente (*round-robin*) entre los dos carriles, tanto al recibir materiales como al entregar productos. Si ambos pueden transferir, las oportunidades se alternan de forma justa. Si uno está vacío o bloqueado, se omite temporalmente y se utiliza el otro; si ambos están bloqueados, se detiene la transferencia sin perder ni duplicar objetos. El orden será determinista y persistirá al guardar/cargar. El arbitraje no limita artificialmente el puerto a un único artículo por intervalo cuando su caudal admita varios.
 
 D-054 resuelve la competencia entre carriles de un mismo puerto, pero no la competencia entre varios puertos directos e insertadores que comparten un buffer (pendiente bajo D-051). Velocidad y caudal siguen pendientes.
+
+### 7.26 Desarrollo iterativo del videojuego — decisión D-055
+
+La visión global de Deepstar Foundry debe ser coherente, pero no es necesario diseñar exhaustivamente cada sistema, receta, cifra o contenido antes de construir el juego. Los prototipos son una herramienta de diseño y validación: permiten comprobar si una idea funciona, si es divertida, si es viable en Android y si debe cambiarse o descartarse.
+
+El desarrollo avanza de forma incremental. La arquitectura general orienta las decisiones y evita contradicciones; el detalle de cada sistema se concreta cuando se acerca su implementación o cuando una prueba lo necesita. Cada hito debe producir algo jugable o técnicamente verificable y generar aprendizaje para el siguiente. La documentación debe mantenerse sincronizada con el código y nunca convertirse en una condición indefinida que retrase el desarrollo.
+
+### 7.27 Base técnica del primer prototipo — decisión D-056
+
+Se aprueba **Godot Engine 4.7.2-stable + Voxel Tools 1.7 GDExtension (tag v1.7x)** como base del primer prototipo para Android ARM64. **Unity 6.7 LTS + URP** queda como alternativa de respaldo si las pruebas revelan un bloqueo técnico real.
+
+Esta elección sirve para prototipar y no obliga a mantener Godot como motor definitivo de producción. Su continuidad depende de pruebas reales de carga de la extensión, exportación Android, terreno cúbico editable, colisiones, generación, excavación, persistencia, streaming y rendimiento. La evaluación y el estado comprobado están en docs/ENGINE_EVALUATION.md; el artefacto y su guía de prueba física están en docs/PROTOTYPE_TESTING.md.
+
 
 ## 8. Objetivos finales de la versión 1.0.0
 
@@ -741,7 +754,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 
 Estas decisiones se tomarán cuando sean relevantes para el siguiente entregable, evitando abrir discusiones prematuras.
 
-**Estado del diseño global:** los sistemas y sus interacciones se están definiendo antes de delimitar el alcance de las primeras versiones. La primera cadena industrial sigue siendo un caso de prueba importante para verificar la coherencia de la arquitectura —desde recursos y extracción hasta procesamiento, almacenamiento y logística—, pero ya no representa el límite del diseño del juego.
+**Estado del diseño global:** la visión y los pilares principales se mantienen como guía del proyecto, mientras el detalle de los sistemas continúa evolucionando junto con los prototipos. No es necesario cerrar todo el diseño antes de avanzar. La primera cadena industrial seguirá siendo una prueba importante de coherencia —desde recursos y extracción hasta procesamiento, almacenamiento y logística—, y se construirá después de validar la base del personaje y el mundo.
 
 ## 12. Referencias de investigación
 
@@ -756,6 +769,14 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.39.0 — 10 de diciembre de 2026
+
+- Se integra D-055: el diseño global orienta el juego, pero el desarrollo avanza mediante prototipos y pruebas; no se espera a diseñar exhaustivamente todos los sistemas.
+- Se integra D-056: Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (v1.7x) como base del primer prototipo Android ARM64; Unity 6.7 LTS + URP queda como respaldo.
+- Se cambia el entregable activo del GDD a la validación física del primer APK Android ARM64.
+- Se actualiza el estado técnico: CI valida arranque, generación, excavación, persistencia SQLite y exportación Android; la ejecución y el rendimiento en teléfono real siguen pendientes.
+- Se aclara que la arquitectura logística es una referencia viva y no una barrera que posponga el desarrollo.
 
 ### Revisión 1.38.0 — 10 de diciembre de 2026
 
