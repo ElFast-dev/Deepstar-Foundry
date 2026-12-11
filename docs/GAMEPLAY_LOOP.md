@@ -835,4 +835,4 @@ Referencias:
 
 ## 23. Decisiones para una etapa posterior
 
-El diseño integral también deberá abarcar el catálogo de combustibles procesados, la fabricación avanzada, la red eléctrica completa, los módulos corporales y las recetas específicas. Estos sistemas se conectarán conceptualmente antes de decidir las versiones en las que se implementarán.
+La visión global también contempla el catálogo de combustibles procesados, la fabricación avanzada, la red eléctrica completa, los módulos corporales y las recetas específicas. Sus funciones y dependencias principales se mantendrán coherentes, pero los detalles de cada sistema se especificarán y probarán cuando se acerque su implementación. No son requisitos para detener el prototipo actual.
