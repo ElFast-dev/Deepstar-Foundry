@@ -55,15 +55,13 @@ Los ocho términos siguientes están **aprobados por D-068 y D-069** y son los n
 | Capacidad modular del robot para minar | **Módulo de minería** | **Mining module** |
 | Primera máquina minera industrial | **Perforadora minera de combustión** | **Combustion mining drill** |
 | Primera máquina de fundición | **Horno de piedra** | **Stone furnace** |
-
-Los demás términos de la tabla siguiente son candidatos recomendados, no decisiones definitivas. No sustituyen silenciosamente las expresiones que aparecen en decisiones históricas; las referencias antiguas se conservarán cuando describan el contexto de una decisión ya aprobada.
-
 | Transporte de objetos | **Cinta transportadora** | **Conveyor belt** |
 | Máquina de transferencia de objetos entre puntos | **Insertador** | **Inserter** |
 | Máquina que divide/combina flujos de cintas | **Divisor de cintas** | **Conveyor splitter** |
 | Carril longitudinal de una cinta | **Carril** | **Lane** |
 | Versión de insertador que utiliza combustible | **Insertador a combustión** | **Burner inserter** |
 
+Los demás términos de la tabla siguiente son candidatos recomendados, no decisiones definitivas. No sustituyen silenciosamente las expresiones que aparecen en decisiones históricas; las referencias antiguas se conservarán cuando describan el contexto de una decisión ya aprobada.
 
 | Concepto | Español latinoamericano recomendado | English recomendado | Observaciones |
 |---|---|---|---|
@@ -74,7 +72,7 @@ Los demás términos de la tabla siguiente son candidatos recomendados, no decis
 | Máquina inicial fabricada principalmente con piedra | Horno de piedra | Stone furnace | **Aprobado por D-068.** Reservar «fundición» para el proceso. |
 | Proceso de convertir mineral en metal | Fundición | Smelting | Nombre del proceso, no nombre de la máquina. |
 | Máquina/categoría que realiza fundición | Horno de fundición / fundición | Smelter | La traducción y el nombre final dependen de la familia de hornos que se diseñe. |
-| Transporte de objetos | Cinta transportadora | Conveyor belt | **Aprobado por D-069.** Usar siempre el mismo término en recetas, puertos y tutoriales. |
+| Transporte de objetos | Cinta transportadora | Conveyor belt | **Aprobado por D-069.** **Aprobado por D-069.** Usar siempre el mismo término en recetas, puertos y tutoriales. |
 | Máquina de transferencia de objetos entre puntos | Insertador | Inserter | **Aprobado por D-069.** El objeto puede describirse como un brazo articulado, pero el nombre de categoría es «Insertador». |
 | Máquina que divide/combina flujos de cintas | Divisor de cintas | Conveyor splitter | **Aprobado por D-069.** Puede dividir, combinar y balancear flujos según su configuración; el término completo evita ambigüedad. |
 | Mineral de hierro como objeto del inventario | Mineral de hierro | Iron ore | Evitar alternarlo con «mena de hierro» en la interfaz. |
@@ -89,7 +87,7 @@ Los demás términos de la tabla siguiente son candidatos recomendados, no decis
 | Lingote de cobre | Lingote de cobre | Copper ingot | Forma de metal ya procesado. |
 | Madera usada como combustible/producto | Madera | Wood | «Tronco» / «Log» se reservaría para un objeto que represente un tronco completo, si el juego lo incorpora. |
 | Almacenamiento interno lógico de productos | Almacenamiento de salida | Output storage | En documentación técnica puede llamarse buffer de salida; en UI evitar «buffer». |
-| Carril longitudinal de una cinta | Carril | Lane | Término espacial para cada uno de los dos flujos independientes de una cinta. Candidato recomendado, aún no aprobado. |\n| Versión de insertador que utiliza combustible | Insertador a combustión | Burner inserter | Equivalente inglés idiomático usado en Factorio; candidato recomendado, aún no aprobado. No forzar la traducción literal «combustion inserter». |\n| Fuente que alimenta las máquinas eléctricas | Red eléctrica | Power grid | No confundir con «red de cintas» / conveyor network. |
+| Carril longitudinal de una cinta | Carril | Lane | Término espacial para cada uno de los dos flujos independientes de una cinta. **Aprobado por D-069.** |\n| Versión de insertador que utiliza combustible | Insertador a combustión | Burner inserter | Equivalente inglés idiomático usado en Factorio; **Aprobado por D-069.** No forzar la traducción literal «combustion inserter». |\n| Fuente que alimenta las máquinas eléctricas | Red eléctrica | Power grid | No confundir con «red de cintas» / conveyor network. |
 | Energía restante de la unidad de combustible actual | Energía restante | Fuel energy remaining | Más claro que «desgaste del combustible», que puede confundirse con daño o durabilidad. |
 | Producto(s) almacenado(s) en la salida | Productos de salida | Output products | Etiqueta de interfaz. |
 
