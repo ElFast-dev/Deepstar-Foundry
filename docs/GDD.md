@@ -674,8 +674,8 @@ La primera prueba física del APK fue confirmada por el propietario: instalació
 
 La siguiente iteración del prototipo introduce:
 - Joystick dibujado y visible para el desplazamiento.
-- Deslizamiento de la mitad derecha para controlar la cámara.
-- Botón visible MINAR de pulsación mantenida y barra de progreso.
+- En la zona derecha, mantener quieto el dedo para minar; arrastrar para controlar la cámara y cancelar la minería.
+- Botón visible MINAR como alternativa, con barra de progreso.
 - Botón visible SALTAR y botón DBG.
 - Panel técnico con opciones de depuración e informe de dispositivo copiable/guardable.
 
@@ -683,7 +683,7 @@ La minería manual se parametriza por ID de bloque mediante perfiles con nombre,
 
 El informe DBG recopila la información accesible mediante Godot: modelo y versión del sistema, procesador y núcleos lógicos, pantalla, DPI, frecuencia, adaptador gráfico, renderer, FPS, tiempos de fotograma/física, memoria del proceso y gráfica, contadores disponibles, estado del jugador, terreno y eventos del propio juego. Excluye identificadores sensibles, número de serie, IMEI, contactos y ubicación. La API utilizada no da acceso portable a RAM física total ni a temperaturas del SoC/batería; el informe no es equivalente a Android `logcat`.
 
-Los controles y el panel están implementados en el código fuente de la nueva iteración, pero requieren pasar CI, generar otra APK y completar una segunda prueba física. No se declararán validados por el mero hecho de compilar.
+Los controles, gestos y panel pasaron CI en Linux y la APK Android ARM64 se exportó correctamente en el run 48692719610. La prueba CI también simula la pulsación derecha para minar, el arrastre para mirar y la generación/guardado del JSON. Sigue pendiente la segunda prueba física en Android; el CI no sustituye la verificación táctil ni el portapapeles real.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
@@ -793,6 +793,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - Se incorpora una iteración de controles Android visibles, minería mantenida con perfiles de dureza por voxel y panel DBG con informe JSON del dispositivo.
 - Se actualiza el entregable activo a CI, exportación y segunda prueba física de esta iteración.
 - Se documentan los límites de las métricas del dispositivo y las funciones todavía pendientes de integrar (otros materiales, drops, herramientas e inventario).
+- El workflow CI 48692719610 pasa en Linux y Android ARM64, incluida la simulación de los gestos derecha-minar/derecha-mirar y el informe DBG en JSON; la segunda validación física queda como siguiente entregable.
 
 ### Revisión 1.39.0 — 10 de diciembre de 2026
 
