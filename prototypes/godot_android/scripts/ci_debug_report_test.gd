@@ -107,7 +107,8 @@ func _run_test() -> void:
 		return
 
 	main.call("_set_block_outline_enabled", false)
-	if bool(main.get("_block_outline_enabled")):
+	var outline_disabled_report: Dictionary = main.call("_build_debug_report")
+	if bool(outline_disabled_report.get("game", {}).get("selection_outline_enabled", true)):
 		push_error("The block selection outline toggle could not be disabled.")
 		quit(1)
 		return
@@ -116,6 +117,11 @@ func _run_test() -> void:
 	main.call("_on_resolution_scale_selected", 1)
 	if not is_equal_approx(float(main.get_viewport().scaling_3d_scale), 0.85):
 		push_error("The 3D resolution scaling debug option did not apply 85 percent.")
+		quit(1)
+		return
+	var scale_report: Dictionary = main.call("_build_debug_report")
+	if not is_equal_approx(float(scale_report.get("debug_settings", {}).get("resolution_3d_scale", 1.0)), 0.85):
+		push_error("The debug report did not record the active 3D resolution scale.")
 		quit(1)
 		return
 
