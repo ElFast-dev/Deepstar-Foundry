@@ -2,6 +2,7 @@ extends Node3D
 ## Android voxel prototype: visible touch controls, timed mining and diagnostics.
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
+const VISUAL_SLICE_SCRIPT: Script = preload("res://scripts/visual_slice.gd")
 const BENCHMARK_RUNNER_SCRIPT: Script = preload("res://scripts/benchmark_runner.gd")
 const VIEW_DISTANCE: int = 32
 const AUTOSAVE_INTERVAL: float = 20.0
@@ -69,6 +70,8 @@ const MINING_PROFILES: Dictionary = {
 }
 
 var _terrain: Node3D
+var _visual_slice_root: Node3D
+var _visual_slice_voxel_seed_started: bool = false
 var _player: CharacterBody3D
 var _camera: Camera3D
 var _status_label: Label
@@ -143,12 +146,14 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	_create_player()
+	_create_visual_slice()
 	_create_selection_outline()
 	_create_hud()
 	_create_main_menu()
 	_start_autosave_timer()
 	_record_debug_event("Mundo voxel y personaje inicializados.")
 	print("Deepstar Foundry: prototype world and player initialized.")
+	print("Deepstar Foundry: voxel industrial visual slice initialized.")
 	print("Deepstar Foundry: visible touch controls and diagnostics initialized.")
 
 
@@ -212,6 +217,16 @@ func _instantiate_voxel_class(class_id: String) -> Object:
 	return instance
 
 
+func _add_voxel_cube_model(library: Resource, color: Color) -> bool:
+	var model := _instantiate_voxel_class("VoxelBlockyModelCube") as Resource
+	if model == null:
+		return false
+	model.set("color", color)
+	model.set("collision_aabbs", [AABB(Vector3.ZERO, Vector3.ONE)])
+	library.call("add_model", model)
+	return true
+
+
 func _create_voxel_terrain() -> bool:
 	_terrain = _instantiate_voxel_class("VoxelTerrain") as Node3D
 	if _terrain == null:
@@ -230,9 +245,21 @@ func _create_voxel_terrain() -> bool:
 		return false
 
 	library.call("add_model", air_model)
-	ground_model.set("color", Color(0.46, 0.49, 0.51, 1.0))
+	ground_model.set("color", Color(0.39, 0.45, 0.42, 1.0))
 	ground_model.set("collision_aabbs", [AABB(Vector3.ZERO, Vector3.ONE)])
 	library.call("add_model", ground_model)
+
+	# Voxel IDs 2–6 match MINING_PROFILES and provide the first material catalogue.
+	var additional_block_colors: Array[Color] = [
+		Color(0.43, 0.50, 0.35, 1.0), # 2: soil
+		Color(0.57, 0.54, 0.46, 1.0), # 3: gravel
+		Color(0.12, 0.14, 0.15, 1.0), # 4: coal
+		Color(0.76, 0.35, 0.16, 1.0), # 5: copper ore
+		Color(0.65, 0.68, 0.66, 1.0)  # 6: iron ore
+	]
+	for block_color in additional_block_colors:
+		if not _add_voxel_cube_model(library, block_color):
+			return false
 	library.call("bake")
 
 	var mesher := _instantiate_voxel_class("VoxelMesherBlocky") as Resource
@@ -263,6 +290,87 @@ func _create_voxel_terrain() -> bool:
 
 	add_child(_terrain)
 	return true
+
+
+func _create_visual_slice() -> void:
+	_visual_slice_root = VISUAL_SLICE_SCRIPT.new() as Node3D
+	if _visual_slice_root == null:
+		push_error("Could not instantiate the voxel industrial visual slice.")
+		return
+	_visual_slice_root.name = "FirstVisualSlice"
+	add_child(_visual_slice_root)
+
+
+func _seed_visual_slice_voxels() -> void:
+	if _terrain == null:
+		return
+
+	var voxel_tool: Object = _terrain.call("get_voxel_tool")
+	var type_channel: int = ClassDB.class_get_integer_constant("VoxelBuffer", "CHANNEL_TYPE")
+	voxel_tool.set("channel", type_channel)
+	var editable_area := AABB(Vector3(-8.0, -2.0, -18.0), Vector3(18.0, 5.0, 20.0))
+	var area_ready: bool = false
+	for _frame in range(360):
+		if bool(voxel_tool.call("is_area_editable", editable_area)):
+			area_ready = true
+			break
+		await get_tree().process_frame
+
+	if not area_ready:
+		push_warning("Visual slice voxel sample region did not become editable; decorative reference meshes remain available.")
+		return
+
+	var changed_voxels: int = 0
+
+	# Soil patch: replace only untouched generator stone.
+	for x in range(2, 6):
+		for z in range(-12, -8):
+			var soil_position := Vector3i(x, -1, z)
+			if int(voxel_tool.call("get_voxel", soil_position)) == 1:
+				voxel_tool.call("set_voxel", soil_position, 2)
+				changed_voxels += 1
+
+	# Small stepped outcrop: add rock only into air cells.
+	var rock_positions: Array[Vector3i] = [
+		Vector3i(-6, 0, -10),
+		Vector3i(-5, 0, -10),
+		Vector3i(-5, 1, -10),
+		Vector3i(-6, 0, -9),
+		Vector3i(-5, 0, -9),
+		Vector3i(-4, 0, -9)
+	]
+	for rock_position in rock_positions:
+		if int(voxel_tool.call("get_voxel", rock_position)) == 0:
+			voxel_tool.call("set_voxel", rock_position, 1)
+			changed_voxels += 1
+
+	# Copper replaces selected untouched stone blocks on the exposed face.
+	# If the player has already excavated or changed a block, preserve it.
+	var copper_positions: Array[Vector3i] = [
+		Vector3i(-6, 0, -10),
+		Vector3i(-5, 1, -10),
+		Vector3i(-5, 0, -9)
+	]
+	for copper_position in copper_positions:
+		if int(voxel_tool.call("get_voxel", copper_position)) == 1:
+			voxel_tool.call("set_voxel", copper_position, 5)
+			changed_voxels += 1
+
+	# Small gravel transition beside the vegetation sample.
+	for gravel_position in [Vector3i(6, -1, -13), Vector3i(7, -1, -13)]:
+		if int(voxel_tool.call("get_voxel", gravel_position)) == 1:
+			voxel_tool.call("set_voxel", gravel_position, 3)
+			changed_voxels += 1
+
+	if changed_voxels > 0:
+		_save_modified_blocks()
+		_record_debug_event(
+			"Primera rebanada visual: %d bloques de muestra añadidos sin sobrescribir modificaciones existentes."
+			% changed_voxels
+		)
+		print("Deepstar Foundry: visual slice voxel samples seeded: %d." % changed_voxels)
+	else:
+		_record_debug_event("Primera rebanada visual: los bloques de muestra ya existían o el área estaba modificada.")
 
 
 func _create_player() -> void:
@@ -1297,6 +1405,9 @@ func _resume_game() -> void:
 	if _debug_panel != null:
 		_debug_panel.visible = false
 	get_tree().paused = false
+	if not _visual_slice_voxel_seed_started:
+		_visual_slice_voxel_seed_started = true
+		call_deferred("_seed_visual_slice_voxels")
 	_has_entered_world = true
 	_record_debug_event("Entrada al mundo: controles y simulación activos.")
 	if not OS.has_feature("mobile"):
@@ -1868,7 +1979,9 @@ func _build_debug_report() -> Dictionary:
 		"view_distance": VIEW_DISTANCE,
 		"generation": "CPU",
 		"collision_generation": true,
-		"save_database": "user://deepstar_prototype_world.sqlite"
+		"save_database": "user://deepstar_prototype_world.sqlite",
+		"visual_voxel_material_ids": {"stone": 1, "soil": 2, "gravel": 3, "coal": 4, "copper": 5, "iron": 6},
+		"visual_slice_robot_reference_height_m": 1.85
 	}
 	if _terrain != null:
 		terrain_info["stream_statistics"] = str(_terrain.call("get_statistics"))
@@ -1878,7 +1991,9 @@ func _build_debug_report() -> Dictionary:
 		"generated_at_utc": Time.get_datetime_string_from_system(true),
 		"game": {
 			"name": str(ProjectSettings.get_setting("application/config/name")),
-			"prototype_build": "android-menu-fixed-footer-037",
+			"prototype_build": "android-visual-slice-040",
+			"prototype_version": "0.4.0",
+			"visual_slice_enabled": _visual_slice_root != null,
 			"debug_build": OS.is_debug_build(),
 			"session_uptime_seconds": _get_uptime_seconds(),
 			"mining_active": _mining_active,
