@@ -66,7 +66,7 @@ La ficha del artefacto 0.3.0 se conserva como registro histórico. La prueba fí
 
 Los dos trabajos del workflow terminaron en éxito. Linux validó la escena, gestos, memoria de minería por bloque, contorno, ausencia del botón/barra, ajustes de diagnóstico, JSON y persistencia voxel. Android exportó el APK e incluyó la biblioteca nativa Voxel Tools en `lib/arm64-v8a/`.
 
-**Problema de firma identificado:** la APK 0.3.0 se generó con una clave de depuración temporal diferente de la usada en builds anteriores, por lo que Android no permitió actualizar la 0.2.0 y fue necesario desinstalar la app de pruebas. El workflow ahora utiliza una misma clave de depuración para la 0.3.1 y las siguientes builds. Como la 0.3.0 instalada utiliza el certificado temporal anterior, la transición 0.3.0 → 0.3.1 puede requerir una desinstalación única de la app de pruebas; esto elimina el mundo y demás datos privados de esa app. Mantén instalada la app original 0.1.0: tiene otro identificador y no se debe desinstalar ni borrar. La clave estable publicada en el repositorio es exclusivamente de depuración/pruebas; nunca se utilizará para una versión de producción.
+**Problema de firma identificado:** la APK 0.3.0 se generó con una clave de depuración temporal diferente de la usada en builds anteriores, por lo que Android no permitió actualizar la 0.2.0 y fue necesario desinstalar la app de pruebas. El workflow usa una clave de depuración estable para 0.3.1 y las builds posteriores. Para evitar pedir al propietario que desinstale la 0.3.0 y pierda su mundo, la APK 0.3.1 se distribuye con un identificador de aplicación separado; se instala en paralelo y no sustituye ni borra 0.3.0 ni la original 0.1.0. La siguiente versión de pruebas deberá mantener el nuevo ID para actualizar esta app. La clave publicada en el repositorio es exclusivamente de depuración; nunca se utilizará para una versión de producción.
 
 ## 4. APK 0.3.0 — nueva interacción de minería (comportamiento probado)
 
@@ -150,12 +150,12 @@ Los tres reportes fueron generados el 11 de diciembre de 2026 en el Samsung SM-A
 ## 8. APK 0.3.1 — corrección de selección y antialiasing
 
 - **Versión:** 0.3.1; `versionCode=4`.
-- **Paquete:** `org.deepstarfoundry.prototype.touchdebug`.
-- **CI completa:** [run 48722189816](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722189816).
-- **Artefacto ZIP Android ARM64:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722189816/artifacts/16490583691).
-- **Artefacto ID:** `16490583691`; tamaño ZIP: 31.569.424 bytes.
-- **Creación:** 11 de diciembre de 2026, 00:40:04 hora de Panamá.
-- **Caducidad:** 25 de diciembre de 2026, 00:40:01 hora de Panamá.
+- **Paquete:** `org.deepstarfoundry.prototype.touchdebug031` (instalación paralela, no reemplaza 0.3.0).
+- **Nombre visible:** `Deepstar Foundry — Prueba 0.3.1`.
+- **CI completa con este paquete:** [run 48722868112](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722868112).
+- **Artefacto ZIP Android ARM64:** pendiente de obtener el ID final del run; el enlace se añadirá al cerrar CI.
+- **Firma:** identidad de depuración estable, reutilizada por futuras builds con este package ID.
+- **Compatibilidad de datos:** instala en paralelo para conservar el mundo privado de la app 0.3.0 y la app original 0.1.0.
 - **Firma:** clave estable de depuración usada por este workflow a partir de 0.3.1. Solo sirve para prototipos de prueba; no es una credencial de publicación.
 
 El cambio de selección utiliza `Camera3D.project_ray_origin()` y `project_ray_normal()` con la coordenada real del dedo. El mismo dedo actualiza la selección mientras arrastra y gira la cámara; los controles GUI y joystick mantienen prioridad. En móvil no se resalta un voxel sin contacto activo; escritorio mantiene el objetivo central. Se añade MSAA 2× para suavizar las aristas geométricas 3D, independientemente de la escala 100/85/70 %. La nueva build también incluye en DBG el valor de MSAA.
@@ -172,5 +172,5 @@ CI confirmó que la prueba de contacto se inicia fuera de la antigua zona fija d
 - [ ] Repetir 70/85/100 % en la misma posición, orientación y actividad durante períodos iguales para obtener una comparación más controlada.
 - [ ] Reconfirmar controles, colisión, SQLite, DBG y JSON sin regresiones.
 
-**Precaución de instalación:** al pasar de 0.3.0 a 0.3.1 puede ser necesario desinstalar únicamente la app de pruebas 0.3.0 debido al certificado temporal con el que se firmó esa build. Desinstalarla elimina su almacenamiento privado y el mundo de prueba. No desinstales la app original 0.1.0 ni borres sus datos. Desde 0.3.1, las siguientes builds del workflow usarán la misma clave estable de depuración.
+**Instalación de 0.3.1:** instalar la APK como una segunda app. No es necesario desinstalar 0.3.0 ni perder su mundo; tampoco desinstalar la aplicación 0.1.0. Mantener el package ID `org.deepstarfoundry.prototype.touchdebug031` para que las próximas builds de pruebas se actualicen sobre esta nueva instalación.
 
