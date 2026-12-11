@@ -1,10 +1,10 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; tres nombres canónicos iniciales aprobados por D-068; primera base de localización implementada parcialmente en la rama 0.4.0. El resto del catálogo sigue siendo propuesto hasta su aprobación.
+> **Estado:** requisito bilingüe confirmado; ocho términos canónicos aprobados por D-068 y D-069; primera base de localización implementada en la rama 0.4.0. El resto del catálogo sigue siendo propuesto hasta su aprobación.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
-> **Decisiones relacionadas:** D-066, D-067 y D-068; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
+> **Decisiones relacionadas:** D-066, D-067, D-068 y D-069; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
 
 ## 1. Objetivo
 
@@ -48,7 +48,7 @@ Unicode CLDR reconoce `es-419` como Spanish (Latin America). Deepstar guarda la 
 
 ## 4. Glosario bilingüe inicial
 
-Los tres términos siguientes están **aprobados por D-068** y son los nombres canónicos que deben utilizarse en contenido nuevo:
+Los ocho términos siguientes están **aprobados por D-068 y D-069** y son los nombres canónicos que deben utilizarse en contenido nuevo:
 
 | Concepto | Español latinoamericano aprobado | English aprobado |
 |---|---|---|
@@ -57,6 +57,13 @@ Los tres términos siguientes están **aprobados por D-068** y son los nombres c
 | Primera máquina de fundición | **Horno de piedra** | **Stone furnace** |
 
 Los demás términos de la tabla siguiente son candidatos recomendados, no decisiones definitivas. No sustituyen silenciosamente las expresiones que aparecen en decisiones históricas; las referencias antiguas se conservarán cuando describan el contexto de una decisión ya aprobada.
+
+| Transporte de objetos | **Cinta transportadora** | **Conveyor belt** |
+| Máquina de transferencia de objetos entre puntos | **Insertador** | **Inserter** |
+| Máquina que divide/combina flujos de cintas | **Divisor de cintas** | **Conveyor splitter** |
+| Carril longitudinal de una cinta | **Carril** | **Lane** |
+| Versión de insertador que utiliza combustible | **Insertador a combustión** | **Burner inserter** |
+
 
 | Concepto | Español latinoamericano recomendado | English recomendado | Observaciones |
 |---|---|---|---|
@@ -67,9 +74,9 @@ Los demás términos de la tabla siguiente son candidatos recomendados, no decis
 | Máquina inicial fabricada principalmente con piedra | Horno de piedra | Stone furnace | **Aprobado por D-068.** Reservar «fundición» para el proceso. |
 | Proceso de convertir mineral en metal | Fundición | Smelting | Nombre del proceso, no nombre de la máquina. |
 | Máquina/categoría que realiza fundición | Horno de fundición / fundición | Smelter | La traducción y el nombre final dependen de la familia de hornos que se diseñe. |
-| Transporte de objetos | Cinta transportadora | Conveyor belt | Usar siempre el mismo término en recetas, puertos y tutoriales. |
-| Máquina de transferencia de objetos entre puntos | Insertador | Inserter | El objeto puede describirse como un brazo articulado en la descripción, pero el nombre de categoría debe ser breve. Factorio usa «Insertador» en su localización española; candidato recomendado, aún no aprobado. |
-| Máquina que divide/combina flujos de cintas | Divisor de cintas | Conveyor splitter | «Divisor» puede servir como nombre corto cuando el contexto logístico sea evidente. El término completo ayuda a distinguirlo de otros divisores. Candidato recomendado, aún no aprobado. |
+| Transporte de objetos | Cinta transportadora | Conveyor belt | **Aprobado por D-069.** Usar siempre el mismo término en recetas, puertos y tutoriales. |
+| Máquina de transferencia de objetos entre puntos | Insertador | Inserter | **Aprobado por D-069.** El objeto puede describirse como un brazo articulado, pero el nombre de categoría es «Insertador». |
+| Máquina que divide/combina flujos de cintas | Divisor de cintas | Conveyor splitter | **Aprobado por D-069.** Puede dividir, combinar y balancear flujos según su configuración; el término completo evita ambigüedad. |
 | Mineral de hierro como objeto del inventario | Mineral de hierro | Iron ore | Evitar alternarlo con «mena de hierro» en la interfaz. |
 | Mineral de cobre como objeto del inventario | Mineral de cobre | Copper ore | Mantener paralelismo con hierro. |
 | Bloque voxel que contiene hierro | Bloque de mineral de hierro | Iron ore block | Distinguir del objeto extraído que se guarda en inventario. |
@@ -247,6 +254,13 @@ Confirmado por D-068:
 - Perforadora minera de combustión / Combustion mining drill.
 - Horno de piedra / Stone furnace.
 
+Confirmado por D-069:
+- Cinta transportadora / Conveyor belt.
+- Insertador / Inserter.
+- Divisor de cintas / Conveyor splitter.
+- Carril / Lane.
+- Insertador a combustión / Burner inserter.
+
 Confirmado por el proyecto:
 - El robot tiene módulos de minería y tala.
 - La primera máquina automática es una perforadora minera de combustión.
@@ -256,8 +270,7 @@ Confirmado por el proyecto:
 
 Todavía no aprobado:
 - Los términos concretos del resto del catálogo.
-- Si «Módulo de tala» será el nombre final visible de la capacidad de tala del robot.
-- El nombre final en inglés para el insertador y su versión de combustión.
+- Si «Módulo de tala / Woodcutting module» será el nombre final visible de la capacidad de tala del robot.
 - El nombre y la traducción de todas las máquinas y recursos futuros.
 - Los textos completos de interfaz, tutoriales, recetas y descripción de objetos.
 
@@ -271,10 +284,8 @@ Todavía no aprobado:
 
 ## 12. Estado de implementación y prioridad
 
-D-067 y D-068 fijan el requisito y los nombres iniciales, pero **la localización todavía no está implementada en el prototipo Godot**. La revisión del proyecto `prototypes/godot_android/project.godot` y su README no encontró un archivo CSV/PO registrado ni una capa de traducción en uso.
+La rama `feature/visual-slice-040` ya contiene una primera base funcional de localización: CSV UTF-8 con 118 claves, recursos `es` y `en` registrados en Godot 4.7.2, selector Automático / Español (Latinoamérica) / English, preferencia persistente y cambio inmediato de idioma. CI valida importación, claves, referencias y cambio de idioma. Esta cobertura inicial no significa que máquinas, recetas, inventario, tutoriales, tecnologías y lore futuros ya estén localizados.
 
-No se debe interrumpir la primera rebanada visual 0.4.0 para introducir ahora una tarea secundaria de localización: su validación física en el SM-A035M sigue pendiente. Una vez cerrada esa prueba, se incorporará el sistema de traducción como trabajo planificado, comenzando por una prueba mínima en Godot 4.7.2-stable que confirme el locale de español latinoamericano, la importación de CSV, el cambio en ejecución, la persistencia de la selección y el ajuste de textos en pantallas Android.
+El proyecto conserva `es-419` como preferencia semántica del jugador y lo mapea al locale interno `es` de Godot 4.7.2. Unicode CLDR reconoce `es-419` como español latinoamericano; la tabla CSV usa `keys,es,en`, porque son los locales de traducción registrados en el motor fijado. No cambiar este mapeo sin una prueba automatizada de importación y ejecución.
 
-La recomendación de formato sigue siendo CSV UTF-8 con IDs estables. Antes de fijar la cabecera definitiva se comprobará en el motor real si la columna de idioma debe usar `es-419` o su forma normalizada `es_419`. CLDR identifica `es-419` como español de Latinoamérica; Godot normaliza etiquetas BCP 47 conocidas, pero la etiqueta exacta admitida por el importador CSV debe verificarse en la versión fijada.
-
-La detección automática del idioma del dispositivo será una preferencia inicial, no una imposición: si el sistema no está en español latinoamericano ni inglés, se usará inglés como respaldo. Una selección manual guardada siempre tendrá prioridad sobre la detección automática. El jugador podrá cambiar de idioma desde Ajustes sin reiniciar la partida.
+El entregable activo sigue siendo validar físicamente la primera rebanada visual 0.4.0 en el Samsung SM-A035M. No ampliar el alcance de localización ni iniciar una nueva familia de sistemas hasta cerrar esa prueba. Después se ampliará la cobertura de textos conforme se implementen máquinas, recetas, inventario y progresión.
