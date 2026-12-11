@@ -23,10 +23,10 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 ## Estado del proyecto
 
 **Fase:** primera rebanada visual 0.4.0; CI Linux y Android ARM64 superadas; validación física en el SM-A035M pendiente.  
-**Versión del GDD:** 1.54.0.  
+**Versión del GDD:** 1.55.0.  
 **Motor base del prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
 **Dirección visual:** voxel industrial estilizado, aprobada por D-063. Las reglas están en docs/ART_DIRECTION.md; los tonos exactos y los assets finales se ajustarán con pruebas.
-**Entregable activo:** construir la primera rebanada visual jugable del planeta y el robot de 1,85 m, siguiendo la dirección aprobada. La hoja de referencia del propietario sigue siendo conceptual, no definitiva.
+**Entregable activo:** completar y validar la primera rebanada visual 0.4.0 y su primera base bilingüe. La hoja de referencia del robot sigue siendo conceptual, no definitiva.
 
 D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable; D-062 fija la altura de referencia del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 establece la cuadrícula universal de colocación de 1 m; D-065 la rotación normal en pasos de 90 grados; D-066 el reparto rotativo de extracción de la perforadora; D-067 los idiomas español latinoamericano e inglés; y D-068 los tres primeros nombres canónicos bilingües.
 
