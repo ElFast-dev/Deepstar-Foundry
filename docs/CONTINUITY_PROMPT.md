@@ -374,9 +374,9 @@ El desarrollo técnico ya está iniciado con proyecto, escenas, scripts y APKs A
 
 **Superado en APK 0.2.0, según el propietario:** joystick (funcional, pero provisional), cámara fluida, minería mantenida, salto, panel DBG, copia/guardado del informe y estabilidad.
 
-### Hito 5 — Selección por contorno y minería persistente por voxel
+### Hito 5 — Selección por contorno, minería persistente y laboratorio de pruebas
 
-**APK 0.3.0 y 0.3.1 validadas físicamente:** minería, selección bajo el dedo, arrastre y controles confirmados; el propietario pide pulir la respuesta y el AA. **APK 0.3.2:** refresco táctil inmediato y cinco modos AA; CI Linux/Android ARM64 superada. Pendiente prueba física.
+**APK 0.3.0 y 0.3.1 validadas físicamente:** minería, selección bajo el dedo, arrastre y controles confirmados. **APK 0.3.2:** refresco táctil inmediato y cinco modos AA implementados; su prueba física no se ha comunicado. **APK 0.3.3:** laboratorio automático de benchmarks con 15 combinaciones + 2 controles, cinco capturas, JSON/CSV y ZIP exportable. CI Linux y Android ARM64 superada; prueba física pendiente.
 
 ### Hito 6 — Mundo y primera cadena industrial
 
@@ -386,16 +386,16 @@ Después de validar controles y minería se ampliarán generación geológica, r
 
 Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o integración voxel solo ante bloqueos reproducibles que justifiquen el coste.
 
-**Estado honesto:** 0.3.1 pasó CI y prueba física. Sus tres capturas muestran 56–59 FPS, pero no identifican explícitamente la escala en la pantalla y no son un benchmark controlado. 0.3.2 pasó CI Linux y Android ARM64; falta la prueba física.
+**Estado honesto:** 0.3.1 pasó CI y prueba física. Sus tres capturas muestran 56–59 FPS, pero no identifican la escala en pantalla y no son un benchmark controlado. La APK 0.3.3 pasó CI Linux y Android ARM64 (run 48751485250; artefacto 16503333407); el laboratorio aún requiere prueba física.
 
 ## 12. Primera acción en el nuevo chat
 
 1. Consulta README, GDD, DECISIONS, WORKFLOW, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub.
-2. Comprueba D-054 a D-058 y las propuestas R-013/R-014: minería continua, selección táctil, respuesta inmediata del contorno y comparación AA.
-3. Reconoce que la APK 0.3.2 pasó CI Linux y Android ARM64; artefacto: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48741809855/artifacts/16499032861.
-4. El siguiente entregable es analizar la APK 0.3.2 en el Samsung SM-A035M: comprobar respuesta inmediata del contorno y comparar cinco métodos AA en condiciones equivalentes.
+2. Comprueba D-054 a D-059 y las propuestas R-013/R-014: minería continua, selección táctil, respuesta inmediata del contorno, comparación AA y laboratorio automático.
+3. Reconoce que la APK 0.3.3 pasó CI Linux y Android ARM64; artefacto: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407.
+4. El siguiente entregable es ejecutar el laboratorio de la APK 0.3.3 en el Samsung SM-A035M, exportar el ZIP a Descargas y compartirlo. Comprobar 17 muestras, cinco capturas, restauración de ajustes y que el mundo SQLite no cambia.
 5. Comparar las escalas 3D 100/85/70 % con el mismo lugar/ángulo y registrar FPS, frame time y percepción visual. No afirmar que una escala mejora rendimiento hasta medirlo.
-6. Mantener instaladas las aplicaciones originales 0.1.0 y de pruebas 0.3.0. La 0.3.2 actualiza la instalación paralela 0.3.1 con el mismo ID `org.deepstarfoundry.prototype.touchdebug031` y firma estable; no desinstalar ni borrar datos.
+6. Mantener instaladas las aplicaciones originales 0.1.0 y de pruebas 0.3.0/0.3.1. La 0.3.3 actualiza la instalación de prueba 0.3.2 con el mismo ID `org.deepstarfoundry.prototype.touchdebug031` y firma estable; no desinstalar ni borrar datos.
 7. Tras completar esta validación, continuar ampliando la experiencia jugable, el mundo y la primera cadena industrial, sin convertir la documentación en bloqueo.
 8. Informar siempre qué está probado en CI y qué está probado físicamente; no confundir ambos.
 
@@ -405,48 +405,44 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 **APK 0.1.0:** instalación/arranque, terreno, colisiones, controles básicos, excavación, guardado/persistencia y estabilidad inicial aprobados.
 
-**APK 0.2.0:** joystick visible (funcional, pero provisional), cámara fluida, minería mantenida, salto, panel DBG, copiar/guardar informe y estabilidad confirmados. El propietario pidió quitar el botón MINAR y la barra de progreso y usar el contorno del bloque como selección visual.
+**APK 0.2.0:** joystick visible (funcional, pero provisional), cámara fluida, minería mantenida, salto, panel DBG, copiar/guardar informe y estabilidad confirmados.
 
-### D-057 y nueva interacción
+**APK 0.3.0:** minería mantenida, cambio de objetivo sin levantar el dedo, progreso por voxel con retención de cinco segundos, colisión, persistencia SQLite, salto, DBG, informe JSON y estabilidad confirmados.
 
-La APK 0.3.0:
-- Dibuja un contorno alrededor del voxel al que apunta la cámara.
-- Permite activar/desactivar el contorno desde DBG.
-- No muestra botón MINAR ni barra de progreso.
-- Mantener el contacto derecho inicia la minería.
-- Arrastrar el mismo dedo gira la cámara y cambia el bloque objetivo sin soltar ni cancelar la minería.
-- Cada voxel guarda su propio avance durante 5 segundos desde el último trabajo.
-- Cambiar de objetivo o soltar el dedo no borra inmediatamente el avance; volver dentro de cinco segundos lo reanuda.
-- Añade escalas de resolución 3D 100/85/70 % para comparar rendimiento. Los controles 2D siguen en resolución nativa.
+**APK 0.3.1:** selección bajo el dedo y arrastre confirmados; joystick, salto, DBG, guardado y minería sin regresiones. El propietario considera que respuesta del contorno y suavizado pueden mejorarse. Los tres informes confirman MSAA 2× activo; las capturas todavía muestran escalonado residual.
 
-El código correspondiente está en:
-- `scripts/player.gd`: contacto derecho activo al presionar; el arrastre de ese mismo dedo sigue moviendo la cámara sin emitir liberación de minería.
-- `scripts/main.gd`: raycast/contorno, memoria de trabajo por posición de voxel, expiración a 5 segundos, toggle persistente del contorno, escala 3D y panel DBG.
-- `scripts/ci_debug_report_test.gd`: prueba sin botón MINAR/barra, contorno, contacto continuo mientras gira la cámara, progreso por voxel, retorno dentro del plazo, expiración, escala 3D y JSON DBG.
-- `scripts/virtual_joystick.gd`: joystick visible; su diseño final sigue abierto.
+**APK 0.3.2:** implementó refresco táctil inmediato y selector de MSAA 2×/4×, SMAA, FXAA y desactivado. No se ha registrado una prueba física separada de esta versión.
 
-### Perfil del teléfono probado
+### APK 0.3.3 — laboratorio automático de benchmark
 
-El propietario compartió dos informes del **Samsung SM-A035M**: Android 13 (SDK 33), Mali-G57, Vulkan/Mobile, pantalla 1600×720 a 60 Hz y 8 núcleos lógicos. El nombre de CPU reportado por Godot está vacío y la variante exacta de RAM no se ha confirmado. Muestras de FPS: 31 y 37; tiempos de proceso reportados 36,993 ms y 34,033 ms. No se reportaron calentamiento excesivo ni bloqueos. No son promedios sostenidos; la opción de resolución 3D permite comparar en el mismo dispositivo.
+CI Linux y Android ARM64 superada en el run **48751485250**. Artefacto: [APK 0.3.3](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407).
 
-### CI y APK actual
+- Versión `0.3.3`, versionCode `6`.
+- Package ID `org.deepstarfoundry.prototype.touchdebug031`; actualiza la app de prueba 0.3.2 con la misma firma estable.
+- Nombre visible: `Deepstar Foundry — Prueba 0.3.3`.
+- Artefacto ID `16503333407`, ZIP de 31.609.051 bytes.
+- Creado el 11 de diciembre de 2026 a las 04:11:09 y expira el 25 de diciembre de 2026 a las 04:11:07, hora de Panamá.
 
-La tercera iteración pasó Linux y Android ARM64 en el run **48716651901**:
-- Inicio de escena y controles sin errores de script.
-- Simulación de minería y giro simultáneos.
-- Retención y vencimiento de avance por bloque.
-- Contorno y toggle.
-- Verificación de ausencia del botón MINAR y barra.
-- Informe DBG JSON y guardado local.
-- Generación/excavación/persistencia SQLite.
-- Exportación del APK ARM64 y biblioteca Voxel Tools empaquetada.
+El DBG añade **INICIAR PRUEBA AUTOMÁTICA**, **EXPORTAR ZIP A DESCARGAS** y **COPIAR RESUMEN PARA EL CHAT**. El laboratorio ejecuta 15 combinaciones (3 escalas 3D × 5 métodos AA) en orden aleatorio registrado, con una referencia 85 % + MSAA 2× antes y después. Cada configuración tiene 2 s de estabilización y 5 s de medición. Congela personaje/cámara, oculta el HUD y no modifica terreno ni SQLite. Captura cinco imágenes comparables a escala 85 %. El paquete ZIP contiene `results.json`, `results.csv`, `captures/` con cinco JPG y `README.txt`.
 
-Artefacto vigente de Android ARM64 0.3.0:
-https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901/artifacts/16488742482
+Las métricas incluyen FPS calculados por frames/duración monotónica, FPS mínimo por intervalos aproximados de un segundo, distribución de frame time (media, mediana, p95, p99 y máximo), tiempo de física, draw calls, objetos renderizados, memoria gráfica y memoria estática disponible. No informa tiempo GPU dedicado, temperatura física ni RAM total si la plataforma no las expone.
 
-ID 16488742482; ZIP 31.567.390 bytes; SHA-256 `f19d2f80d4cb1ba0dd4364885402b14ca40089b1e0b656934f3eba1db05cfe07`. Package `org.deepstarfoundry.prototype.touchdebug`: actualizará la aplicación de pruebas 0.2.0 y no reemplaza la aplicación original 0.1.0, que utiliza otro package ID.
+**CI:** la suite Linux validó carga de escena, DBG, matriz de 15 configuraciones, semilla reproducible, estadísticas, CSV, empaquetado ZIP y persistencia voxel/SQLite. El job Android exportó ARM64 y verificó la biblioteca nativa Voxel Tools. La prueba real en el teléfono sigue pendiente.
 
-**Entregable activo:** probar físicamente la APK 0.3.2 en el SM-A035M. Comprobar respuesta inmediata del contorno, prioridad de joystick/HUD y comparar los cinco métodos de antialiasing con la misma escena, registrando calidad visual, desenfoque, FPS y memoria.
+### Siguiente prueba física — APK 0.3.3
+
+1. Actualizar la app de prueba 0.3.2 con la 0.3.3. No desinstalar ninguna aplicación.
+2. Abrir el mundo en una zona representativa, esperar a que se estabilice y dejar el teléfono quieto.
+3. Abrir DBG y pulsar **INICIAR PRUEBA AUTOMÁTICA**. No hay que cambiar manualmente resolución ni AA. Duración nominal de unos 2 minutos más capturas/ZIP; se puede cancelar, pero el resultado quedará marcado como parcial.
+4. Al terminar, elegir Descargas en el selector nativo y guardar el ZIP.
+5. Adjuntar el ZIP al chat. Alternativamente, usar COPIAR RESUMEN PARA EL CHAT, aunque el resumen no incluye capturas.
+6. Revisar que hay 17 filas de resultados (15 configuraciones + 2 controles), cinco capturas JPG, preferencias originales restauradas y mundo/SQLite intacto.
+
+**No desinstalar:** la 0.3.3 actualiza `org.deepstarfoundry.prototype.touchdebug031`, que es la app paralela de prueba. Mantener instaladas la original 0.1.0 y las apps históricas 0.3.0/0.3.1; no borrar sus datos.
+
+### Historial de validación gráfica 0.3.1
+
+Las tres capturas compartidas mostraron 56–59 FPS, tiempos HUD de 30,4–32,4 ms, VRAM de 57,9–66,1 MiB y memoria estática de app cercana a 49,5 MiB. Los informes JSON registraron escalas 100/85/70 % con 54/60/59 FPS, pero las capturas no mostraban la escala activa; no vincularlas como si el emparejamiento estuviera confirmado. Los tiempos de frame y FPS provienen de ventanas de medida distintas y no son recíprocos exactos.
 
 ## REGLA FINAL
 
