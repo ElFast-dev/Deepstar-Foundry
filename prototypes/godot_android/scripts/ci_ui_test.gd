@@ -94,6 +94,10 @@ func _run_test() -> void:
 	if bool(main.get("_controls_layout_editing")):
 		_fail("Finishing control editing did not close layout-edit mode.")
 		return
+	config = ConfigFile.new()
+	if config.load("user://deepstar_settings.cfg") != OK:
+		_fail("The edited joystick position was not saved.")
+		return
 	var saved_joystick_ratio: Vector2 = config.get_value(
 		"controls", "joystick_center_ratio", Vector2.ZERO
 	)
