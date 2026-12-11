@@ -701,7 +701,7 @@ La primera prueba física de la APK 0.3.0 en el Samsung SM-A035M confirmó miner
 
 En Android, el rayo de selección parte de la coordenada de pantalla donde el dedo toca el mundo. El contorno debe aparecer en el bloque bajo ese punto de contacto, no en el centro de la cámara. La posición seleccionada sigue al dedo al arrastrar; el gesto conserva la rotación de cámara y la continuidad de la minería. El joystick y los controles de interfaz retienen sus zonas de interacción y no deben iniciar minería.
 
-Para reducir los dientes de sierra visibles en los bordes de la geometría 3D se activa MSAA 2× en el renderer Mobile. Este ajuste es independiente de las escalas de resolución 3D 100/85/70 %. La exportación Android y la nueva apariencia/performance del MSAA deben comprobarse en el teléfono antes de considerarlo validado. MSAA se elige inicialmente en 2× para contener el coste en el dispositivo de referencia.
+Para reducir los dientes de sierra visibles en los bordes de la geometría 3D se activa inicialmente MSAA 2× en el renderer Mobile. En la APK 0.3.1 el propietario confirmó su activación, pero observó escalonado residual en el horizonte. La APK 0.3.2 permite comparar MSAA 2×/4×, SMAA 1×, FXAA y desactivado; el método definitivo se elegirá después de probarlos en el dispositivo. Estos ajustes son independientes de las escalas de resolución 3D 100/85/70 %.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
