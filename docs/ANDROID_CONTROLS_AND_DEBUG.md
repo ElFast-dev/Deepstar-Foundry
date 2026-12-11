@@ -160,8 +160,44 @@ La primera prueba física 0.3.4 (run 20261211_160824) completó 17/17 muestras y
 - [x] Prueba física 0.3.4: 17/17 muestras, ZIP y PNG revisados; deriva +1,02 %; tiempos CPU/GPU disponibles.
 - [x] Comparación inicial de MSAA 2×/4×, SMAA, FXAA y desactivado; preset definitivo pendiente de una escena con mundo/personaje representativos.
 - [x] DBG 0.3.2 ofrece MSAA 2×/4×, SMAA 1×, FXAA y desactivado; la opción se guarda y se registra en JSON.
+- [x] Menú principal/pausa, tamaños configurables, sensibilidad de cámara, edición de posiciones y restauración implementados en 0.3.5.
+- [x] CI de 0.3.6: aspecto expandido, pruebas 1280×720/1600×720, límites de controles/menú, persistencia de ambos controles y sensibilidad, y arrastre independiente; run 48839651406.
+- [ ] Validación física de 0.3.6 en SM-A035M: menú, personalización, reinicio, sensibilidad y ausencia de franjas/recortes en 1600×720.
 - [ ] Prueba física de la respuesta táctil inmediata y comparación visual/rendimiento de los cinco métodos en 0.3.2.
 - [x] Informe JSON, guardado local y copia al portapapeles.
 - [ ] Drops, inventario, herramientas y balance final de minería.
 
 Los resultados de las pruebas del teléfono y el artefacto de la siguiente APK se registran en [PROTOTYPE_TESTING.md](PROTOTYPE_TESTING.md).
+
+## 8. Menú provisional y personalización de controles — APK 0.3.5/0.3.6
+
+El prototipo abre un menú principal provisional al iniciar. Incluye ENTRAR AL MUNDO/CONTINUAR, AJUSTES y SALIR DEL PROTOTIPO. Durante la partida, el botón MENÚ abre la pausa; desde ella se puede continuar. El botón Atrás de Android navega hacia atrás entre páginas del menú y, desde el menú principal, solicita salir guardando el mundo.
+
+En AJUSTES > CONTROLES TÁCTILES se puede cambiar:
+
+| Control | Rango del prototipo | Valor inicial |
+|---|---:|---:|
+| Joystick | 144–240 unidades de interfaz | 188 |
+| Botón SALTAR cuadrado | 120–200 unidades de interfaz | 144 × 144 |
+| Sensibilidad de cámara | 0,0010–0,0050 | 0,0025 |
+
+EDITAR POSICIONES EN PANTALLA crea tiradores para mover joystick y SALTAR. TERMINAR Y GUARDAR conserva las posiciones normalizadas respecto al viewport. RESTABLECER CONTROLES devuelve tamaños, posiciones y sensibilidad predeterminados. Las preferencias se almacenan en `user://deepstar_settings.cfg`; no forman un sistema de ranuras de partida. El menú y sus valores son provisionales.
+
+En AJUSTES > PANTALLA Y GRÁFICOS siguen disponibles las escalas 3D 100/85/70 % y los cinco métodos de antialiasing.
+
+### Adaptación horizontal — APK 0.3.6
+
+El proyecto usa una base de 1280×720, `window/stretch/mode=canvas_items` y `window/stretch/aspect=expand`. `expand` amplía el área lógica visible para relaciones de aspecto más anchas en lugar de mantener un marco 16:9 con franjas laterales. El HUD, menú, joystick y botón de salto se reposicionan respecto al tamaño de viewport; la interfaz 2D conserva `canvas_items`.
+
+El informe DBG añade `content_scale_mode` y `content_scale_aspect` para diagnosticar el ajuste activo. CI simula los tamaños 1280×720 y 1600×720 y verifica que controles y panel de menú se mantengan dentro del área. La ausencia real de franjas y cualquier recorte solo se confirma en el teléfono.
+
+### Validación física pendiente
+
+1. Actualizar 0.3.5 a 0.3.6 sin desinstalar ni borrar datos.
+2. Probar menú inicial, MENÚ/pausa, reanudación y Atrás de Android.
+3. Ajustar el tamaño de joystick y SALTAR, mover ambos controles y guardar.
+4. Reiniciar la aplicación y comprobar persistencia de tamaño, posición y sensibilidad.
+5. Confirmar que SALTAR es cuadrado y cómodo; usar RESTABLECER y comprobar valores iniciales.
+6. En 1600×720, comprobar que el juego ocupa la pantalla sin franjas laterales y que los controles no quedan cortados.
+7. Repetir movimiento, cámara, salto, minería, colisión, DBG y persistencia del mundo.
+8. Copiar el informe JSON si hay diferencias; revisar `screen_pixels`, `viewport_pixels`, `content_scale_mode` y `content_scale_aspect`.
