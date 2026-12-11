@@ -36,7 +36,9 @@ El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para
 - Tocar un bloque del mundo 3D inicia minería; arrastrar el mismo dedo actualiza el bloque bajo el toque y gira la cámara sin detener la minería ni perder la continuidad del contacto.
 - Avance de minería independiente por voxel, conservado 5 segundos desde la última interacción.
 - No hay botón MINAR ni barra de progreso permanente.
-- Joystick táctil configurable: tamaño 144–240 px lógicos y posición libre mediante arrastre.\n- Botón SALTAR cuadrado, 144 × 144 px lógicos por defecto, ajustable entre 120–200 px y movible en pantalla.\n- Ajuste de sensibilidad de cámara. Tamaños, posiciones y sensibilidad se guardan en `user://deepstar_settings.cfg`; hay una opción para restaurar los controles.
+- Joystick táctil configurable: tamaño 144–240 px lógicos y posición libre mediante arrastre.
+- Botón SALTAR cuadrado, 144 × 144 px lógicos por defecto, ajustable entre 120–200 px y movible en pantalla.
+- Ajuste de sensibilidad de cámara. Tamaños, posiciones y sensibilidad se guardan en `user://deepstar_settings.cfg`; hay una opción para restaurar los controles.
 - Panel DBG con HUD de rendimiento, resolución 3D 100/85/70 %, eventos, informe JSON y comparación de AA: MSAA 2×/4×, SMAA 1×, FXAA y desactivado.
 - MSAA 2× en 3D para reducir dientes de sierra; validar su coste visual y de rendimiento en el dispositivo.
 
