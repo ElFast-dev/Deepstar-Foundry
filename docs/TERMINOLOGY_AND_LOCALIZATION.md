@@ -155,13 +155,13 @@ Estos nombres son recomendaciones de vocabulario; no aprueban la incorporación 
 | Producto obtenido al calcinar caliza | Cal | Lime | Material procesado diferente de la caliza original. |
 | Ligante de construcción | Cemento | Cement | Ingrediente aglutinante; no es lo mismo que concreto. |
 | Mezcla endurecida de construcción | Concreto | Concrete | Material compuesto, no sinónimo de cemento. Mantener «concreto» como candidato latinoamericano; no alternar con «hormigón» en la interfaz. |
-| Mineral natural de sílice cristalina | Cuarzo | Quartz | Mineral específico; no es sinónimo de todo material silíceo. |
-| Compuesto dióxido de silicio (SiO₂) | Sílice | Silica | Compuesto químico; puede estar presente en cuarzo y otros materiales, pero no es una especie de recurso intercambiable con cuarzo en todas las recetas. |
-| Elemento químico Si | Silicio | Silicon | Elemento distinto de la sílice y del cuarzo; si se usa para electrónica, debe existir una cadena de obtención/procesamiento explícita. |
-| Roca/mineral de aluminio sin procesar | Bauxita | Bauxite | Recurso bruto; no llamar «aluminio» al bloque de bauxita. |
-| Intermedio refinado de aluminio | Alúmina | Alumina | Óxido de aluminio procesado a partir de bauxita; candidato, no recurso aprobado. |
+| Mineral natural de sílice cristalina | Cuarzo | Quartz | Mineral cristalino compuesto por SiO₂; es una forma cristalina de sílice, no sinónimo de silicio. |
+| Dióxido de silicio (SiO₂) en formas naturales o industriales | Sílice | Silica | Nombre general del material SiO₂; el cuarzo es una forma mineral cristalina de sílice. No tratar cuarzo y sílice como dos sustancias químicamente distintas ni como recursos intercambiables sin una razón de diseño. |
+| Elemento químico Si | Silicio | Silicon | Elemento distinto de la sílice; se obtiene mediante procesamiento/reducción de una materia prima rica en SiO₂, no se recoge como si fuera cuarzo. Si se usa para electrónica, requiere una cadena industrial explícita. |
+| Roca/mineral de aluminio sin procesar | Bauxita | Bauxite | Materia prima heterogénea para producir alúmina; no llamar «aluminio» al bloque de bauxita. |
+| Intermedio refinado de aluminio | Alúmina | Alumina | Óxido de aluminio obtenido al refinar bauxita; candidato, no recurso aprobado. |
 | Metal obtenido de la alúmina | Aluminio | Aluminum | Metal procesado; para inglés del proyecto se recomienda la grafía «Aluminum» por consistencia con el vocabulario industrial de juegos, salvo que se elija una variante británica global. |
-| Fluido fósil extraído | Petróleo crudo | Crude oil | Recurso líquido; «hidrocarburos» es la familia química, no necesariamente el nombre del fluido del inventario. |
+| Fluido fósil extraído | Petróleo crudo | Crude oil | Mezcla líquida natural de hidrocarburos. «Petróleo» puede usarse como nombre corto cuando el contexto sea claro; «hidrocarburos» es la familia química y «productos petrolíferos» son resultados de refinación. |
 | Elemento químico S | Azufre | Sulfur | Recurso elemental; reservar «sulfuro» para compuestos que contengan azufre. |
 
 ### 4.6 Modelo de clasificación de recursos
@@ -444,6 +444,13 @@ Todavía no aprobado:
 - Codelco Educa, Glosario de conceptos mineros: uso de «mena», «ganga», «ley de mineral» y otros términos de minería latinoamericana: https://www.codelcoeduca.cl/codelcoeduca/site/edic/base/port/glosario.html
 - National Park Service, Glossary of Geologic Terms: coal como roca sedimentaria orgánica: https://home.nps.gov/subjects/geology/gri-glossary-of-geologic-terms.htm
 - Factorio Wiki en español, «Carbón»: ejemplo de un juego de automatización que denomina «Carbón» al recurso combustible: https://wiki.factorio.com/Coal/es
+- U.S. Geological Survey, Bauxite and Alumina Statistics and Information: la bauxita es materia prima heterogénea; alrededor del 85 % de la producción mundial se usa para fabricar alúmina, que alimenta la producción de aluminio: https://www.usgs.gov/centers/national-minerals-information-center/bauxite-and-alumina-statistics-and-information
+- U.S. Geological Survey, Silicon Statistics and Information: distingue el elemento silicio del material sílice (SiO₂), que puede existir como cuarzo o cuarcita y sirve de materia prima industrial: https://www.usgs.gov/centers/national-minerals-information-center/silicon-statistics-and-information
+- U.S. Geological Survey, Silica Statistics and Information: clasifica arena/grava silícea, cuarzo de alta pureza y otras formas de sílice industrial: https://www.usgs.gov/centers/national-minerals-information-center/silica-statistics-and-information
+- U.S. Energy Information Administration, «Crude oil, petroleum products, and petroleum»: el petróleo crudo es una mezcla líquida de hidrocarburos; los productos petrolíferos resultan de su procesamiento: https://www.eia.gov/tools/faqs/faq.php?id=40&t=9
+- U.S. Energy Information Administration, Glossary — Coal: «coal bed» también se denomina «coal seam», base para «manto de carbón» cuando la geometría sea tabular: https://www.eia.gov/TOOLS/GLOSSARY/index.php?id=coal
+- U.S. Geological Survey, Limestone — A Crucial and Versatile Industrial Mineral Commodity: la caliza es roca compuesta principalmente por carbonato de calcio y se usa como materia prima para cemento: https://pubs.usgs.gov/publication/fs20083089
+- National Lime Association, Frequently Asked Questions: la caliza es materia prima; la cal (quicklime/hydrated lime) es un producto manufacturado, no la roca natural: https://www.lime.org/frequently-asked-questions/
 
 - Godot 4.7 — Importing translations: https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_translations.html
 - Godot 4.7 — Localization using spreadsheets: https://docs.godotengine.org/en/4.7/tutorials/i18n/localization_using_spreadsheets.html
