@@ -1484,7 +1484,7 @@ func _layout_menu_panel() -> void:
 	var panel_size := Vector2(560.0, 440.0)
 	match _menu_page:
 		"settings":
-			panel_size = Vector2(560.0, 400.0)
+			panel_size = Vector2(560.0, 470.0)
 		"controls":
 			panel_size = Vector2(620.0, 600.0)
 		"graphics":
