@@ -394,7 +394,7 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD 1.58.0, DECISIONS hasta D-069, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, ASSET_PRODUCTION_PIPELINE, LOGISTICS_ARCHITECTURE, GAMEPLAY_LOOP, WORKFLOW, ART_DIRECTION y PROTOTYPE_TESTING.
+1. Consulta README, GDD 1.60.0, DECISIONS hasta D-069, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, ASSET_PRODUCTION_PIPELINE, LOGISTICS_ARCHITECTURE, GAMEPLAY_LOOP, WORKFLOW, ART_DIRECTION y PROTOTYPE_TESTING.
 2. No repitas la prueba física de APK 0.3.7: ya fue aceptada por el propietario.
 3. La rebanada visual 0.4.0 y la base bilingüe inicial ya están implementadas y pasaron CI Linux/Android ARM64 en run 48897520489; no presentarlas como probadas físicamente.
 4. Próximo paso: instalar APK 0.4.0 como actualización sobre 0.3.7 en Samsung SM-A035M, sin borrar datos; comprobar cambio de idioma, reinicio, guardado, legibilidad y controles a 1600×720.
