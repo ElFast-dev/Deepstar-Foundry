@@ -805,6 +805,14 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
+### Revisión 1.42.0 — 11 de diciembre de 2026
+
+- Se registra D-058: el rayo de selección y el contorno deben seguir la coordenada real del dedo, mientras el mismo gesto continúa girando la cámara y minando.
+- Se corrige el comportamiento para que el objetivo táctil no dependa del centro de la cámara y los eventos de joystick/HUD mantengan prioridad.
+- Se incorpora MSAA 2× en el renderer Mobile para reducir dientes de sierra geométricos, con validación física pendiente.
+- Se documenta la prueba física 0.3.0: minería, retención, colisión, persistencia y estabilidad aprobadas; las capturas de 70/85/100 % registran 60/56/40 FPS pero no son una comparación controlada.
+- Se registra la APK 0.3.1 con instalación paralela, firma estable de depuración, CI Linux y Android ARM64 superadas; queda pendiente validar en el Samsung SM-A035M la selección bajo el dedo y el efecto visual/coste de MSAA 2×.
+
 ### Revisión 1.41.0 — 10 de diciembre de 2026
 
 - Se registra D-057: contorno opcional del bloque apuntado, minería por contacto continuo, cambio de objetivo mientras se mantiene el dedo y retención independiente de avance por bloque durante cinco segundos.
