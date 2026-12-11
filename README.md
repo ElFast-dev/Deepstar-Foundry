@@ -23,7 +23,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 D-054 define el arbitraje rotativo inteligente de los dos carriles; D-055 establece el desarrollo incremental. La evaluación y los criterios del primer prototipo están en `docs/ENGINE_EVALUATION.md`. La arquitectura logística sigue documentada y se retomará conforme haga falta para integrar la primera cadena industrial.
 
-**Estado real:** el motor candidato ya está aprobado, pero todavía no se ha creado ni ejecutado el proyecto Godot, no existe un APK ni se ha probado el plugin en un teléfono.
+**Estado real:** el esqueleto inicial del proyecto Godot ya está en `prototypes/godot_android/`. GitHub Actions ha confirmado que Godot 4.7.2 carga Voxel Tools 1.7x y registra sus clases en Linux. La exportación Android ARM64 sigue en validación; todavía no se ha probado el APK en un teléfono.
 
 ## Regla central de desarrollo
 
