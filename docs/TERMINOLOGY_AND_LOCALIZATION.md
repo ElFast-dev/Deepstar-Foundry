@@ -128,9 +128,79 @@ Esta sección propone una separación terminológica para que el mundo voxel, la
 6. «Mineral de hierro/cobre» identifica el producto sin procesar; «Lingote de hierro/cobre» identifica el material obtenido después de la fundición.
 7. «Mena» es una alternativa técnica válida en español para ciertos contextos mineros, pero la interfaz debe escoger una sola forma. La recomendación es «Mineral de hierro» y «Mineral de cobre» por claridad general en español latinoamericano.
 
+**Precisión sobre el carbón:** el Servicio Geológico Mexicano clasifica los combustibles fósiles (incluido el carbón) como recursos energéticos, separados de los minerales metálicos; también define la mena como el mineral del que se extrae el elemento útil y señala que el término se utiliza principalmente para minerales metálicos. El National Park Service describe el carbón como una roca sedimentaria orgánica. Por ello, «Carbón / Coal» es la recomendación para el recurso y el combustible; «Mena de carbón / Coal ore» no se recomienda para Deepstar Foundry. <https://www.sgm.gob.mx/Web/MuseoVirtual/Aplicaciones_geologicas/Yacimientos-minerales.html> <https://home.nps.gov/subjects/geology/gri-glossary-of-geologic-terms.htm>
+
+**Precisión sobre mena y mineral:** la RAE/ASALE define *mena* como el mineral del que se extrae un metal tal y como aparece en el yacimiento. Es un término técnicamente válido y usado en minería latinoamericana, pero puede ser menos inmediato para una parte del público general. La propuesta es mantener «Mineral de hierro / Iron ore» y «Mineral de cobre / Copper ore» como etiquetas de interfaz claras, y reservar «mena» para documentación técnica cuando aporte precisión. <https://temporalweb.asale.org/diccionario-estudiante/mena> <https://www.sgm.gob.mx/Web/MuseoVirtual/Aplicaciones_geologicas/Yacimientos-minerales.html>
+
 **Compatibilidad con el prototipo actual:** el CSV 0.4.0 contiene `BLOCK_STONE_NAME = Piedra`, `ORE_COAL_NAME = Mineral de carbón`, `ORE_COPPER_NAME = Mineral de cobre` y `ORE_IRON_NAME = Mineral de hierro`. Estas son etiquetas del prototipo visual/minero actual; no resuelven por sí solas el catálogo final de objetos, ni demuestran que el inventario completo esté implementado. En particular, la etiqueta de carbón es provisional y no debe propagarse a nuevos documentos o sistemas.
 
 **Fundamento externo:** el USGS distingue mineral, roca y depósito mineral, y reserva «veta» para una forma geológica específica; Factorio en español usa «Carbón», «Mena de hierro» y «Mena de cobre», mientras que el GDD de Deepstar Foundry debe priorizar su propio español latinoamericano neutral y mantener consistencia interna. Las fuentes son referencias terminológicas, no reglas que obliguen a copiar el vocabulario de otro juego.
+
+### 4.5 Distinciones terminológicas adicionales para el catálogo futuro
+
+Estos nombres son recomendaciones de vocabulario; no aprueban la incorporación de nuevos recursos, recetas ni tecnologías.
+
+| Concepto | Español latinoamericano recomendado | English recomendado | Distinción necesaria |
+|---|---|---|---|
+| Carbón fósil extraído | Carbón | Coal | Combustible fósil. No es «carbono» ni una mena metálica. |
+| Combustible procesado a partir de madera | Carbón vegetal | Charcoal | Debe distinguirse del carbón fósil aunque ambos puedan alimentar hornos o máquinas. |
+| Elemento químico C | Carbono | Carbon | Elemento químico; no es el recurso combustible «carbón». |
+| Combustible sólido obtenido por coquización | Coque | Coke | Producto industrial distinto del carbón bruto; no añadirlo hasta definir la cadena de procesamiento. |
+| Roca que contiene concentraciones de carbón | Roca carbonífera | Coal-bearing rock | Usar solo si el diseño visual representa una matriz de roca con carbón incrustado; si la celda representa carbón sólido, el nombre corto es «Carbón». |
+| Formación tabular de carbón | Manto de carbón | Coal seam | Término geológico más adecuado para una acumulación tabular; no llamar «veta» automáticamente a todos los depósitos de carbón. |
+| Roca de cobertura sin objetivo mineral | Roca de recubrimiento | Overburden / cover rock | Solo si se incorpora una capa geológica con esa función; no confundir con ganga. |
+| Minerales acompañantes sin interés de extracción | Ganga | Gangue | Material mineral que acompaña a la mena; no equivale necesariamente a toda la roca estéril. |
+| Roca sin concentración aprovechable | Roca estéril | Barren rock / waste rock | Roca cuyo contenido útil no alcanza el criterio de aprovechamiento. No usar como sinónimo de roca común en todos los contextos. |
+| Roca sedimentaria industrial | Caliza | Limestone | Recurso natural; no confundir con cal, cemento ni concreto. |
+| Producto obtenido al calcinar caliza | Cal | Lime | Material procesado diferente de la caliza original. |
+| Ligante de construcción | Cemento | Cement | Ingrediente aglutinante; no es lo mismo que concreto. |
+| Mezcla endurecida de construcción | Concreto | Concrete | Material compuesto, no sinónimo de cemento. Mantener «concreto» como candidato latinoamericano; no alternar con «hormigón» en la interfaz. |
+| Mineral natural de sílice cristalina | Cuarzo | Quartz | Mineral específico; no es sinónimo de todo material silíceo. |
+| Compuesto dióxido de silicio (SiO₂) | Sílice | Silica | Compuesto químico; puede estar presente en cuarzo y otros materiales, pero no es una especie de recurso intercambiable con cuarzo en todas las recetas. |
+| Elemento químico Si | Silicio | Silicon | Elemento distinto de la sílice y del cuarzo; si se usa para electrónica, debe existir una cadena de obtención/procesamiento explícita. |
+| Roca/mineral de aluminio sin procesar | Bauxita | Bauxite | Recurso bruto; no llamar «aluminio» al bloque de bauxita. |
+| Intermedio refinado de aluminio | Alúmina | Alumina | Óxido de aluminio procesado a partir de bauxita; candidato, no recurso aprobado. |
+| Metal obtenido de la alúmina | Aluminio | Aluminum | Metal procesado; para inglés del proyecto se recomienda la grafía «Aluminum» por consistencia con el vocabulario industrial de juegos, salvo que se elija una variante británica global. |
+| Fluido fósil extraído | Petróleo crudo | Crude oil | Recurso líquido; «hidrocarburos» es la familia química, no necesariamente el nombre del fluido del inventario. |
+| Elemento químico S | Azufre | Sulfur | Recurso elemental; reservar «sulfuro» para compuestos que contengan azufre. |
+
+### 4.6 Modelo de clasificación de recursos
+
+Para evitar que el catálogo se convierta en una lista plana, cada recurso debería pertenecer a una familia funcional. La familia permite agrupar y filtrar; el nombre del objeto sigue describiendo el material concreto.
+
+| Familia | Ejemplos actuales o candidatos del GDD | Uso orientativo |
+|---|---|---|
+| Minerales metálicos (menas) | Hierro, cobre; más adelante bauxita, níquel | Metales, aleaciones, mecánica y electrónica. |
+| Combustibles fósiles | Carbón; más adelante petróleo y gas natural | Energía y cadenas químicas. |
+| Rocas/minerales industriales | Piedra, grava, caliza, cuarzo/sílice | Construcción, abrasivos, vidrio y procesos industriales. |
+| Recursos líquidos | Agua; petróleo crudo si se aprueba | Lavado, refrigeración, procesos y química. |
+| Recursos biológicos | Madera y futuros productos vegetales | Combustible inicial, materiales y química biológica si se diseña. |
+| Materiales procesados | Lingotes, alúmina, cal, cemento, concreto, vidrio | Ingredientes de fabricación y construcción. |
+| Componentes fabricados | Placas, barras, cables, engranajes, circuitos | Piezas de máquinas e infraestructura; no son bloques del terreno por defecto. |
+
+**Reglas adicionales:**
+
+1. No crear un recurso solo para añadir variedad visual. Debe tener una función de progresión, receta, construcción, combustible o exploración.
+2. Separar recurso bruto, producto procesado y componente fabricado. Ejemplo: mena de hierro → lingote de hierro → placa de hierro.
+3. No tratar «cuarzo», «sílice» y «silicio» como nombres alternativos del mismo objeto.
+4. No tratar «bauxita» y «aluminio» como la misma materia: uno es la materia prima y el otro el metal obtenido tras procesos.
+5. No tratar «carbón», «carbón vegetal», «coque» y «carbono» como sinónimos.
+6. Reservar unidades y magnitudes para el tipo apropiado: una reserva de bloque/depósito es una cantidad de recurso; una receta produce objetos; la potencia es W/kW y la energía es J/MJ.
+
+### 4.7 Depósito, veta, manto, reserva y recurso
+
+El GDD ya utiliza «veta» en D-046 para describir cuerpos geológicos tridimensionales que pueden ramificarse, estrecharse y mezclarse con roca normal. No se debe reescribir esa decisión histórica silenciosamente.
+
+La recomendación de terminología futura es:
+
+- **Depósito mineral / Mineral deposit:** término general para una concentración geológica explotable o potencialmente explotable.
+- **Veta / Vein:** subtipo cuya geometría se relaciona con una fractura o estructura alargada.
+- **Manto / Seam:** subtipo tabular o estratiforme, especialmente apropiado para una formación de carbón cuando su geometría lo justifique.
+- **Afloramiento / Outcrop:** porción visible en superficie de una formación geológica.
+- **Recurso / Resource:** cantidad geológica conocida o estimada, incluso si no toda es recuperable.
+- **Reserva / Reserve:** cantidad recuperable según las condiciones y tecnología definidas. Dentro de Deepstar Foundry, D-021 usa «reserva interna» como contador de cada bloque; mantener ese significado funcional aunque sea una abstracción de juego.
+
+Esta recomendación requiere una aclaración del propietario porque D-046 ya emplea «veta» con un alcance general para el depósito 3D del juego. Hasta que se apruebe, las decisiones D-019, D-021, D-038 y D-046 conservan sus términos originales.
 
 ### 4.4 Reglas para términos históricos
 
@@ -176,6 +246,15 @@ Ejemplo de identificadores técnicos estables:
 - `resource.copper_ore`
 - `resource.coal`
 - `resource.stone`
+- `resource.coal`
+- `resource.charcoal` (future candidate)
+- `resource.limestone` (future candidate)
+- `resource.quartz` (future candidate)
+- `resource.sulfur` (future candidate)
+- `material.iron_ingot`
+- `material.copper_ingot`
+- `material.alumina` (future candidate)
+- `material.aluminum_ingot` (future candidate)
 - `logistics.conveyor_belt.basic`
 - `logistics.inserter.basic`
 - `logistics.inserter.burner`
@@ -355,6 +434,12 @@ Todavía no aprobado:
 - Los textos completos de interfaz, tutoriales, recetas y descripción de objetos.
 
 ## 11. Referencias de terminología y técnicas
+
+- RAE/ASALE, «mena»: definición como mineral del que se extrae un metal tal y como se encuentra en el yacimiento: https://temporalweb.asale.org/diccionario-estudiante/mena
+- Servicio Geológico Mexicano, «Yacimientos minerales»: clasificación de materias primas metálicas, no metálicas e industriales y combustibles fósiles; definiciones de mena, ganga, depósito, reserva, recurso y estéril: https://www.sgm.gob.mx/Web/MuseoVirtual/Aplicaciones_geologicas/Yacimientos-minerales.html
+- Codelco Educa, Glosario de conceptos mineros: uso de «mena», «ganga», «ley de mineral» y otros términos de minería latinoamericana: https://www.codelcoeduca.cl/codelcoeduca/site/edic/base/port/glosario.html
+- National Park Service, Glossary of Geologic Terms: coal como roca sedimentaria orgánica: https://home.nps.gov/subjects/geology/gri-glossary-of-geologic-terms.htm
+- Factorio Wiki en español, «Carbón»: ejemplo de un juego de automatización que denomina «Carbón» al recurso combustible: https://wiki.factorio.com/Coal/es
 
 - Godot 4.7 — Importing translations: https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_translations.html
 - Godot 4.7 — Localization using spreadsheets: https://docs.godotengine.org/en/4.7/tutorials/i18n/localization_using_spreadsheets.html
