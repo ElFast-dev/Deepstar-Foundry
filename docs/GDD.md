@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.41.0  
+> **Versión:** 1.42.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
-> **Última actualización:** 10 de diciembre de 2026  
-> **Entregable activo:** exportar y validar físicamente la iteración de selección de bloques con contorno, minería por contacto continuo, retención de avance por bloque durante 5 segundos y ajuste de rendimiento.
+> **Última actualización:** 11 de diciembre de 2026  
+> **Entregable activo:** validar físicamente la APK 0.3.1, que corrige la selección desde el punto real del dedo y añade MSAA 2× para suavizar bordes 3D; la minería y la retención ya fueron validadas en la APK 0.3.0.
 
 ## 1. Visión del juego
 
@@ -687,15 +687,21 @@ Los controles, gestos y panel pasaron CI en Linux y la APK Android ARM64 se expo
 
 ### 7.29 Minería táctil dirigida por contorno y memoria de avance — decisión D-057
 
-La extracción manual en Android se controla directamente desde la vista en primera persona, no mediante un botón separado de minería. El juego resalta el bloque sólido al que apunta la cámara con un contorno cúbico configurable. Al mantener el contacto táctil en la zona derecha, el jugador trabaja el bloque marcado. El mismo dedo puede arrastrarse para cambiar la orientación de la cámara y mirar otro bloque sin soltar el contacto de extracción.
+La extracción manual en Android se controla directamente desde la vista en primera persona, no mediante un botón separado. El contorno identifica el bloque objetivo y el contacto continuo lo extrae. El mismo dedo puede arrastrarse para girar la cámara y cambiar de bloque sin soltar la acción. La posición del dedo que determina el bloque objetivo se concreta en D-058.
 
-Cada bloque conserva su propio avance de trabajo durante cinco segundos desde la última interacción de minería. Cambiar el objetivo no transfiere ni borra el trabajo anterior; volver a ese bloque dentro de la ventana temporal reanuda su avance. Pasados cinco segundos sin trabajarlo, el avance se reinicia. Soltar el contacto detiene la extracción activa pero no borra de inmediato el trabajo guardado. No habrá botón MINAR ni barra de progreso permanente en la interfaz.
+Cada bloque conserva su propio avance de trabajo durante cinco segundos desde la última interacción de minería. Cambiar el objetivo no transfiere ni borra el trabajo anterior; volver a ese bloque dentro de la ventana temporal reanuda su avance. Pasados cinco segundos sin trabajarlo, el avance se reinicia. Soltar el contacto detiene la extracción activa, pero no borra de inmediato el trabajo guardado. No habrá botón MINAR ni barra de progreso permanente.
 
-El contorno se podrá activar/desactivar en el panel DBG. El joystick de movimiento continúa siendo provisional y su diseño visual/físico final queda pendiente de iteración.
+El contorno se puede activar/desactivar en el panel DBG. El joystick de movimiento continúa siendo provisional y su diseño visual/físico final queda pendiente de iteración.
 
 Los perfiles de extracción siguen proporcionando tiempos base por tipo de voxel. La integración real de minerales distintos, drops, herramientas, niveles de herramientas, inventario y modificadores se realizará cuando existan sus sistemas; los perfiles de bloques aún no generados son datos preparados y no contenido jugable implementado.
 
-La primera lectura de rendimiento física en Samsung SM-A035M mostró muestras de 31 y 37 FPS, con renderer Mobile/Vulkan y GPU Mali-G57, sin bloqueos ni calentamiento excesivo reportados por el propietario. El panel DBG incorpora escalas 3D 100 %, 85 % y 70 % para comparar coste/calidad sin reducir la resolución de la interfaz. No se fija todavía un objetivo definitivo de hardware ni FPS; los resultados se evaluarán con nuevas pruebas.
+La primera prueba física de la APK 0.3.0 en el Samsung SM-A035M confirmó minería mantenida, cambio de objetivo, retención de cinco segundos, colisión, persistencia, salto, controles y estabilidad. La observación pendiente fue que el contorno seguía el centro de la cámara en vez del punto tocado por el dedo. La comparación de escala 3D registró 60 FPS al 70 %, 56 FPS al 85 % y 40 FPS al 100 % en capturas puntuales; las escenas y orientaciones no fueron idénticas, por lo que la tendencia es orientativa, no una medición controlada.
+
+### 7.30 Selección desde la posición táctil real y suavizado de bordes — decisión D-058
+
+En Android, el rayo de selección parte de la coordenada de pantalla donde el dedo toca el mundo. El contorno debe aparecer en el bloque bajo ese punto de contacto, no en el centro de la cámara. La posición seleccionada sigue al dedo al arrastrar; el gesto conserva la rotación de cámara y la continuidad de la minería. El joystick y los controles de interfaz retienen sus zonas de interacción y no deben iniciar minería.
+
+Para reducir los dientes de sierra visibles en los bordes de la geometría 3D se activa MSAA 2× en el renderer Mobile. Este ajuste es independiente de las escalas de resolución 3D 100/85/70 %. La exportación Android y la nueva apariencia/performance del MSAA deben comprobarse en el teléfono antes de considerarlo validado. MSAA se elige inicialmente en 2× para contener el coste en el dispositivo de referencia.
 
 ## 8. Objetivos finales de la versión 1.0.0
 

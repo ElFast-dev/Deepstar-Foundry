@@ -5,20 +5,21 @@
 | Elemento | Acción |
 |---|---|
 | Joystick visible inferior izquierdo | Movimiento del personaje en el plano horizontal. Es provisional; su diseño final queda abierto. |
-| Contacto en la zona derecha | Al apoyar el dedo comienza la extracción del bloque que esté resaltado. |
-| Arrastrar mientras se mantiene el contacto derecho | Gira la cámara y cambia el bloque objetivo sin cancelar la extracción ni levantar el dedo. |
-| Soltar el contacto derecho | Detiene la extracción activa, pero conserva temporalmente el trabajo acumulado de cada bloque. |
+| Tocar una zona del mundo 3D | El bloque bajo el punto real del dedo se resalta y comienza la extracción. Los controles de interfaz y el joystick conservan sus zonas y prioridad. |
+| Arrastrar manteniendo el mismo dedo | Gira la cámara y actualiza el bloque bajo el dedo sin cancelar la extracción ni levantarlo. |
+| Soltar el contacto | Detiene la extracción activa, pero conserva temporalmente el trabajo acumulado de cada bloque. |
 | Botón SALTAR | Solicita un salto. |
 | Botón DBG | Abre/cierra ajustes técnicos y diagnóstico. |
 
-**No existe botón MINAR ni barra de progreso de minería.** La intención es que el jugador apunte con el dedo, vea el contorno del bloque y mantenga el contacto para extraerlo. El dedo puede desplazarse para mirar a otro bloque y comenzar a trabajar ese nuevo objetivo sin soltarlo.
+**No existe botón MINAR ni barra de progreso de minería.** El jugador toca directamente el bloque visible que desea extraer; el contorno debe aparecer sobre el voxel bajo el dedo. Mantener el contacto lo mina. Si arrastra el mismo dedo, la cámara gira y la selección se actualiza con la nueva posición táctil, sin interrumpir la minería.
 
-El raycast parte del centro de la cámara; el contorno identifica el bloque que el jugador está mirando. La zona táctil derecha funciona como contacto de extracción y gesto de cámara. El joystick izquierdo y el botón SALTAR se mantienen separados para evitar que sus controles se confundan con la cámara.
+El rayo de selección se calcula con la coordenada real del dedo dentro del viewport, mediante la proyección de cámara de ese punto de pantalla. No se usa el centro de la cámara como objetivo táctil. Los eventos que reciben el joystick, SALTAR, DBG u otros controles de interfaz se consumen por esos controles y no deben iniciar minería.
 
 ## 2. Contorno del bloque apuntado
 
-- Se dibuja un marco cúbico alrededor del voxel señalado por el raycast.
-- El marco se actualiza al cambiar la orientación de la cámara.
+- Se dibuja un marco cúbico alrededor del voxel bajo el punto de contacto del dedo.
+- Al arrastrar, el marco sigue la nueva posición del dedo y la nueva orientación de la cámara.
+- En móvil no se muestra un bloque seleccionado cuando no hay contacto táctil activo; en escritorio se conserva la selección central de cámara.
 - El control **«Marcar contorno del bloque apuntado»** del panel DBG permite activarlo o desactivarlo.
 - La preferencia se guarda localmente y se conserva al cerrar/reabrir.
 - Cuando no hay un bloque sólido dentro del alcance, el contorno desaparece.
@@ -59,26 +60,23 @@ El panel DBG permite seleccionar:
 - **85 % — equilibrada:** reduce el buffer de renderizado 3D; la interfaz 2D permanece en resolución nativa.
 - **70 % — rendimiento:** reduce aún más la resolución 3D, con mayor suavizado/pérdida de detalle.
 
-La escala seleccionada se guarda localmente. Es un control de diagnóstico y ajuste, no una promesa de FPS concreto. El escalado de resolución puede ayudar cuando el cuello de botella está en la GPU; reduce detalle y no sustituye optimizaciones de geometría, materiales o simulación. Referencia: [Godot 4.7 — resolución 3D](https://docs.godotengine.org/en/4.7/tutorials/3d/resolution_scaling.html).
+La escala seleccionada se guarda localmente. Es un control de diagnóstico y ajuste, no una promesa de FPS concreto. El escalado de resolución puede ayudar cuando el cuello de botella está en la GPU; reduce detalle y no sustituye optimizaciones de geometría, materiales o simulación.
 
-### Primer perfil físico comunicado
+La configuración añade **MSAA 2× en 3D** para suavizar los bordes geométricos. Es independiente del escalado de resolución: reducir la escala no elimina por sí solo el aliasing. MSAA 2× tiene un coste moderado y no introduce el desenfoque de las soluciones postprocesadas. La nueva configuración está pendiente de validación física en el SM-A035M. Referencia: [Godot — antialiasing 3D](https://docs.godotengine.org/en/latest/tutorials/3d/3d_antialiasing.html) y [Camera3D 4.7](https://docs.godotengine.org/en/4.7/classes/class_camera3d.html).
 
-Dispositivo: **Samsung SM-A035M**, Android 13, Mali-G57, Vulkan con renderer Mobile, pantalla 1600 × 720 y refresco de 60 Hz. El modelo corresponde a la familia Galaxy A03. Samsung documenta variantes de 3 GB de RAM; otras variantes de A03 se comercializaron con diferentes capacidades, por lo que el informe del juego no permite identificar la RAM física de este teléfono solo por el código de modelo. Véase [Samsung Galaxy A03 SM-A035M](https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a03-black-32gb-sm-a035mzkaltm/).
+### Perfil físico y comparación de escalas
 
-Dos muestras de los informes DBG (FPS se refiere a la ventana del último segundo; TIME_PROCESS es el tiempo del último fotograma concreto, por lo que ambos valores pueden diferir cuando la carga cambia):
+Dispositivo: **Samsung SM-A035M**, Android 13, GPU Mali-G57, Vulkan con renderer Mobile, pantalla 1600 × 720 y refresco de 60 Hz. Los informes se generaron el 11 de diciembre de 2026 a las 00:04:30, 00:07:17 y 00:08:54, hora de Panamá.
 
-| Métrica | Muestra 1 | Muestra 2 |
-|---|---:|---:|
-| FPS | 31 | 37 |
-| Tiempo de proceso/fotograma reportado | 36,99 ms | 34,03 ms |
-| Tiempo de física | 5,65 ms | 7,15 ms |
-| Draw calls | 55 | 52 |
-| Objetos renderizados | 881 | 878 |
-| Memoria estática del juego | 49,2 MiB | 49,2 MiB |
-| Memoria de vídeo reportada | 47,3 MiB | 47,3 MiB |
+| Escala 3D | FPS | TIME_PROCESS (ms) | Física (ms) | Draw calls | Objetos renderizados | Memoria de vídeo (MiB) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 70 % | 60 | 21,154 | 6,723 | 55 | 866 | 53,6 |
+| 85 % | 56 | 30,864 | 4,615 | 49 | 841 | 56,5 |
+| 100 % | 40 | 34,246 | 9,880 | 54 | 860 | 58,2 |
 
-Son capturas puntuales, no un promedio de una sesión prolongada ni una medición separada de CPU/GPU. Godot define TIME_FPS como los fotogramas del último segundo y TIME_PROCESS como el tiempo necesario para completar un fotograma; el primero se actualiza una vez por segundo, así que no se debe exigir que ambos sean recíprocos exactos. El propietario informó que el juego permanece estable y que no observa calentamiento excesivo. Aun así, las muestras quedan por debajo de 60 FPS y se usarán para comparar las escalas 100/85/70 y optimizar el escenario antes de aumentar su complejidad. Referencia: [Godot 4.7 — Performance](https://docs.godotengine.org/en/4.7/classes/class_performance.html). La variante exacta de RAM sigue sin confirmarse.
+La tendencia de estas capturas favorece el 70 % y sitúa 100 % como la opción más costosa, pero los informes no corresponden a posiciones/orientaciones idénticas ni a un benchmark repetido en una escena congelada. Por ello no son promedios ni permiten atribuir toda la diferencia a la resolución. La métrica TIME_PROCESS registra el tiempo de un fotograma concreto, mientras FPS cuenta fotogramas durante el último segundo; no se deben tratar como medidas recíprocas de la misma ventana. En las tres escalas, el propietario observó dientes de sierra en los bordes 3D; por eso la APK 0.3.1 introduce MSAA 2×. El propietario no reportó calentamiento excesivo ni inestabilidad.
 
+La memoria estática del juego estuvo alrededor de 49,6–49,7 MiB en las tres muestras. El informe identifica el renderer y la GPU, pero no permite conocer la RAM física total ni la temperatura física del SoC/batería. La RAM exacta del teléfono sigue sin confirmarse.
 ## 5. Panel DBG e informe copiable
 
 El panel permite:
@@ -114,12 +112,16 @@ La API portable usada no expone la RAM física total ni la temperatura de la bat
 - [x] Avance independiente por bloque.
 - [x] Retención de cinco segundos y reinicio por expiración.
 - [x] Botón MINAR y barra de progreso eliminados.
-- [x] Contorno del voxel y ajuste activable/desactivable.
-- [x] Ajustes de resolución 3D 100/85/70 %.
+- [x] El contorno se activa/desactiva desde DBG.
+- [x] La extracción, el gesto continuo, el cambio de bloque y la retención por cinco segundos pasaron la prueba física 0.3.0.
+- [x] Los controles, la colisión, la persistencia, el salto y el panel/JSON DBG pasaron la prueba física 0.3.0.
+- [x] Las escalas 3D 100/85/70 aplican el cambio y la interfaz 2D permanece nítida.
+- [x] La comparación inicial registró 60/56/40 FPS, respectivamente, en capturas no idénticas.
+- [ ] Verificar físicamente que el contorno sigue el punto real del dedo en la APK 0.3.1.
+- [ ] Verificar que MSAA 2× reduce los dientes de sierra sin una caída inaceptable de FPS.
 - [x] Informe JSON, guardado local y copia al portapapeles.
-- [x] Pruebas CI de gestos, retención temporal, visibilidad del contorno y opciones de diagnóstico.
-- [x] CI de Linux y exportación Android ARM64 0.3.0 (run 48716651901).
-- [ ] Segunda prueba física de contorno, minería al mantener, cambio de objetivo sin soltar y ajuste de resolución.
+- [x] Pruebas CI de minería, retención, selección táctil por coordenada y opciones DBG en Linux.
+- [ ] Exportación ARM64 y prueba física de la APK 0.3.1.
 - [ ] Drops, inventario, herramientas y balance final de minería.
 
 Los resultados de las pruebas del teléfono y el artefacto de la siguiente APK se registran en [PROTOTYPE_TESTING.md](PROTOTYPE_TESTING.md).

@@ -96,7 +96,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 
 
 
-| D-057 | En Android, la minería manual se realizará manteniendo el contacto táctil sobre la zona de apuntado: el juego resaltará con un contorno el bloque al que mira el jugador y el contacto continuo extraerá ese bloque. El mismo dedo podrá seguir girando la cámara y cambiar el objetivo sin soltar el contacto. Cada bloque conservará su propio avance de extracción durante **5 segundos** desde la última vez que se trabajó; volver a apuntarlo dentro de ese plazo reanuda el avance. No habrá botón MINAR ni barra de progreso permanente. El contorno se podrá activar/desactivar en las opciones DBG. | Confirmada por el propietario; 10 de diciembre de 2026. Implementación y CI aprobados en la APK 0.3.0; segunda prueba física pendiente. El joystick de movimiento sigue siendo provisional y podrá rediseñarse. |
+| D-057 | En Android, la minería manual se realizará manteniendo el contacto táctil sobre el mundo: el juego resaltará el bloque objetivo y el contacto continuo lo extraerá. El mismo dedo podrá girar la cámara y cambiar de objetivo sin soltar el contacto. Cada bloque conservará su propio avance durante **5 segundos** desde la última vez que se trabajó; volver dentro de ese plazo reanuda el avance. No habrá botón MINAR ni barra permanente; el contorno se podrá activar/desactivar en DBG. | Confirmada por el propietario; 10 de diciembre de 2026. La APK 0.3.0 validó físicamente la minería y la retención. La posición exacta del rayo táctil se precisó después mediante D-058. El joystick sigue siendo provisional. |
 
 ## Preguntas abiertas
 
@@ -163,3 +163,5 @@ Añadir una decisión con:
 5. Las alternativas descartadas, cuando sea útil.
 
 No sobrescribir silenciosamente una decisión anterior. Si cambia, registrar el nuevo acuerdo y explicar el motivo.
+
+| D-058 | La selección visual y la minería táctil deben usar el punto real de contacto del dedo en la pantalla: el contorno debe aparecer sobre el bloque tocado, no sobre el bloque del centro de la cámara. Mientras se mantiene el mismo dedo, su posición en pantalla se actualiza al arrastrar; ese gesto continúa girando la cámara y puede cambiar de bloque objetivo sin interrumpir la minería. Los controles HUD y el joystick conservan prioridad sobre los toques que reciben. | Confirmada por el propietario; 11 de diciembre de 2026. Implementada en la APK 0.3.1; CI Linux superado, exportación ARM64 pendiente. |
