@@ -133,8 +133,10 @@ GitHub Actions comprobó en el run 48692719610:
 
 1. Que Godot 4.7.2 carga el proyecto y la escena real sin errores.
 2. Que el joystick, los controles HUD y el panel DBG se inicializan.
-3. Que la integración de Voxel Tools sigue generando, excavando y conservando bloques en SQLite.
-4. Que el APK Android ARM64 se exporta e incluye la biblioteca nativa bajo `lib/arm64-v8a/`.
+3. Que mantener el dedo a la derecha activa minería y arrastrar cancela minería para controlar la cámara.
+4. Que el informe DBG se serializa como JSON válido y se guarda en `user://`.
+5. Que la integración de Voxel Tools sigue generando, excavando y conservando bloques en SQLite.
+6. Que el APK Android ARM64 se exporta e incluye la biblioteca nativa bajo `lib/arm64-v8a/`.
 
 El CI no puede demostrar la calidad táctil, la legibilidad de los botones, el funcionamiento real del portapapeles Android, la temperatura ni el rendimiento en tu teléfono. Eso requiere una segunda prueba física con el nuevo APK.
 
