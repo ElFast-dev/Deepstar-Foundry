@@ -32,8 +32,8 @@ GitHub Actions ha completado correctamente:
 2. Registro de las clases nativas necesarias.
 3. Inicio de la escena principal en Linux sin errores de GDScript ni errores de runtime detectados por la prueba.
 4. Instalación del SDK, NDK y plantillas oficiales Android.
-5. Exportación del APK de depuración Android ARM64.
-6. Inspección del APK y confirmación de la biblioteca nativa de Voxel Tools en `lib/arm64-v8a/`.
+6. Exportación del APK de depuración Android ARM64.
+7. Inspección del APK y confirmación de la biblioteca nativa de Voxel Tools en `lib/arm64-v8a/`.
 
 La biblioteca que aparece en el APK es la variante de depuración de Android ARM64, coherente con el preset `--export-debug`.
 
