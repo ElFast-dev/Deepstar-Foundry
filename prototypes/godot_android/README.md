@@ -34,17 +34,17 @@ El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para
 - Excavación por raycast con el ratón o mediante botón táctil MINAR mantenido.
 - Perfiles de dureza y tiempo base de extracción por ID de voxel.
 - Guardado de bloques modificados en SQLite y autosalvado.
-- Iteración táctil: joystick visible, deslizamiento derecho de cámara y botones visibles MINAR/SALTAR.
+- Iteración táctil: joystick visible; mantener quieto el dedo a la derecha para minar; arrastrar a la derecha para mirar; botones MINAR/SALTAR y etiqueta visible de ayuda.
 - Panel DBG con HUD de rendimiento, eventos del juego y exportación de informe JSON por portapapeles o archivo local.
 
 La cápsula representa la escala de prueba del robot de 2 metros; no es su modelo artístico definitivo.
 
 ## Comprobaciones
 
-El smoke test de CI verifica que la extensión registra las clases necesarias, arranca la escena, inicializa los controles visibles y el panel DBG, y ejecuta una prueba independiente de generación, excavación y persistencia SQLite.
+El workflow CI verifica las clases nativas, el arranque y el HUD, simula la pulsación derecha para minar y el arrastre para mirar, valida la serialización/guardado del informe JSON DBG y prueba la generación, excavación y persistencia SQLite.
 
 GitHub Actions exportó la segunda iteración en el [run 48692719610](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610). El artefacto actual [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610/artifacts/16478160072) contiene la APK 0.2.0, de 31.560.954 bytes, con la biblioteca nativa bajo `lib/arm64-v8a/`. Se instala como una aplicación separada (`org.deepstarfoundry.prototype.touchdebug`) y conserva intactos los datos de la primera build. La exportación confirma el empaquetado, no el funcionamiento táctil ni el rendimiento en un teléfono; la segunda prueba física sigue pendiente.
 
 ## Estado
 
-Los archivos de este prototipo constituyen el primer código fuente del proyecto. GitHub Actions ha verificado la instalación de Voxel Tools 1.7x, el registro de sus clases, el arranque de la escena principal, la generación de terreno, excavación, persistencia SQLite, exportación del APK Android ARM64 y la inclusión de la biblioteca nativa. Sigue pendiente instalarlo y probarlo en un teléfono real, especialmente controles táctiles, visualización del terreno, excavación, colisiones y guardado/carga.
+Los archivos de este prototipo constituyen el primer código fuente del proyecto. La primera APK fue validada físicamente por el propietario en instalación, terreno, controles básicos, colisiones, excavación y persistencia. La segunda APK 0.2.0 pasó CI completo y está exportada; sigue pendiente la segunda prueba física del joystick, gestos derechos de cámara/minería y panel DBG/portapapeles. La nueva aplicación se instala junto a la primera, sin borrar sus datos.
