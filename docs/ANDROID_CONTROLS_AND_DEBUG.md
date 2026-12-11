@@ -169,7 +169,7 @@ La primera prueba física 0.3.4 (run 20261211_160824) completó 17/17 muestras y
 
 Los resultados de las pruebas del teléfono y el artefacto de la siguiente APK se registran en [PROTOTYPE_TESTING.md](PROTOTYPE_TESTING.md).
 
-## 8. Menú provisional y personalización de controles — APK 0.3.5/0.3.6
+## 8. Menú provisional y personalización de controles — APK 0.3.5/0.3.6/0.3.7
 
 El prototipo abre un menú principal provisional al iniciar. Incluye ENTRAR AL MUNDO/CONTINUAR, AJUSTES y SALIR DEL PROTOTIPO. Durante la partida, el botón MENÚ abre la pausa; desde ella se puede continuar. El botón Atrás de Android navega hacia atrás entre páginas del menú y, desde el menú principal, solicita salir guardando el mundo.
 
@@ -191,13 +191,33 @@ El proyecto usa una base de 1280×720, `window/stretch/mode=canvas_items` y `win
 
 El informe DBG añade `content_scale_mode` y `content_scale_aspect` para diagnosticar el ajuste activo. CI simula los tamaños 1280×720 y 1600×720 y verifica que controles y panel de menú se mantengan dentro del área. La ausencia real de franjas y cualquier recorte solo se confirma en el teléfono.
 
-### Validación física pendiente
+### Validación física de 0.3.6 — completada
 
-1. Actualizar 0.3.5 a 0.3.6 sin desinstalar ni borrar datos.
-2. Probar menú inicial, MENÚ/pausa, reanudación y Atrás de Android.
-3. Ajustar el tamaño de joystick y SALTAR, mover ambos controles y guardar.
-4. Reiniciar la aplicación y comprobar persistencia de tamaño, posición y sensibilidad.
-5. Confirmar que SALTAR es cuadrado y cómodo; usar RESTABLECER y comprobar valores iniciales.
-6. En 1600×720, comprobar que el juego ocupa la pantalla sin franjas laterales y que los controles no quedan cortados.
-7. Repetir movimiento, cámara, salto, minería, colisión, DBG y persistencia del mundo.
-8. Copiar el informe JSON si hay diferencias; revisar `screen_pixels`, `viewport_pixels`, `content_scale_mode` y `content_scale_aspect`.
+El propietario confirmó el funcionamiento del menú inicial, entrada al mundo, pausa/reanudación, tamaños y posiciones de ambos controles, persistencia, sensibilidad, restauración, pantalla 1600×720, ausencia de controles cortados, minería, salto, cámara, guardado, DBG y Atrás de Android. La única mejora solicitada fue evitar que los botones de acción quedaran debajo del contenido desplazable.
+
+### Barra fija de acciones — APK 0.3.7
+
+Las acciones principales se separan del `ScrollContainer` y se colocan en una barra inferior fija. En cada página:
+
+| Página | Acciones fijas |
+|---|---|
+| Menú principal | SALIR DEL PROTOTIPO |
+| Ajustes | VOLVER AL MENÚ PRINCIPAL |
+| Controles táctiles | RESTABLECER CONTROLES · VOLVER A AJUSTES |
+| Pantalla y gráficos | VOLVER A AJUSTES |
+| Editor de posiciones | TERMINAR Y GUARDAR |
+
+Solo el contenido central puede desplazarse. El editor oculta su ScrollContainer y muestra directamente TERMINAR Y GUARDAR. Cambiar de página restablece el desplazamiento al inicio. La barra inferior tiene botones de al menos 52 unidades de interfaz.
+
+### Validación física pendiente — APK 0.3.7
+
+1. Actualizar 0.3.6 a 0.3.7 sin desinstalar ni borrar datos.
+2. Comprobar que SALIR DEL PROTOTIPO está siempre visible en el menú principal.
+3. Abrir AJUSTES y confirmar que VOLVER AL MENÚ PRINCIPAL está fijo.
+4. Abrir CONTROLES TÁCTILES y comprobar que RESTABLECER CONTROLES y VOLVER A AJUSTES están visibles sin desplazarse al final.
+5. Abrir EDITAR POSICIONES EN PANTALLA y confirmar que TERMINAR Y GUARDAR aparece sin deslizar, se puede pulsar y sale del modo de edición.
+6. Mover joystick y SALTAR; terminar y comprobar que las posiciones se guardan.
+7. Abrir PANTALLA Y GRÁFICOS y comprobar que VOLVER A AJUSTES está fijo.
+8. Cuando el contenido central necesite desplazarse, verificar que sigue respondiendo al gesto táctil y que el footer permanece inmóvil.
+9. Cambiar entre páginas y confirmar que cada una empieza arriba.
+10. Repetir cámara, joystick, salto, minería, pausa, persistencia y botón Atrás de Android.
