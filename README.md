@@ -18,14 +18,16 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** prototipo Android; primera y segunda pruebas físicas aprobadas por el propietario, tercera iteración en CI.  
+**Fase:** prototipo Android; las pruebas físicas 0.1.0 y 0.2.0 están aprobadas, y la tercera iteración 0.3.0 está exportada por CI.  
 **Versión del GDD:** 1.41.0.  
-**Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS como respaldo (D-056).  
-**Entregable activo:** APK 0.3.0 con contorno opcional del bloque, minería al mantener contacto, continuidad al mover la cámara y retención de avance por bloque durante cinco segundos.
+**Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
+**Entregable activo:** segunda prueba física de la APK 0.3.0: contorno de bloque, minería por contacto continuo, memoria por bloque de cinco segundos y ajuste de resolución 3D.
 
-D-054 define el arbitraje de los dos carriles; D-055 establece el desarrollo incremental; D-056 fija la base del prototipo; D-057 define la minería táctil por contorno y memoria de progreso por voxel.
+D-054 define el arbitraje de carriles; D-055 establece el desarrollo incremental; D-056 fija la base tecnológica; D-057 define selección por contorno y minería táctil.
 
-**Estado real:** el propietario probó físicamente la primera APK y la iteración 0.2.0. En su Samsung SM-A035M, las funciones de controles, minería y DBG funcionaron; el joystick sigue siendo provisional. Dos informes reportaron 31 y 37 FPS, por debajo de los 60 Hz de pantalla; por eso DBG incorpora escalas 3D para medir 100/85/70 %. La tercera iteración ya pasó la prueba ampliada de Linux (gestos, contorno, memoria de minería y JSON); el workflow de Android ARM64 está exportando la APK 0.3.0.
+**Estado real:** la APK 0.3.0 pasó el workflow completo en Linux y Android ARM64 (run 48716651901). CI comprobó los gestos, la ausencia del botón MINAR/barra, contorno, retención de cinco segundos, opciones DBG y persistencia voxel. El propietario ya confirmó en el Samsung SM-A035M que la APK 0.2.0 funcionaba; ahora falta validar físicamente la 0.3.0.
+
+**APK Android ARM64 0.3.0:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901/artifacts/16488742482).
 
 ## Regla central de desarrollo
 
