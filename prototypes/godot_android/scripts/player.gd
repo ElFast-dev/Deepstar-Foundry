@@ -83,7 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _handle_screen_touch(event: InputEventScreenTouch) -> void:
-	var screen_size: Vector2 = get_viewport_rect().size
+	var screen_size: Vector2 = get_viewport().get_visible_rect().size
 
 	if event.pressed:
 		if event.position.x < screen_size.x * MOBILE_LEFT_ZONE and _move_touch_index == -1:
