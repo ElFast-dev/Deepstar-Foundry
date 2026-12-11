@@ -22,14 +22,14 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.40.0.
-- `docs/GDD.md`: versión 1.40.0.
+- `README.md`: GDD 1.41.0.
+- `docs/GDD.md`: versión 1.41.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.37.0.
-- `docs/DECISIONS.md`: decisiones aprobadas hasta D-056; contiene además recomendaciones y requisitos pendientes.
+- `docs/DECISIONS.md`: decisiones aprobadas hasta D-057; contiene además recomendaciones y requisitos pendientes.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: primera prueba física completada con resultados comunicados por el propietario; segunda build y prueba de controles/DBG pendientes.
+- `docs/PROTOTYPE_TESTING.md`: resultados físicos de APK 0.1.0 y 0.2.0, artefacto 0.3.0 exportado y criterios de su siguiente prueba física.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
@@ -46,9 +46,9 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
-**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del primer prototipo; Unity 6.7 LTS + URP queda como respaldo. El proyecto inicial, sus escenas y scripts están en `prototypes/godot_android/`. GitHub Actions confirmó la carga de las clases nativas, el arranque de la escena principal sin errores, la generación de suelo, excavación y persistencia SQLite tras recargar el terreno, y la exportación de un APK Android ARM64 que contiene la biblioteca nativa Voxel Tools. La ejecución #32 finalizó correctamente en ambos trabajos (Linux e Android). El artefacto se llama `deepstar-foundry-prototype-android-arm64` y se puede descargar desde https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680882366/artifacts/16470874562. Todavía no se ha probado en un teléfono físico ni se ha medido el rendimiento móvil. D-054 está registrada y D-055 confirma el desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades que no se han probado.
+**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del primer prototipo; Unity 6.7 LTS + URP queda como respaldo. El proyecto, escenas y scripts están en `prototypes/godot_android/`. GitHub Actions verificó arranque de escena, controles, minería, contorno, retención por bloque, JSON DBG, persistencia voxel y exportación ARM64 de la APK 0.3.0. El propietario probó físicamente las APK 0.1.0 y 0.2.0; la prueba física de 0.3.0 todavía está pendiente. D-054 a D-057 están registradas. No afirmar como validadas físicamente las funciones nuevas hasta recibir el resultado del teléfono.
 
-Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
+Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
 ---
 
@@ -310,80 +310,87 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: prueba física del primer APK Android ARM64
+### Entregable activo: prueba física de la APK 0.3.0
 
-- Descargar el artefacto de CI `deepstar-foundry-prototype-android-arm64`.
-- Instalar el APK de depuración en un teléfono Android ARM64.
-- Confirmar que abre y que el jugador aparece sobre el terreno.
-- Probar movimiento, salto, cámara táctil y excavación.
-- Comprobar que la excavación actualiza la geometría y las colisiones.
-- Cerrar y volver a abrir el juego para comprobar la persistencia SQLite.
-- Medir FPS, memoria, CPU/GPU, temperatura, estabilidad y tiempos de carga.
-- Probar alejarse y volver a una región modificada.
-- Registrar modelo del teléfono, versión de Android y GPU junto a los resultados.
+La exportación ARM64 y CI están aprobados (run 48716651901). El siguiente hito es instalar/actualizar la aplicación de pruebas 0.2.0 con la nueva APK en el Samsung SM-A035M y comprobar físicamente:
 
-El enlace y la guía están en `docs/PROTOTYPE_TESTING.md`. El APK demuestra exportación y empaquetado de la biblioteca nativa, no funcionamiento verificado en un teléfono.
+- El contorno del bloque al que apunta la cámara aparece y puede activarse/desactivarse desde DBG.
+- No hay botón MINAR ni barra de progreso.
+- Mantener el contacto derecho inicia la minería.
+- Arrastrar el mismo dedo gira la cámara y permite cambiar de bloque sin soltar ni cancelar el contacto de minería.
+- Cada bloque conserva su propio avance durante cinco segundos; volver dentro del plazo lo reanuda, incluso después de soltar temporalmente.
+- Pasados más de cinco segundos sin trabajarlo, ese bloque reinicia su avance.
+- La rotura actualiza la colisión y SQLite conserva el cambio al cerrar/reabrir.
+- El joystick provisional, salto, panel DBG, copiar/guardar informe y estabilidad siguen funcionando.
+- Comparar escalas de resolución 3D 100 %, 85 % y 70 % en una escena equivalente, registrando FPS y sensación visual. La interfaz 2D debe seguir nítida.
 
-### Después de la prueba física
+Instalación: la APK 0.3.0 conserva el package ID `org.deepstarfoundry.prototype.touchdebug`, de modo que actualiza la app de pruebas 0.2.0. La aplicación original 0.1.0 tiene otro identificador y debe conservarse; no desinstalarla ni borrar sus datos.
 
-- Corregir problemas de escala, movimiento, controles y generación.
+Guía, hash, dispositivo y criterios completos: `docs/PROTOTYPE_TESTING.md`. Diseño técnico: `docs/ANDROID_CONTROLS_AND_DEBUG.md`.
+
+### Después de validar 0.3.0 físicamente
+
+- Elegir una escala 3D predeterminada según las mediciones del mismo teléfono, sin perder la opción de cambiarla.
+- Corregir cualquier problema encontrado en el contorno, los gestos, la retención, colisión o persistencia.
+- Rediseñar progresivamente el joystick; su aspecto actual es provisional y el propietario ya indicó que todavía no es el diseño definitivo.
 - Validar streaming y persistencia con sesiones más largas.
 - Probar coordenadas globales enteras, origen desplazable y regiones alejadas.
-- Integrar progresivamente exploración, extracción manual, inventario y recursos.
+- Integrar progresivamente recogida, extracción manual e inventario.
 - Añadir la primera cadena industrial y sus reglas logísticas aprobadas cuando la base del mundo/personaje sea estable.
 
-Los sistemas completos de supervivencia, combate, multijugador, electricidad, fluidos, vehículos, progresión tecnológica, mapa y objetivos finales siguen en el mapa global. No son requisitos para probar el primer APK.
+Los sistemas completos de supervivencia, combate, multijugador, electricidad, fluidos, vehículos, progresión tecnológica, mapa y objetivos finales siguen en el mapa global. No son requisitos para validar los controles y la minería de esta APK.
 
-### Tecnología aprobada para el primer prototipo
+### Tecnología aprobada
 
 - Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension `v1.7x` (D-056).
 - Unity 6.7 LTS + URP como alternativa de respaldo.
 - GDScript inicial, generación voxel por CPU y renderizador Mobile.
-- CI confirmado: carga de clases nativas, arranque de escena Linux y exportación APK ARM64 con biblioteca voxel incluida.
 - No actualizar dependencias automáticamente ni usar builds de desarrollo sin prueba de regresión.
 
-## 11. ¿Cuándo comienza el desarrollo?
+## 11. ¿Cuándo comenzó el desarrollo y cuál es el estado?
 
-El desarrollo técnico ya está iniciado con el primer proyecto, las escenas, los scripts y una exportación Android ARM64. No debe esperarse a terminar el diseño de todos los sistemas.
+El desarrollo técnico ya está iniciado con proyecto, escenas, scripts y APKs Android ARM64 probadas. No es una fase futura ni debe esperar a que se diseñen todos los sistemas.
 
 ### Hito 1 — Proyecto, motor y plugin
 
-**Superado en CI:** Godot 4.7.2-stable, Voxel Tools GDExtension `v1.7x`, carga de clases nativas y arranque de la escena principal en Linux.
+**Superado:** Godot 4.7.2-stable y Voxel Tools 1.7 GDExtension, carga de clases nativas y arranque de escena Linux.
 
 ### Hito 2 — Exportación Android ARM64
 
-**Superado en CI:** SDK/NDK, plantillas de exportación, preset Android ARM64, APK de depuración y verificación de la biblioteca nativa bajo `lib/arm64-v8a/`. Artefacto: `deepstar-foundry-prototype-android-arm64`.
+**Superado:** exportación de APK de depuración ARM64 y empaquetado de la biblioteca nativa Voxel Tools.
 
-### Hito 3 — Validación en teléfono real
+### Hito 3 — Primera validación física
 
-Pendiente: instalar el APK, revisar el terreno, movimiento, cámara táctil, colisiones, excavación, persistencia y rendimiento. No afirmar compatibilidad o FPS satisfactorios hasta esta prueba.
+**Superado en APK 0.1.0:** instalación, terreno, colisiones, movimiento, cámara, salto, excavación, guardado y estabilidad básica.
 
-### Hito 4 — Mejorar la primera experiencia jugable
+### Hito 4 — Controles visibles y diagnóstico
 
-Ajustar escala del robot provisional, controles, lectura visual, generación de terreno y flujo de excavación. Integrar después recogida e inventario.
+**Superado en APK 0.2.0, según el propietario:** joystick (funcional, pero provisional), cámara fluida, minería mantenida, salto, panel DBG, copia/guardado del informe y estabilidad.
 
-### Hito 5 — Mundo y primera cadena industrial
+### Hito 5 — Selección por contorno y minería persistente por voxel
 
-Ampliar la generación geológica, regiones, vetas y persistencia; incorporar fabricación, fundición, perforadora y logística en una sección integrada.
+**CI y exportación superados en APK 0.3.0:** contorno opcional, minería por contacto continuo, cambio de mirada sin soltar, retención de avance por bloque durante cinco segundos, ausencia de botón/barra y escalas de resolución 3D. **Pendiente:** prueba física de estas novedades en el Samsung SM-A035M.
 
-### Hito 6 — Producción incremental
+### Hito 6 — Mundo y primera cadena industrial
 
-Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o de integración voxel solo ante bloqueos técnicos reproducibles que justifiquen el coste.
+Después de validar controles y minería se ampliarán generación geológica, regiones, vetas y persistencia; luego fabricación, fundición, perforadora y logística integrada.
 
-**Estado honesto:** tenemos código fuente inicial y un APK exportado por CI, pero aún no hay prueba física de la jugabilidad ni mediciones de rendimiento móvil.
+### Hito 7 — Producción incremental
+
+Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o integración voxel solo ante bloqueos reproducibles que justifiquen el coste.
+
+**Estado honesto:** la build 0.3.0 pasó CI y se exportó; el propietario todavía debe confirmar su funcionamiento físico. Las dos mediciones de FPS conocidas (31 y 37) son instantáneas, no un promedio ni un objetivo de rendimiento definitivo.
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta los documentos principales en GitHub, incluyendo `docs/ENGINE_EVALUATION.md` y `docs/PROTOTYPE_TESTING.md`.
-2. Verifica D-048 a D-056: D-054 arbitraje rotativo; D-055 desarrollo iterativo; D-056 Godot 4.7.2 + Voxel Tools 1.7 GDExtension.
-3. Reconoce que el smoke test Linux, el arranque de escena y la exportación APK Android ARM64 ya pasaron en GitHub Actions.
-4. El siguiente hito es la validación del APK en un teléfono real; no reabras la selección del motor sin un fallo técnico reproducible.
-5. Continúa mejorando la escena y las pruebas del mundo, personaje, excavación y persistencia. No diseñes sistemas secundarios antes de que aporten valor al prototipo.
-6. No afirmes rendimiento móvil, compatibilidad general ni jugabilidad validada hasta tener pruebas físicas.
-7. Mantén la documentación sincronizada con el código y los resultados reales.
-
-Artefacto Android ARM64 de CI:
-https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658
+1. Consulta README, GDD, DECISIONS, WORKFLOW, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub.
+2. Comprueba D-054 a D-057, en especial D-057: minería por contorno, dedo derecho continuo, cambio de objetivo sin levantar y memoria de cinco segundos por bloque.
+3. Reconoce que la APK 0.3.0 ya pasó CI y se exportó en ARM64; artefacto actual: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901/artifacts/16488742482.
+4. El siguiente entregable es recibir y analizar la segunda/tercera ronda de pruebas físicas de la APK 0.3.0 en el Samsung SM-A035M; no rediseñar la mecánica ya aprobada sin evidencia o feedback nuevo del propietario.
+5. Comparar las escalas 3D 100/85/70 % con el mismo lugar/ángulo y registrar FPS, frame time y percepción visual. No afirmar que una escala mejora rendimiento hasta medirlo.
+6. Mantener protegida la aplicación original 0.1.0; la 0.3.0 actualiza la aplicación de pruebas 0.2.0 porque comparte su package ID.
+7. Tras completar esta validación, continuar ampliando la experiencia jugable, el mundo y la primera cadena industrial, sin convertir la documentación en bloqueo.
+8. Informar siempre qué está probado en CI y qué está probado físicamente; no confundir ambos.
 
 ## 13. Estado de la iteración Android, minería y diagnóstico (10 de diciembre de 2026, Panamá)
 
