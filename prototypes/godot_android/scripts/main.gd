@@ -7,6 +7,15 @@ const VIEW_DISTANCE: int = 32
 const AUTOSAVE_INTERVAL: float = 20.0
 const EXCAVATION_RANGE: float = 7.0
 const MINING_PROGRESS_RETENTION_MSEC: int = 5000
+const DEFAULT_JOYSTICK_SIZE: float = 188.0
+const MIN_JOYSTICK_SIZE: float = 144.0
+const MAX_JOYSTICK_SIZE: float = 240.0
+const DEFAULT_JUMP_BUTTON_SIZE: float = 144.0
+const MIN_JUMP_BUTTON_SIZE: float = 120.0
+const MAX_JUMP_BUTTON_SIZE: float = 200.0
+const DEFAULT_JOYSTICK_CENTER_RATIO: Vector2 = Vector2(0.12, 0.84)
+const DEFAULT_JUMP_CENTER_RATIO: Vector2 = Vector2(0.91, 0.86)
+const DEFAULT_LOOK_SENSITIVITY: float = 0.0025
 const ANTIALIASING_OPTIONS: Array[String] = [
 	"MSAA 2× — actual",
 	"MSAA 4× — mayor calidad/coste",
@@ -65,6 +74,7 @@ var _camera: Camera3D
 var _status_label: Label
 var _fps_label: Label
 var _look_hint: Label
+var _movement_caption: Label
 var _hud_root: Control
 var _debug_panel: PanelContainer
 var _debug_info_label: Label
@@ -78,7 +88,29 @@ var _benchmark_last_result: Dictionary = {}
 var _benchmark_running: bool = false
 var _joystick: Control
 var _jump_button: Button
+var _menu_button: Button
+var _debug_toggle_button: Button
 var _selection_outline: MeshInstance3D
+
+var _menu_layer: CanvasLayer
+var _menu_root: Control
+var _menu_backdrop: ColorRect
+var _menu_panel: PanelContainer
+var _menu_title: Label
+var _menu_subtitle: Label
+var _menu_content: VBoxContainer
+var _menu_page: String = "main"
+var _menu_visible: bool = false
+var _has_entered_world: bool = false
+var _controls_layout_editing: bool = false
+var _joystick_layout_handle: Control
+var _jump_layout_handle: Control
+var _joystick_size: float = DEFAULT_JOYSTICK_SIZE
+var _jump_button_size: float = DEFAULT_JUMP_BUTTON_SIZE
+var _joystick_center_ratio: Vector2 = DEFAULT_JOYSTICK_CENTER_RATIO
+var _jump_center_ratio: Vector2 = DEFAULT_JUMP_CENTER_RATIO
+var _look_sensitivity: float = DEFAULT_LOOK_SENSITIVITY
+var _layout_edit_button: Button
 var _is_exiting: bool = false
 
 var _mining_active: bool = false
@@ -110,6 +142,7 @@ func _ready() -> void:
 	_create_player()
 	_create_selection_outline()
 	_create_hud()
+	_create_main_menu()
 	_start_autosave_timer()
 	_record_debug_event("Mundo voxel y personaje inicializados.")
 	print("Deepstar Foundry: prototype world and player initialized.")
@@ -235,7 +268,9 @@ func _create_player() -> void:
 	_player.position = Vector3(0.0, 8.0, 0.0)
 	_player.connect("mining_hold_changed", Callable(self, "_set_mining_active"))
 	_player.connect("aim_changed", Callable(self, "_refresh_selection_target"))
+	_player.connect("pause_menu_requested", Callable(self, "_show_main_menu"))
 	add_child(_player)
+	_player.call("set_look_sensitivity", _look_sensitivity)
 	_camera = _player.get_node("Camera3D") as Camera3D
 
 	var viewer := _instantiate_voxel_class("VoxelViewer") as Node3D
@@ -311,42 +346,34 @@ func _create_mobile_controls() -> void:
 	_joystick = joystick_script.new() as Control
 	_joystick.name = "VisibleMovementJoystick"
 	_joystick.visible = is_mobile
-	_joystick.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	_joystick.offset_left = 24.0
-	_joystick.offset_top = -212.0
-	_joystick.offset_right = 212.0
-	_joystick.offset_bottom = -24.0
+	_joystick.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_joystick.custom_minimum_size = Vector2(_joystick_size, _joystick_size)
 	_hud_root.add_child(_joystick)
 	_joystick.connect(
 		"direction_changed",
 		Callable(_player, "set_mobile_move_vector")
 	)
 
-	var movement_caption := Label.new()
-	movement_caption.text = "MOVER"
-	movement_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	movement_caption.add_theme_font_size_override("font_size", 13)
-	movement_caption.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
-	movement_caption.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.9))
-	movement_caption.add_theme_constant_override("shadow_offset_x", 1)
-	movement_caption.add_theme_constant_override("shadow_offset_y", 1)
-	movement_caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	movement_caption.offset_left = 24.0
-	movement_caption.offset_top = -242.0
-	movement_caption.offset_right = 212.0
-	movement_caption.offset_bottom = -218.0
-	movement_caption.visible = is_mobile
-	_hud_root.add_child(movement_caption)
+	_movement_caption = Label.new()
+	_movement_caption.text = "MOVER"
+	_movement_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_movement_caption.add_theme_font_size_override("font_size", 13)
+	_movement_caption.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
+	_movement_caption.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.9))
+	_movement_caption.add_theme_constant_override("shadow_offset_x", 1)
+	_movement_caption.add_theme_constant_override("shadow_offset_y", 1)
+	_movement_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_movement_caption.visible = is_mobile
+	_hud_root.add_child(_movement_caption)
 
-	_jump_button = _make_hud_button("SALTAR", Vector2(112.0, 66.0), Color(0.12, 0.34, 0.50))
-	_jump_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_jump_button.offset_left = -136.0
-	_jump_button.offset_top = -180.0
-	_jump_button.offset_right = -24.0
-	_jump_button.offset_bottom = -114.0
+	_jump_button = _make_hud_button("▲\\nSALTAR", Vector2(_jump_button_size, _jump_button_size), Color(0.12, 0.34, 0.50))
+	_jump_button.name = "JumpButton"
+	_jump_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_jump_button.visible = is_mobile
+	_jump_button.add_theme_font_size_override("font_size", 21)
 	_jump_button.pressed.connect(Callable(_player, "request_jump"))
 	_hud_root.add_child(_jump_button)
+	_apply_mobile_controls_layout()
 
 
 func _make_hud_button(label_text: String, minimum_size: Vector2, color: Color) -> Button:
@@ -379,15 +406,27 @@ func _make_hud_button(label_text: String, minimum_size: Vector2, color: Color) -
 
 
 func _create_debug_panel() -> void:
-	var debug_button := _make_hud_button("DBG", Vector2(82.0, 48.0), Color(0.13, 0.20, 0.30))
-	debug_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	debug_button.offset_left = -100.0
-	debug_button.offset_top = 16.0
-	debug_button.offset_right = -18.0
-	debug_button.offset_bottom = 64.0
-	debug_button.add_theme_font_size_override("font_size", 16)
-	debug_button.pressed.connect(_toggle_debug_panel)
-	_hud_root.add_child(debug_button)
+	_menu_button = _make_hud_button("MENÚ", Vector2(84.0, 48.0), Color(0.13, 0.20, 0.30))
+	_menu_button.name = "MainMenuButton"
+	_menu_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_menu_button.offset_left = -194.0
+	_menu_button.offset_top = 16.0
+	_menu_button.offset_right = -108.0
+	_menu_button.offset_bottom = 64.0
+	_menu_button.add_theme_font_size_override("font_size", 15)
+	_menu_button.pressed.connect(_show_main_menu)
+	_hud_root.add_child(_menu_button)
+
+	_debug_toggle_button = _make_hud_button("DBG", Vector2(82.0, 48.0), Color(0.13, 0.20, 0.30))
+	_debug_toggle_button.name = "DebugToggleButton"
+	_debug_toggle_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_debug_toggle_button.offset_left = -100.0
+	_debug_toggle_button.offset_top = 16.0
+	_debug_toggle_button.offset_right = -18.0
+	_debug_toggle_button.offset_bottom = 64.0
+	_debug_toggle_button.add_theme_font_size_override("font_size", 16)
+	_debug_toggle_button.pressed.connect(_toggle_debug_panel)
+	_hud_root.add_child(_debug_toggle_button)
 
 	_debug_panel = PanelContainer.new()
 	_debug_panel.name = "DebugDiagnosticsPanel"
@@ -555,6 +594,10 @@ func _layout_hud() -> void:
 		return
 
 	var viewport_size: Vector2 = _hud_root.size
+	_apply_mobile_controls_layout()
+	if _menu_root != null:
+		_menu_root.size = viewport_size
+		_layout_menu_panel()
 	if _look_hint != null:
 		_look_hint.position = Vector2(viewport_size.x * 0.56, viewport_size.y * 0.68)
 		_look_hint.size = Vector2(minf(360.0, viewport_size.x * 0.40), 24.0)
@@ -986,8 +1029,18 @@ func _load_debug_preferences() -> void:
 		_antialiasing_mode_index = int(
 			config.get_value("graphics", "antialiasing_mode_index", 0)
 		)
+		_joystick_size = float(config.get_value("controls", "joystick_size", DEFAULT_JOYSTICK_SIZE))
+		_jump_button_size = float(config.get_value("controls", "jump_button_size", DEFAULT_JUMP_BUTTON_SIZE))
+		_joystick_center_ratio = config.get_value("controls", "joystick_center_ratio", DEFAULT_JOYSTICK_CENTER_RATIO)
+		_jump_center_ratio = config.get_value("controls", "jump_center_ratio", DEFAULT_JUMP_CENTER_RATIO)
+		_look_sensitivity = float(config.get_value("controls", "look_sensitivity", DEFAULT_LOOK_SENSITIVITY))
 	_resolution_3d_scale = clampf(_resolution_3d_scale, 0.70, 1.0)
 	_antialiasing_mode_index = clampi(_antialiasing_mode_index, 0, ANTIALIASING_OPTIONS.size() - 1)
+	_joystick_size = clampf(_joystick_size, MIN_JOYSTICK_SIZE, MAX_JOYSTICK_SIZE)
+	_jump_button_size = clampf(_jump_button_size, MIN_JUMP_BUTTON_SIZE, MAX_JUMP_BUTTON_SIZE)
+	_look_sensitivity = clampf(_look_sensitivity, 0.0010, 0.0050)
+	_joystick_center_ratio = _joystick_center_ratio.clamp(Vector2.ZERO, Vector2.ONE)
+	_jump_center_ratio = _jump_center_ratio.clamp(Vector2.ZERO, Vector2.ONE)
 	get_viewport().scaling_3d_scale = _resolution_3d_scale
 	_apply_antialiasing_mode()
 
@@ -997,9 +1050,583 @@ func _save_debug_preferences() -> void:
 	config.set_value("debug", "block_outline_enabled", _block_outline_enabled)
 	config.set_value("graphics", "resolution_3d_scale", _resolution_3d_scale)
 	config.set_value("graphics", "antialiasing_mode_index", _antialiasing_mode_index)
+	config.set_value("controls", "joystick_size", _joystick_size)
+	config.set_value("controls", "jump_button_size", _jump_button_size)
+	config.set_value("controls", "joystick_center_ratio", _joystick_center_ratio)
+	config.set_value("controls", "jump_center_ratio", _jump_center_ratio)
+	config.set_value("controls", "look_sensitivity", _look_sensitivity)
 	var error: Error = config.save("user://deepstar_settings.cfg")
 	if error != OK:
 		push_warning("Could not save Deepstar debug preferences: " + str(error))
+
+
+func _apply_mobile_controls_layout() -> void:
+	if _hud_root == null:
+		return
+	var viewport_size: Vector2 = _hud_root.size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
+	if _joystick != null:
+		var joystick_extent := Vector2(_joystick_size, _joystick_size)
+		_joystick.custom_minimum_size = joystick_extent
+		_joystick.size = joystick_extent
+		_joystick.position = _position_from_center_ratio(
+			_joystick_center_ratio, joystick_extent, viewport_size
+		)
+		if _movement_caption != null:
+			_movement_caption.position = Vector2(
+				_joystick.position.x,
+				maxf(8.0, _joystick.position.y - 28.0)
+			)
+			_movement_caption.size = Vector2(_joystick_size, 22.0)
+	if _jump_button != null:
+		var jump_extent := Vector2(_jump_button_size, _jump_button_size)
+		_jump_button.custom_minimum_size = jump_extent
+		_jump_button.size = jump_extent
+		_jump_button.position = _position_from_center_ratio(
+			_jump_center_ratio, jump_extent, viewport_size
+		)
+	if _controls_layout_editing:
+		_sync_layout_handles()
+
+
+func _position_from_center_ratio(ratio: Vector2, extent: Vector2, viewport_size: Vector2) -> Vector2:
+	var margin: float = 14.0
+	var center := Vector2(ratio.x * viewport_size.x, ratio.y * viewport_size.y)
+	var result := center - extent * 0.5
+	result.x = clampf(result.x, margin, maxf(margin, viewport_size.x - extent.x - margin))
+	result.y = clampf(result.y, margin, maxf(margin, viewport_size.y - extent.y - margin))
+	return result
+
+
+func _update_control_center_ratios() -> void:
+	if _hud_root == null:
+		return
+	var viewport_size: Vector2 = _hud_root.size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
+	if _joystick != null:
+		_joystick_center_ratio = (_joystick.position + _joystick.size * 0.5) / viewport_size
+	if _jump_button != null:
+		_jump_center_ratio = (_jump_button.position + _jump_button.size * 0.5) / viewport_size
+
+
+func _set_gameplay_hud_visible(visible_in_game: bool) -> void:
+	var show_mobile_controls: bool = OS.has_feature("mobile") and (
+		visible_in_game or _controls_layout_editing
+	)
+	if _joystick != null:
+		_joystick.visible = show_mobile_controls
+	if _jump_button != null:
+		_jump_button.visible = show_mobile_controls
+	if _movement_caption != null:
+		_movement_caption.visible = show_mobile_controls
+	if _look_hint != null:
+		_look_hint.visible = OS.has_feature("mobile") and visible_in_game
+	if _status_label != null:
+		_status_label.visible = visible_in_game
+	if _menu_button != null:
+		_menu_button.visible = visible_in_game
+	if _debug_toggle_button != null:
+		_debug_toggle_button.visible = visible_in_game
+	if _fps_label != null:
+		_fps_label.visible = visible_in_game and _show_performance_hud
+
+
+func _create_main_menu() -> void:
+	_menu_layer = CanvasLayer.new()
+	_menu_layer.name = "MainMenuLayer"
+	_menu_layer.layer = 30
+	_menu_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_menu_layer.visible = false
+	add_child(_menu_layer)
+
+	_menu_root = Control.new()
+	_menu_root.name = "MainMenuRoot"
+	_menu_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_menu_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_menu_layer.add_child(_menu_root)
+
+	_menu_backdrop = ColorRect.new()
+	_menu_backdrop.name = "MenuBackdrop"
+	_menu_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_menu_backdrop.color = Color(0.012, 0.028, 0.052, 0.88)
+	_menu_backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	_menu_root.add_child(_menu_backdrop)
+
+	_menu_panel = PanelContainer.new()
+	_menu_panel.name = "MenuPanel"
+	_menu_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.025, 0.055, 0.085, 0.98)
+	panel_style.border_color = Color(0.40, 0.66, 0.82, 0.96)
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(18)
+	panel_style.content_margin_left = 24.0
+	panel_style.content_margin_right = 24.0
+	panel_style.content_margin_top = 20.0
+	panel_style.content_margin_bottom = 20.0
+	_menu_panel.add_theme_stylebox_override("panel", panel_style)
+	_menu_root.add_child(_menu_panel)
+
+	var panel_column := VBoxContainer.new()
+	panel_column.add_theme_constant_override("separation", 12)
+	panel_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_menu_panel.add_child(panel_column)
+
+	_menu_title = Label.new()
+	_menu_title.text = "DEEPSTAR FOUNDRY"
+	_menu_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu_title.add_theme_font_size_override("font_size", 29)
+	_menu_title.add_theme_color_override("font_color", Color(0.92, 0.96, 1.0))
+	panel_column.add_child(_menu_title)
+
+	_menu_subtitle = Label.new()
+	_menu_subtitle.text = "PROTOTIPO JUGABLE · MENÚ PROVISIONAL"
+	_menu_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu_subtitle.add_theme_font_size_override("font_size", 12)
+	_menu_subtitle.add_theme_color_override("font_color", Color(0.63, 0.77, 0.88))
+	panel_column.add_child(_menu_subtitle)
+
+	var separator := HSeparator.new()
+	panel_column.add_child(separator)
+
+	var scroll := ScrollContainer.new()
+	scroll.name = "MenuScroll"
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel_column.add_child(scroll)
+
+	_menu_content = VBoxContainer.new()
+	_menu_content.name = "MenuContent"
+	_menu_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_menu_content.add_theme_constant_override("separation", 10)
+	scroll.add_child(_menu_content)
+
+	_menu_root.resized.connect(_layout_menu_panel)
+	_layout_menu_panel()
+	call_deferred("_show_main_menu", false)
+
+
+func _layout_menu_panel() -> void:
+	if _menu_panel == null or _menu_root == null:
+		return
+	var viewport_size: Vector2 = _menu_root.size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
+	var panel_size := Vector2(560.0, 440.0)
+	match _menu_page:
+		"settings":
+			panel_size = Vector2(560.0, 400.0)
+		"controls":
+			panel_size = Vector2(620.0, 600.0)
+		"graphics":
+			panel_size = Vector2(600.0, 520.0)
+	if _controls_layout_editing:
+		panel_size = Vector2(minf(720.0, viewport_size.x - 28.0), 150.0)
+	else:
+		panel_size.x = minf(panel_size.x, maxf(300.0, viewport_size.x - 28.0))
+		panel_size.y = minf(panel_size.y, maxf(240.0, viewport_size.y - 28.0))
+	_menu_panel.position = Vector2(
+		(viewport_size.x - panel_size.x) * 0.5,
+		14.0 if _controls_layout_editing else (viewport_size.y - panel_size.y) * 0.5
+	)
+	_menu_panel.custom_minimum_size = panel_size
+	_menu_panel.size = panel_size
+	if _controls_layout_editing:
+		_menu_backdrop.color = Color(0.008, 0.018, 0.028, 0.20)
+		_menu_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	else:
+		_menu_backdrop.color = Color(0.012, 0.028, 0.052, 0.88)
+		_menu_backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+func _show_main_menu(_opened_from_game: bool = true) -> void:
+	if _benchmark_running or _menu_layer == null or _is_exiting:
+		return
+	if _player != null:
+		_player.call("cancel_active_input")
+	if _joystick != null and _joystick.has_method("release_input"):
+		_joystick.call("release_input")
+	if _mining_active:
+		_set_mining_active(false)
+	_save_modified_blocks()
+	_menu_visible = true
+	_controls_layout_editing = false
+	_remove_layout_handles()
+	if _debug_panel != null:
+		_debug_panel.visible = false
+	_set_gameplay_hud_visible(false)
+	if not OS.has_feature("mobile"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().paused = true
+	_menu_layer.visible = true
+	_build_menu_page("main")
+	_record_debug_event("Menú principal/pausa abierto.")
+
+
+func _resume_game() -> void:
+	if _controls_layout_editing:
+		_finish_controls_layout_editing()
+	_menu_visible = false
+	_menu_layer.visible = false
+	_set_gameplay_hud_visible(true)
+	if _debug_panel != null:
+		_debug_panel.visible = false
+	get_tree().paused = false
+	_has_entered_world = true
+	_record_debug_event("Entrada al mundo: controles y simulación activos.")
+	if not OS.has_feature("mobile"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _build_menu_page(page: String) -> void:
+	if _menu_content == null:
+		return
+	_controls_layout_editing = false
+	_remove_layout_handles()
+	_menu_page = page
+	_set_gameplay_hud_visible(false)
+	for child in _menu_content.get_children():
+		_menu_content.remove_child(child)
+		child.queue_free()
+
+	match page:
+		"main":
+			_menu_title.text = "DEEPSTAR FOUNDRY"
+			_menu_subtitle.text = "EXPLORACIÓN · CONSTRUCCIÓN · AUTOMATIZACIÓN"
+			_add_menu_button(
+				"ENTRAR AL MUNDO" if not _has_entered_world else "CONTINUAR",
+				_resume_game,
+				Color(0.10, 0.39, 0.54)
+			)
+			_add_menu_button(
+				"AJUSTES",
+				func() -> void: _build_menu_page("settings"),
+				Color(0.15, 0.26, 0.38)
+			)
+			_add_menu_button("SALIR DEL PROTOTIPO", _save_and_exit, Color(0.28, 0.20, 0.22))
+			var note := Label.new()
+			note.text = "Prototipo técnico. El mundo se guarda automáticamente en este dispositivo."
+			note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			note.add_theme_font_size_override("font_size", 12)
+			note.add_theme_color_override("font_color", Color(0.66, 0.77, 0.84))
+			_menu_content.add_child(note)
+		"settings":
+			_menu_title.text = "AJUSTES"
+			_menu_subtitle.text = "PERSONALIZA TU EXPERIENCIA"
+			_add_menu_button(
+				"CONTROLES TÁCTILES",
+				func() -> void: _build_menu_page("controls"),
+				Color(0.10, 0.36, 0.48)
+			)
+			_add_menu_button(
+				"PANTALLA Y GRÁFICOS",
+				func() -> void: _build_menu_page("graphics"),
+				Color(0.15, 0.26, 0.38)
+			)
+			_add_menu_button(
+				"VOLVER AL MENÚ PRINCIPAL",
+				func() -> void: _build_menu_page("main"),
+				Color(0.25, 0.29, 0.34)
+			)
+		"controls":
+			_menu_title.text = "CONTROLES TÁCTILES"
+			_menu_subtitle.text = "TAMAÑO · POSICIÓN · SENSIBILIDAD"
+			_add_menu_slider(
+				"Tamaño del joystick",
+				_joystick_size,
+				MIN_JOYSTICK_SIZE,
+				MAX_JOYSTICK_SIZE,
+				8.0,
+				" px",
+				0,
+				Callable(self, "_on_joystick_size_changed")
+			)
+			_add_menu_slider(
+				"Tamaño del botón SALTAR (cuadrado)",
+				_jump_button_size,
+				MIN_JUMP_BUTTON_SIZE,
+				MAX_JUMP_BUTTON_SIZE,
+				8.0,
+				" px",
+				0,
+				Callable(self, "_on_jump_button_size_changed")
+			)
+			_add_menu_slider(
+				"Sensibilidad de cámara",
+				_look_sensitivity,
+				0.0010,
+				0.0050,
+				0.00025,
+				"",
+				5,
+				Callable(self, "_on_look_sensitivity_changed")
+			)
+			_layout_edit_button = _add_menu_button(
+				"EDITAR POSICIONES EN PANTALLA",
+				_begin_controls_layout_editing,
+				Color(0.10, 0.39, 0.48)
+			)
+			_add_menu_button("RESTABLECER CONTROLES", _reset_controls_layout, Color(0.25, 0.29, 0.34))
+			_add_menu_button(
+				"VOLVER A AJUSTES",
+				func() -> void: _build_menu_page("settings"),
+				Color(0.25, 0.29, 0.34)
+			)
+			var hint := Label.new()
+			hint.text = "Puedes cambiar el tamaño y arrastrar cada control hasta una posición cómoda. Los cambios se guardan en este dispositivo."
+			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			hint.add_theme_font_size_override("font_size", 12)
+			hint.add_theme_color_override("font_color", Color(0.68, 0.79, 0.86))
+			_menu_content.add_child(hint)
+		"graphics":
+			_menu_title.text = "PANTALLA Y GRÁFICOS"
+			_menu_subtitle.text = "OPCIONES DEL PROTOTIPO"
+			var scale_label := Label.new()
+			scale_label.text = "Resolución 3D"
+			_menu_content.add_child(scale_label)
+			var scale_option := OptionButton.new()
+			scale_option.add_item("100 % — nativa", 0)
+			scale_option.add_item("85 % — equilibrada", 1)
+			scale_option.add_item("70 % — rendimiento", 2)
+			var scale_index: int = 0
+			if is_equal_approx(_resolution_3d_scale, 0.85):
+				scale_index = 1
+			elif is_equal_approx(_resolution_3d_scale, 0.70):
+				scale_index = 2
+			scale_option.select(scale_index)
+			scale_option.item_selected.connect(_on_resolution_scale_selected)
+			_menu_content.add_child(scale_option)
+			var aa_label := Label.new()
+			aa_label.text = "Suavizado de bordes"
+			_menu_content.add_child(aa_label)
+			var aa_option := OptionButton.new()
+			for option_label in ANTIALIASING_OPTIONS:
+				aa_option.add_item(option_label)
+			aa_option.select(_antialiasing_mode_index)
+			aa_option.item_selected.connect(_on_antialiasing_mode_selected)
+			_menu_content.add_child(aa_option)
+			_add_menu_button(
+				"VOLVER A AJUSTES",
+				func() -> void: _build_menu_page("settings"),
+				Color(0.25, 0.29, 0.34)
+			)
+	_layout_menu_panel()
+
+
+func _add_menu_button(label_text: String, callback: Callable, color: Color) -> Button:
+	var button := _make_hud_button(label_text, Vector2(0.0, 48.0), color)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_font_size_override("font_size", 16)
+	button.pressed.connect(callback)
+	_menu_content.add_child(button)
+	return button
+
+
+func _add_menu_slider(
+	label_text: String,
+	initial_value: float,
+	minimum: float,
+	maximum: float,
+	step_value: float,
+	suffix: String,
+	decimals: int,
+	callback: Callable
+) -> HSlider:
+	var value_label := Label.new()
+	value_label.text = label_text + ": " + _format_control_slider_value(initial_value, decimals) + suffix
+	value_label.add_theme_color_override("font_color", Color(0.88, 0.93, 0.98))
+	_menu_content.add_child(value_label)
+	var slider := HSlider.new()
+	slider.min_value = minimum
+	slider.max_value = maximum
+	slider.step = step_value
+	slider.value = initial_value
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.custom_minimum_size = Vector2(0.0, 34.0)
+	slider.value_changed.connect(func(value: float) -> void:
+		value_label.text = label_text + ": " + _format_control_slider_value(value, decimals) + suffix
+		callback.call(value)
+	)
+	slider.drag_ended.connect(func(_changed: bool) -> void:
+		_save_debug_preferences()
+	)
+	_menu_content.add_child(slider)
+	return slider
+
+
+func _format_control_slider_value(value: float, decimals: int) -> String:
+	if decimals <= 0:
+		return str(int(round(value)))
+	return ("%.*f" % [decimals, value])
+
+
+func _on_joystick_size_changed(value: float) -> void:
+	_joystick_size = clampf(value, MIN_JOYSTICK_SIZE, MAX_JOYSTICK_SIZE)
+	_apply_mobile_controls_layout()
+
+
+func _on_jump_button_size_changed(value: float) -> void:
+	_jump_button_size = clampf(value, MIN_JUMP_BUTTON_SIZE, MAX_JUMP_BUTTON_SIZE)
+	_apply_mobile_controls_layout()
+
+
+func _on_look_sensitivity_changed(value: float) -> void:
+	_look_sensitivity = clampf(value, 0.0010, 0.0050)
+	if _player != null:
+		_player.call("set_look_sensitivity", _look_sensitivity)
+
+
+func _reset_controls_layout() -> void:
+	_joystick_size = DEFAULT_JOYSTICK_SIZE
+	_jump_button_size = DEFAULT_JUMP_BUTTON_SIZE
+	_joystick_center_ratio = DEFAULT_JOYSTICK_CENTER_RATIO
+	_jump_center_ratio = DEFAULT_JUMP_CENTER_RATIO
+	_look_sensitivity = DEFAULT_LOOK_SENSITIVITY
+	if _player != null:
+		_player.call("set_look_sensitivity", _look_sensitivity)
+	_apply_mobile_controls_layout()
+	_save_debug_preferences()
+	_build_menu_page("controls")
+
+
+func _begin_controls_layout_editing() -> void:
+	_controls_layout_editing = true
+	if _joystick != null:
+		_joystick.visible = true
+	if _jump_button != null:
+		_jump_button.visible = true
+	if _movement_caption != null:
+		_movement_caption.visible = true
+	for child in _menu_content.get_children():
+		_menu_content.remove_child(child)
+		child.queue_free()
+	var hint := Label.new()
+	hint.text = "Arrastra el joystick y el botón SALTAR hasta donde te resulten cómodos. Pulsa TERMINAR para guardar."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0))
+	_menu_content.add_child(hint)
+	var finish_button := _add_menu_button(
+		"TERMINAR Y GUARDAR",
+		_finish_controls_layout_editing,
+		Color(0.10, 0.39, 0.48)
+	)
+	finish_button.custom_minimum_size.y = 48.0
+	_layout_menu_panel()
+	_create_layout_drag_handles()
+
+
+func _finish_controls_layout_editing() -> void:
+	if not _controls_layout_editing:
+		return
+	_update_control_center_ratios()
+	_controls_layout_editing = false
+	_remove_layout_handles()
+	_set_gameplay_hud_visible(false)
+	_apply_mobile_controls_layout()
+	_save_debug_preferences()
+	_build_menu_page("controls")
+
+
+func _create_layout_drag_handles() -> void:
+	_remove_layout_handles()
+	if _joystick != null:
+		_joystick_layout_handle = _create_layout_drag_handle(_joystick, "MOVER JOYSTICK")
+	if _jump_button != null:
+		_jump_layout_handle = _create_layout_drag_handle(_jump_button, "MOVER SALTAR")
+
+
+func _create_layout_drag_handle(target: Control, label_text: String) -> Control:
+	var handle := PanelContainer.new()
+	handle.name = label_text.replace(" ", "") + "DragHandle"
+	handle.mouse_filter = Control.MOUSE_FILTER_STOP
+	handle.z_index = 100
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.08, 0.42, 0.58, 0.46)
+	style.border_color = Color(0.75, 0.94, 1.0, 0.98)
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(16)
+	handle.add_theme_stylebox_override("panel", style)
+	var label := Label.new()
+	label.text = "↕\\n" + label_text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 15)
+	label.add_theme_color_override("font_color", Color.WHITE)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	handle.add_child(label)
+	_menu_root.add_child(handle)
+	handle.position = target.position
+	handle.size = target.size
+	var drag_state: Dictionary = {"touch_index": -1, "mouse_active": false}
+	handle.gui_input.connect(func(event: InputEvent) -> void:
+		_handle_layout_drag_event(event, target, handle, drag_state)
+	)
+	return handle
+
+
+func _handle_layout_drag_event(
+	event: InputEvent,
+	target: Control,
+	handle: Control,
+	drag_state: Dictionary
+) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed and int(drag_state.get("touch_index", -1)) == -1:
+			drag_state["touch_index"] = event.index
+			handle.accept_event()
+		elif not event.pressed and int(drag_state.get("touch_index", -1)) == event.index:
+			drag_state["touch_index"] = -1
+			_update_control_center_ratios()
+			_save_debug_preferences()
+			handle.accept_event()
+	elif event is InputEventScreenDrag and int(drag_state.get("touch_index", -1)) == event.index:
+		target.position += event.relative
+		_clamp_control_position(target)
+		handle.position = target.position
+		handle.size = target.size
+		handle.accept_event()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		drag_state["mouse_active"] = event.pressed
+		if not event.pressed:
+			_update_control_center_ratios()
+			_save_debug_preferences()
+		handle.accept_event()
+	elif event is InputEventMouseMotion and bool(drag_state.get("mouse_active", false)):
+		target.position += event.relative
+		_clamp_control_position(target)
+		handle.position = target.position
+		handle.size = target.size
+		handle.accept_event()
+
+
+func _clamp_control_position(target: Control) -> void:
+	var viewport_size: Vector2 = _hud_root.size
+	var margin: float = 14.0
+	target.position.x = clampf(target.position.x, margin, maxf(margin, viewport_size.x - target.size.x - margin))
+	target.position.y = clampf(target.position.y, margin, maxf(margin, viewport_size.y - target.size.y - margin))
+
+
+func _sync_layout_handles() -> void:
+	if is_instance_valid(_joystick_layout_handle) and _joystick != null:
+		_joystick_layout_handle.position = _joystick.position
+		_joystick_layout_handle.size = _joystick.size
+	if is_instance_valid(_jump_layout_handle) and _jump_button != null:
+		_jump_layout_handle.position = _jump_button.position
+		_jump_layout_handle.size = _jump_button.size
+
+
+func _remove_layout_handles() -> void:
+	if is_instance_valid(_joystick_layout_handle):
+		_joystick_layout_handle.queue_free()
+	_joystick_layout_handle = null
+	if is_instance_valid(_jump_layout_handle):
+		_jump_layout_handle.queue_free()
+	_jump_layout_handle = null
 
 
 func _get_mining_profile(voxel_id: int) -> Dictionary:
@@ -1242,7 +1869,12 @@ func _build_debug_report() -> Dictionary:
 			"block_outline_enabled": _block_outline_enabled,
 			"resolution_3d_scale": _resolution_3d_scale,
 			"antialiasing_mode_index": _antialiasing_mode_index,
-			"antialiasing_mode": _get_antialiasing_label()
+			"antialiasing_mode": _get_antialiasing_label(),
+			"joystick_size": _joystick_size,
+			"jump_button_size": _jump_button_size,
+			"joystick_center_ratio": str(_joystick_center_ratio),
+			"jump_center_ratio": str(_jump_center_ratio),
+			"look_sensitivity": _look_sensitivity
 		},
 		"recent_events": _debug_events.duplicate(),
 		"privacy": {
@@ -1281,8 +1913,18 @@ func _record_debug_event(message: String) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_save_and_exit()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _menu_visible:
+			if _controls_layout_editing:
+				_finish_controls_layout_editing()
+			elif _menu_page != "main":
+				_build_menu_page("main")
+			else:
+				_save_and_exit()
+		else:
+			_show_main_menu()
 
 
 func _save_and_exit() -> void:
