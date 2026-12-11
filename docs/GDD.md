@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.59.0  
+> **Versión:** 1.60.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -294,6 +294,33 @@ El cobre tendrá dos usos tempranos complementarios antes de desbloquear la red 
 | Avanzada | Hidrocarburos/petróleo, bauxita/aluminio, níquel y otros materiales especiales | Polímeros, lubricantes, combustibles procesados, estructuras ligeras y aleaciones especiales. |
 
 Esta tabla establece una dirección de catálogo, no obliga a implementar todos los candidatos en la versión 1.0.0. Cada recurso debe justificar su lugar mediante una función industrial, una mecánica o una necesidad de progresión.
+
+#### Nomenclatura de recursos, bloques y materiales — propuesta R-019
+
+El catálogo debe distinguir cuatro niveles:
+
+1. **Depósito geológico:** formación tridimensional que contiene recursos y reservas.
+2. **Bloque voxel:** celda del mundo que representa roca común o material mineralizado y conserva la reserva interna prevista por D-021.
+3. **Objeto extraído:** recurso que entra al inventario, buffer o cinta.
+4. **Material procesado o componente:** resultado de fundición, refinado o fabricación.
+
+La propuesta R-019 recomienda «Mineral de hierro / Iron ore» y «Mineral de cobre / Copper ore» como nombres de inventario accesibles; «Carbón / Coal» para el combustible fósil; «Roca común / Common rock» para el bloque de terreno que produce «Piedra / Stone»; y «Madera / Wood» como recurso obtenido de los árboles. Estos términos no se convierten en nombres definitivos hasta que el propietario los apruebe y se actualicen de forma coordinada el glosario, el GDD y las traducciones.
+
+El Servicio Geológico Mexicano distingue recursos metálicos, rocas/minerales industriales y combustibles fósiles; define la mena como el mineral del que se extrae un elemento útil y clasifica el carbón dentro de combustibles fósiles. La RAE/ASALE también define «mena» como el mineral del que se extrae un metal tal y como aparece en el yacimiento. Por claridad de interfaz, la propuesta prefiere «Mineral de hierro/cobre» y reserva «mena» para texto técnico. «Carbón» no debe llamarse «mineral de carbón» en contenido nuevo.
+
+El GDD y D-046 utilizan actualmente «veta» de manera amplia para cuerpos mineralizados tridimensionales. La investigación sugiere usar «depósito mineral» como término general y reservar «veta» para una morfología específica; «manto de carbón» sería más preciso para una formación tabular. Este ajuste no se aplica a la decisión D-046 hasta recibir aprobación expresa.
+
+También deben mantenerse diferenciados:
+- Roca común / piedra extraída.
+- Bloque mineralizado / objeto de mena o mineral extraído.
+- Carbón / carbón vegetal / coque / carbono.
+- Cuarzo / sílice / silicio.
+- Bauxita / alúmina / aluminio.
+- Caliza / cal / cemento / concreto.
+- Recurso / reserva / veta / depósito / afloramiento.
+
+La propuesta está documentada con fuentes y ejemplos en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. El CSV de 118 claves y las traducciones importadas no se modifican hasta aprobar los nombres y preparar un cambio coordinado con sus pruebas.
+
 
 #### Tamaño de los depósitos y progresión por distancia — decisión D-046
 
@@ -920,6 +947,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.60.0 — 11 de diciembre de 2026
+
+- Se amplía la taxonomía terminológica de recursos: depósito, veta, manto, afloramiento, bloque, objeto extraído, material procesado y componente.
+- Se incorpora R-019 como propuesta pendiente, apoyada por RAE/ASALE, Servicio Geológico Mexicano, Codelco y National Park Service.
+- Se distinguen carbón, carbón vegetal, coque y carbono; cuarzo, sílice y silicio; bauxita, alúmina y aluminio; caliza, cal, cemento y concreto.
+- No se modifica el CSV de 118 claves ni las decisiones históricas sobre vetas; cualquier normalización visible requiere aprobación y pruebas coordinadas.
 
 ### Revisión 1.59.0 — 11 de diciembre de 2026
 
