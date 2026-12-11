@@ -230,6 +230,7 @@ Sí se preservará la dirección de los sistemas ya aprobados y se evitarán dec
 **Verificado en CI:**
 - Godot 4.7.2 instala y ejecuta el smoke test de las clases nativas de Voxel Tools.
 - La escena principal arranca en Linux sin errores de GDScript ni errores de runtime detectados por el flujo.
+- La integración voxel genera un bloque sólido y otro de aire, excava un voxel y conserva la edición tras guardar y volver a cargar el terreno desde SQLite.
 - El SDK/NDK y las plantillas oficiales Android de Godot se instalan correctamente.
 - Se exporta un APK de depuración Android ARM64.
 - El APK incluye la biblioteca nativa de Voxel Tools en `lib/arm64-v8a/`.
