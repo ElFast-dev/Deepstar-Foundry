@@ -121,7 +121,8 @@ La API portable usada no expone la RAM física total ni la temperatura de la bat
 - [ ] Verificar que MSAA 2× reduce los dientes de sierra sin una caída inaceptable de FPS.
 - [x] Informe JSON, guardado local y copia al portapapeles.
 - [x] Pruebas CI de minería, retención, selección táctil por coordenada y opciones DBG en Linux.
-- [ ] Exportación ARM64 y prueba física de la APK 0.3.1.
+- [x] Exportación Android ARM64 0.3.1 (run 48722868112).
+- [ ] Prueba física de selección bajo el dedo y MSAA 2× en la APK 0.3.1.
 - [ ] Drops, inventario, herramientas y balance final de minería.
 
 Los resultados de las pruebas del teléfono y el artefacto de la siguiente APK se registran en [PROTOTYPE_TESTING.md](PROTOTYPE_TESTING.md).
