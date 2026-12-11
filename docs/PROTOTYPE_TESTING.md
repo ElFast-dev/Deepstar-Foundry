@@ -12,15 +12,15 @@
 - **Versión:** 0.2.0.
 - **Paquete Android independiente:** `org.deepstarfoundry.prototype.touchdebug`.
 - **Nombre visible:** Deepstar Foundry — Controles.
-- **Ejecución CI completa:** [run 48691737104](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104).
-- **Descarga del nuevo APK:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104/artifacts/16476936384).
+- **Ejecución CI completa:** [run 48692719610](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104).
+- **Descarga del nuevo APK:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104/artifacts/16478160072).
 - **Artefacto ID:** `16476936384`.
-- **Tamaño del ZIP:** 31.555.185 bytes.
-- **SHA-256 del ZIP:** `3c1cdfb8045406cfda135513bae935f12c89f64c9fbc7bcacca4ec646bf18af9`.
-- **Creado:** 10 de diciembre de 2026, 20:39:36 (Panamá).
-- **Caduca:** 24 de diciembre de 2026, 20:39:34 (Panamá).
+- **Tamaño del ZIP:** 31.560.954 bytes.
+- **SHA-256 del ZIP:** `a672c5f29b33eadffde85a71f1e3be1188567056999c260e34cbc8cd78312045`.
+- **Creado:** 10 de diciembre de 2026, 20:46:49 (Panamá).
+- **Caduca:** 24 de diciembre de 2026, 20:46:47 (Panamá).
 
-Esta APK se exportó correctamente en CI y contiene la biblioteca nativa Voxel Tools ARM64. También pasó el arranque de escena, la inicialización del HUD y la integración de terreno/excavación/persistencia en Linux. La nueva prueba automática del JSON DBG se ha añadido al CI más reciente y está pendiente de completar la ejecución.
+Esta APK se exportó correctamente en CI y contiene la biblioteca nativa Voxel Tools ARM64. El run 48692719610 terminó con los dos trabajos en éxito. Linux validó el arranque de escena, la interfaz, el informe DBG (panel, JSON y archivo guardado), la pulsación derecha para minar, el arrastre derecho para mirar y la integración de terreno/excavación/persistencia SQLite. Android validó la extensión nativa y la exportación ARM64.
 
 ### Instalar sin perder la primera prueba
 
@@ -129,7 +129,7 @@ Si el portapapeles falla, pulsa **GUARDAR INFORME EN EL JUEGO**. El archivo qued
 
 ## 8. Verificación automática de esta iteración
 
-GitHub Actions debe comprobar:
+GitHub Actions comprobó en el run 48692719610:
 
 1. Que Godot 4.7.2 carga el proyecto y la escena real sin errores.
 2. Que el joystick, los controles HUD y el panel DBG se inicializan.
@@ -144,6 +144,7 @@ El CI no puede demostrar la calidad táctil, la legibilidad de los botones, el f
 - [ ] El joystick visible responde y permite mover al personaje en todas las direcciones.
 - [ ] Deslizar por la zona derecha cambia la cámara de forma fluida.
 - [ ] Mantener MINAR muestra el progreso y rompe la piedra al completarse.
+- [ ] Mantener quieto el dedo en la zona derecha inicia minería; arrastrar desde esa zona cancela la minería y mueve la cámara.
 - [ ] Mantener quieto el dedo en el área derecha inicia la minería; arrastrar en esa área cancela la minería y mueve la cámara.
 - [ ] Soltar MINAR cancela el progreso provisional.
 - [ ] Apuntar a otro bloque reinicia el progreso para el nuevo objetivo.
