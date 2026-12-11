@@ -42,6 +42,43 @@ func _run_test() -> void:
 		quit(1)
 		return
 
+	var player: Node = main.get_node("Player")
+	var mining_events: Array[bool] = []
+	player.connect(
+		"mining_hold_changed",
+		func(active: bool) -> void:
+			mining_events.append(active)
+	)
+
+	var right_touch := InputEventScreenTouch.new()
+	right_touch.index = 3
+	right_touch.position = Vector2(1000.0, 360.0)
+	right_touch.pressed = true
+	player.call("_handle_screen_touch", right_touch)
+	if mining_events.size() != 1 or not mining_events[0]:
+		push_error("Holding the right side did not activate mining.")
+		quit(1)
+		return
+
+	var right_drag := InputEventScreenDrag.new()
+	right_drag.index = 3
+	right_drag.screen_relative = Vector2(10.0, 0.0)
+	player.call("_handle_screen_drag", right_drag)
+	if mining_events.size() != 2 or mining_events[1]:
+		push_error("Dragging the right side did not switch from mining to camera look.")
+		quit(1)
+		return
+
+	var right_release := InputEventScreenTouch.new()
+	right_release.index = 3
+	right_release.position = right_touch.position
+	right_release.pressed = false
+	player.call("_handle_screen_touch", right_release)
+	if mining_events.size() != 3 or mining_events[2]:
+		push_error("Releasing the right side did not end the mining hold.")
+		quit(1)
+		return
+
 	var json_text: String = JSON.stringify(report, "\t")
 	var parsed: Variant = JSON.parse_string(json_text)
 	if not parsed is Dictionary:
