@@ -27,6 +27,8 @@ D-054 define el arbitraje rotativo inteligente de los dos carriles; D-055 establ
 
 **Estado real:** GitHub Actions run 48692719610 pasó en Linux y Android ARM64. CI verificó arranque de escena, controles visibles, gesto derecho sostenido para minar y arrastre derecho para mirar, generación/guardado del JSON DBG, integración voxel y exportación de la APK 0.2.0 con la biblioteca nativa. El propietario validó físicamente la primera build; la segunda prueba en el teléfono sigue pendiente. La APK 0.2.0 se instala como aplicación separada para conservar los datos de la primera.
 
+**APK Android ARM64 0.2.0:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610/artifacts/16478160072).
+
 ## Regla central de desarrollo
 
 Trabajamos con un único entregable activo. Se termina, se comprueba y se documenta antes de abrir trabajo nuevo. Las ideas que aparezcan durante el trabajo se registran en el backlog y no desplazan la prioridad activa, salvo que sean necesarias para desbloquearla.
