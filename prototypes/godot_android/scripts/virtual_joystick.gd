@@ -14,8 +14,15 @@ var _knob_position: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	custom_minimum_size = Vector2(188.0, 188.0)
+	if custom_minimum_size == Vector2.ZERO:
+		custom_minimum_size = Vector2(188.0, 188.0)
 	_knob_position = size * 0.5
+
+
+func release_input() -> void:
+	_touch_index = -1
+	_mouse_active = false
+	_reset_joystick()
 
 
 func _notification(what: int) -> void:
