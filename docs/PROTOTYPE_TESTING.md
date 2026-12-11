@@ -200,12 +200,17 @@ Los tres informes confirman MSAA 2× (valor msaa_3d=1). Las imágenes aún muest
 
 ## 10. APK 0.3.2 — refinamiento del tacto y comparación de antialiasing
 
-**Cambios implementados en el repositorio; CI pendiente:**
+**CI Linux y Android ARM64 superadas** en el run 48741809855.**
 - El jugador emite un evento de objetivo al tocar, arrastrar y soltar.
 - El contorno se recalcula inmediatamente en respuesta a esos eventos, en lugar de esperar el temporizador de 0,06 segundos. El refresco temporizado permanece como respaldo para escritorio.
 - DBG ofrece cinco métodos: MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado.
 - El ajuste se guarda localmente y el JSON registra MSAA, Screen-space AA y la opción elegida.
 - Versión del paquete: 0.3.2 (versionCode=5); mantiene el package ID org.deepstarfoundry.prototype.touchdebug031 y la firma estable para actualizar la app 0.3.1 sin borrar sus datos.
+- Artefacto ZIP Android ARM64: [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48741809855/artifacts/16499032861).
+- Artefacto ID: 16499032861; tamaño ZIP: 31.573.486 bytes.
+- Creación: 11 de diciembre de 2026, 03:08:46 hora de Panamá.
+- Caducidad: 25 de diciembre de 2026, 03:08:42 hora de Panamá.
+- Ambos trabajos CI terminaron correctamente: Linux validó la escena, DBG, selección y persistencia; Android ARM64 exportó el APK y verificó la biblioteca nativa Voxel Tools.
 
 ### Próxima prueba física — APK 0.3.2
 - [ ] Comprobar si el contorno responde inmediatamente al tocar y arrastrar.
