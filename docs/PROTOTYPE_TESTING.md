@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** las builds 0.1.0 y 0.2.0 fueron probadas por el propietario. La tercera iteración 0.3.0 está en exportación Android; su prueba física queda pendiente.
+> **Estado:** las builds 0.1.0 y 0.2.0 fueron probadas por el propietario. La tercera iteración 0.3.0 fue exportada y pasó CI en Linux y Android ARM64; su prueba física queda pendiente.
 
 ---
 
@@ -49,7 +49,24 @@ Son dos instantáneas, no un promedio de una sesión sostenida ni una medición 
 
 La temperatura física y la RAM total del dispositivo no están disponibles mediante la API portable usada. La cantidad de RAM exacta de la unidad todavía no está confirmada.
 
-## 3. APK 0.3.0 — nueva interacción de minería
+## 3. APK 0.3.0 — artefacto Android ARM64
+
+- **Versión:** 0.3.0.
+- **Paquete:** `org.deepstarfoundry.prototype.touchdebug` (actualiza la aplicación de pruebas 0.2.0).
+- **Nombre:** Deepstar Foundry — Minería.
+- **Ejecución CI completa:** [run 48716651901](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901).
+- **Descarga del artefacto ZIP:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901/artifacts/16488742482).
+- **Artefacto ID:** `16488742482`.
+- **Tamaño del ZIP:** 31.567.390 bytes.
+- **SHA-256 del ZIP:** `f19d2f80d4cb1ba0dd4364885402b14ca40089b1e0b656934f3eba1db05cfe07`.
+- **Creado:** 10 de diciembre de 2026, 23:55:34 (Panamá).
+- **Caduca:** 24 de diciembre de 2026, 23:55:32 (Panamá).
+
+Los dos trabajos del workflow terminaron en éxito. Linux validó la escena, gestos, memoria de minería por bloque, contorno, ausencia del botón/barra, ajustes de diagnóstico, JSON y persistencia voxel. Android exportó el APK e incluyó la biblioteca nativa Voxel Tools en `lib/arm64-v8a/`.
+
+**Instalación:** abre el ZIP y ejecuta el APK que contiene. Android debería actualizar la app de pruebas 0.2.0 porque mantiene el mismo identificador. No desinstales la app 0.1.0 original: usa un identificador diferente y conserva su mundo/datos como respaldo.
+
+## 4. APK 0.3.0 — nueva interacción de minería
 
 La tercera iteración contiene:
 
@@ -81,7 +98,7 @@ El joystick se conserva porque el propietario lo considera funcional, pero no se
 
 La escena sigue generando únicamente piedra ID 1. Los demás perfiles son datos preparados, no materiales ya disponibles en el mundo. Drops, inventario, herramientas, mejoras y modificadores todavía no están implementados.
 
-## 4. Panel DBG
+## 5. Panel DBG
 
 El informe copiable contiene datos de modelo/sistema, pantalla, GPU/renderer, métricas de rendimiento, memoria consultable, estado del jugador, terreno, ajustes de diagnóstico y eventos recientes del propio juego.
 
@@ -95,7 +112,7 @@ También permite:
 
 El informe no incluye IMEI, número de serie, ubicación, contactos, archivos personales ni identificadores publicitarios. No es un volcado completo de Android ni sustituye `logcat`.
 
-## 5. Verificación automática de la tercera iteración
+## 6. Verificación automática de la tercera iteración
 
 GitHub Actions comprueba:
 1. Inicio del proyecto y ausencia de errores de script.
@@ -110,7 +127,7 @@ GitHub Actions comprueba:
 
 El run Linux/Android anterior de la misma iteración pasó esta batería ampliada en la parte Linux y exportó Android. El flujo dedicado a la versión del paquete 0.3.0 debe completar también la exportación y el artefacto antes de declarar la build entregable.
 
-## 6. Lista de comprobación física para la APK 0.3.0
+## 7. Lista de comprobación física para la APK 0.3.0
 
 - [ ] La APK 0.3.0 instala/actualiza la aplicación de pruebas sin borrar la app original 0.1.0.
 - [ ] El joystick visible permite moverse; su diseño sigue siendo provisional.
