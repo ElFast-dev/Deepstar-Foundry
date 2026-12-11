@@ -43,7 +43,7 @@ La cápsula representa la escala de prueba del robot de 2 metros; no es su model
 
 El smoke test de CI verifica que la extensión registra las clases necesarias, arranca la escena, inicializa los controles visibles y el panel DBG, y ejecuta una prueba independiente de generación, excavación y persistencia SQLite.
 
-GitHub Actions exportó la segunda iteración en el [run 48691737104](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104). El artefacto actual [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48691737104/artifacts/16476936384) contiene la APK 0.2.0, de 31.555.185 bytes, con la biblioteca nativa bajo `lib/arm64-v8a/`. Se instala como una aplicación separada (`org.deepstarfoundry.prototype.touchdebug`) y conserva intactos los datos de la primera build. La exportación confirma el empaquetado, no el funcionamiento táctil ni el rendimiento en un teléfono; la segunda prueba física sigue pendiente.
+GitHub Actions exportó la segunda iteración en el [run 48692719610](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610). El artefacto actual [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610/artifacts/16478160072) contiene la APK 0.2.0, de 31.560.954 bytes, con la biblioteca nativa bajo `lib/arm64-v8a/`. Se instala como una aplicación separada (`org.deepstarfoundry.prototype.touchdebug`) y conserva intactos los datos de la primera build. La exportación confirma el empaquetado, no el funcionamiento táctil ni el rendimiento en un teléfono; la segunda prueba física sigue pendiente.
 
 ## Estado
 
