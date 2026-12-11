@@ -1,10 +1,10 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; reglas de nomenclatura recomendadas; términos de catálogo marcados como candidatos hasta que el propietario los apruebe.
+> **Estado:** requisito bilingüe confirmado; tres nombres canónicos iniciales aprobados por D-068; el resto del catálogo sigue siendo propuesto hasta su aprobación.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
-> **Decisiones relacionadas:** D-066 y D-067; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
+> **Decisiones relacionadas:** D-066, D-067 y D-068; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
 
 ## 1. Objetivo
 
@@ -46,17 +46,25 @@ Unicode CLDR reconoce `es-419` como Spanish (Latin America). Godot permite regis
 9. **Distinguir los nombres del mundo y los del inventario.** Una roca del terreno, un bloque de mineral y el objeto extraído pueden necesitar nombres distintos.
 10. **Los nombres propios del universo se mantienen como nombres propios**, salvo que se apruebe una traducción narrativa específica. «Madre» puede tener equivalente «Mother» como nombre/título de personaje, pero debe mantenerse uniforme en todo el lore.
 
-## 4. Propuesta de glosario bilingüe inicial
+## 4. Glosario bilingüe inicial
 
-**Importante:** las siguientes son recomendaciones de nomenclatura para revisar y aprobar. No sustituyen silenciosamente las expresiones que ya aparecen en decisiones aprobadas. Cuando un término actual esté mezclado o sea ambiguo, se indica la normalización recomendada.
+Los tres términos siguientes están **aprobados por D-068** y son los nombres canónicos que deben utilizarse en contenido nuevo:
+
+| Concepto | Español latinoamericano aprobado | English aprobado |
+|---|---|---|
+| Capacidad modular del robot para minar | **Módulo de minería** | **Mining module** |
+| Primera máquina minera industrial | **Perforadora minera de combustión** | **Combustion mining drill** |
+| Primera máquina de fundición | **Horno de piedra** | **Stone furnace** |
+
+Los demás términos de la tabla siguiente son candidatos recomendados, no decisiones definitivas. No sustituyen silenciosamente las expresiones que aparecen en decisiones históricas; las referencias antiguas se conservarán cuando describan el contexto de una decisión ya aprobada.
 
 | Concepto | Español latinoamericano recomendado | English recomendado | Observaciones |
 |---|---|---|---|
-| Herramienta integrada del robot para extraer minerales | Módulo de minería | Mining module | Sustituye en la UI la ambigüedad entre «módulo de picar» y «módulo de taladro». La descripción explica que despliega un taladro compacto. |
+| Herramienta integrada del robot para extraer minerales | Módulo de minería | Mining module | **Aprobado por D-068.** La descripción explica que despliega un taladro compacto. |
 | Módulo corporal para cortar árboles | Módulo de tala | Woodcutting module | Mantiene la función clara; no confundirlo con una herramienta manual separada. |
-| Máquina de extracción inicial | Perforadora minera de combustión | Combustion mining drill | Nombre recomendado para distinguirla del taladro compacto del robot. |
+| Máquina de extracción inicial | Perforadora minera de combustión | Combustion mining drill | **Aprobado por D-068.** Distingue la máquina industrial del taladro compacto del robot. |
 | Versión industrial eléctrica futura | Perforadora minera eléctrica | Electric mining drill | Mantiene la raíz de la familia y cambia solo la tecnología. |
-| Máquina inicial fabricada principalmente con piedra | Horno de piedra | Stone furnace | Candidato que ya aparece en R-007. Reservar «fundición» para el proceso. |
+| Máquina inicial fabricada principalmente con piedra | Horno de piedra | Stone furnace | **Aprobado por D-068.** Reservar «fundición» para el proceso. |
 | Proceso de convertir mineral en metal | Fundición | Smelting | Nombre del proceso, no nombre de la máquina. |
 | Máquina/categoría que realiza fundición | Horno de fundición / fundición | Smelter | La traducción y el nombre final dependen de la familia de hornos que se diseñe. |
 | Transporte de objetos | Cinta transportadora | Conveyor belt | Usar siempre el mismo término en recetas, puertos y tutoriales. |
@@ -82,9 +90,9 @@ Unicode CLDR reconoce `es-419` como Spanish (Latin America). Godot permite regis
 
 La palabra «taladro» no es incorrecta. Es apropiada para describir la herramienta compacta que aparece en la mano del robot. Sin embargo, conviene evitar usarla como nombre genérico de toda la maquinaria minera.
 
-Propuesta:
+Nomenclatura aprobada por D-068:
 
-- **Taladro compacto:** forma física que adopta la extremidad del robot.
+- **Taladro compacto:** forma física que adopta la extremidad del robot al realizar la tarea.
 - **Módulo de minería:** módulo corporal instalado que permite que el robot realice la acción de minar.
 - **Perforadora minera:** máquina industrial fija que excava el terreno verticalmente.
 - **Perforadora minera de combustión:** primer modelo industrial.
@@ -158,7 +166,7 @@ Ejemplo conceptual:
 - Incorrecto: `cantidad + " mineral"`.
 - Correcto: una clave traducible con la cantidad y la forma plural gestionadas por el sistema de traducción.
 
-Godot 4.7 admite formas plurales y contextos en CSV desde Godot 4.6, y dispone de `tr_n()` para las variantes plurales. Para nombres idénticos con significados diferentes se usarán IDs distintos o contextos de traducción.
+Godot 4.7.2 debe ser la referencia de implementación. La documentación de Godot 4.7/4.8 confirma que las formas plurales y contextos en CSV están disponibles desde Godot 4.6, y que `tr_n()` se utiliza para las variantes plurales. Se validará el comportamiento en la versión exacta fijada antes de introducirlo en producción. Para nombres idénticos con significados diferentes se usarán IDs distintos o contextos de traducción.
 
 ### 7.4 Formato numérico y unidades
 
@@ -228,6 +236,11 @@ La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste
 Confirmado por D-067:
 - El juego tendrá español latinoamericano e inglés.
 
+Confirmado por D-068:
+- Módulo de minería / Mining module.
+- Perforadora minera de combustión / Combustion mining drill.
+- Horno de piedra / Stone furnace.
+
 Confirmado por el proyecto:
 - El robot tiene módulos de minería y tala.
 - La primera máquina automática es una perforadora minera de combustión.
@@ -236,9 +249,8 @@ Confirmado por el proyecto:
 - El proyecto tiene horno de piedra como candidato inicial de máquina de fundición.
 
 Todavía no aprobado:
-- Los términos concretos de la tabla de glosario.
-- Si «Horno de piedra» será el nombre final visible o si se preferirá otro.
-- Si «Módulo de minería» reemplazará definitivamente los nombres históricos «módulo de picar» y «módulo de taladro».
+- Los términos concretos del resto del catálogo.
+- Si «Módulo de tala» será el nombre final visible de la capacidad de tala del robot.
 - El nombre final en inglés para el insertador y su versión de combustión.
 - El nombre y la traducción de todas las máquinas y recursos futuros.
 - Los textos completos de interfaz, tutoriales, recetas y descripción de objetos.
