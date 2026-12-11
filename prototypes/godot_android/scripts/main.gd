@@ -599,32 +599,6 @@ func _prune_mining_work(now_msec: int = -1) -> void:
 			_mining_work.erase(position)
 
 
-func _finish_mining_block(
-	position: Vector3i,
-	voxel_id: int,
-	profile_name: String
-) -> void:
-	if _terrain == null:
-		return
-
-	var voxel_tool: Object = _terrain.call("get_voxel_tool")
-	var type_channel: int = ClassDB.class_get_integer_constant("VoxelBuffer", "CHANNEL_TYPE")
-	voxel_tool.set("channel", type_channel)
-	var current_id: int = int(voxel_tool.call("get_voxel", position))
-
-	if current_id == voxel_id:
-		voxel_tool.call("set_voxel", position, 0)
-		_record_debug_event(
-			"Bloque excavado: %s (ID %d) en %s."
-			% [profile_name, voxel_id, str(position)]
-		)
-		_update_status_message("Bloque excavado: " + profile_name)
-		_save_modified_blocks()
-
-	_mining_work.erase(position)
-	_current_mining_voxel_id = -1
-
-
 func _get_aimed_voxel() -> Dictionary:
 	if _terrain == null or _camera == null:
 		return {}
