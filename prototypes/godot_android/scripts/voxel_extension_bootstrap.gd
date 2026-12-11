@@ -22,7 +22,7 @@ func _enter_tree() -> void:
 			"Could not load Voxel Tools before starting the world. Status="
 			+ str(status)
 			+ " Path="
-			+ absolute_path
+			+ EXTENSION_RESOURCE_PATH
 		)
 		get_tree().quit(1)
 		return
