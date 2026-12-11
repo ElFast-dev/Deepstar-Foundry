@@ -2,6 +2,8 @@ extends SceneTree
 ## Regression test for the project's Spanish and English localization resources.
 
 const EXPECTED_HEADERS := PackedStringArray(["keys", "es", "en"])
+var _csv_entry_count: int = 0
+
 const REQUIRED_KEYS := PackedStringArray([
 	"GAME_TITLE",
 	"MENU_SETTINGS",
@@ -61,7 +63,7 @@ func _run_test() -> void:
 			return
 
 	TranslationServer.set_locale("es")
-	print("Deepstar Foundry localization tests passed: %d unique CSV entries, Spanish and English resources loaded, approved names translated correctly." % REQUIRED_KEYS.size())
+	print("Deepstar Foundry localization tests passed: %d unique CSV entries, Spanish and English resources loaded, approved names translated correctly." % _csv_entry_count)
 	quit(0)
 
 
@@ -80,7 +82,7 @@ func _validate_csv() -> bool:
 	var count: int = 0
 	while not file.eof_reached():
 		var columns: PackedStringArray = file.get_csv_line()
-		if columns.size() == 1 and columns[0].is_empty():
+		if columns.is_empty() or (columns.size() == 1 and columns[0].is_empty()):
 			continue
 		if columns.size() != 3:
 			_fail("Localization CSV row %d must have exactly three columns." % (count + 2))
@@ -97,6 +99,7 @@ func _validate_csv() -> bool:
 			return false
 		seen[key] = true
 		count += 1
+	_csv_entry_count = count
 
 	for required_key in REQUIRED_KEYS:
 		if not seen.has(required_key):
