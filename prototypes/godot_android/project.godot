@@ -9,6 +9,10 @@ config_version=5
 config/name="Deepstar Foundry - Technical Prototype"
 run/main_scene="res://scenes/main.tscn"
 
+[autoload]
+
+VoxelExtensionBootstrap="*res://scripts/voxel_extension_bootstrap.gd"
+
 [display]
 
 window/size/viewport_width=1280
