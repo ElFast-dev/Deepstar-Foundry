@@ -18,16 +18,14 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** primer prototipo técnico; primera prueba física aprobada y segunda iteración exportada por CI.
-**Versión del GDD:** 1.40.0.
-**Motor base del primer prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`), con Unity 6.7 LTS como respaldo (D-056).  
-**Entregable activo:** segunda prueba física de la APK 0.2.0: joystick visible, gestos derechos para cámara/minería, salto y panel DBG con informe copiable.
+**Fase:** prototipo Android; primera y segunda pruebas físicas aprobadas por el propietario, tercera iteración en CI.  
+**Versión del GDD:** 1.41.0.  
+**Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS como respaldo (D-056).  
+**Entregable activo:** APK 0.3.0 con contorno opcional del bloque, minería al mantener contacto, continuidad al mover la cámara y retención de avance por bloque durante cinco segundos.
 
-D-054 define el arbitraje rotativo inteligente de los dos carriles; D-055 establece el desarrollo incremental. D-056 aprueba Godot + Voxel Tools como base del primer prototipo. La evaluación técnica está en `docs/ENGINE_EVALUATION.md` y las instrucciones de prueba del APK en `docs/PROTOTYPE_TESTING.md`. La arquitectura logística sigue documentada y se retomará conforme haga falta para integrar la primera cadena industrial.
+D-054 define el arbitraje de los dos carriles; D-055 establece el desarrollo incremental; D-056 fija la base del prototipo; D-057 define la minería táctil por contorno y memoria de progreso por voxel.
 
-**Estado real:** GitHub Actions run 48692719610 pasó en Linux y Android ARM64. CI verificó arranque de escena, controles visibles, gesto derecho sostenido para minar y arrastre derecho para mirar, generación/guardado del JSON DBG, integración voxel y exportación de la APK 0.2.0 con la biblioteca nativa. El propietario validó físicamente la primera build; la segunda prueba en el teléfono sigue pendiente. La APK 0.2.0 se instala como aplicación separada para conservar los datos de la primera.
-
-**APK Android ARM64 0.2.0:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610/artifacts/16478160072).
+**Estado real:** el propietario probó físicamente la primera APK y la iteración 0.2.0. En su Samsung SM-A035M, las funciones de controles, minería y DBG funcionaron; el joystick sigue siendo provisional. Dos informes reportaron 31 y 37 FPS, por debajo de los 60 Hz de pantalla; por eso DBG incorpora escalas 3D para medir 100/85/70 %. La tercera iteración ya pasó la prueba ampliada de Linux (gestos, contorno, memoria de minería y JSON); el workflow de Android ARM64 está exportando la APK 0.3.0.
 
 ## Regla central de desarrollo
 
