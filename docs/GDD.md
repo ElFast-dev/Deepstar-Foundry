@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.57.0  
+> **Versión:** 1.58.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -66,7 +66,7 @@ El protagonista es un robot humanoide de **1,85 metros de altura**. Esta dimensi
 
 La partida comienza con una cinemática breve: una cápsula aterriza en el planeta, se abre y el robot humanoide sale de ella. Cuando el robot termina de salir, el control pasa al jugador y comienza la experiencia interactiva. Esta secuencia introduce la premisa sin transformar el juego en una experiencia narrativa.
 
-Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: un módulo de taladro para picar/minar y un módulo de tala para cortar árboles (D-030 y D-032). El jugador puede extraer hierro, cobre, carbón y piedra, además de talar árboles, desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
+Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: el **Módulo de minería**, que despliega un taladro compacto al minar, y un módulo para la tala de árboles (D-030, D-032 y D-068). El jugador puede extraer hierro, cobre, carbón y piedra, además de talar árboles, desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
 
 ### 4.3 Dirección visual — D-063
 
@@ -122,13 +122,24 @@ La primera perforadora minera de combustión distribuye el trabajo mediante turn
 
 La velocidad 0,25 es el caudal total de referencia cuando el recurso tiene un tiempo base de minería de 1 segundo; no es una tasa independiente por columna. El progreso parcial y el índice de la siguiente columna deben persistir al guardar y cargar la partida.
 
-#### Nomenclatura inicial aprobada — D-068
+#### Nomenclatura canónica aprobada — D-068 y D-069
 
-Los nombres canónicos iniciales son **Módulo de minería / Mining module**, **Perforadora minera de combustión / Combustion mining drill** y **Horno de piedra / Stone furnace**. «Taladro» describe la herramienta física compacta que despliega el módulo del robot; no es el nombre del módulo ni el de la máquina industrial. El resto del glosario sigue sujeto a aprobación. La fuente central es `docs/TERMINOLOGY_AND_LOCALIZATION.md`.
+Los ocho nombres canónicos iniciales son:
+
+- **Módulo de minería / Mining module**.
+- **Perforadora minera de combustión / Combustion mining drill**.
+- **Horno de piedra / Stone furnace**.
+- **Cinta transportadora / Conveyor belt**.
+- **Insertador / Inserter**.
+- **Divisor de cintas / Conveyor splitter**.
+- **Carril / Lane**.
+- **Insertador a combustión / Burner inserter**.
+
+«Taladro» describe la herramienta física compacta que despliega el Módulo de minería; no es el nombre del módulo ni el de la máquina industrial. «Brazo articulado» describe el mecanismo del Insertador, no una categoría de objeto distinta. La geometría, recetas, puertos y reglas funcionales de cada máquina continúan sujetos a sus decisiones y propuestas técnicas. La fuente central de términos es `docs/TERMINOLOGY_AND_LOCALIZATION.md`.
 
 #### Idiomas iniciales — D-067
 
-El juego tendrá español latinoamericano e inglés como idiomas iniciales. La localización debe cubrir los nombres y descripciones de máquinas, módulos, recursos, bloques, objetos, recetas, menús, interfaz, tutoriales, avisos y demás textos de juego. El glosario y las reglas de nomenclatura se mantienen en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. Los tres primeros nombres canónicos se aprobaron mediante D-068; los demás términos del glosario siguen siendo candidatos.
+El juego tendrá español latinoamericano e inglés como idiomas iniciales. La localización debe cubrir los nombres y descripciones de máquinas, módulos, recursos, bloques, objetos, recetas, menús, interfaz, tutoriales, avisos y demás textos de juego. El glosario y las reglas de nomenclatura se mantienen en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. D-068 aprueba los tres primeros nombres canónicos y D-069 aprueba cinco términos logísticos; el resto del catálogo sigue siendo candidato.
 
 ### 6.2 Representación desde el espacio
 
@@ -222,10 +233,10 @@ El robot humanoide no utiliza picos, hachas ni herramientas manuales convenciona
 
 - **Manos base:** tienen una forma humanoide y permiten las interacciones normales que no requieren una herramienta especializada.
 - **Módulos corporales:** se instalan en partes compatibles del cuerpo para añadir o sustituir funciones. La lista de partes modificables, los tipos de módulo, sus compatibilidades y sus mejoras todavía deben diseñarse.
-- **Módulo de picar — D-039:** al tener instalado el módulo básico, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador extrae mena de hierro, mena de cobre, carbón o piedra común.
-- **Configuración inicial — D-030, D-032 y D-039:** al tomar el control después de la cinemática, el robot ya tiene instalado un módulo básico de picar y un módulo básico de tala. Puede picar hierro, cobre, carbón y piedra, y cortar árboles desde el comienzo.
-- **Módulo de tala — D-032:** una extremidad compatible despliega automáticamente el módulo de tala cuando el jugador realiza la acción de cortar un árbol y vuelve a su forma normal al terminar.
-- **Transformación automática:** el jugador no tiene que seleccionar manualmente un pico ni activar el taladro cada vez. El sistema detecta la acción y despliega el módulo instalado; al terminar la tarea, la mano vuelve automáticamente a su forma humanoide normal.
+- **Módulo de minería — D-039 (nombre canónico D-068; la decisión histórica usa «Módulo de minería»):** al tener instalado el módulo básico, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador extrae mena de hierro, mena de cobre, carbón o piedra común.
+- **Configuración inicial — D-030, D-032 y D-039:** al tomar el control después de la cinemática, el robot ya tiene instalado un Módulo de minería y un módulo para la tala. Puede picar hierro, cobre, carbón y piedra, y cortar árboles desde el comienzo.
+- **Módulo para la tala — D-032:** una extremidad compatible despliega automáticamente el módulo para la tala cuando el jugador realiza la acción de cortar un árbol y vuelve a su forma normal al terminar.
+- **Transformación automática:** el jugador no tiene que seleccionar manualmente un pico ni activar el taladro cada vez. El sistema detecta la acción y despliega el módulo instalado; al terminar la tarea, la extremidad vuelve automáticamente a su forma humanoide normal.
 - **Identidad visual y funcional:** las herramientas forman parte del propio robot. La progresión de herramientas se expresa mediante módulos corporales, no mediante una colección convencional de picos y hachas.
 
 La regla automática está confirmada para el módulo básico de picar al extraer hierro, cobre, carbón y piedra (D-039). La compatibilidad con minerales avanzados y las funciones de futuros módulos se decidirán por separado.
@@ -427,11 +438,11 @@ El propietario ha elegido la **opción A: perforadora minera de combustión** co
 
 La base natural del primer ciclo se mantiene deliberadamente pequeña:
 
-- **Mena de hierro:** se extrae con el módulo básico de picar y se funde para obtener lingotes de hierro, destinados a la construcción mecánica y estructural.
-- **Mena de cobre:** se extrae con el mismo módulo y se funde para obtener lingotes de cobre, destinados a sensores del escáner y componentes electrónicos de módulos del robot (D-040).
-- **Madera:** se obtiene con el módulo de tala y sirve como combustible inicial, sin procesamiento previo (D-033 y D-034).
+- **Mena de hierro:** se extrae con el Módulo de minería y se funde para obtener lingotes de hierro, destinados a la construcción mecánica y estructural.
+- **Mena de cobre:** se extrae con el Módulo de minería y se funde para obtener lingotes de cobre, destinados a sensores del escáner y componentes electrónicos de módulos del robot (D-040).
+- **Madera:** se obtiene con el módulo para la tala y sirve como combustible inicial, sin procesamiento previo (D-033 y D-034).
 - **Piedra común:** se extrae desde el comienzo y puede servir como material de construcción inicial.
-- **Carbón:** el módulo básico también puede extraerlo (D-039), pero no es requisito para arrancar la primera cadena; su uso como combustible de expansión llegará después de su descubrimiento y aprovechamiento.
+- **Carbón:** el Módulo de minería también puede extraerlo (D-039), pero no es requisito para arrancar la primera cadena; su uso como combustible de expansión llegará después de su descubrimiento y aprovechamiento.
 
 No se añaden nuevos minerales al primer ciclo. Las vetas existen desde la generación del mundo (D-038), aunque el jugador tenga que encontrarlas o exponerlas.
 
@@ -544,7 +555,7 @@ El propietario propone que el jugador pueda fabricar desde las primeras etapas, 
 
 La disponibilidad temprana de estas recetas no significa que el jugador pueda fabricarlas gratuitamente ni que todas se construyan antes de fundir mineral. Las recetas aparecerán desde el comienzo, pero requerirán los materiales adecuados. La primera fundición debe poder construirse con recursos previos a los lingotes; las piezas mecánicas de la perforadora, las cintas y los insertadores podrán aprovechar el hierro ya fundido. El cobre se reservará para electrónica/sensores y otras funciones justificadas, no se añadirá a piezas puramente mecánicas sin motivo.
 
-**Cadena logística ilustrativa que permitiría esta propuesta:** buffer de salida de la perforadora → insertador de combustión → cinta transportadora → insertador de combustión → horno de piedra. La salida del horno podría transferirse a otra cinta o almacenamiento mediante otro insertador. Esta secuencia es un ejemplo de uso, no una configuración obligatoria ni una decisión definitiva de conexión.
+**Cadena logística ilustrativa que permitiría esta propuesta:** buffer de salida de la perforadora → insertador a combustión → cinta transportadora → insertador de combustión → horno de piedra. La salida del horno podría transferirse a otra cinta o almacenamiento mediante otro insertador. Esta secuencia es un ejemplo de uso, no una configuración obligatoria ni una decisión definitiva de conexión.
 
 La propuesta conserva el buffer interno aprobado en D-022 y D-045: la perforadora puede trabajar sin cintas ni insertadores conectados, y el buffer evita que la máquina dependa de una logística perfecta para operar. Cuando haya logística, los insertadores podrán retirar el contenido del buffer. La producción deberá detenerse de forma legible si el buffer se llena.
 
@@ -569,7 +580,7 @@ Referencias:
 
 ---
 
-### 7.18 Alimentación de los insertadores de combustión — decisión D-049
+### 7.18 Alimentación de los insertadores a combustión — decisión D-049
 
 El insertador inicial funciona con combustible, por lo que la fábrica necesita una forma clara de suministrarlo. Se estudiaron tres alternativas:
 
@@ -909,6 +920,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.58.0 — 11 de diciembre de 2026
+
+- Se consolida D-069 en el GDD y se establecen los ocho nombres canónicos iniciales aprobados por D-068 y D-069.
+- Se armoniza la redacción descriptiva vigente para utilizar «Módulo de minería» en lugar de los nombres históricos «módulo de picar» y «módulo de taladro».
+- Se distingue el nombre de la máquina «Insertador» de su mecanismo físico, descrito como brazo articulado.
+- Se amplía el glosario bilingüe con términos candidatos de recursos, bloques, procesos, energía y logística, sin aprobarlos automáticamente.
 
 ### Revisión 1.57.0 — 11 de diciembre de 2026
 
