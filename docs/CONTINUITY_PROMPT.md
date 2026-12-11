@@ -22,14 +22,14 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.49.0.
-- `docs/GDD.md`: versión 1.49.0.
+- `README.md`: GDD 1.50.0.
+- `docs/GDD.md`: versión 1.50.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.39.0.
-- `docs/DECISIONS.md`: decisiones confirmadas hasta D-061 y recomendaciones técnicas R-015/R-016/R-017 sobre benchmark, calidad visual y adaptación panorámica.
+- `docs/DECISIONS.md`: decisiones confirmadas hasta D-062 y recomendaciones técnicas R-015/R-016/R-017 sobre benchmark, calidad visual y adaptación panorámica.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.6; APK 0.3.7 exportada, CI aprobada y validación física pendiente.
+- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.7; la APK 0.3.7 fue aceptada físicamente por el propietario.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
@@ -46,7 +46,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
-**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú y controles personalizables. La 0.3.6 fue validada físicamente en SM-A035M: menú, controles, persistencia, pantalla completa 1600×720, minería y sistemas principales funcionan; se detectó que algunos botones quedaban debajo del contenido desplazable. La 0.3.7 coloca las acciones de navegación, restauración y confirmación en una barra fija inferior. CI Linux y Android ARM64 superada en run 48860585793; artefacto 16560684865. La prueba física de 0.3.7 está pendiente.
+**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú y controles personalizables. La 0.3.6 fue validada físicamente en SM-A035M: menú, controles, persistencia, pantalla completa 1600×720, minería y sistemas principales funcionan; se detectó que algunos botones quedaban debajo del contenido desplazable. La 0.3.7 coloca las acciones de navegación, restauración y confirmación en una barra fija inferior. CI Linux y Android ARM64 superada en run 48860585793; el propietario la aceptó físicamente el 11 de diciembre de 2026. D-062 fija la altura del robot en 1,85 m. La dirección visual global sigue pendiente de elección.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -115,7 +115,7 @@ No copiar automáticamente Minecraft, Factorio o Satisfactory. Debemos estudiar 
 
 ## 6. Protagonista y lore
 
-El protagonista es un robot humanoide modular de 2 metros de altura.
+El protagonista es un robot humanoide modular de 1,85 metros de altura.
 
 - No utiliza picos ni hachas convencionales.
 - Sus extremidades cambian automáticamente al realizar tareas compatibles.
@@ -227,7 +227,7 @@ No reabras estas decisiones salvo que aparezca una razón técnica o creativa im
 - **D-021:** reserva interna por bloque; al agotarse desaparece permanentemente.
 - **D-022:** máquinas con buffer interno y salida logística cuando exista conexión compatible; se detienen con buffer lleno.
 - **D-023:** recogida manual va al inventario si cabe; si no, los recursos quedan en el mundo y se recogen al acercarse cuando exista espacio.
-- **D-024:** robot humanoide de 2 metros.
+- **D-024:** decisión histórica de 2 m, sustituida por D-062: robot humanoide de 1,85 m.
 - **D-025:** lore de Madre y sus Hijos; no es un juego centrado en historia.
 - **D-026:** dos objetivos finales independientes.
 - **D-027:** procesamiento progresivo.
@@ -312,28 +312,17 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: validación física de la APK 0.3.7 — barra fija de acciones del menú
+### Entregable activo: definir la dirección visual global
 
-La APK 0.3.6 está validada físicamente por el propietario. Funcionan menú, pausa/reanudación, personalización de controles, sensibilidad, persistencia, restablecimiento, pantalla panorámica, minería y sistemas principales. El defecto restante era que el propietario tenía que deslizar algunos menús para llegar a botones de navegación/confirmación.
+La APK 0.3.7 ya fue aceptada por el propietario el 11 de diciembre de 2026. La mejora de navegación mediante barra fija queda cerrada; no hay que volver a pedir la prueba de esa versión.
 
-La APK 0.3.7 implementa D-061: los botones salir, volver, restablecer y TERMINAR Y GUARDAR se encuentran en una barra fija separada del `ScrollContainer`. El contenido sigue desplazándose cuando sea necesario; el footer no se mueve. CI Linux y Android ARM64 superadas en run `48860585793`; artefacto [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865).
+La siguiente decisión creativa es elegir el lenguaje visual que unificará el planeta voxel, el robot humanoide, las herramientas y las instalaciones industriales. El GDD no tenía una dirección artística aprobada. La hoja de ocho vistas del robot aportada por el propietario es una referencia conceptual inicial, no un diseño definitivo.
 
-#### Qué debe validarse
+El robot tendrá **1,85 m de altura** (D-062), frente a los 2 m iniciales de D-024. El terreno conserva bloques de 1 × 1 × 1 m. Se deben comparar opciones de estilo, sus implicaciones para coherencia del mundo/personaje/maquinaria y su viabilidad visual en Android antes de construir la primera rebanada artística.
 
-1. Instalar 0.3.7 como actualización de 0.3.6; no desinstalar ni borrar datos.
-2. Confirmar que SALIR DEL PROTOTIPO permanece visible en el menú principal.
-3. Confirmar que VOLVER AL MENÚ PRINCIPAL permanece visible en AJUSTES.
-4. En CONTROLES TÁCTILES, comprobar que RESTABLECER CONTROLES y VOLVER A AJUSTES están siempre visibles.
-5. En EDITAR POSICIONES EN PANTALLA, comprobar que TERMINAR Y GUARDAR aparece de inmediato y no requiere deslizar.
-6. Mover ambos controles, terminar y verificar que tamaños y posiciones se guardan.
-7. En PANTALLA Y GRÁFICOS, comprobar VOLVER A AJUSTES fijo.
-8. Si el contenido se desplaza, comprobar que el footer permanece inmóvil y que una página nueva vuelve al inicio.
-9. Comprobar controles, cámara, salto, minería, guardado, pausa, Atrás de Android y pantalla 1600×720.
+#### Después de aprobar la dirección visual
 
-#### Después de cerrar esta prueba
-
-El siguiente entregable será la primera rebanada visual jugable del planeta inicial y del robot humanoide de 2 m: zona pequeña voxel 1×1×1 m, terreno legible, robot modular con taladro y tala preinstalados, preservando minería y controles táctiles.
-
+Construir una pequeña rebanada jugable del planeta y del robot de 1,85 m, con geometría voxel legible, los módulos iniciales de taladro y tala y los controles ya validados. Empezar con greybox y una prueba visual pequeña, no con un bioma completo ni con arte final.
 
 ### Tecnología aprobada
 
@@ -370,11 +359,11 @@ El desarrollo técnico ya está iniciado con proyecto, escenas, scripts y APKs A
 
 **0.3.5:** menú principal, pausa/reanudación, tamaños, sensibilidad y edición de posiciones implementados; CI pasó. **0.3.6:** añade aspecto horizontal `expand` y pruebas CI para 1280×720/1600×720, persistencia, sensibilidad y ambos tiradores. El propietario validó físicamente la 0.3.6 en el SM-A035M: los puntos funcionales se confirmaron y se detectó una mejora pendiente en la ubicación de acciones al final de algunos menús.
 
-**0.3.7:** las acciones de salida, navegación, restablecimiento y confirmación pasan a una barra inferior fija fuera del contenido desplazable. CI Linux y Android ARM64 superadas en run 48860585793; validación física pendiente.
+**0.3.7:** las acciones de salida, navegación, restablecimiento y confirmación pasan a una barra inferior fija fuera del contenido desplazable. CI Linux y Android ARM64 superadas en run 48860585793; el propietario aceptó físicamente la versión el 11 de diciembre de 2026.
 
 ### Hito 7 — Primera rebanada visual del planeta y el robot
 
-Después de cerrar la prueba física de 0.3.7, crear una pequeña región de superficie reconocible y el primer robot humanoide de 2 m, manteniendo minería/controles táctiles y módulos preinstalados de taladro y tala. Empezar con greybox y assets iterables; aprobar dirección visual antes de arte final.
+Después de aceptar físicamente la 0.3.7, definir la dirección visual. Una vez aprobada, crear una pequeña región de superficie reconocible y el primer robot humanoide de 1,85 m, manteniendo minería/controles táctiles y módulos preinstalados de taladro y tala. Empezar con greybox y assets iterables; no producir arte final antes de validar la coherencia del conjunto.
 
 ### Hito 8 — Primera cadena industrial
 
@@ -385,18 +374,17 @@ Integrar gradualmente la perforadora, horno de piedra, cintas y el insertador de
 Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o integración voxel solo ante bloqueos reproducibles que justifiquen el coste.
 
 
-**Estado honesto:** la APK 0.3.6 fue validada físicamente en el SM-A035M. La APK 0.3.7 pasó CI Linux/Android ARM64 y está lista para la prueba de su barra fija del menú; no afirmar que 0.3.7 está validada físicamente hasta recibir la comprobación del propietario.
+**Estado honesto:** la APK 0.3.6 fue validada físicamente en el SM-A035M y el propietario confirmó que la APK 0.3.7 está bien el 11 de diciembre de 2026; la validación física de la barra fija se considera cerrada.
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD 1.49.0, DECISIONS hasta D-061, WORKFLOW y PROTOTYPE_TESTING; confirma el estado de la APK 0.3.7.
-2. La primera tarea es probar físicamente 0.3.7 en el SM-A035M: barra fija en menú principal, ajustes, controles, gráficos y editor de posiciones; confirmar que TERMINAR Y GUARDAR no requiere deslizar.
-3. Comprueba que el contenido sigue pudiendo desplazarse cuando hace falta, pero las acciones fijas no se mueven ni quedan ocultas.
-4. No repitas el benchmark del terreno vacío; ya está validado y se repetirá cuando el contenido gráfico cambie sustancialmente.
-5. Tras cerrar 0.3.7, retoma la primera rebanada visual jugable del planeta y robot de 2 m, con voxel de 1 m³ y módulos iniciales de taladro/tala.
-6. Construye primero un greybox pequeño, jugable y medible; preserva minería, controles, salto, colisión y persistencia.
-7. Usa 70 % + MSAA 2× como referencia de rendimiento, no como preset definitivo, hasta probar geometría real.
-8. Distingue siempre qué está validado por CI y qué se ha probado físicamente.
+1. Consulta README, GDD 1.50.0, DECISIONS hasta D-062, WORKFLOW y PROTOTYPE_TESTING para recuperar el estado actualizado.
+2. No repitas la prueba física de 0.3.7: el propietario ya aceptó la versión.
+3. Presenta y compara las alternativas de dirección visual del planeta, el robot y las máquinas; recomienda una, pero espera la elección creativa del propietario.
+4. Conserva la altura de 1,85 m del robot (D-062), el voxel de terreno de 1 m³ y los módulos iniciales de taladro/tala.
+5. Una vez elegida la dirección visual, construye primero una rebanada/greybox pequeña, jugable y medible; preserva minería, controles, salto, colisión y persistencia.
+6. Usa 70 % + MSAA 2× como referencia de rendimiento, no como preset definitivo, hasta probar geometría real.
+7. Distingue siempre qué está validado por CI y qué se ha probado físicamente.
 
 ## 13. Estado Android, minería, benchmark y comienzo del mundo/personaje
 
@@ -438,6 +426,6 @@ CI Linux y Android ARM64 superada en run `48860585793`; artefacto [APK 0.3.7](ht
 
 ### Próximo entregable después de validar 0.3.7: planeta inicial y robot humanoide
 
-Construir una primera región de superficie reconocible, con voxel de terreno 1×1×1 m, y el primer robot humanoide de 2 m. Comenzar con dirección visual aprobable y greybox pequeño; mantener módulos preinstalados de taladro/tala y despliegue automático de extremidades. No abarcar todavía múltiples biomas, sistema solar, todo el subsuelo, inventario/drops completos o fábrica avanzada.
+Construir una primera región de superficie reconocible, con voxel de terreno 1×1×1 m, y el primer robot humanoide de 1.85 m. Comenzar con dirección visual aprobable y greybox pequeño; mantener módulos preinstalados de taladro/tala y despliegue automático de extremidades. No abarcar todavía múltiples biomas, sistema solar, todo el subsuelo, inventario/drops completos o fábrica avanzada.
 
 Usar 70 % + MSAA 2× como referencia inicial de rendimiento, sin bloquear el ajuste ni fijar preset final. Repetir benchmark solo cuando la geometría y carga visual cambien de forma sustancial.
