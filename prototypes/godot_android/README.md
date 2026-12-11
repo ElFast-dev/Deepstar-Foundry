@@ -25,26 +25,28 @@ Después, abre `prototypes/godot_android/project.godot` con Godot 4.7.2.
 
 El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para comprobar el registro de las clases nativas.
 
-## Qué contiene la primera escena
+## Qué contiene la escena actual
 
-- Un terreno plano de bloques cúbicos con `VoxelTerrain` y `VoxelMesherBlocky`.
-- Generación CPU para no depender inicialmente de compute shaders.
-- Un personaje provisional con cápsula de colisión y cámara en primera persona.
+- Terreno plano de bloques cúbicos mediante `VoxelTerrain` y `VoxelMesherBlocky`.
+- Generación CPU, colisiones y persistencia en SQLite.
+- Personaje provisional con cápsula de 2 m y cámara en primera persona.
 - `VoxelViewer` para solicitar las regiones cercanas.
-- Excavación por raycast con el ratón o mediante botón táctil MINAR mantenido.
-- Perfiles de dureza y tiempo base de extracción por ID de voxel.
-- Guardado de bloques modificados en SQLite y autosalvado.
-- Iteración táctil: joystick visible; mantener quieto el dedo a la derecha para minar; arrastrar a la derecha para mirar; botones MINAR/SALTAR y etiqueta visible de ayuda.
-- Panel DBG con HUD de rendimiento, eventos del juego y exportación de informe JSON por portapapeles o archivo local.
+- Joystick táctil visible a la izquierda; el diseño final queda abierto.
+- Contorno del bloque al que apunta la cámara, configurable desde DBG.
+- Mantener el dedo en la zona derecha inicia minería; arrastrar el mismo dedo gira la cámara sin detener la minería ni perder la continuidad del contacto.
+- Avance de minería independiente por voxel, conservado 5 segundos desde la última interacción.
+- No hay botón MINAR ni barra de progreso permanente.
+- Botón SALTAR.
+- Panel DBG con HUD de rendimiento, resolución 3D 100/85/70 %, eventos y exportación de informe JSON por portapapeles/archivo.
 
-La cápsula representa la escala de prueba del robot de 2 metros; no es su modelo artístico definitivo.
+La escena solo genera piedra ID 1. Los perfiles de tierra, grava, carbón, cobre y hierro son datos preparados, pero no aparecen todavía como bloques del mundo. Tampoco están implementados drops, herramientas, inventario o mejoras. La cápsula sigue siendo un marcador visual, no el robot artístico definitivo.
 
 ## Comprobaciones
 
 El workflow CI verifica las clases nativas, el arranque y el HUD, simula la pulsación derecha para minar y el arrastre para mirar, valida la serialización/guardado del informe JSON DBG y prueba la generación, excavación y persistencia SQLite.
 
-El workflow CI 48716432628 pasó la batería ampliada en Linux y Android ARM64, incluyendo la ausencia de botón/barra, contorno del voxel, gesto derecho continuo, avance de minería por bloque y el informe DBG. La versión 0.3.0 se está exportando en el [run 48716651901](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901). Mantiene el package ID `org.deepstarfoundry.prototype.touchdebug`, por lo que actualiza la aplicación de prueba 0.2.0 sin reemplazar la primera instalación 0.1.0.
+El workflow CI 48716651901 pasó la batería ampliada en Linux y Android ARM64. Incluye la ausencia de botón/barra, el contorno del voxel, el gesto derecho continuo, el avance de minería por bloque y su ventana de retención, las opciones DBG, la persistencia y la exportación. El artefacto [APK 0.3.0](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901/artifacts/16488742482) tiene 31.567.390 bytes comprimidos. Mantiene el package ID `org.deepstarfoundry.prototype.touchdebug`, por lo que actualiza la aplicación de prueba 0.2.0 sin reemplazar la primera instalación 0.1.0.
 
 ## Estado
 
-Los archivos de este prototipo constituyen el primer código fuente del proyecto. El propietario ya validó físicamente la base y la APK 0.2.0. La nueva versión 0.3.0 incorpora la selección visual del voxel y memoria de minería individual por bloque; su exportación está completada y la prueba táctil en el mismo Samsung SM-A035M queda pendiente. El joystick sigue marcado como provisional.
+Los archivos de este prototipo constituyen el primer código fuente del proyecto. El propietario ya validó físicamente la base y la APK 0.2.0. La nueva versión 0.3.0 incorpora selección visual del voxel, minería por contacto continuo y memoria de avance de cinco segundos por bloque; está exportada y pasó CI. Sigue pendiente la prueba táctil en el Samsung SM-A035M. El joystick sigue marcado como provisional.
