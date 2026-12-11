@@ -120,7 +120,24 @@ El informe no recopila IMEI, número de serie, identificadores publicitarios, co
 
 La API portable usada no expone la RAM física total ni la temperatura de la batería/SoC. La memoria estática puede valer 0 en builds de lanzamiento. El nombre del procesador puede estar vacío en Android aunque el modelo permita identificar la familia de dispositivo; los detalles del driver también pueden no estar disponibles. El historial es de eventos del propio juego, no un registro completo de Android (`logcat`).
 
-## 6. Estado técnico y pruebas
+## 6. Laboratorio automático de rendimiento
+
+El panel DBG incluye una herramienta para ejecutar las pruebas gráficas sin cambiar manualmente escalas y métodos.
+
+**Uso:** abre DBG y pulsa **INICIAR PRUEBA AUTOMÁTICA**. El juego congela temporalmente el personaje y la cámara, ejecuta los 15 ajustes únicos (3 escalas × 5 métodos AA), añade un control 85 % + MSAA 2× antes y después, y muestra el progreso. La ejecución nominal tarda aproximadamente 2 minutos más las capturas y el empaquetado. Puedes cancelarla; los datos parciales quedan identificados como tales.
+
+Las 15 combinaciones se recorren en orden aleatorio registrado. Cada una tiene 2 segundos de estabilización y 5 segundos de medida. La herramienta toma cinco capturas comparables de antialiasing al 85 % y mide:
+- FPS promedio (frames contados / tiempo monotónico).
+- FPS mínimo por intervalos aproximados de un segundo.
+- Tiempo de fotograma: media, mediana, p95, p99 y máximo.
+- Tiempo de física, draw calls, objetos renderizados y memoria gráfica/estática disponible.
+
+La herramienta no afirma medir el tiempo GPU dedicado ni la temperatura física del teléfono. La diferencia entre los controles inicial y final sirve como advertencia de deriva, no como termómetro. El personaje, la cámara y la base SQLite no se modifican.
+
+Al terminar, el selector de archivos nativo permite guardar el ZIP en Descargas u otra carpeta elegida. El paquete incluye `results.json`, `results.csv`, cinco capturas JPG y `README.txt`. También se puede copiar un resumen textual al portapapeles para pegarlo en el chat.
+
+Para comparar ejecuciones distintas, inicia desde una zona y orientación similares y deja estabilizar el mundo antes de pulsar. La cámara queda fija durante toda la prueba.
+## 7. Estado técnico y pruebas
 
 - [x] Joystick virtual visible (diseño aún provisional).
 - [x] Tocar el bloque del mundo inicia la extracción desde la coordenada real del dedo.
