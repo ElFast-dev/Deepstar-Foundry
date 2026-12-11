@@ -18,14 +18,14 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** primer prototipo técnico; primera prueba física aprobada y segunda iteración exportada por CI.  
-**Versión del GDD:** 1.40.0.  
+**Fase:** primer prototipo técnico; primera prueba física aprobada y segunda iteración exportada por CI.
+**Versión del GDD:** 1.40.0.
 **Motor base del primer prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`), con Unity 6.7 LTS como respaldo (D-056).  
-**Entregable activo:** segunda prueba física de la APK 0.2.0: joystick visible, gestos derechos para cámara/minería, salto, panel DBG y copia del informe del teléfono.
+**Entregable activo:** segunda prueba física de la APK 0.2.0: joystick visible, gestos derechos para cámara/minería, salto y panel DBG con informe copiable.
 
 D-054 define el arbitraje rotativo inteligente de los dos carriles; D-055 establece el desarrollo incremental. D-056 aprueba Godot + Voxel Tools como base del primer prototipo. La evaluación técnica está en `docs/ENGINE_EVALUATION.md` y las instrucciones de prueba del APK en `docs/PROTOTYPE_TESTING.md`. La arquitectura logística sigue documentada y se retomará conforme haga falta para integrar la primera cadena industrial.
 
-**Estado real:** GitHub Actions run 48692719610 pasó completamente en Linux y Android ARM64. CI probó arranque de escena, controles, gesto derecho sostenido para minar/arrastrar para mirar, generación y guardado del JSON DBG, integración voxel y exportación de la APK 0.2.0 con la biblioteca nativa. El propietario ya validó físicamente la primera build; la segunda prueba en el teléfono todavía está pendiente. La APK 0.2.0 se instala como una segunda aplicación separada para conservar los datos de la primera.
+**Estado real:** GitHub Actions run 48692719610 pasó en Linux y Android ARM64. CI verificó arranque de escena, controles visibles, gesto derecho sostenido para minar y arrastre derecho para mirar, generación/guardado del JSON DBG, integración voxel y exportación de la APK 0.2.0 con la biblioteca nativa. El propietario validó físicamente la primera build; la segunda prueba en el teléfono sigue pendiente. La APK 0.2.0 se instala como aplicación separada para conservar los datos de la primera.
 
 ## Regla central de desarrollo
 
