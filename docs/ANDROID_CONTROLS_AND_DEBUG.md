@@ -9,8 +9,9 @@ Convertir los controles provisionales invisibles de la primera prueba en una int
 | Elemento | Acción |
 |---|---|
 | Joystick visible inferior izquierdo | Movimiento del personaje en el plano horizontal |
-| Deslizamiento en la mitad derecha | Rotación horizontal y vertical de la cámara |
-| Botón MINAR inferior derecho | Mantener pulsado para extraer el bloque apuntado |
+| Mantener quieto el dedo en la zona derecha | Extraer el bloque apuntado; el progreso se reinicia al soltar |
+| Arrastrar el dedo por la zona derecha | Rotación horizontal y vertical de la cámara; al iniciar el arrastre se cancela la minería |
+| Botón MINAR inferior derecho | Alternativa visible para mantener la minería |
 | Botón SALTAR | Solicitar un salto |
 | Botón DBG superior derecho | Abrir/cerrar las opciones y métricas de depuración |
 
@@ -18,7 +19,7 @@ Los botones visibles capturan su propia entrada para que una pulsación sobre MI
 
 ## Minería mantenida
 
-El jugador debe apuntar a un bloque a distancia válida y mantener MINAR. El objetivo se obtiene con un raycast voxel sobre el canal de tipo. El sistema detecta la posición y el ID del voxel, consulta el perfil de minería y acumula el tiempo requerido. Si el objetivo cambia, se reinicia el progreso para evitar transferir daño de un bloque a otro. Al alcanzar el tiempo requerido, el voxel se elimina del terreno real y se solicita el guardado de la modificación.
+El jugador debe apuntar a un bloque a distancia válida. En Android, mantener quieto el dedo en la zona derecha activa la minería; arrastrar por esa zona cambia a control de cámara y cancela la minería. El botón MINAR visible ofrece una segunda forma explícita de mantener la acción. En escritorio se mantiene el clic izquierdo presionado. El objetivo se obtiene con un raycast voxel sobre el canal de tipo. El sistema detecta la posición y el ID del voxel, consulta el perfil de minería y acumula el tiempo requerido. Si el objetivo cambia, se reinicia el progreso para evitar transferir daño de un bloque a otro. Al alcanzar el tiempo requerido, el voxel se elimina del terreno real y se solicita el guardado de la modificación.
 
 ### Datos de perfil
 
@@ -80,11 +81,12 @@ El informe es información diagnóstica detallada de lo que el juego y el motor 
 ## Estado de implementación
 
 - [x] Joystick virtual dibujado.
-- [x] Deslizamiento de cámara en la zona derecha.
+- [x] Deslizamiento de cámara en la zona derecha; mantener quieto el dedo en esa misma zona inicia minería.
 - [x] Botón de minería mantenida con barra de progreso.
 - [x] Perfiles por ID de voxel con distintos tiempos base.
 - [x] Botón de salto.
 - [x] Panel DBG, HUD de rendimiento y registro propio de eventos.
+- [x] Prueba CI de entrada que verifica que una pulsación derecha inicia minería y que un arrastre cambia a cámara.
 - [x] Generación de informe JSON, copia al portapapeles y guardado local.
 - [ ] CI de la nueva iteración completado.
 - [ ] Nueva APK instalada y probada en Android físico.
