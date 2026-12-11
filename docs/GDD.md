@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.39.0  
+> **Versión:** 1.40.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 10 de diciembre de 2026  
-> **Entregable activo:** validar en un teléfono Android ARM64 el primer APK de depuración exportado por CI; después iterar sobre personaje, terreno, controles, excavación y persistencia.
+> **Entregable activo:** completar, exportar y volver a validar en un teléfono Android la iteración con controles táctiles visibles, minería mantenida y diagnóstico DBG.
 
 ## 1. Visión del juego
 
@@ -668,6 +668,23 @@ Se aprueba **Godot Engine 4.7.2-stable + Voxel Tools 1.7 GDExtension (tag v1.7x)
 Esta elección sirve para prototipar y no obliga a mantener Godot como motor definitivo de producción. Su continuidad depende de pruebas reales de carga de la extensión, exportación Android, terreno cúbico editable, colisiones, generación, excavación, persistencia, streaming y rendimiento. La evaluación y el estado comprobado están en docs/ENGINE_EVALUATION.md; el artefacto y su guía de prueba física están en docs/PROTOTYPE_TESTING.md.
 
 
+### 7.28 Controles móviles visibles, minería mantenida y diagnóstico técnico
+
+La primera prueba física del APK fue confirmada por el propietario: instalación, arranque, cielo/terreno, colisión, movimiento, cámara, salto, excavación, guardado y estabilidad básica funcionaron. El desplazamiento, la cámara y el salto necesitan controles visibles y mejorables; no se considera cerrado el diseño de controles.
+
+La siguiente iteración del prototipo introduce:
+- Joystick dibujado y visible para el desplazamiento.
+- Deslizamiento de la mitad derecha para controlar la cámara.
+- Botón visible MINAR de pulsación mantenida y barra de progreso.
+- Botón visible SALTAR y botón DBG.
+- Panel técnico con opciones de depuración e informe de dispositivo copiable/guardable.
+
+La minería manual se parametriza por ID de bloque mediante perfiles con nombre, dureza/tiempo base, herramienta requerida y perfil de recurso. Los tiempos iniciales son provisionales, no balance final. En esta escena solo aparece piedra ID 1; los perfiles de tierra, grava y menas quedan preparados, pero no están disponibles en el terreno ni validados hasta que se incorporen sus modelos/generación.
+
+El informe DBG recopila la información accesible mediante Godot: modelo y versión del sistema, procesador y núcleos lógicos, pantalla, DPI, frecuencia, adaptador gráfico, renderer, FPS, tiempos de fotograma/física, memoria del proceso y gráfica, contadores disponibles, estado del jugador, terreno y eventos del propio juego. Excluye identificadores sensibles, número de serie, IMEI, contactos y ubicación. La API utilizada no da acceso portable a RAM física total ni a temperaturas del SoC/batería; el informe no es equivalente a Android `logcat`.
+
+Los controles y el panel están implementados en el código fuente de la nueva iteración, pero requieren pasar CI, generar otra APK y completar una segunda prueba física. No se declararán validados por el mero hecho de compilar.
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -769,6 +786,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.40.0 — 10 de diciembre de 2026
+
+- Se registra la prueba física inicial reportada por el propietario: instalación, arranque, terreno, colisiones, movimiento, cámara, salto, excavación, persistencia y estabilidad básica correctos; los controles necesitan mejoras visibles.
+- Se incorpora una iteración de controles Android visibles, minería mantenida con perfiles de dureza por voxel y panel DBG con informe JSON del dispositivo.
+- Se actualiza el entregable activo a CI, exportación y segunda prueba física de esta iteración.
+- Se documentan los límites de las métricas del dispositivo y las funciones todavía pendientes de integrar (otros materiales, drops, herramientas e inventario).
 
 ### Revisión 1.39.0 — 10 de diciembre de 2026
 
