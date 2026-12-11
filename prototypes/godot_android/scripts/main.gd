@@ -776,7 +776,7 @@ func _on_debug_recording_toggled(enabled: bool) -> void:
 	_debug_recording = enabled
 	if enabled:
 		_record_debug_event("Registro de eventos activado.")
-	_update_debug_status("Registro de eventos: " + ("activado" if enabled else "desactivado"))
+	_update_debug_status(tr("DBG_STATUS_RECORDING_ON") if enabled else tr("DBG_STATUS_RECORDING_OFF"))
 
 
 func _set_mining_active(active: bool) -> void:
@@ -1061,11 +1061,11 @@ func _open_benchmark_export_dialog() -> void:
 		return
 
 	var dialog := FileDialog.new()
-	dialog.title = "Guardar resultados de Deepstar Foundry"
+	dialog.title = tr("DBG_BENCHMARK_DIALOG_TITLE")
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.use_native_dialog = OS.has_feature("mobile")
-	dialog.filters = PackedStringArray(["*.zip;Paquete ZIP;application/zip"])
+	dialog.filters = PackedStringArray(["*.zip;" + tr("DBG_ZIP_FILTER") + ";application/zip"])
 	dialog.current_file = str(_benchmark_last_result.get("zip_filename", "Deepstar_Benchmark.zip"))
 	dialog.file_selected.connect(func(destination_uri: String) -> void:
 		_on_benchmark_export_file_selected(destination_uri)
@@ -1983,12 +1983,12 @@ func _update_performance_hud() -> void:
 	var frame_ms: float = float(Performance.get_monitor(Performance.TIME_PROCESS)) * 1000.0
 	var video_memory: float = float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))
 	var app_memory: int = OS.get_static_memory_usage()
-	_fps_label.text = "FPS: %.0f  |  Frame: %.1f ms  |  VRAM: %s  |  RAM app: %s" % [
-		fps,
-		frame_ms,
-		_format_bytes(video_memory),
-		_format_bytes(float(app_memory))
-	]
+	_fps_label.text = tr("DBG_FPS_READOUT").format({
+		"fps": "%.0f" % fps,
+		"frame": "%.1f" % frame_ms,
+		"vram": _format_bytes(video_memory),
+		"ram": _format_bytes(float(app_memory))
+	})
 
 
 func _refresh_debug_panel() -> void:
@@ -2007,53 +2007,51 @@ func _refresh_debug_panel() -> void:
 	if _player != null:
 		player_position = str(_player.global_position)
 
-	_debug_info_label.text = (
-		"Dispositivo: %s\n" % model_name
-		+ "Sistema: %s %s\n" % [OS.get_name(), OS.get_version()]
-		+ "CPU: %s (%d núcleos lógicos)\n" % [OS.get_processor_name(), OS.get_processor_count()]
-		+ "GPU: %s\n" % gpu_name
-		+ "Render: %s / %s\n" % [
-			RenderingServer.get_current_rendering_method(),
-			RenderingServer.get_current_rendering_driver_name()
-		]
-		+ "Suavizado 3D: %s\n" % _get_antialiasing_label()
-		+ "Pantalla: %s | %d DPI | %.0f Hz\n" % [
-			str(DisplayServer.screen_get_size()),
-			DisplayServer.screen_get_dpi(),
-			DisplayServer.screen_get_refresh_rate()
-		]
-		+ "FPS: %.0f | Fotograma: %.2f ms | Física: %.2f ms\n" % [fps, frame_ms, physics_ms]
-		+ "RAM del juego: %s | Pico: %s\n" % [
-			_format_bytes(float(app_memory)),
-			_format_bytes(float(peak_memory))
-		]
-		+ "Memoria gráfica: %s\n" % _format_bytes(video_memory)
-		+ "Posición del jugador: %s\n" % player_position
-		+ "Sesión: %.1f s | Eventos: %d"
-		% [_get_uptime_seconds(), _debug_events.size()]
-	)
+	_debug_info_label.text = tr("DBG_DEVICE_INFO_REPORT").format({
+		"model": model_name,
+		"os": OS.get_name(),
+		"os_version": OS.get_version(),
+		"cpu": OS.get_processor_name(),
+		"cpu_cores": OS.get_processor_count(),
+		"gpu": gpu_name,
+		"render_method": RenderingServer.get_current_rendering_method(),
+		"render_driver": RenderingServer.get_current_rendering_driver_name(),
+		"aa": _get_antialiasing_label(),
+		"screen": str(DisplayServer.screen_get_size()),
+		"dpi": DisplayServer.screen_get_dpi(),
+		"refresh_rate": "%.0f" % DisplayServer.screen_get_refresh_rate(),
+		"fps": "%.0f" % fps,
+		"frame_ms": "%.2f" % frame_ms,
+		"physics_ms": "%.2f" % physics_ms,
+		"ram": _format_bytes(float(app_memory)),
+		"peak": _format_bytes(float(peak_memory)),
+		"vram": _format_bytes(video_memory),
+		"position": player_position,
+		"uptime": "%.1f" % _get_uptime_seconds(),
+		"events": _debug_events.size()
+	})
 
 
 func _copy_debug_report() -> void:
 	var report_text: String = JSON.stringify(_build_debug_report(), "\t")
 	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
 		DisplayServer.clipboard_set(report_text)
-		_update_debug_status("Informe completo copiado. Pégalo en el chat.")
+		_update_debug_status(tr("DBG_REPORT_COPIED"))
 		_record_debug_event("Informe técnico copiado al portapapeles.")
 	else:
-		_update_debug_status("El portapapeles no está disponible; usa GUARDAR INFORME.")
+		_update_debug_status(tr("DBG_REPORT_CLIPBOARD_UNAVAILABLE"))
 
 
 func _save_debug_report() -> void:
 	var report_text: String = JSON.stringify(_build_debug_report(), "\t")
 	var output_file: FileAccess = FileAccess.open("user://deepstar_debug_report.json", FileAccess.WRITE)
 	if output_file == null:
-		_update_debug_status("No se pudo guardar el informe. Error: %d" % FileAccess.get_open_error())
+		_update_debug_status(tr("DBG_REPORT_SAVE_FAILED").format({"error": FileAccess.get_open_error()}))
 		return
 
 	output_file.store_string(report_text)
 	output_file.close()
-	_update_debug_status("Guardado en user://deepstar_debug_report.json")
+	_update_debug_status(tr("DBG_REPORT_SAVED"))
 	_record_debug_event("Informe técnico guardado en el almacenamiento privado del juego.")
 
 
@@ -2189,7 +2187,7 @@ func _update_debug_status(message: String) -> void:
 
 func _format_bytes(value: float) -> String:
 	if value <= 0.0:
-		return "no disponible"
+		return tr("DBG_NOT_AVAILABLE")
 	return "%.1f MiB" % (value / 1048576.0)
 
 
