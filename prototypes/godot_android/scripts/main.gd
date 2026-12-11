@@ -12,6 +12,41 @@ const MINING_PROFILES: Dictionary = {
 		"hardness": 1.6,
 		"required_tool": "manual",
 		"drop_profile": "stone"
+	},
+	2: {
+		"name": "Tierra",
+		"seconds": 0.55,
+		"hardness": 0.55,
+		"required_tool": "manual",
+		"drop_profile": "dirt"
+	},
+	3: {
+		"name": "Grava",
+		"seconds": 0.9,
+		"hardness": 0.9,
+		"required_tool": "manual",
+		"drop_profile": "gravel"
+	},
+	4: {
+		"name": "Mena de carbón",
+		"seconds": 2.0,
+		"hardness": 2.0,
+		"required_tool": "manual",
+		"drop_profile": "coal"
+	},
+	5: {
+		"name": "Mena de cobre",
+		"seconds": 2.2,
+		"hardness": 2.2,
+		"required_tool": "manual",
+		"drop_profile": "copper_ore"
+	},
+	6: {
+		"name": "Mena de hierro",
+		"seconds": 2.6,
+		"hardness": 2.6,
+		"required_tool": "manual",
+		"drop_profile": "iron_ore"
 	}
 }
 
