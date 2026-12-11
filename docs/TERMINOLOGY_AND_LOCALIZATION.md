@@ -68,8 +68,8 @@ Los demás términos de la tabla siguiente son candidatos recomendados, no decis
 | Proceso de convertir mineral en metal | Fundición | Smelting | Nombre del proceso, no nombre de la máquina. |
 | Máquina/categoría que realiza fundición | Horno de fundición / fundición | Smelter | La traducción y el nombre final dependen de la familia de hornos que se diseñe. |
 | Transporte de objetos | Cinta transportadora | Conveyor belt | Usar siempre el mismo término en recetas, puertos y tutoriales. |
-| Brazo que transfiere objetos entre puntos | Brazo insertador | Inserter | El nombre español describe el objeto físico; el inglés conserva el término habitual de la categoría de máquinas de automatización. |
-| Máquina que divide/combina flujos de cintas | Divisor de cintas | Belt splitter | No reducir a «divisor» en UI cuando pueda confundirse con otro dispositivo. |
+| Máquina de transferencia de objetos entre puntos | Insertador | Inserter | El objeto puede describirse como un brazo articulado en la descripción, pero el nombre de categoría debe ser breve. Factorio usa «Insertador» en su localización española; candidato recomendado, aún no aprobado. |
+| Máquina que divide/combina flujos de cintas | Divisor de cintas | Conveyor splitter | «Divisor» puede servir como nombre corto cuando el contexto logístico sea evidente. El término completo ayuda a distinguirlo de otros divisores. Candidato recomendado, aún no aprobado. |
 | Mineral de hierro como objeto del inventario | Mineral de hierro | Iron ore | Evitar alternarlo con «mena de hierro» en la interfaz. |
 | Mineral de cobre como objeto del inventario | Mineral de cobre | Copper ore | Mantener paralelismo con hierro. |
 | Bloque voxel que contiene hierro | Bloque de mineral de hierro | Iron ore block | Distinguir del objeto extraído que se guarda en inventario. |
@@ -82,7 +82,7 @@ Los demás términos de la tabla siguiente son candidatos recomendados, no decis
 | Lingote de cobre | Lingote de cobre | Copper ingot | Forma de metal ya procesado. |
 | Madera usada como combustible/producto | Madera | Wood | «Tronco» / «Log» se reservaría para un objeto que represente un tronco completo, si el juego lo incorpora. |
 | Almacenamiento interno lógico de productos | Almacenamiento de salida | Output storage | En documentación técnica puede llamarse buffer de salida; en UI evitar «buffer». |
-| Fuente que alimenta las máquinas eléctricas | Red eléctrica | Power grid | No confundir con «red de cintas» / conveyor network. |
+| Carril longitudinal de una cinta | Carril | Lane | Término espacial para cada uno de los dos flujos independientes de una cinta. Candidato recomendado, aún no aprobado. |\n| Versión de insertador que utiliza combustible | Insertador a combustión | Burner inserter | Equivalente inglés idiomático usado en Factorio; candidato recomendado, aún no aprobado. No forzar la traducción literal «combustion inserter». |\n| Fuente que alimenta las máquinas eléctricas | Red eléctrica | Power grid | No confundir con «red de cintas» / conveyor network. |
 | Energía restante de la unidad de combustible actual | Energía restante | Fuel energy remaining | Más claro que «desgaste del combustible», que puede confundirse con daño o durabilidad. |
 | Producto(s) almacenado(s) en la salida | Productos de salida | Output products | Etiqueta de interfaz. |
 
@@ -255,14 +255,13 @@ Todavía no aprobado:
 - El nombre y la traducción de todas las máquinas y recursos futuros.
 - Los textos completos de interfaz, tutoriales, recetas y descripción de objetos.
 
-## 11. Referencias técnicas
+## 11. Referencias de terminología y técnicas
 
 - Godot 4.7 — Importing translations: https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_translations.html
 - Godot 4.7 — Localization using spreadsheets: https://docs.godotengine.org/en/4.7/tutorials/i18n/localization_using_spreadsheets.html
 - Godot — Localization using gettext (PO): https://docs.godotengine.org/en/latest/tutorials/i18n/localization_using_gettext.html
 - Godot — TranslationServer: https://docs.godotengine.org/en/latest/classes/class_translationserver.html
-- Unicode CLDR — locale identifiers: https://www.unicode.org/reports/tr35/
-- Unicode CLDR — Spanish locale data, including Latin American Spanish: https://www.unicode.org/cldr/charts/47/summary/es.html
+- Factorio Wiki — Inserters: https://wiki.factorio.com/inserters (define el insertador como dispositivo de transferencia entre cintas, máquinas y almacenamientos; «Inserter» es la categoría inglesa).\n- Factorio Wiki — localización española de Insertador: https://wiki.factorio.com/Inserter/es (referencia de uso de «Insertador» en español).\n- Factorio Wiki — navegación española: https://wiki.factorio.com/Factorio%3ANavigation/es (usa «Insertador a combustión», «Cinta transportadora» y «Divisor»).\n- Factorio Wiki — Transport belt: https://wiki.factorio.com/Transport_belt (terminología de cintas y dos carriles).\n- Factorio Wiki — Splitter: https://wiki.factorio.com/Splitter (un divisor puede dividir, combinar y equilibrar flujos).\n- Satisfactory Wiki — Conveyor Splitter: https://satisfactory.wiki.gg/wiki/Conveyor_Splitter (precedente de «Conveyor Splitter» como nombre explícito).\n- Unicode CLDR — locale identifiers: https://www.unicode.org/reports/tr35/\n- Unicode CLDR — Spanish locale data, including Latin American Spanish: https://www.unicode.org/cldr/charts/47/summary/es.html
 
 ## 12. Estado de implementación y prioridad
 
