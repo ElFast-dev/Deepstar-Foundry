@@ -1,7 +1,7 @@
 # Evaluación y selección técnica del motor — Deepstar Foundry
 
 > **Fecha de evaluación:** 10 de diciembre de 2026  
-> **Estado:** base aprobada para el primer prototipo; selección de producción todavía condicionada a las pruebas.  
+> **Estado:** base aprobada; primera escena arranca en CI y APK Android ARM64 exportado; prueba en dispositivo físico pendiente.  
 > **Decisión relacionada:** D-056.  
 > **Objetivo:** empezar a construir y validar el mundo y el personaje de Deepstar Foundry en Android sin convertir la selección del motor en otra fase indefinida.
 
@@ -221,17 +221,31 @@ Sí se preservará la dirección de los sistemas ya aprobados y se evitarán dec
 
 ## 9. Estado honesto
 
-**Investigado y especificado:** versión del motor candidato, versión de Voxel Tools, ruta GDExtension, compatibilidad declarada Android ARM64, riesgos de mallas, límites de visualización, renderizado móvil y precisión numérica.
+**Investigado y especificado:** versión del motor candidato, versión de Voxel Tools, ruta GDExtension, compatibilidad declarada Android ARM64, riesgos de mallas, límites de visualización, renderizado móvil, compresión de texturas y precisión numérica.
 
 **Aprobado:** Godot 4.7.2 + Voxel Tools 1.7 GDExtension como base del primer prototipo, con Unity 6.7 LTS como respaldo (D-056).
 
-**Implementado en el repositorio:** estructura inicial del proyecto Godot, escena principal, controlador provisional de primera persona, escena del jugador, terreno cúbico de prueba, excavación por raycast, guardado SQLite, instalador de Voxel Tools fijado a `v1.7x`, preset Android ARM64 y CI.
+**Implementado en el repositorio:** estructura del proyecto Godot, escena principal, autoload para inicialización de Voxel Tools, controlador provisional de primera persona, cápsula a escala de 2 metros, terreno cúbico de prueba, excavación por raycast, guardado SQLite, instalador del plugin fijado a `v1.7x`, preset Android ARM64 y GitHub Actions.
 
-**Verificado:** GitHub Actions ejecutó Godot 4.7.2 en Linux, instaló el paquete oficial `v1.7x`, cargó la GDExtension explícitamente y confirmó el registro de las clases voxel requeridas.
+**Verificado en CI:**
+- Godot 4.7.2 instala y ejecuta el smoke test de las clases nativas de Voxel Tools.
+- La escena principal arranca en Linux sin errores de GDScript ni errores de runtime detectados por el flujo.
+- El SDK/NDK y las plantillas oficiales Android de Godot se instalan correctamente.
+- Se exporta un APK de depuración Android ARM64.
+- El APK incluye la biblioteca nativa de Voxel Tools en `lib/arm64-v8a/`.
+- El artefacto de CI se publica con el nombre `deepstar-foundry-prototype-android-arm64`.
 
-**Pendiente:** completar exportación APK Android ARM64, ejecutar el APK en un dispositivo real, validar la escena y controles en tiempo real, probar edición y persistencia en ejecución y medir rendimiento.
+**Todavía pendiente:**
+- Instalar y ejecutar el APK en un teléfono Android ARM64 real.
+- Confirmar visualmente que el terreno aparece y sus colisiones funcionan en ejecución móvil.
+- Probar caminar, saltar, cámara táctil y excavación con controles reales.
+- Excavar, cerrar/reabrir y comprobar que el bloque editado persiste en SQLite.
+- Medir FPS, CPU, GPU, memoria, temperatura y estabilidad en dispositivos representativos.
+- Probar streaming al alejarse y volver a una región editada.
+- Probar coordenadas globales grandes y desplazamiento del origen; el mundo de radio de 30 millones todavía no está implementado en el prototipo.
 
-La próxima entrega debe contener un proyecto que abra en Godot y una primera escena comprobable, no otro documento general.
+La exportación valida el empaquetado y la presencia de la biblioteca nativa; no demuestra por sí sola que el APK funcione correctamente en un teléfono ni que el rendimiento sea suficiente. El enlace y el procedimiento de prueba física están en `docs/PROTOTYPE_TESTING.md`.
+
 
 ---
 
