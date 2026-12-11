@@ -22,8 +22,8 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.37.0.
-- `docs/GDD.md`: versión 1.37.0.
+- `README.md`: GDD 1.39.0.
+- `docs/GDD.md`: versión 1.39.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.37.0.
 - `docs/DECISIONS.md`: decisiones aprobadas hasta D-056; contiene además recomendaciones y requisitos pendientes.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
