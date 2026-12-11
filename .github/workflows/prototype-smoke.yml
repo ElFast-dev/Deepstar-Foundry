@@ -44,10 +44,7 @@ jobs:
       - name: Verify Godot version
         run: godot --version
 
-      - name: Import and parse the prototype project
-        run: godot --headless --editor --path prototypes/godot_android --quit
-
-      - name: Verify native Voxel Tools classes
+      - name: Verify native Voxel Tools classes and project scripts
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
 
   android-arm64-export:
