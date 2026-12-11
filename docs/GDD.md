@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.51.0  
+> **Versión:** 1.52.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -109,12 +109,12 @@ El propietario ha aprobado el modelo B: cada bloque completo del **terreno** rep
 
 Distinguimos tres conceptos:
 - **Voxel del terreno:** cubo de un metro que se excava, coloca o modifica.
-- **Cuadrícula de construcción:** referencia para ubicar y alinear instalaciones; sus reglas precisas todavía deben definirse.
+- **Cuadrícula de construcción universal (D-064):** referencia compartida para ubicar y alinear todas las instalaciones colocables; se compone de celdas de 1 m alineadas con el origen y los ejes del mundo.
 - **Geometría de los objetos:** máquinas, cintas, tuberías, puertas, cables y accesorios pueden medir menos de un metro y no necesitan llenar un bloque completo.
 
-Esta decisión conserva una escala clara para el terreno sin obligar a que toda la maquinaria tenga proporciones cúbicas. No significa que todos los objetos tengan colocación libre: las reglas de anclaje, alineación, colisión y ocupación se definirán aparte.
+Esta decisión conserva una escala clara para el terreno sin obligar a que toda la maquinaria tenga proporciones cúbicas. La geometría, la huella reservada, la colisión, los puertos y las zonas de acceso son conceptos separados. Sus reglas específicas se definirán por familia de objeto.
 
-El metro es la resolución base del terreno; no impide que los modelos, componentes, efectos y detalles visuales utilicen geometría más fina.
+El metro es la resolución base del terreno y de la cuadrícula de colocación; no impide que los modelos, componentes, efectos y detalles visuales utilicen geometría más fina. D-065 establece que las máquinas y construcciones normales solo rotan horizontalmente en incrementos de 90 grados (norte, este, sur y oeste).
 
 ### 6.2 Representación desde el espacio
 
@@ -864,7 +864,7 @@ No se debe asumir que las siguientes características existen hasta que se decid
 - Consumo energético de las máquinas, generadores y red eléctrica.
 - Vehículos y transporte de jugadores.
 - Geometría, colocación, alcance, buffer, consumo y tasa de la primera perforadora D-043; automatización de construcción y máquinas mineras posteriores.
-- Reglas de colocación, alineación, anclaje, colisión y ocupación de máquinas y construcciones sobre el terreno de un metro.
+- Huella exacta en celdas, anclaje, colisión, apoyos y zonas de acceso específicas de cada familia de máquinas y construcciones, partiendo de la cuadrícula universal D-064 y la orientación D-065.
 - Unidad de presentación de las reservas minerales (unidades abstractas, kg o toneladas).
 - Valores de reserva inicial por tipo de bloque y unidades de presentación de reservas (unidades abstractas, kg o toneladas).
 - Cantidad extraída por ciclo de minería manual y tasas de extracción de cada máquina.
@@ -895,6 +895,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.52.0 — 11 de diciembre de 2026
+
+- Se registran D-064 y D-065: cuadrícula universal de colocación de 1 m alineada con el mundo y rotación horizontal en incrementos de 90 grados.
+- Se aclara que el volumen reservado por una instalación es independiente de su geometría visible, colisión, puertos y zonas de acceso.
+- Se añade el flujo profesional de producción de assets: Blender como herramienta principal, Godot/glTF para escenas completas, OBJ/MeshResource para modelos voxel de celda y Material Maker como herramienta opcional.
+- Se especifica que los elementos naturales voxel y las máquinas completas siguen flujos geométricos distintos.
 
 ### Revisión 1.51.0 — 11 de diciembre de 2026
 
