@@ -5,6 +5,7 @@ const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const VIEW_DISTANCE: int = 32
 const AUTOSAVE_INTERVAL: float = 20.0
 const EXCAVATION_RANGE: float = 7.0
+const MINING_PROGRESS_RETENTION_MSEC: int = 5000
 const MINING_PROFILES: Dictionary = {
 	1: {
 		"name": "Piedra",
@@ -54,8 +55,6 @@ var _terrain: Node3D
 var _player: CharacterBody3D
 var _camera: Camera3D
 var _status_label: Label
-var _mining_label: Label
-var _mining_progress: ProgressBar
 var _fps_label: Label
 var _look_hint: Label
 var _hud_root: Control
@@ -63,17 +62,19 @@ var _debug_panel: PanelContainer
 var _debug_info_label: Label
 var _debug_status_label: Label
 var _joystick: Control
-var _mining_button: Button
 var _jump_button: Button
+var _selection_outline: MeshInstance3D
 var _is_exiting: bool = false
 
 var _mining_active: bool = false
-var _mining_elapsed: float = 0.0
-var _mining_required_seconds: float = 0.0
-var _mining_refresh_clock: float = 0.0
-var _mining_position: Vector3i = Vector3i.ZERO
-var _mining_voxel_id: int = -1
-var _mining_profile_name: String = ""
+var _mining_work: Dictionary = {}
+var _current_aimed_voxel: Dictionary = {}
+var _current_mining_position: Vector3i = Vector3i.ZERO
+var _current_mining_voxel_id: int = -1
+var _selection_refresh_clock: float = 0.0
+var _work_prune_clock: float = 0.0
+var _block_outline_enabled: bool = true
+var _resolution_3d_scale: float = 1.0
 var _debug_recording: bool = true
 var _show_performance_hud: bool = false
 var _debug_events: Array[String] = []
@@ -83,6 +84,7 @@ var _ui_refresh_clock: float = 0.0
 
 func _ready() -> void:
 	_session_started_msec = Time.get_ticks_msec()
+	_load_debug_preferences()
 	_record_debug_event("Inicio de sesión del prototipo.")
 	_create_environment()
 	if not _create_voxel_terrain():
@@ -90,6 +92,7 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	_create_player()
+	_create_selection_outline()
 	_create_hud()
 	_start_autosave_timer()
 	_record_debug_event("Mundo voxel y personaje inicializados.")
@@ -98,8 +101,19 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_selection_refresh_clock -= delta
+	if _selection_refresh_clock <= 0.0:
+		_selection_refresh_clock = 0.06
+		_current_aimed_voxel = _get_aimed_voxel()
+		_update_selection_outline(_current_aimed_voxel)
+
 	if _mining_active:
-		_update_mining(delta)
+		_update_mining(delta, _current_aimed_voxel)
+
+	_work_prune_clock -= delta
+	if _work_prune_clock <= 0.0:
+		_work_prune_clock = 0.5
+		_prune_mining_work()
 
 	_ui_refresh_clock -= delta
 	if _ui_refresh_clock <= 0.0:
@@ -243,22 +257,6 @@ func _create_hud() -> void:
 	_status_label.add_theme_constant_override("shadow_offset_y", 1)
 	_hud_root.add_child(_status_label)
 
-	_mining_label = Label.new()
-	_mining_label.text = "Apunta a un bloque y mantén MINAR"
-	_mining_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_mining_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
-	_mining_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.95))
-	_mining_label.add_theme_constant_override("shadow_offset_x", 1)
-	_mining_label.add_theme_constant_override("shadow_offset_y", 1)
-	_hud_root.add_child(_mining_label)
-
-	_mining_progress = ProgressBar.new()
-	_mining_progress.min_value = 0.0
-	_mining_progress.max_value = 100.0
-	_mining_progress.value = 0.0
-	_mining_progress.show_percentage = true
-	_hud_root.add_child(_mining_progress)
-
 	_fps_label = Label.new()
 	_fps_label.position = Vector2(18.0, 42.0)
 	_fps_label.add_theme_font_size_override("font_size", 14)
@@ -268,7 +266,7 @@ func _create_hud() -> void:
 	_hud_root.add_child(_fps_label)
 
 	_look_hint = Label.new()
-	_look_hint.text = "DESLIZA PARA MIRAR · MANTÉN PARA MINAR"
+	_look_hint.text = "MANTÉN PARA ROMPER · MUEVE PARA APUNTAR"
 	_look_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_look_hint.add_theme_font_size_override("font_size", 12)
 	_look_hint.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 0.82))
@@ -323,17 +321,6 @@ func _create_mobile_controls() -> void:
 	movement_caption.offset_bottom = -218.0
 	movement_caption.visible = is_mobile
 	_hud_root.add_child(movement_caption)
-
-	_mining_button = _make_hud_button("MINAR\nMANTENER", Vector2(158.0, 76.0), Color(0.56, 0.22, 0.12))
-	_mining_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_mining_button.offset_left = -184.0
-	_mining_button.offset_top = -100.0
-	_mining_button.offset_right = -24.0
-	_mining_button.offset_bottom = -24.0
-	_mining_button.visible = is_mobile
-	_mining_button.button_down.connect(_set_mining_active.bind(true))
-	_mining_button.button_up.connect(_set_mining_active.bind(false))
-	_hud_root.add_child(_mining_button)
 
 	_jump_button = _make_hud_button("SALTAR", Vector2(112.0, 66.0), Color(0.12, 0.34, 0.50))
 	_jump_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -425,6 +412,30 @@ func _create_debug_panel() -> void:
 	_debug_info_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel_column.add_child(_debug_info_label)
 
+	var outline_toggle := CheckButton.new()
+	outline_toggle.text = "Marcar contorno del bloque apuntado"
+	outline_toggle.button_pressed = _block_outline_enabled
+	outline_toggle.toggled.connect(_set_block_outline_enabled)
+	panel_column.add_child(outline_toggle)
+
+	var scale_label := Label.new()
+	scale_label.text = "Resolución 3D (menor puede mejorar FPS)"
+	scale_label.add_theme_color_override("font_color", Color(0.86, 0.91, 0.95))
+	panel_column.add_child(scale_label)
+
+	var scale_option := OptionButton.new()
+	scale_option.add_item("100 % — nativa", 0)
+	scale_option.add_item("85 % — equilibrada", 1)
+	scale_option.add_item("70 % — rendimiento", 2)
+	var scale_index: int = 0
+	if is_equal_approx(_resolution_3d_scale, 0.85):
+		scale_index = 1
+	elif is_equal_approx(_resolution_3d_scale, 0.70):
+		scale_index = 2
+	scale_option.select(scale_index)
+	scale_option.item_selected.connect(_on_resolution_scale_selected)
+	panel_column.add_child(scale_option)
+
 	var fps_toggle := CheckButton.new()
 	fps_toggle.text = "Mostrar FPS y memoria en pantalla"
 	fps_toggle.button_pressed = false
@@ -464,15 +475,9 @@ func _layout_hud() -> void:
 		return
 
 	var viewport_size: Vector2 = _hud_root.size
-	if _mining_label != null:
-		_mining_label.position = Vector2(viewport_size.x * 0.5 - 180.0, viewport_size.y - 82.0)
-		_mining_label.size = Vector2(360.0, 24.0)
 	if _look_hint != null:
-		_look_hint.position = Vector2(viewport_size.x * 0.66, viewport_size.y * 0.50)
-		_look_hint.size = Vector2(minf(220.0, viewport_size.x * 0.30), 22.0)
-	if _mining_progress != null:
-		_mining_progress.position = Vector2(viewport_size.x * 0.5 - 145.0, viewport_size.y - 54.0)
-		_mining_progress.size = Vector2(290.0, 18.0)
+		_look_hint.position = Vector2(viewport_size.x * 0.56, viewport_size.y * 0.68)
+		_look_hint.size = Vector2(minf(360.0, viewport_size.x * 0.40), 24.0)
 	if _debug_panel != null:
 		_debug_panel.size = Vector2(
 			maxf(280.0, minf(460.0, viewport_size.x - 32.0)),
@@ -505,44 +510,119 @@ func _set_mining_active(active: bool) -> void:
 
 	_mining_active = active
 	if active:
-		_mining_refresh_clock = 0.0
-		_record_debug_event("Se inició la minería mantenida.")
+		_record_debug_event("Se inició la minería por contacto.")
 	else:
-		_reset_mining_progress()
-		_record_debug_event("Se detuvo la minería.")
+		_current_mining_voxel_id = -1
+		_record_debug_event("Se soltó el contacto de minería; el avance queda guardado temporalmente.")
 
 
-func _update_mining(delta: float) -> void:
-	_mining_refresh_clock -= delta
-	if _mining_refresh_clock <= 0.0:
-		_mining_refresh_clock = 0.08
-		var target: Dictionary = _get_aimed_voxel()
-		if target.is_empty():
-			_reset_mining_target()
-			_mining_label.text = "Apunta a un bloque dentro del alcance"
-			return
+func _update_mining(delta: float, target: Dictionary) -> void:
+	if target.is_empty():
+		_current_mining_voxel_id = -1
+		return
 
-		var target_position: Vector3i = target["position"]
-		var target_id: int = int(target["id"])
-		if target_position != _mining_position or target_id != _mining_voxel_id:
-			_mining_position = target_position
-			_mining_voxel_id = target_id
-			_mining_elapsed = 0.0
-			var profile: Dictionary = _get_mining_profile(target_id)
-			_mining_profile_name = str(profile.get("name", "Bloque"))
-			_mining_required_seconds = maxf(0.1, float(profile.get("seconds", 2.0)))
-			_mining_progress.value = 0.0
-			_record_debug_event(
-				"Objetivo de minería: %s en %s." % [_mining_profile_name, str(_mining_position)]
-			)
+	var target_position: Vector3i = target["position"]
+	var target_id: int = int(target["id"])
+	_current_mining_position = target_position
+	_current_mining_voxel_id = target_id
 
-	_mining_elapsed += delta
-	var progress: float = clampf(_mining_elapsed / _mining_required_seconds, 0.0, 1.0)
-	_mining_progress.value = progress * 100.0
-	_mining_label.text = "%s  |  %.0f%%" % [_mining_profile_name, progress * 100.0]
+	var effort: Dictionary = _apply_mining_effort(
+		target_position,
+		target_id,
+		delta,
+		Time.get_ticks_msec()
+	)
+	if effort.is_empty():
+		return
 
-	if progress >= 1.0:
-		_finish_mining_block()
+	if bool(effort.get("completed", false)):
+		_finish_mining_block(
+			target_position,
+			target_id,
+			str(effort.get("name", "Bloque"))
+		)
+
+
+func _apply_mining_effort(
+	position: Vector3i,
+	voxel_id: int,
+	delta: float,
+	now_msec: int = -1
+) -> Dictionary:
+	if now_msec < 0:
+		now_msec = Time.get_ticks_msec()
+
+	var profile: Dictionary = _get_mining_profile(voxel_id)
+	var record: Dictionary = _mining_work.get(position, {})
+	var is_new_record: bool = record.is_empty()
+	if not is_new_record:
+		is_new_record = (
+			int(record.get("voxel_id", -1)) != voxel_id
+			or now_msec - int(record.get("last_work_msec", 0)) > MINING_PROGRESS_RETENTION_MSEC
+		)
+
+	if is_new_record:
+		record = {
+			"voxel_id": voxel_id,
+			"elapsed": 0.0
+		}
+		_record_debug_event(
+			"Se inició o reinició el avance de %s en %s."
+			% [str(profile.get("name", "Bloque")), str(position)]
+		)
+
+	var elapsed: float = float(record.get("elapsed", 0.0)) + maxf(delta, 0.0)
+	var required_seconds: float = maxf(0.1, float(profile.get("seconds", 2.0)))
+	record["voxel_id"] = voxel_id
+	record["elapsed"] = elapsed
+	record["last_work_msec"] = now_msec
+	_mining_work[position] = record
+
+	var completed: bool = elapsed >= required_seconds
+	return {
+		"name": str(profile.get("name", "Bloque")),
+		"elapsed": elapsed,
+		"required_seconds": required_seconds,
+		"progress_fraction": clampf(elapsed / required_seconds, 0.0, 1.0),
+		"completed": completed
+	}
+
+
+func _prune_mining_work(now_msec: int = -1) -> void:
+	if now_msec < 0:
+		now_msec = Time.get_ticks_msec()
+
+	for position in _mining_work.keys():
+		var record: Dictionary = _mining_work[position]
+		var last_work_msec: int = int(record.get("last_work_msec", 0))
+		if now_msec - last_work_msec > MINING_PROGRESS_RETENTION_MSEC:
+			_mining_work.erase(position)
+
+
+func _finish_mining_block(
+	position: Vector3i,
+	voxel_id: int,
+	profile_name: String
+) -> void:
+	if _terrain == null:
+		return
+
+	var voxel_tool: Object = _terrain.call("get_voxel_tool")
+	var type_channel: int = ClassDB.class_get_integer_constant("VoxelBuffer", "CHANNEL_TYPE")
+	voxel_tool.set("channel", type_channel)
+	var current_id: int = int(voxel_tool.call("get_voxel", position))
+
+	if current_id == voxel_id:
+		voxel_tool.call("set_voxel", position, 0)
+		_record_debug_event(
+			"Bloque excavado: %s (ID %d) en %s."
+			% [profile_name, voxel_id, str(position)]
+		)
+		_update_status_message("Bloque excavado: " + profile_name)
+		_save_modified_blocks()
+
+	_mining_work.erase(position)
+	_current_mining_voxel_id = -1
 
 
 func _get_aimed_voxel() -> Dictionary:
@@ -565,6 +645,99 @@ func _get_aimed_voxel() -> Dictionary:
 		return {}
 
 	return {"position": hit_position, "id": voxel_id}
+
+
+func _create_selection_outline() -> void:
+	var outline_mesh := ImmediateMesh.new()
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = Color(0.22, 1.0, 0.55, 1.0)
+	material.no_depth_test = false
+	material.render_priority = 1
+	outline_mesh.surface_begin(Mesh.PRIMITIVE_LINES, material)
+
+	var low: float = -0.505
+	var high: float = 0.505
+	for x in [low, high]:
+		for z in [low, high]:
+			outline_mesh.surface_add_vertex(Vector3(x, low, z))
+			outline_mesh.surface_add_vertex(Vector3(x, high, z))
+	for y in [low, high]:
+		for z in [low, high]:
+			outline_mesh.surface_add_vertex(Vector3(low, y, z))
+			outline_mesh.surface_add_vertex(Vector3(high, y, z))
+	for y in [low, high]:
+		for x in [low, high]:
+			outline_mesh.surface_add_vertex(Vector3(x, y, low))
+			outline_mesh.surface_add_vertex(Vector3(x, y, high))
+	outline_mesh.surface_end()
+
+	_selection_outline = MeshInstance3D.new()
+	_selection_outline.name = "VoxelSelectionOutline"
+	_selection_outline.mesh = outline_mesh
+	_selection_outline.visible = false
+	_selection_outline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_selection_outline)
+
+
+func _update_selection_outline(target: Dictionary) -> void:
+	if _selection_outline == null:
+		return
+	if not _block_outline_enabled or target.is_empty() or _terrain == null:
+		_selection_outline.visible = false
+		return
+
+	var voxel_position: Vector3i = target["position"]
+	var local_center: Vector3 = Vector3(voxel_position) + Vector3.ONE * 0.5
+	_selection_outline.global_position = _terrain.to_global(local_center)
+	_selection_outline.visible = true
+
+
+func _set_block_outline_enabled(enabled: bool) -> void:
+	_block_outline_enabled = enabled
+	if not enabled and _selection_outline != null:
+		_selection_outline.visible = false
+	_save_debug_preferences()
+	_record_debug_event(
+		"Contorno del bloque: " + ("activado" if enabled else "desactivado")
+	)
+
+
+func _on_resolution_scale_selected(index: int) -> void:
+	var scales: Array[float] = [1.0, 0.85, 0.70]
+	if index < 0 or index >= scales.size():
+		return
+	_resolution_3d_scale = scales[index]
+	get_viewport().scaling_3d_scale = _resolution_3d_scale
+	_save_debug_preferences()
+	_update_debug_status(
+		"Resolución 3D: %d %%." % int(round(_resolution_3d_scale * 100.0))
+	)
+	_record_debug_event(
+		"Escala 3D cambiada a %d %%." % int(round(_resolution_3d_scale * 100.0))
+	)
+
+
+func _load_debug_preferences() -> void:
+	var config := ConfigFile.new()
+	if config.load("user://deepstar_settings.cfg") == OK:
+		_block_outline_enabled = bool(
+			config.get_value("debug", "block_outline_enabled", true)
+		)
+		_resolution_3d_scale = float(
+			config.get_value("graphics", "resolution_3d_scale", 1.0)
+		)
+	_resolution_3d_scale = clampf(_resolution_3d_scale, 0.70, 1.0)
+	get_viewport().scaling_3d_scale = _resolution_3d_scale
+
+
+func _save_debug_preferences() -> void:
+	var config := ConfigFile.new()
+	config.set_value("debug", "block_outline_enabled", _block_outline_enabled)
+	config.set_value("graphics", "resolution_3d_scale", _resolution_3d_scale)
+	var error: Error = config.save("user://deepstar_settings.cfg")
+	if error != OK:
+		push_warning("Could not save Deepstar debug preferences: " + str(error))
 
 
 func _get_mining_profile(voxel_id: int) -> Dictionary:
@@ -782,13 +955,15 @@ func _build_debug_report() -> Dictionary:
 		"generated_at_utc": Time.get_datetime_string_from_system(true),
 		"game": {
 			"name": str(ProjectSettings.get_setting("application/config/name")),
-			"prototype_build": "android-touch-mining-debug-01",
+			"prototype_build": "android-voxel-select-mine-03",
 			"debug_build": OS.is_debug_build(),
 			"session_uptime_seconds": _get_uptime_seconds(),
 			"mining_active": _mining_active,
-			"mining_target_id": _mining_voxel_id,
-			"mining_target_name": _mining_profile_name,
-			"mining_progress_percent": _mining_progress.value if _mining_progress != null else 0.0,
+			"mining_target_id": _current_mining_voxel_id,
+			"mining_target_position": str(_current_mining_position),
+			"mining_progress_cache_count": _mining_work.size(),
+			"mining_progress_retention_seconds": 5,
+			"selection_outline_enabled": _block_outline_enabled,
 			"mining_profiles": MINING_PROFILES
 		},
 		"engine": {
@@ -802,7 +977,9 @@ func _build_debug_report() -> Dictionary:
 		"terrain": terrain_info,
 		"debug_settings": {
 			"performance_hud": _show_performance_hud,
-			"event_recording": _debug_recording
+			"event_recording": _debug_recording,
+			"block_outline_enabled": _block_outline_enabled,
+			"resolution_3d_scale": _resolution_3d_scale
 		},
 		"recent_events": _debug_events.duplicate(),
 		"privacy": {
