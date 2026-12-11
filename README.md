@@ -18,7 +18,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 ## Estado del proyecto
 
 **Fase:** primer prototipo técnico; validación física pendiente.  
-**Versión del GDD:** 1.37.0.  
+**Versión del GDD:** 1.39.0.  
 **Motor base del primer prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`), con Unity 6.7 LTS como respaldo (D-056).  
 **Entregable activo:** instalar y probar el primer APK de depuración Android ARM64 en un dispositivo real. Comprobar arranque, terreno cúbico, movimiento, cámara táctil, excavación, colisiones y persistencia. La visión global guía el desarrollo, pero no se exige diseñar todos los sistemas antes de construir.
 
