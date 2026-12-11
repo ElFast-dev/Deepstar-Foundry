@@ -2,9 +2,7 @@ extends SceneTree
 ## Regression test for the project's Spanish and English localization resources.
 
 const EXPECTED_HEADERS := PackedStringArray(["keys", "es", "en"])
-var _csv_entry_count: int = 0
-
-const REQUIRED_KEYS :=
+const REQUIRED_KEYS := PackedStringArray([
 	"GAME_TITLE",
 	"MENU_SETTINGS",
 	"SETTINGS_LANGUAGE_LABEL",
@@ -17,6 +15,8 @@ const REQUIRED_KEYS :=
 	"ORE_COPPER_NAME",
 	"UI_FUEL_ENERGY_REMAINING"
 ])
+
+var _csv_entry_count: int = 0
 
 
 func _initialize() -> void:
