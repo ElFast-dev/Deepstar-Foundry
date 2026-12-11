@@ -103,18 +103,18 @@ La vista estratégica no debe ser un segundo mundo independiente. Debe consultar
 
 El jugador comienza en un planeta con un terreno tridimensional voxel que puede explorar y modificar. La representación jugable desde la superficie y el subsuelo no necesita utilizar una geometría esférica completa.
 
-#### Escala base del voxel — decisión aprobada
+#### Escala base del voxel y cuadrícula universal de construcción — decisiones aprobadas
 
-El propietario ha aprobado el modelo B: cada bloque completo del **terreno** representa un cubo de **1 × 1 × 1 metro (1 m³)**, mientras que las máquinas y objetos pueden tener dimensiones propias, incluidas dimensiones submétricas.
+El propietario ha aprobado el modelo B: cada bloque completo del **terreno** representa un cubo de **1 × 1 × 1 metro (1 m³)**. Por D-064, todas las máquinas, construcciones e instalaciones colocables utilizan una cuadrícula universal formada por celdas de 1 × 1 × 1 m, alineada con el origen y los ejes del mundo establecidos en D-041.
 
 Distinguimos tres conceptos:
-- **Voxel del terreno:** cubo de un metro que se excava, coloca o modifica.
-- **Cuadrícula de construcción universal (D-064):** referencia compartida para ubicar y alinear todas las instalaciones colocables; se compone de celdas de 1 m alineadas con el origen y los ejes del mundo.
-- **Geometría de los objetos:** máquinas, cintas, tuberías, puertas, cables y accesorios pueden medir menos de un metro y no necesitan llenar un bloque completo.
+- **Voxel del terreno:** cubo de un metro que se excava, coloca o modifica dentro del terreno.
+- **Cuadrícula de construcción universal (D-064):** referencia compartida de colocación; cada objeto colocable reserva un conjunto de celdas completas, con cantidades enteras en cada eje. Puede ocupar varias celdas y no necesita ser cúbico.
+- **Geometría de los objetos:** la forma visible de máquinas, cintas, tuberías, puertas, cables y accesorios puede ser submétrica, escalonada, cilíndrica o irregular y no necesita llenar todas las celdas reservadas. Un componente que solo existe en el inventario no se convierte por ello en un bloque colocable.
 
-Esta decisión conserva una escala clara para el terreno sin obligar a que toda la maquinaria tenga proporciones cúbicas. La geometría, la huella reservada, la colisión, los puertos y las zonas de acceso son conceptos separados. Sus reglas específicas se definirán por familia de objeto.
+La cuadrícula determina la posición y el volumen reservado, no la forma visual de la instalación. La geometría visible, la huella reservada, la colisión física, los puertos logísticos y las zonas de acceso son conceptos separados. Sus detalles concretos (celdas de huella, anclaje, apoyos, colisiones y accesos) se definirán por familia de objeto.
 
-El metro es la resolución base del terreno y de la cuadrícula de colocación; no impide que los modelos, componentes, efectos y detalles visuales utilicen geometría más fina. D-065 establece que las máquinas y construcciones normales solo rotan horizontalmente en incrementos de 90 grados (norte, este, sur y oeste).
+Por D-065, las máquinas y construcciones normales rotan horizontalmente en incrementos de 90 grados (norte, este, sur y oeste). El metro es la resolución base del terreno y de la cuadrícula de colocación; no impide que los modelos, componentes, efectos y detalles visuales utilicen geometría más fina.
 
 ### 6.2 Representación desde el espacio
 
