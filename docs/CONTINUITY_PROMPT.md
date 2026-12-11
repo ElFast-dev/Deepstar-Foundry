@@ -24,15 +24,18 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 Archivos principales verificados en esta rama:
 
-- `README.md`: GDD 1.54.0.
-- `docs/GDD.md`: versión 1.54.0.
+- `README.md`: GDD 1.56.0.
+- `docs/GDD.md`: versión 1.56.0.
 - `docs/DECISIONS.md`: decisiones confirmadas hasta D-068.
+- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con tres nombres canónicos iniciales aprobados por D-068.
+- `docs/ASSET_PRODUCTION_PIPELINE.md`: flujo profesional de producción de assets.
+- `docs/FIRST_MINING_DRILL_PROPOSAL.md`: propuesta de la primera perforadora; el reparto rotativo de cuatro columnas está confirmado por D-066.
 - `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe; D-068 aprueba Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace.
 - `docs/GAMEPLAY_LOOP.md`: ciclo de juego y progresión; revisar su versión actual al iniciar.
 - `docs/WORKFLOW.md`: desarrollo incremental; primera rebanada visual jugable como entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.7; la APK 0.3.7 fue aceptada físicamente por el propietario.
+- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.7, CI 0.4.0 bilingüe y prueba física 0.4.0 pendiente.
 - `docs/ART_DIRECTION.md`: guía aprobada de dirección voxel industrial estilizada D-063.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
@@ -51,10 +54,12 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/ART_DIRECTION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/TERMINOLOGY_AND_LOCALIZATION.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/ASSET_PRODUCTION_PIPELINE.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/FIRST_MINING_DRILL_PROPOSAL.md
 
-**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú y controles personalizables. La 0.3.6 fue validada físicamente en el SM-A035M. La 0.3.7 incorpora la barra fija de acciones; CI Linux y Android ARM64 superadas y aceptación física del propietario el 11 de diciembre de 2026. D-062 fija la altura del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-066 confirma el reparto rotativo de la perforadora; D-067 establece español latinoamericano e inglés; y D-068 aprueba los tres primeros nombres bilingües. El entregable activo continúa siendo la primera rebanada visual jugable 0.4.0, cuya APK superó CI pero requiere validación física en el SM-A035M.
+**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.7 fue aceptada físicamente por el propietario el 11 de diciembre de 2026. D-062 fija el robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 y D-065 establecen la cuadrícula universal de 1 m y rotación en pasos de 90°; D-066 confirma extracción rotativa en cuatro columnas; D-067 define español latinoamericano e inglés; D-068 aprueba los tres primeros nombres bilingües. La rama `feature/visual-slice-040` contiene la primera rebanada visual 0.4.0 y una base de localización de 118 claves. GitHub Actions run `48897520489` pasó CI Linux y Android ARM64; artefacto [APK 0.4.0 bilingüe](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48897520489/artifacts/16580512451), ID `16580512451`, 31.664.543 bytes, caduca el 25 de diciembre de 2026 a las 18:26:01 hora de Panamá. La prueba física en Samsung SM-A035M sigue pendiente. PR #1 permanece abierta en borrador y `main` sigue intacta.
 
-Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, TERMINOLOGY_AND_LOCALIZATION, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ART_DIRECTION, ASSET_PRODUCTION_PIPELINE, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama de trabajo vigente. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
+Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ART_DIRECTION, ASSET_PRODUCTION_PIPELINE, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama de trabajo vigente. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
 ---
 
@@ -390,12 +395,13 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD 1.51.0, DECISIONS hasta D-063, WORKFLOW, ART_DIRECTION y PROTOTYPE_TESTING.
-2. No repitas la validación de APK 0.3.7: el propietario ya aceptó esa versión.
-3. Construye la primera rebanada visual jugable según docs/ART_DIRECTION.md y D-063: terreno voxel de 1 m³, robot de 1,85 m, módulos de taladro/tala y muestras de roca/mineral, vegetación y una pieza industrial.
-4. Empieza con un greybox/escena pequeña, jugable y medible; conserva controles, minería, salto, colisión y persistencia.
-5. Evalúa la legibilidad y el rendimiento en el SM-A035M antes de ampliar contenido. Mantén 70 % + MSAA 2× como referencia, no como preset definitivo.
-6. Distingue siempre qué está validado por CI y qué se ha probado físicamente.
+1. Consulta README, GDD 1.56.0, DECISIONS hasta D-068, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, ASSET_PRODUCTION_PIPELINE, WORKFLOW, ART_DIRECTION y PROTOTYPE_TESTING.
+2. No repitas la prueba física de APK 0.3.7: ya fue aceptada por el propietario.
+3. La rebanada visual 0.4.0 y la base bilingüe inicial ya están implementadas y pasaron CI Linux/Android ARM64 en run 48897520489; no presentarlas como probadas físicamente.
+4. Próximo paso: instalar APK 0.4.0 como actualización sobre 0.3.7 en Samsung SM-A035M, sin borrar datos; comprobar cambio de idioma, reinicio, guardado, legibilidad y controles a 1600×720.
+5. Mantén los límites documentados: robot/árbol/máquina son placeholders y la cobertura de localización es parcial; no afirmar que todos los sistemas futuros están traducidos.
+6. Mantén PR #1 en borrador hasta recibir validación física. No fusionar a `main` sin autorización.
+7. Distingue siempre qué está validado por CI y qué se ha probado físicamente.
 
 ## 13. Estado Android, minería, benchmark y comienzo del mundo/personaje
 
