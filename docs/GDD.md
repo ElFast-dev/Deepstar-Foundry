@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.46.0  
+> **Versión:** 1.47.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** validar físicamente la corrección del benchmark de la APK 0.3.4: fotogramas realmente dibujados, métricas CPU/GPU disponibles y capturas PNG sin pérdida.
+> **Entregable activo:** diseñar y construir la primera rebanada visual jugable del planeta inicial y el robot humanoide de 2 metros, preservando los controles/minería y el presupuesto de rendimiento validado en SM-A035M.
 
 ## 1. Visión del juego
 
@@ -740,6 +740,52 @@ No se ha elegido todavía una escala ni un método de antialiasing definitivo. E
 
 CI Linux y Android ARM64 de 0.3.4 superada en el run 48817461275, artefacto 16540506613. La validación física del nuevo procedimiento queda pendiente.
 
+### 7.33 Resultados físicos del benchmark 0.3.4 y cierre de la comparación inicial
+
+El propietario ejecutó físicamente la APK 0.3.4 en el Samsung SM-A035M (Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600×720 a 60 Hz, viewport 1280×720). Informe: `Deepstar_Benchmark_20261211_160824.zip`, run `20261211_160824`, generado el 11 de diciembre de 2026 a las 16:10:28 UTC.
+
+**Integridad de la ejecución:** 17 de 17 muestras completadas; 15 combinaciones y dos controles; cinco capturas PNG de 1280×720; JSON, CSV y README presentes. El benchmark informa que el mundo/SQLite no fue modificado. Los tiempos de renderizado CPU y GPU estuvieron disponibles en las 17 muestras.
+
+**Estabilidad de referencia:** 59,0545 FPS antes y 59,6590 FPS después; variación +1,0236 %. La ejecución queda dentro del umbral y no emite aviso de deriva. Esto demuestra estabilidad de rendimiento entre controles durante esa sesión, no una lectura de temperatura del SoC.
+
+| Escala 3D | Antialiasing | FPS promedio | GPU media (ms) | GPU p95 (ms) | Memoria vídeo media (MiB) |
+|---:|---|---:|---:|---:|---:|
+| 70 % | Desactivado | 54,09 | 11,84 | 17,11 | 63,78 |
+| 70 % | FXAA | 59,24 | 12,85 | 13,84 | 65,54 |
+| 70 % | MSAA 2× | 60,26 | 10,48 | 10,91 | 67,35 |
+| 70 % | MSAA 4× | 60,07 | 11,70 | 12,10 | 77,78 |
+| 70 % | SMAA 1× | 56,07 | 14,61 | 15,11 | 71,79 |
+| 85 % | Desactivado | 60,06 | 12,45 | 12,86 | 65,95 |
+| 85 % | FXAA | 40,18 | 17,19 | 21,00 | 68,57 |
+| 85 % | MSAA 2× | 50,08 | 13,77 | 17,24 | 71,69 |
+| 85 % | MSAA 4× | 56,86 | 13,96 | 15,47 | 86,67 |
+| 85 % | SMAA 1× | 40,17 | 18,40 | 19,91 | 78,39 |
+| 100 % | Desactivado | 40,11 | 21,96 | 23,99 | 67,86 |
+| 100 % | FXAA | 40,11 | 18,99 | 21,03 | 67,86 |
+| 100 % | MSAA 2× | 55,27 | 14,71 | 16,10 | 75,50 |
+| 100 % | MSAA 4× | 43,11 | 16,14 | 17,47 | 95,98 |
+| 100 % | SMAA 1× | 39,81 | 22,08 | 24,16 | 81,01 |
+
+Los tiempos medios de renderizado CPU se situaron aproximadamente entre 0,90 y 1,43 ms, mientras que los tiempos GPU medios variaron entre 10,48 y 22,08 ms. Esto apunta a presión principalmente del lado GPU en las configuraciones más costosas, pero no constituye una medición del tiempo total de scripts/simulación CPU. La documentación de RenderingServer distingue tiempo CPU dedicado al renderizado de tiempo GPU; no se deben confundir con el tiempo total de proceso del juego.
+
+El presupuesto teórico para un fotograma a 60 Hz es 16,67 ms. A 100 %, FXAA, SMAA y antialiasing desactivado rondaron 40 FPS; MSAA 4× alcanzó 43,11 FPS y MSAA 2× 55,27 FPS. A 70 %, MSAA 2× y 4× alcanzaron prácticamente 60 FPS, con GPU p95 de 10,91 y 12,10 ms respectivamente.
+
+### Análisis de capturas
+
+Las cinco capturas son PNG sin pérdida y muestran la misma cámara y escala 85 %. La imagen de MSAA 2× es idéntica byte por byte a la de antialiasing desactivado (cero píxeles distintos). MSAA 4× modifica 9.157 de 921.600 píxeles (0,994 %), concentrados en bordes de geometría/horizonte. SMAA modifica 81.937 píxeles (8,89 %) y FXAA 90.090 (9,78 %), con cambios más extendidos propios del postprocesado. Estos porcentajes cuantifican diferencias entre imágenes, no calidad perceptual; la escena actual es simple y no basta para declarar que MSAA 2× esté roto ni que el filtrado de pantalla sea visualmente mejor.
+
+### Conclusión y perfil provisional
+
+- **Mejor rendimiento medido:** 70 % + MSAA 2×: 60,26 FPS, GPU media 10,48 ms y p95 10,91 ms.
+- **Candidato de mayor suavizado geométrico:** 70 % + MSAA 4×: 60,07 FPS y GPU p95 12,10 ms, con mayor memoria de vídeo media (77,78 MiB frente a 67,35 MiB en MSAA 2×). Aún falta una captura visual a 70 % para comparar directamente.
+- **85 %:** sin AA alcanzó 60,06 FPS; MSAA 4× 56,86 FPS; SMAA y FXAA alrededor de 40 FPS. La muestra de 85 % + MSAA 2× dentro de la matriz dio 50,08 FPS, a pesar de que los dos controles de la misma configuración dieron aproximadamente 59 FPS. Ese valor se conserva como variabilidad no resuelta y no se promedia con los controles.
+- **100 %:** no es un objetivo fiable de 60 FPS en este dispositivo con esta escena y los modos probados.
+- **No se fija todavía el ajuste gráfico definitivo.** El juego necesita una escena visualmente representativa con el robot y el entorno inicial. Se conservarán las opciones DBG; el benchmark se repetirá cuando haya cambiado suficientemente la carga gráfica, no como una tarea recurrente sobre el mismo escenario vacío.
+
+El monitor `Performance.TIME_PROCESS` presentó p95 de 18–43 ms incluso en muestras cuyo contador de fotogramas dibujados indicó cerca de 60 FPS. Godot documenta que algunos monitores de Performance pueden no actualizarse en tiempo real y sufrir retrasos de hasta un segundo. Por ello, el FPS basado en `Engine.get_frames_drawn()` y los tiempos CPU/GPU de `RenderingServer` se usan como indicadores principales; los percentiles derivados de muestrear `TIME_PROCESS` en cada callback no se interpretan como una distribución fiable de intervalos de presentación. En una futura revisión del benchmark se podrá añadir una serie explícita de intervalos entre incrementos del contador de fotogramas.
+
+**Cierre:** el laboratorio 0.3.4 queda validado físicamente y la comparación inicial de rendimiento se considera suficiente para orientar el siguiente prototipo. No se requiere otra ejecución inmediata del mismo benchmark. El siguiente objetivo pasa al mundo y al robot jugable.
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -841,6 +887,14 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.47.0 — 11 de diciembre de 2026
+
+- Se incorpora el benchmark físico 0.3.4 del SM-A035M: 17/17 muestras, cinco PNG y métricas CPU/GPU disponibles; la referencia pasó de 59,05 a 59,66 FPS (+1,02 %).
+- Se observa mejor rendimiento en 70 % + MSAA 2× (60,26 FPS, GPU p95 10,91 ms) y 70 % + MSAA 4× (60,07 FPS, GPU p95 12,10 ms); 100 % no mantiene 60 FPS.
+- MSAA 2× y antialiasing desactivado generaron capturas idénticas a 85 % en la escena actual; no se fija un preset definitivo hasta probar el mundo y el robot con geometría representativa.
+- Se documenta la limitación observada en el monitor TIME_PROCESS y se priorizan fotogramas dibujados y tiempos CPU/GPU de RenderingServer.
+- Se cierra la validación del laboratorio 0.3.4; el siguiente entregable pasa a la primera rebanada visual jugable del planeta y el robot.
 
 ### Revisión 1.46.0 — 11 de diciembre de 2026
 
