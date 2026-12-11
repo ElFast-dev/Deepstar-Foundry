@@ -15,6 +15,7 @@ var _look_touch_index: int = -1
 var _mining_touch_position: Vector2 = Vector2.ZERO
 var _has_mining_touch: bool = false
 var _jump_requested: bool = false
+var _benchmark_locked: bool = false
 
 
 func _ready() -> void:
@@ -56,7 +57,17 @@ func get_mining_touch_position() -> Vector2:
 	return _mining_touch_position
 
 
+func set_benchmark_locked(locked: bool) -> void:
+	_benchmark_locked = locked
+	if locked:
+		_mobile_move_vector = Vector2.ZERO
+		_jump_requested = false
+		velocity = Vector3.ZERO
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _benchmark_locked:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -113,6 +124,10 @@ func _apply_look(relative_motion: Vector2) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _benchmark_locked:
+		velocity = Vector3.ZERO
+		return
+
 	var input_vector: Vector2 = Input.get_vector(
 		"move_left", "move_right", "move_forward", "move_back"
 	)
