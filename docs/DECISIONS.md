@@ -96,6 +96,8 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 
 
 
+| D-057 | En Android, la minería manual se realizará manteniendo el contacto táctil sobre la zona de apuntado: el juego resaltará con un contorno el bloque al que mira el jugador y el contacto continuo extraerá ese bloque. El mismo dedo podrá seguir girando la cámara y cambiar el objetivo sin soltar el contacto. Cada bloque conservará su propio avance de extracción durante **5 segundos** desde la última vez que se trabajó; volver a apuntarlo dentro de ese plazo reanuda el avance. No habrá botón MINAR ni barra de progreso permanente. El contorno se podrá activar/desactivar en las opciones DBG. | Confirmada por el propietario; 10 de diciembre de 2026. Implementación y segunda prueba física pendientes. El joystick de movimiento sigue siendo provisional y podrá rediseñarse. |
+
 ## Preguntas abiertas
 
 - ¿Habrá enemigos, combate o peligros ambientales?
