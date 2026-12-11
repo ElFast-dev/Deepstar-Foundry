@@ -327,11 +327,11 @@ La exportación ARM64 y CI están aprobados (run 48716651901). El siguiente hito
 - El joystick provisional, salto, panel DBG, copiar/guardar informe y estabilidad siguen funcionando.
 - Comparar escalas de resolución 3D 100 %, 85 % y 70 % en una escena equivalente, registrando FPS y sensación visual. La interfaz 2D debe seguir nítida.
 
-Instalación: 0.3.1 conserva el package ID `org.deepstarfoundry.prototype.touchdebug` y las builds futuras compartirán la clave estable de depuración. Al pasar desde 0.3.0 puede requerirse una desinstalación única de la app de prueba debido al certificado temporal previo; eso borra sus datos privados. La app original 0.1.0 debe conservarse sin desinstalarla ni borrar sus datos.
+Instalación: 0.3.1 usa `org.deepstarfoundry.prototype.touchdebug031`, separado del package ID de 0.3.0, para que ambas coexistan y no se borren los datos del mundo instalado. Mantener ese ID y la firma estable del workflow en las siguientes builds 0.3.x. La app original 0.1.0 también debe conservarse.
 
 Guía, hash, dispositivo y criterios completos: `docs/PROTOTYPE_TESTING.md`. Diseño técnico: `docs/ANDROID_CONTROLS_AND_DEBUG.md`.
 
-### Después de validar 0.3.0 físicamente
+### Después de validar 0.3.1 físicamente
 
 - Elegir una escala 3D predeterminada según las mediciones del mismo teléfono, sin perder la opción de cambiarla.
 - Corregir cualquier problema encontrado en el contorno, los gestos, la retención, colisión o persistencia.
@@ -388,10 +388,10 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 1. Consulta README, GDD, DECISIONS, WORKFLOW, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub.
 2. Comprueba D-054 a D-058, en especial D-057 (minería continua y progreso de cinco segundos) y D-058 (selección bajo el dedo y MSAA 2×).
-3. Reconoce que la APK 0.3.1 pasó CI Linux y Android ARM64; artefacto: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722189816/artifacts/16490583691.
+3. Reconoce que la APK 0.3.1 con package ID paralelo está en CI run 48722868112; consulta su artefacto tras completar Linux y Android ARM64.
 4. El siguiente entregable es analizar la prueba física de la APK 0.3.1 en el Samsung SM-A035M: verificar selección bajo el dedo, arrastre, prioridad de UI/joystick y resultado de MSAA 2×.
 5. Comparar las escalas 3D 100/85/70 % con el mismo lugar/ángulo y registrar FPS, frame time y percepción visual. No afirmar que una escala mejora rendimiento hasta medirlo.
-6. Mantener protegida la aplicación original 0.1.0. Las builds de prueba utilizan `org.deepstarfoundry.prototype.touchdebug`; 0.3.1 establece la firma de depuración estable, mientras que 0.3.0 anterior puede requerir desinstalación única para cambiar el certificado.
+6. Mantener instaladas tanto la aplicación original 0.1.0 como la app 0.3.0 existente. La 0.3.1 usa `org.deepstarfoundry.prototype.touchdebug031` para instalarse en paralelo y preservar el mundo anterior; mantener ese ID y la firma estable en las futuras actualizaciones.
 7. Tras completar esta validación, continuar ampliando la experiencia jugable, el mundo y la primera cadena industrial, sin convertir la documentación en bloqueo.
 8. Informar siempre qué está probado en CI y qué está probado físicamente; no confundir ambos.
 
