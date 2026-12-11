@@ -16,6 +16,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 - [Controles Android y diagnóstico](docs/ANDROID_CONTROLS_AND_DEBUG.md) — joystick visible, minería mantenida y captura de información del dispositivo.
 - [Dirección visual](docs/ART_DIRECTION.md) — guía voxel industrial estilizada aprobada para planeta, robot y maquinaria.
 - [Flujo profesional de producción de arte](docs/ASSET_PRODUCTION_PIPELINE.md) — Blender, materiales, modelos voxel, integración Godot, automatización y criterios de calidad.
+- [Propuesta de la primera perforadora](docs/FIRST_MINING_DRILL_PROPOSAL.md) — revisión de combustible, minería por columnas, energía, contaminación, logística, datos y simulación.
 - [Prompt de continuidad](docs/CONTINUITY_PROMPT.md) — contexto y estado del proyecto para continuar en otro chat.
 
 ## Estado del proyecto
