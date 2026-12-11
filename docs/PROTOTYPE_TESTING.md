@@ -395,19 +395,12 @@ CI Linux comprobó arranque, menú, pausa/reanudación, tamaño cuadrado mínimo
 
 Linux pasó arranque sin errores, menú/pausa, pruebas de UI ampliadas, DBG/JSON, benchmark y generación/excavación/persistencia voxel en SQLite. Android ARM64 exportó correctamente y comprobó que el APK contiene la biblioteca nativa Voxel Tools.
 
-### Prueba física pendiente — Samsung SM-A035M
+### Resultado de prueba física — Samsung SM-A035M, 0.3.6
 
-1. Instalar la 0.3.6 como actualización de la app de pruebas 0.3.5. No desinstalar la aplicación 0.1.0 ni borrar datos.
-2. Confirmar que aparece el menú principal al iniciar; entrar al mundo; abrir MENÚ; cambiar entre páginas de AJUSTES; reanudar y comprobar que el mundo permanece intacto.
-3. En CONTROLES TÁCTILES, ajustar el tamaño del joystick y de SALTAR; confirmar que SALTAR permanece cuadrado y cómodo.
-4. Mover ambos controles desde EDITAR POSICIONES EN PANTALLA; pulsar TERMINAR Y GUARDAR.
-5. Cambiar sensibilidad de cámara y comprobar en el mundo que el giro responde al valor nuevo.
-6. Cerrar completamente y reabrir el juego; confirmar que tamaños, posiciones y sensibilidad se conservan. Probar RESTABLECER CONTROLES.
-7. En la pantalla 1600×720, verificar que desaparecen las franjas negras laterales y que menú, HUD, joystick y SALTAR no quedan cortados. La cámara debe mostrar más espacio horizontal, sin deformar la escena.
-8. Probar Atrás de Android, pausa con joystick activo, movimiento, salto, cámara, minería táctil, colisión y guardado; comprobar que no queda ningún input atascado.
-9. Copiar el informe DBG y adjuntarlo si hay problemas; revisar `screen_pixels`, `viewport_pixels`, `content_scale_mode` y `content_scale_aspect`.
+**Validación física completada por el propietario.** Confirmó que el menú aparece al iniciar; entrar al mundo funciona; MENÚ pausa y reanuda sin perder el mundo; joystick y SALTAR pueden redimensionarse y moverse por separado; SALTAR permanece cuadrado; tamaños y posiciones se conservan al reiniciar; la sensibilidad funciona y persiste; RESTABLECER CONTROLES devuelve los valores iniciales; en 1600×720 desaparecen las franjas negras laterales; minería, salto, cámara, guardado y DBG funcionan; y Atrás de Android no deja controles atascados.
 
-**La CI no sustituye esta prueba física.** La versión 0.3.6 está lista para instalar, pero el menú y el ajuste panorámico no se declaran validados en el Samsung hasta recibir los resultados del propietario.
+**Observación pendiente de mejora:** algunos submenús requieren desplazamiento para llegar a acciones importantes. En especial, en EDITAR POSICIONES EN PANTALLA el propietario tenía que deslizar para encontrar TERMINAR Y GUARDAR. Los ajustes funcionales de 0.3.6 quedan validados; esta observación originó D-061 y la corrección de barra fija de 0.3.7.
+
 
 ## 16. APK 0.3.7 — barra fija de acciones del menú
 
