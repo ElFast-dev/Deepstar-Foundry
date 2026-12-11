@@ -38,6 +38,7 @@ El mismo paso de instalación se ejecuta automáticamente en GitHub Actions para
 - No hay botón MINAR ni barra de progreso permanente.
 - Botón SALTAR.
 - Panel DBG con HUD de rendimiento, resolución 3D 100/85/70 %, eventos y exportación de informe JSON por portapapeles/archivo.
+- MSAA 2× en 3D para reducir dientes de sierra; validar su coste visual y de rendimiento en el dispositivo.
 
 La escena solo genera piedra ID 1. Los perfiles de tierra, grava, carbón, cobre y hierro son datos preparados, pero no aparecen todavía como bloques del mundo. Tampoco están implementados drops, herramientas, inventario o mejoras. La cápsula sigue siendo un marcador visual, no el robot artístico definitivo.
 
