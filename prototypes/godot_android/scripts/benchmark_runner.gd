@@ -357,7 +357,11 @@ func _run_configuration(
 
 	host.call("_apply_benchmark_settings", scale_value, aa_index)
 	_update_overlay(test_label + "\nPreparando renderizado...", float(sequence - 1) / float(plan_total))
-	if not await _wait_for_seconds(WARMUP_SECONDS, "Estabilizando " + test_label):
+	var warmup_finished: bool = await _wait_for_seconds(
+		WARMUP_SECONDS,
+		"Estabilizando " + test_label
+	)
+	if not warmup_finished:
 		return {}
 
 	_update_overlay(test_label + "\nMidiendo 5 segundos...", float(sequence - 1) / float(plan_total))
