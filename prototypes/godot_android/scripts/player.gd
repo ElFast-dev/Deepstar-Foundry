@@ -24,8 +24,6 @@ var _jump_buffered: bool = false
 
 func _ready() -> void:
 	_install_default_input_map()
-	_add_voxel_viewer()
-
 	if not OS.has_feature("mobile"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -45,15 +43,6 @@ func _add_key_action(action_name: String, key_code: int) -> void:
 	var event := InputEventKey.new()
 	event.physical_keycode = key_code
 	InputMap.action_add_event(action_name, event)
-
-
-func _add_voxel_viewer() -> void:
-	var viewer := VoxelViewer.new()
-	viewer.name = "VoxelViewer"
-	viewer.view_distance = 32
-	viewer.requires_visuals = true
-	viewer.requires_collisions = true
-	camera.add_child(viewer)
 
 
 func _unhandled_input(event: InputEvent) -> void:
