@@ -2,82 +2,75 @@
 
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
-> **Dispositivo:** teléfono Android ARM64 del propietario; modelo y versión pendientes de recopilar mediante el panel DBG.  
-> **Estado:** primera build aprobada en prueba física. Segunda iteración exportada por CI; pendiente de instalar y probar. Se usa un identificador Android independiente para conservar intacta la primera instalación.
+> **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
+> **Estado:** las builds 0.1.0 y 0.2.0 fueron probadas por el propietario. La tercera iteración 0.3.0 está en exportación Android; su prueba física queda pendiente.
 
 ---
 
-## 1. APK de la segunda iteración — pendiente de prueba física
+## 1. Resultados de las dos primeras pruebas físicas
 
-- **Versión:** 0.2.0.
-- **Paquete Android independiente:** `org.deepstarfoundry.prototype.touchdebug`.
-- **Nombre visible:** Deepstar Foundry — Controles.
-- **Ejecución CI completa:** [run 48692719610](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610).
-- **Descarga del nuevo APK:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610/artifacts/16478160072).
-- **Artefacto ID:** `16478160072`.
-- **Tamaño del ZIP:** 31.560.954 bytes.
-- **SHA-256 del ZIP:** `a672c5f29b33eadffde85a71f1e3be1188567056999c260e34cbc8cd78312045`.
-- **Creado:** 10 de diciembre de 2026, 20:46:49 (Panamá).
-- **Caduca:** 24 de diciembre de 2026, 20:46:47 (Panamá).
+### Build 0.1.0 — base del mundo y personaje
 
-Esta APK se exportó correctamente en CI y contiene la biblioteca nativa Voxel Tools ARM64. El run 48692719610 terminó con los dos trabajos en éxito. Linux validó el arranque de escena, la interfaz, el informe DBG (panel, JSON y archivo guardado), la pulsación derecha para minar, el arrastre derecho para mirar y la integración de terreno/excavación/persistencia SQLite. Android validó la extensión nativa y la exportación ARM64.
+El propietario confirmó que la instalación, arranque, cielo/terreno, colisiones, desplazamiento, cámara, salto, excavación, guardado y persistencia funcionaban. No observó calentamiento excesivo, bloqueos ni caídas graves durante varios minutos.
 
-### Instalar sin perder la primera prueba
+### Build 0.2.0 — controles visibles y panel DBG
 
-Esta APK utiliza un identificador Android diferente al de la primera build. Aparecerá como una segunda aplicación y puede instalarse junto a la original. **No desinstales la primera aplicación:** conserva su mundo SQLite y sus datos como respaldo. La nueva aplicación tendrá su propio almacenamiento y empezará con un mundo de prueba separado.
+El propietario confirmó:
+- Los botones MINAR, SALTAR y DBG se veían claramente.
+- El joystick funcionaba bien, aunque su diseño no es definitivo.
+- El deslizamiento de cámara era fluido.
+- Mantener MINAR rompía la piedra con el tiempo previsto.
+- La interacción derecha permitía minar y cambiar de mirada.
+- Colisión, persistencia, salto, panel DBG, portapapeles y guardado del JSON funcionaban.
+- La sesión seguía estable, sin calentamiento excesivo ni caídas graves.
 
-## 2. Primera build probada
+El feedback de uso dio lugar a D-057: quitar el botón MINAR y la barra, seleccionar el bloque con contorno y conservar el progreso individual por bloque durante cinco segundos.
 
-- **Artefacto:** `deepstar-foundry-prototype-android-arm64`
-- **Ejecución CI:** [run 48680882366](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680882366)
-- **Descarga:** [APK ARM64 de depuración](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680882366/artifacts/16470874562)
-- **Artefacto ID:** `16470874562`
-- **SHA-256 del ZIP:** `dfbe0955a09faafa63d085e7dd207d5dce98cfb74eda4622f4f1cacddedceca5`
-- **Tamaño del ZIP:** 31.534.352 bytes.
+## 2. Perfil físico y rendimiento de referencia
 
-Descarga el ZIP de GitHub Actions, extráelo y abre `deepstar-foundry-prototype-arm64.apk`. El artefacto tiene una retención limitada de 14 días; puede volver a generarse desde CI si caduca.
+El informe identifica el dispositivo como **SM-A035M**, familia Samsung Galaxy A03, Android 13 (SDK 33), 8 núcleos lógicos, GPU Mali-G57, renderer Mobile sobre Vulkan y pantalla de 1600 × 720 a 60 Hz. El nombre del procesador reportado por Godot está vacío. La familia SM-A035M corresponde al Galaxy A03; Samsung publica variantes con 3 GB de RAM, pero no podemos deducir la capacidad exacta de este teléfono únicamente del código de modelo. Referencias: [ficha oficial Samsung Galaxy A03 SM-A035M](https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a03-black-32gb-sm-a035mzkaltm/) y [base de dispositivos SM-A035M](https://www.deviceinfo.app/devices/samsung/galaxy-a03/).
 
-## 3. Resultado comunicado por el propietario
+Dos muestras comunicadas mediante DBG:
 
-El propietario instaló y ejecutó la build en su teléfono Android. Resultado registrado:
+| Métrica | Informe 1 | Informe 2 |
+|---|---:|---:|
+| FPS | 31 | 37 |
+| Tiempo de proceso/fotograma reportado | 36,993 ms | 34,033 ms |
+| Tiempo de física | 5,650 ms | 7,151 ms |
+| Draw calls | 55 | 52 |
+| Objetos renderizados | 881 | 878 |
+| Nodos | 40 | 40 |
+| Objetos Godot | 1.901 | 1.900 |
+| Memoria estática del juego | 49,2 MiB | 49,2 MiB |
+| Pico de memoria estática | 54,0 MiB | 49,4 MiB |
+| Memoria de vídeo reportada | 47,3 MiB | 47,3 MiB |
 
-| Prueba | Resultado |
-|---|---|
-| Instalación del APK | Correcta |
-| Arranque sin cierre inesperado | Correcto |
-| Cielo y terreno cúbico visibles | Correcto |
-| Personaje cae y queda apoyado sobre el suelo | Correcto |
-| Desplazamiento táctil | Funciona; necesita controles visibles/mejorables |
-| Cámara mediante deslizamiento | Funciona; necesita controles visibles/mejorables |
-| Salto y aterrizaje | Funciona; necesita controles visibles/mejorables |
-| Excavación del bloque apuntado | Correcta |
-| Colisión se actualiza al excavar | Correcto |
-| Persistencia tras guardar, cerrar y volver a abrir | Correcta |
-| Estabilidad durante varios minutos | Correcta |
-| Calentamiento excesivo, bloqueos o caídas graves | No observados |
+Son dos instantáneas, no un promedio de una sesión sostenida ni una medición aislada de CPU y GPU. No se observó sobrecalentamiento según el propietario. Los valores de FPS quedan por debajo de 60 Hz, por lo que la siguiente iteración permite comparar escalas 3D de 100 %, 85 % y 70 % sin cambiar la resolución de la interfaz 2D. El escalado puede ayudar si el límite está en la GPU, pero hay que comprobarlo en el mismo dispositivo y en la misma escena.
 
-Esto cierra la validación física inicial de instalación, arranque, terreno, colisiones, excavación, persistencia y estabilidad básica. No constituye todavía una medición de rendimiento cuantitativa ni una certificación para todos los modelos Android.
+La temperatura física y la RAM total del dispositivo no están disponibles mediante la API portable usada. La cantidad de RAM exacta de la unidad todavía no está confirmada.
 
-## 4. Cambios incorporados en la segunda build
+## 3. APK 0.3.0 — nueva interacción de minería
 
-La primera build tenía zonas táctiles provisionales poco visibles. La nueva iteración del código introduce:
+La tercera iteración contiene:
 
-- Joystick dibujado y visible para mover al personaje.
-- En la zona derecha, mantener quieto el dedo para minar; arrastrar mueve la cámara y cancela la minería.
-- Botón visible **MINAR** como alternativa; se mantiene pulsado para acumular progreso.
-- Botón visible **SALTAR**.
-- Botón **DBG** para abrir el panel de depuración.
-- Barra de progreso y nombre del bloque al minar.
+- Joystick visible a la izquierda, todavía provisional.
+- Contorno alrededor del voxel al que apunta la cámara.
+- Opción DBG para activar/desactivar el contorno.
+- Mantener el contacto derecho inicia minería.
+- Arrastrar el dedo mientras se mantiene el contacto mueve la cámara y cambia el objetivo sin detener la minería.
+- No hay botón MINAR ni barra de progreso permanente.
+- Cada voxel mantiene su propio trabajo acumulado.
+- El avance vuelve a utilizarse al apuntar otra vez al mismo bloque dentro de cinco segundos.
+- Soltar el dedo detiene la acción, pero mantiene el avance durante esos cinco segundos.
+- Pasado el plazo sin trabajar el bloque, el avance se reinicia.
+- La rotura sigue modificando el voxel real, su colisión y el guardado SQLite.
+- DBG ofrece escalas de resolución 3D 100/85/70 %.
 
-La nueva build todavía no está exportada. El APK enlazado en la sección 1 es el anterior y no contiene estos cambios.
+El joystick se conserva porque el propietario lo considera funcional, pero no se ha aprobado como diseño definitivo.
 
-## 5. Sistema de minería mantenida
+### Perfiles de extracción preparados
 
-La excavación consulta por raycast el bloque al que apunta la cámara. Mientras el jugador mantiene pulsado MINAR, el juego acumula el tiempo de extracción del bloque actual y representa el progreso en pantalla. Si el objetivo cambia o se suelta el botón, se reinicia el progreso provisional.
-
-Los perfiles usan propiedades por ID de voxel, incluyendo nombre, dureza/tiempo base, herramienta requerida y perfil de recurso producido. Los tiempos son valores provisionales de prototipo y no son todavía balance final.
-
-| ID reservado | Perfil | Tiempo provisional |
+| ID | Perfil | Tiempo base provisional |
 |---:|---|---:|
 | 1 | Piedra | 1,6 s |
 | 2 | Tierra | 0,55 s |
@@ -86,77 +79,59 @@ Los perfiles usan propiedades por ID de voxel, incluyendo nombre, dureza/tiempo 
 | 5 | Mena de cobre | 2,2 s |
 | 6 | Mena de hierro | 2,6 s |
 
-**Limitación actual:** la escena solo genera y registra piedra (ID 1). Los perfiles restantes están preparados en el sistema de datos, pero esos materiales aún no se generan en el mundo y sus tiempos no se han podido validar en juego. Todavía no se implementan drops, inventario, herramientas desbloqueables, niveles de herramienta, bonificaciones ni penalizaciones; los campos de perfil dejan preparada su ampliación posterior.
+La escena sigue generando únicamente piedra ID 1. Los demás perfiles son datos preparados, no materiales ya disponibles en el mundo. Drops, inventario, herramientas, mejoras y modificadores todavía no están implementados.
 
-La extracción debe seguir eliminando el voxel real, actualizando su colisión y guardando la edición en SQLite. La nueva build debe volver a comprobar esos tres comportamientos usando la pulsación mantenida.
+## 4. Panel DBG
 
-## 6. Panel DBG e informe copiable
+El informe copiable contiene datos de modelo/sistema, pantalla, GPU/renderer, métricas de rendimiento, memoria consultable, estado del jugador, terreno, ajustes de diagnóstico y eventos recientes del propio juego.
 
-El panel DBG incluye opciones para:
+También permite:
+- Mostrar/ocultar el HUD de rendimiento.
+- Activar/desactivar el historial de eventos.
+- Activar/desactivar el contorno.
+- Cambiar la escala de resolución 3D a 100 %, 85 % o 70 %.
+- Copiar el informe JSON al portapapeles.
+- Guardarlo en `user://deepstar_debug_report.json`.
 
-- Mostrar u ocultar un HUD de FPS, tiempo de fotograma, memoria gráfica y memoria del proceso.
-- Activar o desactivar el historial de eventos relevantes del juego.
-- Copiar el informe técnico completo como texto JSON al portapapeles de Android.
-- Guardar el mismo informe en el almacenamiento privado del juego como `user://deepstar_debug_report.json`.
+El informe no incluye IMEI, número de serie, ubicación, contactos, archivos personales ni identificadores publicitarios. No es un volcado completo de Android ni sustituye `logcat`.
 
-El informe recopila, cuando la plataforma los ofrece:
+## 5. Verificación automática de la tercera iteración
 
-- Modelo del dispositivo, Android/versión/compilación reportada y nombre del procesador.
-- Cantidad de núcleos lógicos, idioma del dispositivo, resolución, DPI, escala, orientación y frecuencia de pantalla.
-- Nombre del adaptador gráfico, método y controlador de renderizado.
-- Versión exacta de Godot, tipo de build y configuración técnica del prototipo.
-- FPS, tiempo de fotograma y de física, memoria del proceso, memoria gráfica, objetos, nodos, llamadas de dibujo y estadísticas disponibles.
-- Posición, velocidad y estado de suelo del personaje; estado de la minería; estadísticas del terreno y últimos eventos registrados por el propio juego.
+GitHub Actions comprueba:
+1. Inicio del proyecto y ausencia de errores de script.
+2. Ausencia del botón MINAR y de la barra de progreso.
+3. Creación y visibilidad del contorno para un voxel apuntado.
+4. Contacto derecho que inicia minería y arrastre que mueve la cámara sin liberar la minería.
+5. Conservación del avance al cambiar de bloque, volver dentro de cinco segundos y soltar el contacto.
+6. Reinicio del avance después de cinco segundos.
+7. Activación/desactivación del contorno y cambio de la escala 3D.
+8. Serialización JSON, actualización del panel y guardado del informe.
+9. Generación voxel, excavación, persistencia SQLite y exportación Android ARM64 con biblioteca nativa.
 
-El informe **no** recopila IMEI, número de serie, identificadores publicitarios, contactos, archivos personales ni ubicación. No requiere permisos de ubicación.
+El run Linux/Android anterior de la misma iteración pasó esta batería ampliada en la parte Linux y exportó Android. El flujo dedicado a la versión del paquete 0.3.0 debe completar también la exportación y el artefacto antes de declarar la build entregable.
 
-### Límites de las métricas
+## 6. Lista de comprobación física para la APK 0.3.0
 
-No todas las características del hardware son accesibles desde la API portable del motor. Esta iteración no obtiene la RAM física total del teléfono, temperatura de batería/SoC ni todos los sensores térmicos. La memoria estática de Godot puede aparecer como 0 en builds de lanzamiento. El historial incluido registra eventos creados por el juego; no equivale al registro completo del sistema Android (`logcat`) ni captura por sí mismo un cierre fatal del proceso.
-
-Por tanto, el informe ofrecerá información técnica detallada y útil para diagnosticar el prototipo, pero no debe describirse como una lectura absoluta de cada dato interno del teléfono.
-
-## 7. Cómo entregar el informe
-
-Cuando esté instalada la siguiente build:
-
-1. Abre **DBG** dentro del juego.
-2. Activa **Mostrar FPS y memoria** y deja el juego funcionando durante una sesión donde aparezca el problema o la caída de rendimiento.
-3. Abre de nuevo DBG y pulsa **COPIAR INFORME DEL TELÉFONO**.
-4. Vuelve al chat y pega el contenido completo.
-
-Si el portapapeles falla, pulsa **GUARDAR INFORME EN EL JUEGO**. El archivo quedará en el almacenamiento privado de Deepstar Foundry; ese botón no lo envía automáticamente. Podremos añadir una vía de exportación/compartir del archivo en una iteración posterior si hace falta.
-
-## 8. Verificación automática de esta iteración
-
-GitHub Actions comprobó en el run 48692719610:
-
-1. Que Godot 4.7.2 carga el proyecto y la escena real sin errores.
-2. Que el joystick, los controles HUD y el panel DBG se inicializan.
-3. Que mantener el dedo a la derecha activa minería y arrastrar cancela minería para controlar la cámara.
-4. Que el informe DBG se serializa como JSON válido y se guarda en `user://`.
-5. Que la integración de Voxel Tools sigue generando, excavando y conservando bloques en SQLite.
-6. Que el APK Android ARM64 se exporta e incluye la biblioteca nativa bajo `lib/arm64-v8a/`.
-
-El CI no puede demostrar la calidad táctil, la legibilidad de los botones, el funcionamiento real del portapapeles Android, la temperatura ni el rendimiento en tu teléfono. Eso requiere una segunda prueba física con el nuevo APK.
-
-## 9. Criterios para la próxima prueba física
-
-- [ ] Los botones MINAR, SALTAR y DBG se ven claramente en Android.
-- [ ] El joystick visible responde y permite mover al personaje en todas las direcciones.
-- [ ] Deslizar por la zona derecha cambia la cámara de forma fluida.
-- [ ] Mantener MINAR muestra el progreso y rompe la piedra al completarse.
-- [ ] Mantener quieto el dedo en la zona derecha inicia minería; arrastrar desde esa zona cancela la minería y mueve la cámara.
-- [ ] Mantener quieto el dedo en el área derecha inicia la minería; arrastrar en esa área cancela la minería y mueve la cámara.
-- [ ] Soltar MINAR cancela el progreso provisional.
-- [ ] Apuntar a otro bloque reinicia el progreso para el nuevo objetivo.
+- [ ] La APK 0.3.0 instala/actualiza la aplicación de pruebas sin borrar la app original 0.1.0.
+- [ ] El joystick visible permite moverse; su diseño sigue siendo provisional.
+- [ ] El contorno aparece en el bloque al que apunta la cámara.
+- [ ] La opción DBG permite desactivar y reactivar el contorno.
+- [ ] No aparece botón MINAR ni barra de progreso.
+- [ ] Mantener el dedo en la zona derecha rompe el bloque señalado al completar el tiempo.
+- [ ] Mientras se mantiene el dedo, arrastrar cambia la cámara sin detener la minería.
+- [ ] Cambiar de bloque no borra el avance del bloque anterior.
+- [ ] Volver al bloque anterior antes de cinco segundos reanuda el avance.
+- [ ] Soltar el dedo conserva el avance durante cinco segundos.
+- [ ] Tras más de cinco segundos sin trabajarlo, el bloque empieza de cero.
+- [ ] Mantener el dedo y mirar hacia un bloque distinto permite trabajar el nuevo objetivo sin soltarlo.
 - [ ] La colisión desaparece al romper el bloque.
-- [ ] El bloque excavado sigue ausente después de cerrar y volver a abrir.
-- [ ] Saltar funciona mientras se usa el resto de los controles táctiles.
-- [ ] El panel DBG abre, se cierra y no bloquea los controles al estar oculto.
-- [ ] El botón de copiar deja el informe JSON en el portapapeles y se puede pegar en el chat.
-- [ ] El botón de guardar crea el archivo JSON.
-- [ ] El HUD de rendimiento puede activarse y desactivarse.
-- [ ] El juego continúa estable durante una sesión más larga, sin calentamiento excesivo ni caídas graves.
+- [ ] El bloque excavado permanece ausente después de cerrar y abrir de nuevo.
+- [ ] Saltar funciona junto con el joystick y la cámara.
+- [ ] El panel DBG continúa abriendo/cerrando sin bloquear controles cuando está oculto.
+- [ ] Copiar/guardar JSON continúa funcionando.
+- [ ] Escala 3D 100/85/70 aplica el cambio y la interfaz 2D se mantiene nítida.
+- [ ] Se anotan FPS y tiempos tras dejar estabilizar cada escala durante la misma escena.
+- [ ] La sesión continúa estable y sin calentamiento excesivo.
 
-No se fijará todavía el hardware mínimo ni el objetivo final de FPS. Primero recopilaremos la información real de tu dispositivo y mediremos el comportamiento de esta iteración.
+**Importante:** instala la APK 0.3.0 sobre la aplicación 0.2.0 de pruebas (mismo package ID). No desinstales la aplicación original 0.1.0 ni borres sus datos. La versión de pruebas conserva su propio almacenamiento.
+
