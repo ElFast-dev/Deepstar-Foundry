@@ -18,16 +18,16 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** prototipo Android 0.3.6; CI Linux y Android ARM64 superadas. La versión introduce adaptación a pantallas horizontales anchas y amplía las pruebas de menú y controles. Su validación física en el SM-A035M está pendiente.  
-**Versión del GDD:** 1.48.0.  
+**Fase:** prototipo Android 0.3.7; CI Linux y Android ARM64 superadas. La 0.3.6 fue validada físicamente en el SM-A035M. La 0.3.7 mantiene las acciones de navegación y confirmación en una barra fija, fuera del contenido desplazable; su validación física está pendiente.  
+**Versión del GDD:** 1.49.0.  
 **Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
-**Entregable activo:** probar físicamente la APK 0.3.6 en el SM-A035M: menú principal, pausa/reanudación, personalización y persistencia de controles, y adaptación horizontal 16:9/20:9. Después se retoma la primera rebanada visual del planeta y el robot de 2 metros.
+**Entregable activo:** probar físicamente la APK 0.3.7 en el SM-A035M, verificando que salir, volver, restablecer y TERMINAR Y GUARDAR permanezcan siempre visibles sin desplazar el contenido. La 0.3.6 ya confirmó menú, controles, persistencia y pantalla 1600×720. Después se retoma la primera rebanada visual del planeta y el robot de 2 metros.
 
-D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles.
+D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable.
 
-**Estado real:** la APK 0.3.4 completó el benchmark físico en SM-A035M (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 añadió el menú principal provisional y la personalización de controles. La 0.3.6 incorpora `canvas_items + expand` para aprovechar pantallas horizontales más anchas y pruebas adicionales de límites 1280×720/1600×720, persistencia de tamaños/sensibilidad y arrastre de joystick y salto. CI Linux y Android ARM64 superadas en el run 48839651406. La interfaz 0.3.6 aún necesita validación física.
+**Estado real:** la APK 0.3.4 completó el benchmark físico en SM-A035M (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 incorporó el menú y los controles personalizables. La 0.3.6 fue probada físicamente: menú, pausa/reanudación, tamaños, posiciones, sensibilidad, restablecimiento, pantalla completa 1600×720 y sistemas principales funcionaron; se identificó que algunos botones importantes quedaban debajo del área desplazable. La 0.3.7 mueve salir, volver, restablecer y TERMINAR Y GUARDAR a una barra inferior fija, dejando desplazable únicamente el contenido. CI Linux y Android ARM64 superadas en run 48860585793.
 
-**APK Android ARM64 0.3.6:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355).
+**APK Android ARM64 0.3.7:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865).
 
 ## Regla central de desarrollo
 
