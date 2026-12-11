@@ -18,14 +18,14 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** prototipo Android; 0.1.0–0.3.1 pasaron pruebas físicas. La APK 0.3.3 completó su primer benchmark físico. La 0.3.4 corrige la medición de fotogramas y añade tiempos CPU/GPU cuando están disponibles; pasó CI Linux/Android ARM64 y queda pendiente de prueba física.  
-**Versión del GDD:** 1.46.0.  
+**Fase:** prototipo Android validado hasta 0.3.4. El benchmark 0.3.4 completó 17/17 muestras en SM-A035M, con tiempos CPU/GPU disponibles y deriva de referencia +1,02 %. El siguiente entregable es la primera rebanada visual jugable del mundo y el robot.  
+**Versión del GDD:** 1.47.0.  
 **Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
-**Entregable activo:** probar el benchmark corregido de la APK 0.3.4 y comparar sus fotogramas realmente dibujados, tiempo de renderizado CPU/GPU y capturas PNG.
+**Entregable activo:** diseñar y construir la primera rebanada visual jugable del planeta inicial y el robot humanoide de 2 metros, manteniendo controles/minería validados y el presupuesto de rendimiento del SM-A035M.
 
 D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático de benchmarks.
 
-**Estado real:** la APK 0.3.3 completó el benchmark físico en SM-A035M (17/17 muestras, cinco capturas, exportación ZIP). El análisis detectó deriva de −9,96 % y una medición de FPS que debía distinguir callbacks de fotogramas realmente dibujados. La 0.3.4 corrige esto, añade métricas CPU/GPU de RenderingServer y capturas PNG sin pérdida. CI Linux y Android ARM64 pasó en el run 48817461275; falta repetir el benchmark físicamente.
+**Estado real:** la APK 0.3.3 completó el primer benchmark físico. La 0.3.4 corrigió el método y también se probó físicamente: 17/17 muestras, controles 59,05→59,66 FPS (+1,02 %), cinco PNG y tiempos CPU/GPU disponibles. CI Linux y Android ARM64 pasó en el run 48817461275. En el SM-A035M, el candidato de rendimiento es 70 % + MSAA 2× (60,26 FPS; GPU 10,48 ms); 70 % + MSAA 4× también rondó 60 FPS, con mayor uso de memoria gráfica. Ningún ajuste queda fijado todavía: la escena de prueba es sencilla y la captura de MSAA 2× fue idéntica a la de AA desactivado.
 
 **APK Android ARM64 0.3.4:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613).
 
