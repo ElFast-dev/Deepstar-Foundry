@@ -239,6 +239,31 @@ Etiquetas recomendadas para la interfaz; todavía son candidatas:
 
 La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste de una unidad de combustible» en la interfaz. La máquina no está desgastando el combustible mecánicamente; está consumiendo la energía que contiene.
 
+## 9.1 Convención propuesta para recursos, bloques y objetos
+
+Antes de ampliar el catálogo se debe mantener separada la identidad geológica, el bloque voxel del mundo y el objeto que entra al inventario:
+
+- **Depósito mineral / Ore deposit:** cuerpo o zona geológica que agrupa recursos.
+- **Veta de mineral de hierro / Iron ore vein:** formación geológica de hierro; mantener «veta» para la formación, no para cada unidad.
+- **Bloque de mineral de hierro / Iron ore block:** celda voxel que el jugador puede excavar.
+- **Mineral de hierro / Iron ore:** objeto extraído que puede transportarse y procesarse.
+- **Piedra / Stone:** bloque común del mundo o producto extraído, según el contexto; si ambos tienen propiedades diferentes, sus IDs deben ser distintos aunque el nombre visible pueda coincidir en contextos distintos.
+
+### Recomendación pendiente: carbón
+
+El CSV actual muestra ORE_COAL_NAME = «Mineral de carbón». Recomiendo cambiar el nombre visible a **Carbón / Coal** cuando se apruebe la revisión de recursos. El carbón es un recurso combustible, no una mena metálica; la localización española de Factorio también lo llama «Carbón» y distingue este recurso de «Mineral de cobre» y «Mineral de hierro». No cambiar la clave ni el ID interno solo por renombrarlo.
+
+La nomenclatura de inventario recomendada para la primera familia es:
+
+| Recurso | Español latinoamericano recomendado | English recomendado |
+|---|---|---|
+| Carbón | Carbón | Coal |
+| Mineral de cobre | Mineral de cobre | Copper ore |
+| Mineral de hierro | Mineral de hierro | Iron ore |
+| Piedra | Piedra | Stone |
+
+Estas son propuestas editoriales, no una aprobación global de todos los nombres de recursos. El nombre de la celda voxel y el del objeto extraído deben poder diferenciarse en descripciones, documentación e IDs aunque la UI use un nombre corto cuando el contexto sea inequívoco.
+
 ## 10. Alcance y decisiones pendientes
 
 ### Estado de implementación inicial
@@ -279,7 +304,16 @@ Todavía no aprobado:
 - Godot 4.7 — Localization using spreadsheets: https://docs.godotengine.org/en/4.7/tutorials/i18n/localization_using_spreadsheets.html
 - Godot — Localization using gettext (PO): https://docs.godotengine.org/en/latest/tutorials/i18n/localization_using_gettext.html
 - Godot — TranslationServer: https://docs.godotengine.org/en/latest/classes/class_translationserver.html
-- Factorio Wiki — Inserters: https://wiki.factorio.com/inserters (define el insertador como dispositivo de transferencia entre cintas, máquinas y almacenamientos; «Inserter» es la categoría inglesa).\n- Factorio Wiki — localización española de Insertador: https://wiki.factorio.com/Inserter/es (referencia de uso de «Insertador» en español).\n- Factorio Wiki — navegación española: https://wiki.factorio.com/Factorio%3ANavigation/es (usa «Insertador a combustión», «Cinta transportadora» y «Divisor»).\n- Factorio Wiki — Transport belt: https://wiki.factorio.com/Transport_belt (terminología de cintas y dos carriles).\n- Factorio Wiki — Splitter: https://wiki.factorio.com/Splitter (un divisor puede dividir, combinar y equilibrar flujos).\n- Satisfactory Wiki — Conveyor Splitter: https://satisfactory.wiki.gg/wiki/Conveyor_Splitter (precedente de «Conveyor Splitter» como nombre explícito).\n- Unicode CLDR — locale identifiers: https://www.unicode.org/reports/tr35/\n- Unicode CLDR — Spanish locale data, including Latin American Spanish: https://www.unicode.org/cldr/charts/47/summary/es.html
+- Factorio Wiki — Inserters: https://wiki.factorio.com/inserters (referencia funcional para máquinas de transferencia de objetos).
+- Factorio Wiki — localización española de Insertador: https://wiki.factorio.com/Inserter/es (referencia de uso de «Insertador» en español).
+- Factorio Wiki — navegación española: https://wiki.factorio.com/Factorio%3ANavigation/es (referencia de «Insertador a combustión», «Cinta transportadora» y «Divisor»).
+- Factorio Wiki — Transport belt: https://wiki.factorio.com/Transport_belt (terminología de cintas y carriles).
+- Factorio Wiki — Splitter: https://wiki.factorio.com/Splitter (un divisor puede dividir, combinar y equilibrar flujos).
+- Satisfactory Wiki — Conveyor Splitter: https://satisfactory.wiki.gg/wiki/Conveyor_Splitter (referencia de nombre explícito en inglés).
+- Factorio Wiki — Coal (es): https://wiki.factorio.com/Coal/es (usa «Carbón», no «Mineral de carbón»).
+- Factorio Wiki — Quick start guide (es): https://wiki.factorio.com/Tutorial%3AQuick_start_guide/es (distingue carbón, mineral de cobre, mineral de hierro y piedra).
+- Unicode CLDR — locale identifiers: https://www.unicode.org/reports/tr35/
+- Unicode CLDR — Spanish locale data: https://www.unicode.org/cldr/charts/50/summary/es.html
 
 ## 12. Estado de implementación y prioridad
 
