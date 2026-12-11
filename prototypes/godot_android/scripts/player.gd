@@ -12,7 +12,6 @@ const RIGHT_LOOK_ZONE_RATIO: float = 0.38
 
 var _mobile_move_vector: Vector2 = Vector2.ZERO
 var _look_touch_index: int = -1
-var _look_touch_moved: bool = false
 var _jump_requested: bool = false
 
 
@@ -75,25 +74,19 @@ func _handle_screen_touch(event: InputEventScreenTouch) -> void:
 	if event.pressed:
 		if event.position.x >= screen_width * RIGHT_LOOK_ZONE_RATIO and _look_touch_index == -1:
 			_look_touch_index = event.index
-			_look_touch_moved = false
-			# A stationary hold on the right side mines the block under the reticle.
+			# Holding begins mining; camera dragging may continue without releasing.
 			mining_hold_changed.emit(true)
 	else:
 		if event.index == _look_touch_index:
 			_look_touch_index = -1
 			mining_hold_changed.emit(false)
-			_look_touch_moved = false
 
 
 func _handle_screen_drag(event: InputEventScreenDrag) -> void:
 	if event.index == _look_touch_index:
-		# A right-side drag is camera look; a stationary hold is block mining.
-		if not _look_touch_moved and event.screen_relative.length_squared() > 36.0:
-			_look_touch_moved = true
-			mining_hold_changed.emit(false)
-		if _look_touch_moved:
-			# screen_relative is independent of the project's canvas stretch scale.
-			_apply_look(event.screen_relative)
+		# Keep mining active while the camera moves: the targeted voxel can change
+		# without releasing the finger, and every voxel keeps its own short-term work.
+		_apply_look(event.screen_relative)
 
 
 func _apply_look(relative_motion: Vector2) -> void:
