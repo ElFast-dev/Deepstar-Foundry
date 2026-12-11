@@ -30,9 +30,11 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable; D-062 fija la altura de referencia del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 establece la cuadrícula universal de colocación de 1 m; D-065 la rotación normal en pasos de 90 grados; D-066 el reparto rotativo de extracción de la perforadora; D-067 los idiomas español latinoamericano e inglés; y D-068 los tres primeros nombres canónicos bilingües.
 
+**Localización inicial:** Español (Latinoamérica) / English, 118 claves CSV, selector en Ajustes y preferencia persistente; cobertura actual de menú, controles, gráficos, HUD, DBG/benchmark/informes y nombres de bloques minables. Los sistemas futuros aún deben añadir sus traducciones.
+
 **Estado real:** la APK 0.3.4 completó el benchmark físico en SM-A035M (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 incorporó el menú y los controles personalizables. La 0.3.6 fue probada físicamente: menú, pausa/reanudación, tamaños, posiciones, sensibilidad, restablecimiento, pantalla completa 1600×720 y sistemas principales funcionaron; se identificó que algunos botones importantes quedaban debajo del área desplazable. La 0.3.7 mueve salir, volver, restablecer y TERMINAR Y GUARDAR a una barra inferior fija, dejando desplazable únicamente el contenido. CI Linux y Android ARM64 superadas en run 48860585793; el propietario confirmó que la versión está bien y se cierra su validación física.
 
-**APK Android ARM64 0.4.0:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48877558233/artifacts/16570556261). La APK 0.3.7 fue la última versión aceptada físicamente; la 0.4.0 aún requiere esa validación.
+**APK Android ARM64 0.4.0 bilingüe:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48897520489/artifacts/16580512451). Incluye la primera base de localización (118 claves); CI Linux y Android ARM64 superadas. La APK 0.3.7 sigue siendo la última versión aceptada físicamente; la 0.4.0 aún requiere validación en el SM-A035M.
 
 ## Regla central de desarrollo
 
