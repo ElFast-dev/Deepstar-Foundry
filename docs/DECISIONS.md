@@ -116,7 +116,7 @@ La investigación será profunda cuando el impacto lo justifique, pero se limita
 - ¿Qué minerales avanzados y tareas especializadas requerirán módulos adicionales o mejoras?
 - ¿Qué otros tipos de módulos corporales existirán y qué partes podrán equiparlos?
 - ¿Cuál será el nombre y diseño físico definitivo del módulo de tala?
-- ¿Qué estilo visual y sonoro tendrá?
+- ¿Qué dirección sonora, ambientación musical y criterios de audio tendrá?
 - ¿Qué dispositivos Android serán el mínimo objetivo?
 - ¿Qué nombre, estructura y reglas tendrá cada ruta tecnológica?
 - ¿Qué tecnología permitirá enviar recursos a Madre desde otra galaxia?
