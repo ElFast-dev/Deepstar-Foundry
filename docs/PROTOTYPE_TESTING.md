@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. La 0.3.2 está exportada y pendiente de prueba física. La 0.3.3 incorpora el laboratorio automático de benchmarks; CI y prueba física pendientes al registrar esta sección.
+> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. La 0.3.2 está exportada y pendiente de prueba física. La APK 0.3.3 añade el laboratorio automático; CI Linux y Android ARM64 superadas en run 48751485250; validación física pendiente.
 
 ---
 
@@ -205,7 +205,13 @@ Los tres informes confirman MSAA 2× (valor msaa_3d=1). Las imágenes aún muest
 - El contorno se recalcula inmediatamente en respuesta a esos eventos, en lugar de esperar el temporizador de 0,06 segundos. El refresco temporizado permanece como respaldo para escritorio.
 - DBG ofrece cinco métodos: MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado.
 - El ajuste se guarda localmente y el JSON registra MSAA, Screen-space AA y la opción elegida.
-- Versión del paquete: 0.3.2 (versionCode=5); mantiene el package ID org.deepstarfoundry.prototype.touchdebug031 y la firma estable para actualizar la app 0.3.1 sin borrar sus datos.
+- Versión del paquete: 0.3.3 (versionCode=6); mantiene el package ID `org.deepstarfoundry.prototype.touchdebug031` y la firma estable para actualizar la app 0.3.2 sin borrar sus datos.
+- CI completa: [run 48751485250](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250).
+- Artefacto Android ARM64: [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407).
+- Artefacto ID: `16503333407`; ZIP de 31.609.051 bytes.
+- Creación: 11 de diciembre de 2026, 04:11:09 hora de Panamá.
+- Caducidad: 25 de diciembre de 2026, 04:11:07 hora de Panamá.
+- Linux validó matriz, estadísticas, CSV, ZIP, proyecto y persistencia voxel/SQLite; Android exportó el APK y verificó la biblioteca nativa Voxel Tools.
 - Artefacto ZIP Android ARM64: [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48741809855/artifacts/16499032861).
 - Artefacto ID: 16499032861; tamaño ZIP: 31.573.486 bytes.
 - Creación: 11 de diciembre de 2026, 03:08:46 hora de Panamá.
@@ -224,7 +230,7 @@ Los tres informes confirman MSAA 2× (valor msaa_3d=1). Las imágenes aún muest
 
 ## 11. APK 0.3.3 — laboratorio automático de benchmark
 
-**Implementación en el repositorio; CI y prueba física pendientes al momento de redactar esta sección.**
+**CI Linux y Android ARM64 superadas** en el run 48751485250; pendiente prueba física en Samsung SM-A035M.
 
 La APK 0.3.3 añade el botón **INICIAR PRUEBA AUTOMÁTICA** en DBG. Al pulsarlo:
 1. Congela temporalmente el personaje y la cámara en la vista actual.
