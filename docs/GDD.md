@@ -805,6 +805,13 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
+### Revisión 1.44.0 — 11 de diciembre de 2026
+
+- Se actualiza el objetivo técnico a la prueba física de la APK 0.3.2; conserva la selección táctil directa aprobada en D-058.
+- La APK 0.3.2 recalcula el voxel objetivo inmediatamente al tocar, arrastrar y soltar, en lugar de depender de la actualización temporizada de 0,06 s.
+- DBG incorpora comparación seleccionable de MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado, con persistencia del ajuste y registro en JSON.
+- La CI Linux y la exportación Android ARM64 de 0.3.2 pasan en el run 48741809855; artefacto 16499032861. La validación física de estas mejoras sigue pendiente.
+
 ### Revisión 1.43.0 — 11 de diciembre de 2026
 
 - Se registra la prueba física de la APK 0.3.1 en el Samsung SM-A035M: selección bajo el dedo y arrastre funcionan, aunque todavía requieren pulido; joystick, salto, DBG, JSON, guardado y minería no presentan regresiones reportadas.
