@@ -45,7 +45,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
-**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del primer prototipo; Unity 6.7 LTS + URP queda como respaldo. El proyecto inicial, sus escenas y scripts están en `prototypes/godot_android/`. GitHub Actions confirmó la carga de las clases nativas, el arranque de la escena principal sin errores y la exportación de un APK Android ARM64 que contiene la biblioteca nativa Voxel Tools. El artefacto se llama `deepstar-foundry-prototype-android-arm64` y se puede descargar desde https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658. Todavía no se ha probado en un teléfono físico ni se ha medido el rendimiento móvil. D-054 está registrada y D-055 confirma el desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades que no se han probado.
+**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del primer prototipo; Unity 6.7 LTS + URP queda como respaldo. El proyecto inicial, sus escenas y scripts están en `prototypes/godot_android/`. GitHub Actions confirmó la carga de las clases nativas, el arranque de la escena principal sin errores, la generación de suelo, excavación y persistencia SQLite tras recargar el terreno, y la exportación de un APK Android ARM64 que contiene la biblioteca nativa Voxel Tools. El artefacto se llama `deepstar-foundry-prototype-android-arm64` y se puede descargar desde https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658. Todavía no se ha probado en un teléfono físico ni se ha medido el rendimiento móvil. D-054 está registrada y D-055 confirma el desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades que no se han probado.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -254,7 +254,7 @@ No reabras estas decisiones salvo que aparezca una razón técnica o creativa im
 - **D-046:** depósitos pequeños/medianos/grandes por reserva total, afloramiento independiente y gradiente probabilístico de riqueza por distancia.
 - **D-047:** prospección híbrida con indicios físicos y sensor de cobre que indica anomalías sin revelar posición/profundidad/reserva exactas.
 
-### Decisiones logísticas D-048 a D-053
+### Decisiones logísticas D-048 a D-054
 
 - **D-048:** cintas básicas funcionan continuamente sin electricidad ni combustible.
 - **D-049:** insertadores de combustión con reserva interna y entrada separada de combustible; recarga manual inicial y automática posterior desde cinta dedicada; no consumen en reposo; si se quedan sin combustible conservan el objeto sujeto y se detienen; no roban materiales del flujo normal.
@@ -282,10 +282,11 @@ La arquitectura debe tratar como un único sistema:
 4. Máquinas y almacenes con inventarios/buffers lógicos compartidos entre conexión directa e insertadores (D-051).
 5. Puertos fijos por máquina (D-052).
 6. Cada puerto conecta la cinta completa de dos carriles a un único inventario lógico (D-053).
-7. Bloqueos sin pérdida de artículos, presión hacia atrás, buffers limitados y estados visibles.
-8. Rutas tridimensionales: superficie, pendientes, elevadores, subterráneas, cruces sin conexión y soportes, aún por especificar.
-9. Persistencia de objetos en movimiento, buffers, conexiones y bloqueos.
-10. Simulación apta para Android, separada de la representación visual; evitar un objeto físico independiente por cada artículo.
+7. Arbitraje rotativo inteligente entre carriles en ambos sentidos de transferencia (D-054).
+8. Bloqueos sin pérdida de artículos, presión hacia atrás, buffers limitados y estados visibles.
+9. Rutas tridimensionales: superficie, pendientes, elevadores, subterráneas, cruces sin conexión y soportes, aún por especificar.
+10. Persistencia de objetos en movimiento, buffers, conexiones y bloqueos.
+11. Simulación apta para Android, separada de la representación visual; evitar un objeto físico independiente por cada artículo.
 
 ### Requisito R-009: divisor
 
