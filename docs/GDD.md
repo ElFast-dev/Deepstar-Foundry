@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.40.0  
+> **Versión:** 1.41.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 10 de diciembre de 2026  
-> **Entregable activo:** completar, exportar y volver a validar en un teléfono Android la iteración con controles táctiles visibles, minería mantenida y diagnóstico DBG.
+> **Entregable activo:** exportar y validar físicamente la iteración de selección de bloques con contorno, minería por contacto continuo, retención de avance por bloque durante 5 segundos y ajuste de rendimiento.
 
 ## 1. Visión del juego
 
@@ -685,6 +685,18 @@ El informe DBG recopila la información accesible mediante Godot: modelo y versi
 
 Los controles, gestos y panel pasaron CI en Linux y la APK Android ARM64 se exportó correctamente en el run 48692719610. La prueba CI también simula la pulsación derecha para minar, el arrastre para mirar y la generación/guardado del JSON. Sigue pendiente la segunda prueba física en Android; el CI no sustituye la verificación táctil ni el portapapeles real.
 
+### 7.29 Minería táctil dirigida por contorno y memoria de avance — decisión D-057
+
+La extracción manual en Android se controla directamente desde la vista en primera persona, no mediante un botón separado de minería. El juego resalta el bloque sólido al que apunta la cámara con un contorno cúbico configurable. Al mantener el contacto táctil en la zona derecha, el jugador trabaja el bloque marcado. El mismo dedo puede arrastrarse para cambiar la orientación de la cámara y mirar otro bloque sin soltar el contacto de extracción.
+
+Cada bloque conserva su propio avance de trabajo durante cinco segundos desde la última interacción de minería. Cambiar el objetivo no transfiere ni borra el trabajo anterior; volver a ese bloque dentro de la ventana temporal reanuda su avance. Pasados cinco segundos sin trabajarlo, el avance se reinicia. Soltar el contacto detiene la extracción activa pero no borra de inmediato el trabajo guardado. No habrá botón MINAR ni barra de progreso permanente en la interfaz.
+
+El contorno se podrá activar/desactivar en el panel DBG. El joystick de movimiento continúa siendo provisional y su diseño visual/físico final queda pendiente de iteración.
+
+Los perfiles de extracción siguen proporcionando tiempos base por tipo de voxel. La integración real de minerales distintos, drops, herramientas, niveles de herramientas, inventario y modificadores se realizará cuando existan sus sistemas; los perfiles de bloques aún no generados son datos preparados y no contenido jugable implementado.
+
+La primera lectura de rendimiento física en Samsung SM-A035M mostró muestras de 31 y 37 FPS, con renderer Mobile/Vulkan y GPU Mali-G57, sin bloqueos ni calentamiento excesivo reportados por el propietario. El panel DBG incorpora escalas 3D 100 %, 85 % y 70 % para comparar coste/calidad sin reducir la resolución de la interfaz. No se fija todavía un objetivo definitivo de hardware ni FPS; los resultados se evaluarán con nuevas pruebas.
+
 ## 8. Objetivos finales de la versión 1.0.0
 
 La versión 1.0.0 tendrá dos rutas finales que representan decisiones distintas respecto al propósito para el que Madre envió al protagonista. Son finales de objetivos jugables, no el cierre obligatorio de la partida.
@@ -786,6 +798,14 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.41.0 — 10 de diciembre de 2026
+
+- Se registra D-057: contorno opcional del bloque apuntado, minería por contacto continuo, cambio de objetivo mientras se mantiene el dedo y retención independiente de avance por bloque durante cinco segundos.
+- Se elimina el botón MINAR y la barra de progreso de la interfaz táctil; se conserva la minería interna progresiva.
+- Se incorpora en DBG la opción de contorno y escalas de resolución 3D de 100/85/70 % para medir rendimiento en dispositivos modestos.
+- Se registra el primer perfil de rendimiento comunicado por el propietario para Samsung SM-A035M: muestras de 31 y 37 FPS, renderer Mobile/Vulkan y Mali-G57; aún no es una media de sesión.
+- Se amplían las pruebas CI para cubrir el contacto simultáneo con el giro de cámara, la retención y caducidad de avance, la presencia del contorno y la ausencia del botón/barra.
 
 ### Revisión 1.40.0 — 10 de diciembre de 2026
 
