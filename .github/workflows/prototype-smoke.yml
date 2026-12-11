@@ -26,6 +26,12 @@ jobs:
       - name: Checkout Deepstar Foundry
         uses: actions/checkout@v4
 
+      - name: Restore pinned Voxel Tools package cache
+        uses: actions/cache@v4
+        with:
+          path: prototypes/godot_android/addons/zylann.voxel
+          key: deepstar-voxel-tools-v1.7x-godot-4.7.2
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -76,6 +82,12 @@ jobs:
     steps:
       - name: Checkout Deepstar Foundry
         uses: actions/checkout@v4
+
+      - name: Restore pinned Voxel Tools package cache
+        uses: actions/cache@v4
+        with:
+          path: prototypes/godot_android/addons/zylann.voxel
+          key: deepstar-voxel-tools-v1.7x-godot-4.7.2
 
       - name: Set up Python
         uses: actions/setup-python@v5
