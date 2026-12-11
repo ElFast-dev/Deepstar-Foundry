@@ -45,7 +45,7 @@ Dos muestras comunicadas mediante DBG:
 | Pico de memoria estática | 54,0 MiB | 49,4 MiB |
 | Memoria de vídeo reportada | 47,3 MiB | 47,3 MiB |
 
-Son dos instantáneas, no un promedio de una sesión sostenida ni una medición aislada de CPU y GPU. No se observó sobrecalentamiento según el propietario. Los valores de FPS quedan por debajo de 60 Hz, por lo que la siguiente iteración permite comparar escalas 3D de 100 %, 85 % y 70 % sin cambiar la resolución de la interfaz 2D. El escalado puede ayudar si el límite está en la GPU, pero hay que comprobarlo en el mismo dispositivo y en la misma escena.
+Son dos instantáneas, no un promedio de una sesión sostenida ni una medición aislada de CPU y GPU. En Godot, FPS cuenta los fotogramas renderizados durante el último segundo (actualizado una vez por segundo), mientras que TIME_PROCESS es el tiempo de un fotograma concreto; por eso sus valores no tienen que ser recíprocos exactos cuando la carga varía. No se observó sobrecalentamiento según el propietario. Los valores de FPS quedan por debajo de 60 Hz, por lo que la siguiente iteración permite comparar escalas 3D de 100 %, 85 % y 70 % sin cambiar la resolución de la interfaz 2D. El escalado puede ayudar si el límite está en la GPU, pero hay que comprobarlo en el mismo dispositivo y en la misma escena. Referencia: [Godot 4.7 — Performance monitors](https://docs.godotengine.org/en/4.7/classes/class_performance.html).
 
 La temperatura física y la RAM total del dispositivo no están disponibles mediante la API portable usada. La cantidad de RAM exacta de la unidad todavía no está confirmada.
 
