@@ -21,48 +21,32 @@ Las versiones se planificarán como etapas de una misma visión, pero el diseño
 
 En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
 
-**Entregable activo actual:** validar físicamente la APK 0.3.7 en el Samsung SM-A035M, cerrando la mejora de usabilidad de los menús.
+**Entregable activo actual:** definir y aprobar la dirección visual global de Deepstar Foundry para el planeta, el robot y la maquinaria industrial. La dirección visual todavía no está decidida. La hoja del robot aportada por el propietario es una referencia conceptual, no el diseño final.
 
-### Resultado de la prueba física 0.3.6
+### Cierre de la APK 0.3.7
 
-El propietario confirmó que el menú inicial, entrar al mundo, pausa/reanudación, tamaños y posiciones del joystick/SALTAR, sensibilidad, persistencia al reiniciar, restauración, pantalla panorámica 1600×720, controles de juego, minería, salto, cámara, guardado, DBG y botón Atrás funcionan correctamente. El único punto señalado es que determinadas acciones de los menús quedan debajo de contenido desplazable; en especial TERMINAR Y GUARDAR en el editor de posiciones.
+El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien. Se cierra la validación física de la mejora de usabilidad: las acciones principales del menú utilizan una barra fija separada del contenido desplazable. La CI Linux y Android ARM64 ya había superado la compilación en el run 48860585793. No se añaden métricas ni resultados específicos que el propietario no haya comunicado.
 
-### Corrección incluida en 0.3.7
+La 0.3.6 permanece como la versión cuya prueba física confirmó menú, pausa/reanudación, personalización y persistencia de controles, sensibilidad, pantalla panorámica 1600×720, minería, salto, cámara, guardado, DBG y botón Atrás.
 
-CI Linux y Android ARM64 superadas en run 48860585793; APK [Android ARM64 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865). La barra fija se coloca como hermana de `ScrollContainer`, no como parte del contenido que se desplaza.
+### Nueva referencia de escala del protagonista
 
-- Menú principal: SALIR DEL PROTOTIPO fijo.
-- Ajustes: VOLVER AL MENÚ PRINCIPAL fijo.
-- Controles: RESTABLECER CONTROLES y VOLVER A AJUSTES fijos.
-- Pantalla y gráficos: VOLVER A AJUSTES fijo.
-- Editor de posiciones: TERMINAR Y GUARDAR fijo; el ScrollContainer se oculta durante la edición.
-- Al cambiar de página, el contenido vuelve al inicio.
-- Los botones de la barra tienen una altura mínima de 52 unidades de interfaz.
+D-062 establece una altura de referencia de **1,85 m** para el robot humanoide, sustituyendo los 2 m originales de D-024. El terreno mantiene bloques de 1 × 1 × 1 m. Las proporciones finales, la altura de cámara y la colisión se definirán al construir el prototipo visual.
 
-### Prueba física de aceptación 0.3.7
+### Alcance del entregable activo: dirección visual
 
-1. Instalar 0.3.7 como actualización de 0.3.6, sin desinstalar ni borrar datos.
-2. Abrir el menú principal y confirmar que SALIR DEL PROTOTIPO permanece visible.
-3. Entrar a AJUSTES y confirmar que VOLVER AL MENÚ PRINCIPAL está siempre visible.
-4. Abrir CONTROLES TÁCTILES; comprobar que RESTABLECER CONTROLES y VOLVER A AJUSTES permanecen visibles aunque se desplace el contenido.
-5. Abrir EDITAR POSICIONES EN PANTALLA: TERMINAR Y GUARDAR debe aparecer inmediatamente y poder pulsarse sin deslizar hacia abajo.
-6. Arrastrar joystick y SALTAR, terminar y comprobar que posiciones y tamaños se siguen guardando.
-7. Abrir PANTALLA Y GRÁFICOS y comprobar VOLVER A AJUSTES fijo.
-8. Verificar que el desplazamiento del contenido sigue funcionando cuando sea necesario y que el footer permanece inmóvil.
-9. Comprobar que cada página nueva abre desde el principio del contenido.
-10. Comprobar otra vez que SALTAR, joystick, cámara, minería, guardado, pausa y Atrás de Android no presentan regresiones.
+La elección debe establecer un lenguaje común para terreno voxel, rocas, vegetación, recursos, robot, herramientas, máquinas, fábricas, iluminación, materiales y efectos. Se compararán opciones que difieran realmente en geometría, nivel de detalle, materiales y paleta; no se elegirá un estilo solo por una imagen atractiva aislada.
 
-### Criterios de cierre
+**Criterios de cierre:**
+- Elegir una dirección visual principal y describir sus reglas de forma comprensible.
+- Aclarar qué elementos mantienen geometría voxel marcada y cuáles pueden utilizar formas submétricas o superficies suavizadas.
+- Definir el tratamiento general de materiales, color, iluminación y densidad de detalle, sin diseñar cada asset.
+- Confirmar que la referencia de robot es compatible con el lenguaje elegido y qué debe simplificarse o modificarse.
+- Fijar una prueba visual pequeña que pueda evaluarse en el teléfono antes de producir arte definitivo.
 
-- Todas las acciones críticas se ven sin desplazarse.
-- El editor permite guardar/salir del modo de edición inmediatamente.
-- Desplazar las opciones no mueve ni oculta la barra inferior.
-- Los contenidos largos siguen siendo desplazables y no quedan cortados.
-- No hay regresiones en controles, persistencia ni pantalla panorámica.
+### Siguiente entregable después de aprobar la dirección visual
 
-### Siguiente entregable después de cerrar 0.3.7
-
-Retomar la primera rebanada visual jugable del planeta inicial y el robot humanoide de 2 m: pequeña región voxel 1×1×1 m, robot con módulos iniciales de taladro y tala y controles ya validados. No abrir ese trabajo en paralelo hasta cerrar la prueba de 0.3.7.
+Crear la primera rebanada visual jugable: una pequeña región de planeta voxel de 1 × 1 × 1 m por bloque y el robot modular de 1,85 m con sus módulos iniciales de taladro y tala. El objetivo será validar coherencia, escala, legibilidad, animación básica y rendimiento Android antes de ampliar el mundo o fabricar contenido artístico a gran escala.
 
 ## 3. Método de decisiones compartidas
 
