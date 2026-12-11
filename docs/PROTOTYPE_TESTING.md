@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** 0.1.0, 0.2.0, 0.3.0 y 0.3.1 fueron probadas físicamente. La 0.3.1 valida selección bajo el dedo, arrastre, minería y controles; el propietario pide pulir la inmediatez del contorno y comparar otros métodos de antialiasing. La 0.3.2 implementa estos experimentos; CI y prueba física están pendientes.
+> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. La 0.3.1 valida selección bajo el dedo, arrastre, minería y controles; el propietario pide pulir la inmediatez del contorno y comparar otros métodos de antialiasing. La 0.3.2 implementa estos experimentos y pasó CI Linux y Android ARM64; está pendiente su prueba física.
 
 ---
 
@@ -200,7 +200,7 @@ Los tres informes confirman MSAA 2× (valor msaa_3d=1). Las imágenes aún muest
 
 ## 10. APK 0.3.2 — refinamiento del tacto y comparación de antialiasing
 
-**CI Linux y Android ARM64 superadas** en el run 48741809855.**
+**CI Linux y Android ARM64 superadas** en el run 48741809855.
 - El jugador emite un evento de objetivo al tocar, arrastrar y soltar.
 - El contorno se recalcula inmediatamente en respuesta a esos eventos, en lugar de esperar el temporizador de 0,06 segundos. El refresco temporizado permanece como respaldo para escritorio.
 - DBG ofrece cinco métodos: MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado.
