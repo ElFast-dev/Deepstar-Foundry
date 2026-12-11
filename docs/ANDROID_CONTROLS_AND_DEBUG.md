@@ -62,7 +62,7 @@ El panel DBG permite seleccionar:
 
 La escala seleccionada se guarda localmente. Es un control de diagnóstico y ajuste, no una promesa de FPS concreto. El escalado de resolución puede ayudar cuando el cuello de botella está en la GPU; reduce detalle y no sustituye optimizaciones de geometría, materiales o simulación.
 
-La configuración añade **MSAA 2× en 3D** para suavizar los bordes geométricos. Es independiente del escalado de resolución: reducir la escala no elimina por sí solo el aliasing. MSAA 2× tiene un coste moderado y no introduce el desenfoque de las soluciones postprocesadas. La nueva configuración está pendiente de validación física en el SM-A035M. Referencia: [Godot — antialiasing 3D](https://docs.godotengine.org/en/latest/tutorials/3d/3d_antialiasing.html) y [Camera3D 4.7](https://docs.godotengine.org/en/4.7/classes/class_camera3d.html).
+La APK 0.3.1 aplicó **MSAA 2× en 3D**. El propietario confirmó que está activo, pero las capturas aún muestran escalonado residual en el horizonte; falta comparar contra un método alternativo en la misma escena. La APK 0.3.2 añade modos DBG MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado. Es independiente del escalado de resolución. Godot documenta que MSAA suaviza bordes geométricos; SMAA/FXAA son postprocesos con otras características y posible desenfoque. Referencias: [Godot 4.7 — antialiasing 3D](https://docs.godotengine.org/en/4.7/tutorials/3d/3d_antialiasing.html) y [Viewport](https://docs.godotengine.org/en/4.7/classes/class_viewport.html).
 
 ### Perfil físico y comparación de escalas
 
@@ -117,12 +117,12 @@ La API portable usada no expone la RAM física total ni la temperatura de la bat
 - [x] Los controles, la colisión, la persistencia, el salto y el panel/JSON DBG pasaron la prueba física 0.3.0.
 - [x] Las escalas 3D 100/85/70 aplican el cambio y la interfaz 2D permanece nítida.
 - [x] La comparación inicial registró 60/56/40 FPS, respectivamente, en capturas no idénticas.
-- [ ] Verificar físicamente que el contorno sigue el punto real del dedo en la APK 0.3.1.
-- [ ] Verificar que MSAA 2× reduce los dientes de sierra sin una caída inaceptable de FPS.
+- [x] Selección bajo el dedo y arrastre probados físicamente en 0.3.1; el propietario solicita mejorar la inmediatez del contorno.
+- [x] MSAA 2× activo en los tres informes 0.3.1; las capturas aún muestran escalonado residual.
+- [x] CI Linux y exportación Android ARM64 0.3.2 (run 48741809855).
+- [x] DBG 0.3.2 ofrece MSAA 2×/4×, SMAA 1×, FXAA y desactivado; la opción se guarda y se registra en JSON.
+- [ ] Prueba física de la respuesta táctil inmediata y comparación visual/rendimiento de los cinco métodos en 0.3.2.
 - [x] Informe JSON, guardado local y copia al portapapeles.
-- [x] Pruebas CI de minería, retención, selección táctil por coordenada y opciones DBG en Linux.
-- [x] Exportación Android ARM64 0.3.1 (run 48722868112).
-- [ ] Prueba física de selección bajo el dedo y MSAA 2× en la APK 0.3.1.
 - [ ] Drops, inventario, herramientas y balance final de minería.
 
 Los resultados de las pruebas del teléfono y el artefacto de la siguiente APK se registran en [PROTOTYPE_TESTING.md](PROTOTYPE_TESTING.md).
