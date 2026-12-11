@@ -395,7 +395,7 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 3. Reconoce que la APK 0.3.3 pasó CI Linux y Android ARM64; artefacto: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407.
 4. El siguiente entregable es ejecutar el laboratorio de la APK 0.3.3 en el Samsung SM-A035M, exportar el ZIP a Descargas y compartirlo. Comprobar 17 muestras, cinco capturas, restauración de ajustes y que el mundo SQLite no cambia.
 5. Comparar las escalas 3D 100/85/70 % con el mismo lugar/ángulo y registrar FPS, frame time y percepción visual. No afirmar que una escala mejora rendimiento hasta medirlo.
-6. Mantener instaladas las aplicaciones originales 0.1.0 y de pruebas 0.3.0/0.3.1. La 0.3.3 actualiza la instalación de prueba 0.3.2 con el mismo ID `org.deepstarfoundry.prototype.touchdebug031` y firma estable; no desinstalar ni borrar datos.
+6. Mantener instalada la aplicación original 0.1.0 y la app de pruebas 0.3.0. La instalación paralela que comenzó como 0.3.1 y ahora está en 0.3.2 se actualiza a 0.3.3 con el mismo ID `org.deepstarfoundry.prototype.touchdebug031` y firma estable; no desinstalarla ni borrar sus datos.
 7. Tras completar esta validación, continuar ampliando la experiencia jugable, el mundo y la primera cadena industrial, sin convertir la documentación en bloqueo.
 8. Informar siempre qué está probado en CI y qué está probado físicamente; no confundir ambos.
 
