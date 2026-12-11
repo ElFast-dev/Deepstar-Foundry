@@ -1,96 +1,125 @@
 # Controles Android y diagnóstico — Deepstar Foundry
 
-## Objetivo
-
-Convertir los controles provisionales invisibles de la primera prueba en una interfaz táctil explícita y proporcionar un informe técnico copiable para investigar problemas reales del dispositivo.
-
-## Disposición de controles
+## 1. Controles táctiles
 
 | Elemento | Acción |
 |---|---|
-| Joystick visible inferior izquierdo | Movimiento del personaje en el plano horizontal |
-| Mantener quieto el dedo en la zona derecha | Extraer el bloque apuntado; el progreso se reinicia al soltar |
-| Arrastrar el dedo por la zona derecha | Rotación horizontal y vertical de la cámara; al iniciar el arrastre se cancela la minería |
-| Botón MINAR inferior derecho | Alternativa visible para mantener la minería |
-| Botón SALTAR | Solicitar un salto |
-| Botón DBG superior derecho | Abrir/cerrar las opciones y métricas de depuración |
+| Joystick visible inferior izquierdo | Movimiento del personaje en el plano horizontal. Es provisional; su diseño final queda abierto. |
+| Contacto en la zona derecha | Al apoyar el dedo comienza la extracción del bloque que esté resaltado. |
+| Arrastrar mientras se mantiene el contacto derecho | Gira la cámara y cambia el bloque objetivo sin cancelar la extracción ni levantar el dedo. |
+| Soltar el contacto derecho | Detiene la extracción activa, pero conserva temporalmente el trabajo acumulado de cada bloque. |
+| Botón SALTAR | Solicita un salto. |
+| Botón DBG | Abre/cierra ajustes técnicos y diagnóstico. |
 
-Los botones visibles capturan su propia entrada para que una pulsación sobre MINAR o SALTAR no se interprete a la vez como un gesto de cámara. El joystick se dibuja en el propio proyecto y emite un vector normalizado. El controlador de cámara usa el desplazamiento táctil de pantalla sin escalar, reduciendo la variación provocada por el modo de estiramiento del viewport.
+**No existe botón MINAR ni barra de progreso de minería.** La intención es que el jugador apunte con el dedo, vea el contorno del bloque y mantenga el contacto para extraerlo. El dedo puede desplazarse para mirar a otro bloque y comenzar a trabajar ese nuevo objetivo sin soltarlo.
 
-## Minería mantenida
+El raycast parte del centro de la cámara; el contorno identifica el bloque que el jugador está mirando. La zona táctil derecha funciona como contacto de extracción y gesto de cámara. El joystick izquierdo y el botón SALTAR se mantienen separados para evitar que sus controles se confundan con la cámara.
 
-El jugador debe apuntar a un bloque a distancia válida. En Android, mantener quieto el dedo en la zona derecha activa la minería; arrastrar por esa zona cambia a control de cámara y cancela la minería. El botón MINAR visible ofrece una segunda forma explícita de mantener la acción. En escritorio se mantiene el clic izquierdo presionado. El objetivo se obtiene con un raycast voxel sobre el canal de tipo. El sistema detecta la posición y el ID del voxel, consulta el perfil de minería y acumula el tiempo requerido. Si el objetivo cambia, se reinicia el progreso para evitar transferir daño de un bloque a otro. Al alcanzar el tiempo requerido, el voxel se elimina del terreno real y se solicita el guardado de la modificación.
+## 2. Contorno del bloque apuntado
 
-### Datos de perfil
+- Se dibuja un marco cúbico alrededor del voxel señalado por el raycast.
+- El marco se actualiza al cambiar la orientación de la cámara.
+- El control **«Marcar contorno del bloque apuntado»** del panel DBG permite activarlo o desactivarlo.
+- La preferencia se guarda localmente y se conserva al cerrar/reabrir.
+- Cuando no hay un bloque sólido dentro del alcance, el contorno desaparece.
 
-Cada perfil contiene:
+El contorno no equivale a una selección permanente del mundo: representa el bloque al que se está apuntando en ese momento.
 
-- Nombre visible.
-- Tiempo base de extracción.
-- Dureza nominal.
-- Herramienta requerida (etiqueta extensible).
-- Perfil de recurso que produciría el bloque.
+## 3. Progreso de minería por bloque
 
-Los tiempos actualmente registrados son valores provisionales. Los perfiles de tierra, grava, carbón, cobre y hierro están reservados para ampliar el catálogo; la escena actual solamente crea piedra. La existencia de un perfil no significa que el bloque o su drop ya estén implementados.
+Cada bloque guarda su propio avance, identificado por posición e ID de voxel. Esto evita perder trabajo cuando el jugador cambia la mirada accidentalmente o decide trabajar en otro bloque.
 
-La siguiente evolución del sistema podrá incorporar potencia de herramienta, nivel mínimo, velocidad de minería, efectos de estado, mejoras, bonificaciones, penalizaciones, desgaste, drops y cantidades. Esas reglas deben implementarse junto al inventario y al catálogo real de recursos, no simularse en esta prueba técnica.
+Reglas actuales:
 
-## Opciones del panel DBG
+1. Mantener contacto derecho aplica trabajo al bloque resaltado.
+2. Al cambiar de objetivo, el bloque anterior conserva su avance.
+3. Si el jugador vuelve al mismo bloque antes de que transcurran **5 segundos desde su última extracción**, continúa desde el avance guardado.
+4. Si pasan más de cinco segundos sin volver a trabajarlo, su avance se reinicia.
+5. Soltar el dedo detiene la extracción, pero **no elimina inmediatamente** el avance guardado.
+6. Si el bloque llega al tiempo requerido, se elimina del terreno, se actualiza la colisión y se solicita el guardado en SQLite.
 
-### HUD de rendimiento
+Los tiempos actuales son valores provisionales del prototipo:
 
-Se puede activar y desactivar una pequeña superposición con FPS, milisegundos de fotograma, memoria gráfica y memoria estática del proceso.
+| ID | Perfil | Tiempo base |
+|---:|---|---:|
+| 1 | Piedra | 1,6 s |
+| 2 | Tierra | 0,55 s |
+| 3 | Grava | 0,9 s |
+| 4 | Mena de carbón | 2,0 s |
+| 5 | Mena de cobre | 2,2 s |
+| 6 | Mena de hierro | 2,6 s |
 
-### Registro de eventos
+Solo aparece piedra ID 1 en el terreno actual. Los otros perfiles están preparados como datos, pero sus bloques no se generan todavía. Tampoco se implementan drops, inventario, herramientas, niveles de herramienta o modificadores. El diseño futuro podrá hacer que la herramienta y las mejoras modifiquen el tiempo requerido, pero no se simulará hasta integrar esos sistemas.
 
-El prototipo conserva hasta 80 eventos recientes del propio juego, por ejemplo:
+## 4. Ajuste de rendimiento: resolución 3D
 
-- Inicio de sesión.
-- Inicialización del terreno y personaje.
-- Inicio/final de minería.
-- Cambio del bloque objetivo.
-- Bloque excavado y coordenadas.
+El panel DBG permite seleccionar:
 
-No es un interceptor general de todos los mensajes de Godot o Android.
+- **100 % — nativa:** calidad 3D completa.
+- **85 % — equilibrada:** reduce el buffer de renderizado 3D; la interfaz 2D permanece en resolución nativa.
+- **70 % — rendimiento:** reduce aún más la resolución 3D, con mayor suavizado/pérdida de detalle.
 
-### Informe JSON
+La escala seleccionada se guarda localmente. Es un control de diagnóstico y ajuste, no una promesa de FPS concreto. El escalado de resolución puede ayudar cuando el cuello de botella está en la GPU; reduce detalle y no sustituye optimizaciones de geometría, materiales o simulación. Referencia: [Godot 4.7 — resolución 3D](https://docs.godotengine.org/en/4.7/tutorials/3d/resolution_scaling.html).
 
-**Copiar informe del teléfono** genera un documento JSON y lo copia al portapapeles si el DisplayServer ofrece esa capacidad. **Guardar informe en el juego** escribe exactamente el mismo contenido en:
+### Primer perfil físico comunicado
 
-`user://deepstar_debug_report.json`
+Dispositivo: **Samsung SM-A035M**, Android 13, Mali-G57, Vulkan con renderer Mobile, pantalla 1600 × 720 y refresco de 60 Hz. El modelo corresponde a la familia Galaxy A03. Samsung documenta variantes de 3 GB de RAM; otras variantes de A03 se comercializaron con diferentes capacidades, por lo que el informe del juego no permite identificar la RAM física de este teléfono solo por el código de modelo. Véase [Samsung Galaxy A03 SM-A035M](https://www.samsung.com/mx/smartphones/galaxy-a/galaxy-a03-black-32gb-sm-a035mzkaltm/).
 
-El informe agrupa:
+Dos muestras de los informes DBG:
 
-- **Juego:** versión de prototipo, build de depuración, duración de sesión, objetivo y progreso de minería.
-- **Motor:** versión exacta de Godot.
-- **Dispositivo:** modelo, sistema y versión, procesador, núcleos lógicos, idioma, resolución, DPI, escala, orientación, frecuencia de pantalla, soporte táctil y teclado físico.
-- **Gráficos:** adaptador, método de renderizado, controlador y datos del driver.
-- **Rendimiento:** FPS, tiempo de fotograma/física, memoria del proceso, memoria gráfica, objetos/nodos, llamadas de dibujo y contadores de física disponibles.
-- **Jugador:** posición, velocidad, si está apoyado en el suelo y rotación de cámara.
-- **Terreno:** configuración y estadísticas disponibles del streaming voxel.
-- **Depuración:** opciones activas y los últimos eventos propios del juego.
+| Métrica | Muestra 1 | Muestra 2 |
+|---|---:|---:|
+| FPS | 31 | 37 |
+| Tiempo de proceso/fotograma reportado | 36,99 ms | 34,03 ms |
+| Tiempo de física | 5,65 ms | 7,15 ms |
+| Draw calls | 55 | 52 |
+| Objetos renderizados | 881 | 878 |
+| Memoria estática del juego | 49,2 MiB | 49,2 MiB |
+| Memoria de vídeo reportada | 47,3 MiB | 47,3 MiB |
 
-### Privacidad y límites
+Son capturas puntuales, no un promedio de una sesión prolongada ni una medición separada de CPU/GPU. El propietario informó que el juego permanece estable y que no observa calentamiento excesivo. Aun así, las muestras quedan por debajo de 60 FPS y se usarán para comparar las escalas 100/85/70 y optimizar el escenario antes de aumentar su complejidad. La variante exacta de RAM sigue sin confirmarse.
 
-El informe evita IMEI, número de serie, identificadores publicitarios, contactos, archivos personales y ubicación. No solicita permisos de ubicación.
+## 5. Panel DBG e informe copiable
 
-Las interfaces portables de Godot no exponen en esta iteración toda la información interna del teléfono. No se recopilan RAM física total, temperaturas de batería/SoC ni un inventario completo de sensores. Las métricas de memoria estática pueden no estar disponibles en builds de lanzamiento. Los datos de GPU y procesador pueden depender de la versión de Android y del driver.
+El panel permite:
 
-El informe es información diagnóstica detallada de lo que el juego y el motor pueden consultar, no un informe exhaustivo del sistema Android ni una captura de `logcat`.
+- Activar/desactivar un HUD de FPS, tiempo de proceso/física y memoria consultable.
+- Activar/desactivar el historial de eventos recientes del juego.
+- Activar/desactivar el contorno del bloque.
+- Cambiar la resolución 3D y guardar la preferencia.
+- Copiar el informe técnico como JSON al portapapeles.
+- Guardar el informe como `user://deepstar_debug_report.json`.
 
-## Estado de implementación
+El JSON incluye:
 
-- [x] Joystick virtual dibujado.
-- [x] Deslizamiento de cámara en la zona derecha; mantener quieto el dedo en esa misma zona inicia minería.
-- [x] Botón de minería mantenida con barra de progreso.
-- [x] Perfiles por ID de voxel con distintos tiempos base.
-- [x] Botón de salto.
-- [x] Panel DBG, HUD de rendimiento y registro propio de eventos.
-- [x] Prueba CI de entrada que verifica que una pulsación derecha inicia minería y que un arrastre cambia a cámara.
-- [x] Generación de informe JSON, copia al portapapeles y guardado local.
-- [ ] CI de la nueva iteración completado.
-- [ ] Nueva APK instalada y probada en Android físico.
-- [ ] Perfiles de distintos bloques probados cuando esos bloques estén presentes en el mundo.
-- [ ] Drops, herramientas, inventario, modificadores y balance de minería implementados.
+- Modelo del dispositivo, versión del sistema, procesador reportado y cantidad de núcleos lógicos.
+- Idioma, resolución, DPI, escala, orientación, frecuencia de pantalla y soporte táctil.
+- Adaptador gráfico, renderer, controlador y datos del driver cuando estén disponibles.
+- Versión de Godot, build del prototipo y ajustes de diagnóstico.
+- FPS, tiempo de proceso/física, memoria estática consultable, memoria gráfica, objetos, nodos, llamadas de dibujo y contadores disponibles.
+- Posición/velocidad del personaje, estado de suelo, bloque objetivo, cantidad de avances conservados y tiempo de retención.
+- Estadísticas de streaming del terreno y eventos recientes generados por el propio juego.
 
-La lista de pruebas físicas y los resultados comunicados por el propietario se mantienen en [PROTOTYPE_TESTING.md](PROTOTYPE_TESTING.md).
+El informe no recopila IMEI, número de serie, identificadores publicitarios, contactos, archivos personales ni ubicación. No requiere permiso de ubicación.
+
+### Límites
+
+La API portable usada no expone la RAM física total ni la temperatura de la batería/SoC. La memoria estática puede valer 0 en builds de lanzamiento. El nombre del procesador puede estar vacío en Android aunque el modelo permita identificar la familia de dispositivo; los detalles del driver también pueden no estar disponibles. El historial es de eventos del propio juego, no un registro completo de Android (`logcat`).
+
+## 6. Estado técnico y pruebas
+
+- [x] Joystick virtual visible (diseño aún provisional).
+- [x] Contacto derecho inicia la extracción.
+- [x] Arrastre derecho cambia la cámara sin soltar el contacto de minería.
+- [x] Avance independiente por bloque.
+- [x] Retención de cinco segundos y reinicio por expiración.
+- [x] Botón MINAR y barra de progreso eliminados.
+- [x] Contorno del voxel y ajuste activable/desactivable.
+- [x] Ajustes de resolución 3D 100/85/70 %.
+- [x] Informe JSON, guardado local y copia al portapapeles.
+- [x] Pruebas CI de gestos, retención temporal, visibilidad del contorno y opciones de diagnóstico.
+- [ ] Exportación Android de esta nueva iteración.
+- [ ] Segunda prueba física de contorno, minería al mantener, cambio de objetivo sin soltar y ajuste de resolución.
+- [ ] Drops, inventario, herramientas y balance final de minería.
+
+Los resultados de las pruebas del teléfono y el artefacto de la siguiente APK se registran en [PROTOTYPE_TESTING.md](PROTOTYPE_TESTING.md).
