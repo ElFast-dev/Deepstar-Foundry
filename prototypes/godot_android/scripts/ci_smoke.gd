@@ -4,15 +4,13 @@ extends SceneTree
 const EXTENSION_RESOURCE_PATH: String = "res://addons/zylann.voxel/voxel.gdextension"
 
 func _initialize() -> void:
-	var extension_absolute_path: String = ProjectSettings.globalize_path(EXTENSION_RESOURCE_PATH)
-
 	if not FileAccess.file_exists(EXTENSION_RESOURCE_PATH):
 		push_error("Voxel Tools GDExtension descriptor not found: " + EXTENSION_RESOURCE_PATH)
 		quit(1)
 		return
 
-	if not GDExtensionManager.is_extension_loaded(extension_absolute_path):
-		var load_status: int = GDExtensionManager.load_extension(extension_absolute_path)
+	if not GDExtensionManager.is_extension_loaded(EXTENSION_RESOURCE_PATH):
+		var load_status: int = GDExtensionManager.load_extension(EXTENSION_RESOURCE_PATH)
 		if load_status != GDExtensionManager.LOAD_STATUS_OK:
 			push_error(
 				"Failed to load Voxel Tools GDExtension. Status="
