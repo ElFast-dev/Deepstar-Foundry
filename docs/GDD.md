@@ -805,6 +805,14 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
+### Revisión 1.43.0 — 11 de diciembre de 2026
+
+- Se registra la prueba física de la APK 0.3.1 en el Samsung SM-A035M: selección bajo el dedo y arrastre funcionan, aunque todavía requieren pulido; joystick, salto, DBG, JSON, guardado y minería no presentan regresiones reportadas.
+- Los informes confirman MSAA 2× activo. Las capturas todavía muestran algo de escalonado en el horizonte; sin una captura de control sin antialiasing no se cuantifica la mejora aislada.
+- Se identifica que el contorno se recalculaba mediante un temporizador de 0,06 s. La APK 0.3.2 cambia a actualización inmediata impulsada por los eventos de toque y arrastre.
+- Se añaden en DBG modos comparables: MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado. La elección final dependerá de la calidad y el rendimiento físicos, no de una suposición.
+- La APK 0.3.2 se mantiene como siguiente iteración técnica; CI y prueba física pendientes.
+
 ### Revisión 1.42.0 — 11 de diciembre de 2026
 
 - Se registra D-058: el rayo de selección y el contorno deben seguir la coordenada real del dedo, mientras el mismo gesto continúa girando la cámara y minando.
