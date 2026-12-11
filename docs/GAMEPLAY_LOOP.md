@@ -1,9 +1,9 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.38.0  
+> **Versión:** 1.39.0  
 > **Estado:** documento de diseño del ciclo de juego y progresión; el estado de las builds y la tarea técnica activa se rastrean en `docs/WORKFLOW.md`.  
 > **Fecha:** 11 de diciembre de 2026  
-> **Entregable activo:** consultar `docs/WORKFLOW.md`; la validación física actual corresponde a la APK 0.3.6.
+> **Entregable activo:** consultar `docs/WORKFLOW.md`; la validación física actual corresponde a la APK 0.3.7.
 
 ## 1. Objetivo
 
