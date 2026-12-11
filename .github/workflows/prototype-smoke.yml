@@ -70,6 +70,9 @@ jobs:
       - name: Verify diagnostics panel, JSON report and local save
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_debug_report_test.gd
 
+      - name: Verify automatic benchmark matrix, statistics and ZIP package
+        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_benchmark_runner_test.gd
+
       - name: Verify voxel generation, excavation and SQLite persistence
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_voxel_integration_test.gd
 
