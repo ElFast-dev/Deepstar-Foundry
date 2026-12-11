@@ -21,11 +21,11 @@ Las versiones se planificarán como etapas de una misma visión, pero el diseño
 
 En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
 
-**Entregable activo actual:** crear el proyecto inicial con Godot 4.7.2-stable y Voxel Tools GDExtension `v1.7x`, y obtener una primera exportación/ejecución Android ARM64. El motor candidato ya fue aprobado por D-056; no se reabre la comparación salvo que una prueba revele un bloqueo real.
+**Entregable activo actual:** validar en un dispositivo Android ARM64 real el primer APK de depuración exportado por GitHub Actions. La selección del motor ya fue aprobada por D-056 y la exportación está superada; no se reabre la comparación salvo que la prueba física revele un bloqueo real.
 
-La validación se divide en pasos verificables: carga de la extensión, APK Android ARM64, personaje provisional de 2 metros en primera persona, terreno cúbico por chunks, excavación, colisión, guardado/carga, streaming y prueba de coordenadas lejanas mediante origen desplazable. Los criterios y riesgos están en `docs/ENGINE_EVALUATION.md`.
+La prueba debe comprobar arranque, generación y visualización del terreno cúbico, colisiones, movimiento del personaje provisional de 2 metros, cámara táctil, salto, excavación, guardado SQLite y persistencia tras cerrar/reabrir. Después se medirán FPS, memoria, CPU/GPU, temperatura, estabilidad y streaming. El enlace y la lista de comprobación están en `docs/PROTOTYPE_TESTING.md`; los riesgos y criterios técnicos están en `docs/ENGINE_EVALUATION.md`.
 
-Después se integrará una experiencia jugable pequeña y se ampliará hacia el primer ciclo industrial. La arquitectura logística y los demás sistemas seguirán evolucionando, pero no deben bloquear el desarrollo del mundo y del personaje.
+Después de validar la base en un teléfono, se mejorará el mundo y el personaje en iteraciones pequeñas, y luego se integrarán exploración, extracción manual e inventario. La cadena industrial inicial se añadirá gradualmente. La arquitectura logística y los demás sistemas seguirán evolucionando, pero no deben bloquear las pruebas del mundo y del personaje.
 
 ## 3. Método de decisiones compartidas
 
