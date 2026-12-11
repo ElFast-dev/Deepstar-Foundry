@@ -21,11 +21,29 @@ Las versiones se planificarán como etapas de una misma visión, pero el diseño
 
 En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
 
-**Entregable activo actual:** validar físicamente la corrección del laboratorio de benchmark en la APK 0.3.4. La primera ejecución de 0.3.3 en el SM-A035M completó 17 muestras, pero reveló deriva de −9,96 % y discrepancias entre callbacks de proceso y fotogramas informados. La 0.3.4 usa fotogramas realmente dibujados, registra callbacks aparte, habilita medición CPU/GPU cuando el Mali-G57/driver la proporciona y captura PNG sin pérdida. Mantiene las 15 combinaciones + 2 controles; congela personaje/cámara, no modifica el mundo y exporta JSON, CSV y cinco PNG en un ZIP. CI Linux y Android ARM64 pasó en run 48817461275; artefacto [APK 0.3.4](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613). Mantiene package ID y firma estable de la app de prueba 0.3.3.
+**Entregable activo actual:** primera rebanada visual jugable del planeta inicial y del robot humanoide de Deepstar Foundry. El laboratorio automático se considera cerrado tras la validación física de 0.3.4 en el SM-A035M: 17/17 muestras, controles 59,05→59,66 FPS (+1,02 %), cinco PNG y tiempos CPU/GPU disponibles. El mejor candidato de rendimiento fue 70 % + MSAA 2× (60,26 FPS; GPU p95 10,91 ms); 70 % + MSAA 4× también rondó 60 FPS, con mayor memoria gráfica. No se fija aún un preset definitivo porque MSAA 2× y AA desactivado dieron capturas idénticas en la escena simple y no hay capturas a 70 %. Mantener las opciones en DBG y no repetir el mismo benchmark hasta que cambie sustancialmente la escena.
 
-La siguiente prueba física debe actualizar la app 0.3.3 a 0.3.4, ejecutar el laboratorio y adjuntar el ZIP exportado. Revisar que contiene 17 muestras, que FPS procede de rendered_frames, que process_frame_callbacks aparece separado, que el informe muestra disponibilidad real de tiempos CPU/GPU, que las capturas son PNG y que el mundo/SQLite permanece intacto. Comprobar también que la deriva cercana al 10 % genera aviso, que el selector Android guarda en Descargas y que el resumen puede copiarse al portapapeles.
+### Alcance del siguiente entregable
 
-Después de validar la base en un teléfono, se mejorará el mundo y el personaje en iteraciones pequeñas, y luego se integrarán exploración, extracción manual e inventario. La cadena industrial inicial se añadirá gradualmente. La arquitectura logística y los demás sistemas seguirán evolucionando, pero no deben bloquear las pruebas del mundo y del personaje.
+1. **Dirección visual inicial:** preparar una propuesta visual coherente para el planeta de inicio y el robot humanoide; contrastarla con referencias y definir proporciones, materiales, silueta, iluminación, paleta y presupuesto técnico antes de producir arte definitivo.
+2. **Entorno jugable pequeño:** construir una zona de superficie del planeta que sustituya el plano vacío, conservando el voxel de terreno de 1×1×1 m como escala base. Debe ofrecer una lectura clara de suelo, horizonte, relieve y puntos de interés; no desarrollar todo el planeta ni varios biomas.
+3. **Robot protagonista:** sustituir progresivamente la cápsula/cuerpo marcador por un robot humanoide de 2 m, con escala, colisión, cámara y locomoción coherentes. El jugador comienza con módulo de taladro y módulo de tala preinstalados; las extremidades despliegan automáticamente el módulo compatible con la tarea, sin selección manual de pico/hacha.
+4. **Integración jugable:** conservar joystick, cámara táctil, salto, selección bajo el dedo, minería mantenida, retención por bloque y persistencia. Incorporar la interacción de tala que corresponde al segundo módulo cuando el entorno incluya árboles.
+5. **Presupuesto Android:** usar 70 % + MSAA 2× como perfil técnico de referencia inicial, y comparar MSAA 4×/85 % cuando exista geometría más representativa. Es una referencia de prototipado, no una configuración final aprobada. Reutilizar el benchmark cuando el contenido nuevo altere significativamente la carga gráfica.
+
+### Fuera de alcance de esta rebanada
+
+No intentar completar todos los biomas, el planeta esférico exterior, el subsuelo profundo, inventario/drops completos, árbol tecnológico, sistema solar, ni la primera fábrica automatizada. Se mantienen en el GDD; no deben retrasar la primera experiencia reconocible y jugable.
+
+### Criterios de aceptación
+
+- APK instalable y estable en SM-A035M.
+- El mundo deja de parecer un plano de prueba vacío y se entiende como una región inicial coherente.
+- El robot tiene escala corporal de 2 m, una silueta legible y movimiento/control compatibles con el juego en primera persona.
+- Minería táctil, colisión y persistencia existentes siguen funcionando sin regresiones.
+- Los dos módulos iniciales están representados en el diseño; el taladro puede mostrarse durante la minería y la tala se prueba cuando el árbol esté integrado.
+- La interfaz 2D continúa nítida y el rendimiento se registra en el mundo real, no en una escena vacía.
+
 
 ## 3. Método de decisiones compartidas
 
