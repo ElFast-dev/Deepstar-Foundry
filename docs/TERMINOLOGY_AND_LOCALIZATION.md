@@ -1,6 +1,6 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; tres nombres canónicos iniciales aprobados por D-068; el resto del catálogo sigue siendo propuesto hasta su aprobación.
+> **Estado:** requisito bilingüe confirmado; tres nombres canónicos iniciales aprobados por D-068; primera base de localización implementada parcialmente en la rama 0.4.0. El resto del catálogo sigue siendo propuesto hasta su aprobación.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
@@ -31,7 +31,7 @@ Este documento es la fuente central de términos. Cuando se apruebe un término,
 - Usar inglés internacional claro y consistente.
 - Evitar regionalismos innecesarios y expresiones que solo se entiendan en una región.
 
-Unicode CLDR reconoce `es-419` como Spanish (Latin America). Godot permite registrar locales y traducciones; la etiqueta de BCP 47 puede ser normalizada internamente por el motor (por ejemplo, Godot documenta la normalización de `en-US` a `en_US`). Al integrar los archivos se verificará el locale normalizado con la versión fijada de Godot 4.7.2, en lugar de asumir que el formato externo y el interno son idénticos.
+Unicode CLDR reconoce `es-419` como Spanish (Latin America). Deepstar guarda la preferencia semántica `es-419` y muestra «Español (Latinoamérica)». En Godot 4.7.2, la lista de locales admitidos incluye `es` y `en`, pero no enumera `es-419`; por eso, esta primera implementación usa `es` como locale interno del motor para los textos españoles, conservando `es-419` en la configuración propia del juego. El CSV usa columnas `keys,es,en`, y el proyecto registra los recursos importados `game.es.translation` y `game.en.translation`. Esta decisión técnica no convierte el idioma del juego en español peninsular: el contenido de la columna `es` está redactado en español latinoamericano neutral.
 
 ## 3. Reglas de nomenclatura
 
@@ -148,13 +148,13 @@ No se utilizará el texto visible en pantalla como lógica de recetas, clasifica
 
 ### 7.2 Archivo de traducción
 
-Para las primeras dos lenguas recomiendo comenzar con un CSV UTF-8 versionado en Git, editable como una tabla:
+Para las primeras dos lenguas se utiliza un CSV UTF-8 versionado en Git, editable como una tabla:
 
-`keys,es_419,en`
+`keys,es,en`
 
 La primera columna contiene IDs estables; las otras columnas contienen las traducciones. Cada clave debe ser única. Godot importa CSV como traducciones y permite configurar el importador desde el editor.
 
-El uso de CSV facilita mantener terminología y textos de interfaz en una sola tabla. Si el proyecto crece hasta necesitar comentarios de traductor, cadenas largas, revisión de traducciones o colaboración externa, podemos migrar a gettext PO sin cambiar los IDs de los textos.
+El archivo inicial está en `prototypes/godot_android/translations/game.csv`. Contiene 118 claves bilingües, entre ellas menús, controles, pantalla/gráficos, HUD, diagnóstico, benchmark, nombres de bloques minables y los tres nombres canónicos aprobados. Godot importa el CSV a los recursos `game.es.translation` y `game.en.translation`, registrados en `project.godot`. Si el proyecto crece hasta necesitar comentarios de traductor, cadenas largas, revisión de traducciones o colaboración externa, podemos migrar a gettext PO sin cambiar los IDs de los textos.
 
 Godot también admite PO; tiene mejores herramientas para traducción colaborativa y control de cambios de strings, a cambio de una sintaxis y mantenimiento algo más complejos.
 
@@ -178,13 +178,15 @@ Godot 4.7.2 debe ser la referencia de implementación. La documentación de Godo
 
 ### 7.5 Selección de idioma
 
-La versión del juego debe:
-- detectar inicialmente el idioma del dispositivo cuando exista una coincidencia clara;
-- permitir cambiar el idioma manualmente desde Ajustes;
-- guardar la selección manual;
-- no cambiarla automáticamente después de que el jugador haya elegido un idioma;
-- permitir cambiar de idioma sin reiniciar la partida;
-- conservar nombres de objetos, descripciones, recetas, tutoriales, avisos, menús y opciones sincronizados.
+La versión del juego implementa una primera base que:
+- detecta el idioma del dispositivo en el primer inicio y usa inglés si el dispositivo está en inglés; para los demás idiomas no disponibles utiliza español latinoamericano;
+- permite elegir Automático, Español (Latinoamérica) o English desde Ajustes;
+- guarda la preferencia en `user://deepstar_settings.cfg`, sección `language`, clave `preferred_language` (`auto`, `es-419` o `en`);
+- conserva la selección manual entre sesiones;
+- cambia los textos visibles del menú y HUD al instante, sin reiniciar la partida;
+- mantiene separados los IDs técnicos de los nombres traducidos.
+
+La cobertura actual es una primera fase: menú principal, ajustes, controles, gráficos, panel DBG, benchmark, informes y nombres de los bloques minables están conectados. Los futuros menús de máquinas, recetas, inventario, tutoriales, tecnologías y lore deberán añadir sus propias claves antes de considerarse localizados.
 
 La opción de idioma debe tener los nombres mostrados «Español (Latinoamérica)» y «English».
 
@@ -233,8 +235,12 @@ La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste
 
 ## 10. Alcance y decisiones pendientes
 
+### Estado de implementación inicial
+
+La rama `feature/visual-slice-040` contiene `prototypes/godot_android/translations/game.csv`, los recursos importados de español e inglés configurados en `project.godot`, selección de idioma en Ajustes, preferencia guardada y cambio inmediato de textos. La CI importa los recursos y ejecuta pruebas de traducciones y cambio de idioma en la interfaz. Esta base no significa que todos los textos futuros del juego ya estén traducidos.
+
 Confirmado por D-067:
-- El juego tendrá español latinoamericano e inglés.
+- El juego tendrá español latinoamericano e inglés. La preferencia de producto se identifica como `es-419`/`en`; la capa de traducciones de Godot 4.7.2 utiliza `es`/`en`.
 
 Confirmado por D-068:
 - Módulo de minería / Mining module.
