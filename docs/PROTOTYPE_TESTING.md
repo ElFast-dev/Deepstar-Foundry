@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. El benchmark 0.3.3 permitió detectar y corregir problemas de medición. La APK 0.3.4 también fue probada físicamente en SM-A035M: 17/17 muestras, cinco PNG, tiempos CPU/GPU disponibles y deriva de control +1,02 %. CI Linux y Android ARM64 superadas en run 48817461275.
+> **Estado:** APK 0.1.0–0.3.4 con validaciones físicas descritas en este documento. La 0.3.5 añade menú provisional y personalización de controles; la 0.3.6 añade adaptación horizontal `expand` y pruebas CI adicionales. CI Linux y Android ARM64 de 0.3.6 superada en run 48839651406; la validación física de menú/controles/pantalla ancha está pendiente.
 
 ---
 
@@ -360,3 +360,51 @@ El p95 de `Performance.TIME_PROCESS` permaneció entre 18 y 43 ms incluso en alg
 El benchmark 0.3.4 queda validado. No se fijará todavía un ajuste gráfico definitivo: 70 % + MSAA 2× es el mejor candidato de rendimiento, y 70 % + MSAA 4× es un candidato de mayor suavizado geométrico, pero las capturas disponibles son solo a 85 %. Se conserva el selector DBG y no se requiere repetir inmediatamente la misma escena.
 
 El siguiente hito es construir una escena visualmente representativa con el planeta inicial y el robot humanoide de 2 m. Se reevaluará el perfil gráfico cuando exista geometría real de mundo/personaje, sin repetir benchmarks idénticos cada vez que se cambie un detalle menor.
+
+## 14. APK 0.3.5 — menú principal y controles táctiles personalizables
+
+**CI Linux y Android ARM64 superadas** en el run 48836290566.
+
+- Versión: `0.3.5`, versionCode `8`.
+- Package ID: `org.deepstarfoundry.prototype.touchdebug031`, conserva la firma estable de las builds de prueba.
+- Artefacto Android ARM64: [APK 0.3.5](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48836290566/artifacts/16551407262).
+- Artefacto ID `16551407262`, tamaño 31.627.453 bytes.
+- Creado el 11 de diciembre de 2026 a las 12:28:17 y caduca el 25 de diciembre de 2026 a las 12:28:14, hora de Panamá.
+
+La 0.3.5 introduce el menú principal provisional al iniciar, AJUSTES, pausa/reanudación mediante MENÚ, tamaños configurables para joystick y botón SALTAR, sensibilidad de cámara, arrastre para cambiar posiciones y restauración de controles. El botón SALTAR es cuadrado, 144×144 por defecto y con rango 120–200.
+
+CI Linux comprobó arranque, menú, pausa/reanudación, tamaño cuadrado mínimo, controles, edición por arrastre y persistencia. Android ARM64 exportó el APK y verificó la biblioteca nativa Voxel Tools. No se ha registrado una prueba física de la 0.3.5; la versión 0.3.6 la sustituye para la prueba del propietario.
+
+## 15. APK 0.3.6 — adaptación a pantallas horizontales anchas y pruebas ampliadas
+
+**CI Linux y Android ARM64 superadas** en el run 48839651406.
+
+- Versión: `0.3.6`, versionCode `9`.
+- Package ID: `org.deepstarfoundry.prototype.touchdebug031`; actualiza la app 0.3.5 con la misma firma estable, sin desinstalar ni borrar datos.
+- Artefacto Android ARM64: [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355).
+- Artefacto ID `16553457355`, tamaño 31.630.558 bytes.
+- Creado el 11 de diciembre de 2026 a las 12:46:29 y caduca el 25 de diciembre de 2026 a las 12:46:27, hora de Panamá.
+
+### Cambios técnicos
+
+1. `window/stretch/aspect=expand` con base 1280×720 y `canvas_items`, para que pantallas horizontales panorámicas usen más ancho sin estirar el contenido ni mantener franjas 16:9.
+2. El informe DBG añade `content_scale_mode` y `content_scale_aspect`.
+3. Los valores de tamaño de controles se presentan como unidades de interfaz, no como píxeles físicos del dispositivo.
+4. El cargador de preferencias vuelve a aplicar la sensibilidad al jugador y el layout a los controles si se invoca después de crear la interfaz.
+5. CI comprueba el layout simulado en 1280×720 y 1600×720, límites de joystick/SALTAR y del menú, persistencia y recarga de tamaños/sensibilidad, arrastre independiente de ambos controles y valores restaurados.
+
+Linux pasó arranque sin errores, menú/pausa, pruebas de UI ampliadas, DBG/JSON, benchmark y generación/excavación/persistencia voxel en SQLite. Android ARM64 exportó correctamente y comprobó que el APK contiene la biblioteca nativa Voxel Tools.
+
+### Prueba física pendiente — Samsung SM-A035M
+
+1. Instalar la 0.3.6 como actualización de la app de pruebas 0.3.5. No desinstalar la aplicación 0.1.0 ni borrar datos.
+2. Confirmar que aparece el menú principal al iniciar; entrar al mundo; abrir MENÚ; cambiar entre páginas de AJUSTES; reanudar y comprobar que el mundo permanece intacto.
+3. En CONTROLES TÁCTILES, ajustar el tamaño del joystick y de SALTAR; confirmar que SALTAR permanece cuadrado y cómodo.
+4. Mover ambos controles desde EDITAR POSICIONES EN PANTALLA; pulsar TERMINAR Y GUARDAR.
+5. Cambiar sensibilidad de cámara y comprobar en el mundo que el giro responde al valor nuevo.
+6. Cerrar completamente y reabrir el juego; confirmar que tamaños, posiciones y sensibilidad se conservan. Probar RESTABLECER CONTROLES.
+7. En la pantalla 1600×720, verificar que desaparecen las franjas negras laterales y que menú, HUD, joystick y SALTAR no quedan cortados. La cámara debe mostrar más espacio horizontal, sin deformar la escena.
+8. Probar Atrás de Android, pausa con joystick activo, movimiento, salto, cámara, minería táctil, colisión y guardado; comprobar que no queda ningún input atascado.
+9. Copiar el informe DBG y adjuntarlo si hay problemas; revisar `screen_pixels`, `viewport_pixels`, `content_scale_mode` y `content_scale_aspect`.
+
+**La CI no sustituye esta prueba física.** La versión 0.3.6 está lista para instalar, pero el menú y el ajuste panorámico no se declaran validados en el Samsung hasta recibir los resultados del propietario.
