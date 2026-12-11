@@ -359,7 +359,7 @@ El p95 de `Performance.TIME_PROCESS` permaneció entre 18 y 43 ms incluso en alg
 
 El benchmark 0.3.4 queda validado. No se fijará todavía un ajuste gráfico definitivo: 70 % + MSAA 2× es el mejor candidato de rendimiento, y 70 % + MSAA 4× es un candidato de mayor suavizado geométrico, pero las capturas disponibles son solo a 85 %. Se conserva el selector DBG y no se requiere repetir inmediatamente la misma escena.
 
-El siguiente hito es construir una escena visualmente representativa con el planeta inicial y el robot humanoide de 2 m. Se reevaluará el perfil gráfico cuando exista geometría real de mundo/personaje, sin repetir benchmarks idénticos cada vez que se cambie un detalle menor.
+El siguiente hito es construir una escena visualmente representativa con el planeta inicial y el robot humanoide de 1,85 m, siguiendo la dirección voxel industrial estilizada D-063. Se reevaluará el perfil gráfico cuando exista geometría real de mundo/personaje, sin repetir benchmarks idénticos cada vez que se cambie un detalle menor.
 
 ## 14. APK 0.3.5 — menú principal y controles táctiles personalizables
 
