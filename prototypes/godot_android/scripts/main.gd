@@ -366,7 +366,7 @@ func _create_mobile_controls() -> void:
 	_movement_caption.visible = is_mobile
 	_hud_root.add_child(_movement_caption)
 
-	_jump_button = _make_hud_button("▲\\nSALTAR", Vector2(_jump_button_size, _jump_button_size), Color(0.12, 0.34, 0.50))
+	_jump_button = _make_hud_button("▲\nSALTAR", Vector2(_jump_button_size, _jump_button_size), Color(0.12, 0.34, 0.50))
 	_jump_button.name = "JumpButton"
 	_jump_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_jump_button.visible = is_mobile
@@ -1224,7 +1224,7 @@ func _layout_menu_panel() -> void:
 		"graphics":
 			panel_size = Vector2(600.0, 520.0)
 	if _controls_layout_editing:
-		panel_size = Vector2(minf(720.0, viewport_size.x - 28.0), 150.0)
+		panel_size = Vector2(minf(720.0, viewport_size.x - 28.0), 190.0)
 	else:
 		panel_size.x = minf(panel_size.x, maxf(300.0, viewport_size.x - 28.0))
 		panel_size.y = minf(panel_size.y, maxf(240.0, viewport_size.y - 28.0))
