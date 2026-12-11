@@ -298,7 +298,7 @@ La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste
 
 Antes de ampliar el catálogo se debe mantener separada la identidad geológica, el bloque voxel del mundo y el objeto que entra al inventario:
 
-- **Depósito mineral / Ore deposit:** cuerpo o zona geológica que agrupa recursos.
+- **Depósito mineral / Mineral deposit:** cuerpo o zona geológica que agrupa recursos; usar «veta / vein» solo para una morfología específica.
 - **Veta de mineral de hierro / Iron ore vein:** formación geológica de hierro; mantener «veta» para la formación, no para cada unidad.
 - **Bloque de mineral de hierro / Iron ore block:** celda voxel que el jugador puede excavar.
 - **Mineral de hierro / Iron ore:** objeto extraído que puede transportarse y procesarse.
