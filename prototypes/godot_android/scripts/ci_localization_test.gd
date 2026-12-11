@@ -1,8 +1,8 @@
 extends SceneTree
 ## Regression test for the project's Spanish and English localization resources.
 
-const EXPECTED_HEADERS := PackedStringArray(["keys", "es", "en"])
-const REQUIRED_KEYS := PackedStringArray([
+const EXPECTED_HEADERS := ["keys", "es", "en"]
+const REQUIRED_KEYS := [
 	"GAME_TITLE",
 	"MENU_SETTINGS",
 	"SETTINGS_LANGUAGE_LABEL",
@@ -14,7 +14,7 @@ const REQUIRED_KEYS := PackedStringArray([
 	"ORE_IRON_NAME",
 	"ORE_COPPER_NAME",
 	"UI_FUEL_ENERGY_REMAINING"
-])
+]
 
 var _csv_entry_count: int = 0
 
@@ -74,9 +74,13 @@ func _validate_csv() -> bool:
 		return false
 
 	var header: PackedStringArray = file.get_csv_line()
-	if header != EXPECTED_HEADERS:
+	if header.size() != EXPECTED_HEADERS.size():
 		_fail("Localization CSV must have the columns keys, es, en. Received: " + str(header))
 		return false
+	for column_index in range(EXPECTED_HEADERS.size()):
+		if header[column_index] != EXPECTED_HEADERS[column_index]:
+			_fail("Localization CSV column %d must be '%s'. Received: %s" % [column_index + 1, EXPECTED_HEADERS[column_index], header[column_index]])
+			return false
 
 	var seen: Dictionary = {}
 	var count: int = 0
