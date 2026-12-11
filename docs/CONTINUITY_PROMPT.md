@@ -46,7 +46,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
-**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del primer prototipo; Unity 6.7 LTS + URP queda como respaldo. El propietario probó físicamente 0.1.0, 0.2.0 y 0.3.0. En 0.3.0 funcionaron minería mantenida, cambio de bloque, retención de cinco segundos, colisión, persistencia, salto, DBG, JSON y estabilidad. La aclaración D-058 pide que el contorno siga la coordenada real del dedo, no el centro de cámara. La APK 0.3.1 implementa ese rayo, añade MSAA 2× y usa una firma de depuración estable. CI Linux y Android ARM64 pasaron en run 48722189816; falta su prueba física.
+**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del primer prototipo; Unity 6.7 LTS + URP queda como respaldo. El propietario probó físicamente 0.1.0, 0.2.0 y 0.3.0. En 0.3.0 funcionaron minería mantenida, cambio de bloque, retención de cinco segundos, colisión, persistencia, salto, DBG, JSON y estabilidad. La aclaración D-058 pide que el contorno siga la coordenada real del dedo, no el centro de cámara. La APK 0.3.1 implementa ese rayo, añade MSAA 2× y usa una firma de depuración estable. CI Linux y Android ARM64 pasaron en run 48722868112; se publica como app paralela para conservar el mundo 0.3.0; falta su prueba física.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -313,7 +313,7 @@ El proyecto no debe paralizarse mientras se resuelven todas las preguntas de dis
 
 ### Entregable activo: prueba física de la APK 0.3.1
 
-La exportación ARM64 y CI están aprobados (run 48716651901). El siguiente hito es instalar/actualizar la aplicación de pruebas 0.2.0 con la nueva APK en el Samsung SM-A035M y comprobar físicamente:
+CI Linux y exportación ARM64 están aprobados (run 48722868112; artefacto 16490852901). El siguiente hito es instalar la APK 0.3.1 como segunda app en el Samsung SM-A035M, sin desinstalar 0.3.0 ni borrar sus datos, y comprobar físicamente:
 
 - El contorno aparece en el voxel bajo el punto real del dedo y puede activarse/desactivarse desde DBG; no debe usar el centro de la cámara.
 - El mismo dedo actualiza la selección durante el arrastre y la minería no se interrumpe.
@@ -388,14 +388,14 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 1. Consulta README, GDD, DECISIONS, WORKFLOW, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub.
 2. Comprueba D-054 a D-058, en especial D-057 (minería continua y progreso de cinco segundos) y D-058 (selección bajo el dedo y MSAA 2×).
-3. Reconoce que la APK 0.3.1 con package ID paralelo está en CI run 48722868112; consulta su artefacto tras completar Linux y Android ARM64.
+3. Reconoce que la APK 0.3.1 con package ID paralelo pasó CI Linux y Android ARM64; artefacto: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722868112/artifacts/16490852901.
 4. El siguiente entregable es analizar la prueba física de la APK 0.3.1 en el Samsung SM-A035M: verificar selección bajo el dedo, arrastre, prioridad de UI/joystick y resultado de MSAA 2×.
 5. Comparar las escalas 3D 100/85/70 % con el mismo lugar/ángulo y registrar FPS, frame time y percepción visual. No afirmar que una escala mejora rendimiento hasta medirlo.
 6. Mantener instaladas tanto la aplicación original 0.1.0 como la app 0.3.0 existente. La 0.3.1 usa `org.deepstarfoundry.prototype.touchdebug031` para instalarse en paralelo y preservar el mundo anterior; mantener ese ID y la firma estable en las futuras actualizaciones.
 7. Tras completar esta validación, continuar ampliando la experiencia jugable, el mundo y la primera cadena industrial, sin convertir la documentación en bloqueo.
 8. Informar siempre qué está probado en CI y qué está probado físicamente; no confundir ambos.
 
-## 13. Estado de la iteración Android, minería y diagnóstico (10 de diciembre de 2026, Panamá)
+## 13. Estado de la iteración Android, minería y diagnóstico (11 de diciembre de 2026, Panamá)
 
 ### Pruebas físicas comunicadas por el propietario
 
@@ -458,4 +458,4 @@ El propietario confirmó físicamente en 0.3.0 joystick, cámara, minería mante
 
 Las muestras 3D de 0.3.0 fueron 60 FPS al 70 %, 56 al 85 % y 40 al 100 %; posiciones y orientaciones variaron, así que no se deben presentar como benchmark controlado. Hubo dientes de sierra en las tres escalas.
 
-La APK 0.3.1 cambia el raycast a la coordenada táctil, actualiza el punto durante arrastre, conserva la rotación de cámara y contacto de minería, y activa MSAA 2×. La CI completa pasó en run 48722189816; artefacto ID 16490583691. La nueva firma es estable para próximas builds de depuración, no para producción.
+La APK 0.3.1 cambia el raycast a la coordenada táctil, actualiza el punto durante arrastre, conserva la rotación de cámara y contacto de minería, y activa MSAA 2×. La CI completa pasó en run 48722868112; artefacto ID 16490852901. Usa un package ID paralelo para preservar los datos de 0.3.0 y una firma estable de depuración para futuras actualizaciones. Esta firma no es de producción.
