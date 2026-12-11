@@ -25,9 +25,9 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección en la coordenada real del dedo.
 
-**Estado real:** la APK 0.3.0 fue probada físicamente: minería, cambio de objetivo, retención por voxel, colisión, persistencia, salto, DBG, JSON y estabilidad funcionaron. El feedback pidió seleccionar bajo el dedo y suavizar aliasing. La APK 0.3.1 incorpora el rayo desde el punto táctil y MSAA 2×; el workflow completo pasó Linux y Android ARM64 (run 48722189816). Está pendiente la prueba física de 0.3.1.
+**Estado real:** la APK 0.3.0 fue probada físicamente: minería, cambio de objetivo, retención por voxel, colisión, persistencia, salto, DBG, JSON y estabilidad funcionaron. El feedback pidió seleccionar bajo el dedo y suavizar aliasing. La APK 0.3.1 incorpora el rayo desde el punto táctil y MSAA 2×. La compilación con package ID independiente para preservar los datos de 0.3.0 pasó CI Linux y Android ARM64 (run 48722868112); está pendiente la prueba física de 0.3.1.
 
-**APK Android ARM64 0.3.1:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722189816/artifacts/16490583691).
+**APK Android ARM64 0.3.1:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722868112/artifacts/16490852901).
 
 ## Regla central de desarrollo
 
