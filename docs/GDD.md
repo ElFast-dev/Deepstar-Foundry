@@ -718,7 +718,7 @@ Cada muestra registra fotogramas contados y tiempo monotónico transcurrido para
 
 El laboratorio produce results.json, results.csv y cinco capturas JPG dentro de un ZIP. En Android, el selector nativo de archivos permite guardarlo en una carpeta compartida, por ejemplo Descargas, de modo que el propietario pueda adjuntar un único archivo al chat. También permite copiar un resumen textual al portapapeles.
 
-La primera implementación está en el prototipo Android 0.3.3. La prueba automatizada de la matriz, estadísticas y empaquetado ZIP debe pasar CI; después debe validarse físicamente que la ejecución no interrumpe controles, no modifica el mundo, guarda correctamente el ZIP y produce resultados coherentes. El laboratorio será reutilizable cuando se añadan nuevos materiales, máquinas, generación geológica y mayor complejidad del mundo.
+La primera implementación está en el prototipo Android 0.3.3. La prueba automatizada de la matriz, estadísticas y empaquetado ZIP pasó CI Linux y la exportación Android ARM64 en el run 48751485250 (artefacto 16503333407). Falta validar físicamente que la ejecución no interrumpe controles, no modifica el mundo, guarda correctamente el ZIP y produce resultados coherentes. El laboratorio será reutilizable cuando se añadan nuevos materiales, máquinas, generación geológica y mayor complejidad del mundo.
 
 ## 8. Objetivos finales de la versión 1.0.0
 
