@@ -6,6 +6,15 @@ func _initialize() -> void:
 
 
 func _run_test() -> void:
+	# The UI regression test must use a predictable locale regardless of the runner's OS language.
+	TranslationServer.set_locale("es")
+	var language_config := ConfigFile.new()
+	language_config.set_value("language", "preferred_language", "es-419")
+	var language_save_error: Error = language_config.save("user://deepstar_settings.cfg")
+	if language_save_error != OK:
+		_fail("Could not prepare Spanish language preference for the UI test.")
+		return
+
 	var packed_scene: PackedScene = load("res://scenes/main.tscn") as PackedScene
 	if packed_scene == null:
 		_fail("Could not load the main scene for the UI test.")
@@ -88,6 +97,44 @@ func _run_test() -> void:
 
 	main.call("_build_menu_page", "settings")
 	await process_frame
+	menu_content = main.get("_menu_content") as VBoxContainer
+	var language_options: Array[Node] = menu_content.find_children("*", "OptionButton", true, false)
+	if language_options.size() != 1:
+		_fail("Settings must expose one language selector.")
+		return
+	var language_selector := language_options[0] as OptionButton
+	if language_selector.item_count != 3 or language_selector.selected != 1:
+		_fail("Language selector must offer Automatic, Spanish (Latin America) and English, with Spanish selected.")
+		return
+	language_selector.select(2)
+	main.call("_on_language_selected", 2)
+	await process_frame
+	if TranslationServer.get_locale() != "en":
+		_fail("Selecting English did not switch the project's locale to English.")
+		return
+	menu_content = main.get("_menu_content") as VBoxContainer
+	var english_buttons := menu_content.find_children("*", "Button", true, false)
+	var found_english_controls: bool = false
+	for item in english_buttons:
+		if (item as Button).text == "TOUCH CONTROLS":
+			found_english_controls = true
+	if not found_english_controls:
+		_fail("Settings menu did not rebuild with English text after changing language.")
+		return
+	language_options = menu_content.find_children("*", "OptionButton", true, false)
+	if language_options.size() != 1:
+		_fail("Language selector disappeared after switching to English.")
+		return
+	(language_options[0] as OptionButton).select(1)
+	main.call("_on_language_selected", 1)
+	await process_frame
+	if TranslationServer.get_locale() != "es":
+		_fail("Selecting Spanish did not restore the project's Spanish locale.")
+		return
+	var saved_language := ConfigFile.new()
+	if saved_language.load("user://deepstar_settings.cfg") != OK or str(saved_language.get_value("language", "preferred_language", "")) != "es-419":
+		_fail("The manually selected Spanish language preference was not persisted.")
+		return
 	menu_footer = main.get("_menu_footer") as HBoxContainer
 	if menu_footer.get_child_count() != 1 or not (menu_footer.get_child(0) as Button).text.contains("VOLVER AL MENÚ PRINCIPAL"):
 		_fail("The settings page main-menu action must stay in its fixed footer.")
