@@ -32,7 +32,7 @@ Cada bloque guarda su propio avance, identificado por posición e ID de voxel. E
 
 Reglas actuales:
 
-1. Mantener contacto derecho aplica trabajo al bloque resaltado.
+1. Tocar el mundo 3D coloca el punto de selección bajo el dedo y aplica trabajo al bloque resaltado mientras se mantiene el contacto.
 2. Al cambiar de objetivo, el bloque anterior conserva su avance.
 3. Si el jugador vuelve al mismo bloque antes de que transcurran **5 segundos desde su última extracción**, continúa desde el avance guardado.
 4. Si pasan más de cinco segundos sin volver a trabajarlo, su avance se reinicia.
@@ -107,7 +107,7 @@ La API portable usada no expone la RAM física total ni la temperatura de la bat
 ## 6. Estado técnico y pruebas
 
 - [x] Joystick virtual visible (diseño aún provisional).
-- [x] Contacto derecho inicia la extracción.
+- [x] Tocar el bloque del mundo inicia la extracción desde la coordenada real del dedo.
 - [x] Arrastre derecho cambia la cámara sin soltar el contacto de minería.
 - [x] Avance independiente por bloque.
 - [x] Retención de cinco segundos y reinicio por expiración.
