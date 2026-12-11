@@ -813,7 +813,8 @@ func _start_automatic_benchmark() -> void:
 	var result_variant: Variant = await _benchmark_runner.call("run_suite", self)
 	if result_variant is Dictionary:
 		_benchmark_last_result = result_variant
-	_benchmark_runner.queue_free()
+	if _benchmark_runner != null:
+		_benchmark_runner.queue_free()
 	_benchmark_runner = null
 	_benchmark_running = false
 	_benchmark_button.disabled = false
@@ -868,8 +869,13 @@ func _open_benchmark_export_dialog() -> void:
 	dialog.use_native_dialog = OS.has_feature("mobile")
 	dialog.filters = PackedStringArray(["*.zip;Paquete ZIP;application/zip"])
 	dialog.current_file = str(_benchmark_last_result.get("zip_filename", "Deepstar_Benchmark.zip"))
-	dialog.file_selected.connect(_on_benchmark_export_file_selected)
-	dialog.canceled.connect(dialog.queue_free)
+	dialog.file_selected.connect(func(destination_uri: String) -> void:
+		_on_benchmark_export_file_selected(destination_uri)
+		dialog.queue_free()
+	)
+	dialog.canceled.connect(func() -> void:
+		dialog.queue_free()
+	)
 	add_child(dialog)
 	dialog.popup_centered_ratio(0.85)
 
