@@ -21,29 +21,34 @@ Las versiones se planificarán como etapas de una misma visión, pero el diseño
 
 En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
 
-**Entregable activo actual:** primera rebanada visual jugable del planeta inicial y del robot humanoide de Deepstar Foundry. El laboratorio automático se considera cerrado tras la validación física de 0.3.4 en el SM-A035M: 17/17 muestras, controles 59,05→59,66 FPS (+1,02 %), cinco PNG y tiempos CPU/GPU disponibles. El mejor candidato de rendimiento fue 70 % + MSAA 2× (60,26 FPS; GPU p95 10,91 ms); 70 % + MSAA 4× también rondó 60 FPS, con mayor memoria gráfica. No se fija aún un preset definitivo porque MSAA 2× y AA desactivado dieron capturas idénticas en la escena simple y no hay capturas a 70 %. Mantener las opciones en DBG y no repetir el mismo benchmark hasta que cambie sustancialmente la escena.
+**Entregable activo actual:** validar físicamente la APK 0.3.6 en el Samsung SM-A035M. La 0.3.5 introdujo el menú principal provisional y los controles táctiles personalizables. La 0.3.6 añade `window/stretch/aspect=expand` al lienzo `canvas_items` de 1280×720 y amplía CI para simular 1280×720 y 1600×720, comprobar que los controles no salen del viewport, que el menú cabe y que tamaños, sensibilidad y posiciones se guardan y recuperan.
 
-### Alcance del siguiente entregable
+CI Linux y Android ARM64 superada en run 48839651406; artefacto [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355). La prueba física sigue pendiente; no afirmar que las franjas laterales ya desaparecieron hasta verlo en el teléfono.
 
-1. **Dirección visual inicial:** preparar una propuesta visual coherente para el planeta de inicio y el robot humanoide; contrastarla con referencias y definir proporciones, materiales, silueta, iluminación, paleta y presupuesto técnico antes de producir arte definitivo.
-2. **Entorno jugable pequeño:** construir una zona de superficie del planeta que sustituya el plano vacío, conservando el voxel de terreno de 1×1×1 m como escala base. Debe ofrecer una lectura clara de suelo, horizonte, relieve y puntos de interés; no desarrollar todo el planeta ni varios biomas.
-3. **Robot protagonista:** sustituir progresivamente la cápsula/cuerpo marcador por un robot humanoide de 2 m, con escala, colisión, cámara y locomoción coherentes. El jugador comienza con módulo de taladro y módulo de tala preinstalados; las extremidades despliegan automáticamente el módulo compatible con la tarea, sin selección manual de pico/hacha.
-4. **Integración jugable:** conservar joystick, cámara táctil, salto, selección bajo el dedo, minería mantenida, retención por bloque y persistencia. Incorporar la interacción de tala que corresponde al segundo módulo cuando el entorno incluya árboles.
-5. **Presupuesto Android:** usar 70 % + MSAA 2× como perfil técnico de referencia inicial, y comparar MSAA 4×/85 % cuando exista geometría más representativa. Es una referencia de prototipado, no una configuración final aprobada. Reutilizar el benchmark cuando el contenido nuevo altere significativamente la carga gráfica.
+### Alcance de la prueba física 0.3.6
 
-### Fuera de alcance de esta rebanada
+1. Instalar la 0.3.6 como actualización de la aplicación de pruebas 0.3.5, conservando el mismo package ID y la firma estable. No desinstalar ni borrar datos.
+2. Confirmar que el menú provisional aparece al iniciar; entrar al mundo, abrir MENÚ, navegar por AJUSTES y reanudar sin perder el mundo ni dejar controles bloqueados.
+3. En CONTROLES TÁCTILES, cambiar el tamaño del joystick y de SALTAR; confirmar que SALTAR permanece cuadrado y cómodo.
+4. Abrir EDITAR POSICIONES EN PANTALLA; mover joystick y SALTAR, terminar y guardar. Cerrar completamente y reabrir la app; verificar que tamaño, posición y sensibilidad se conservan.
+5. Cambiar la sensibilidad, reanudar y comprobar que el arrastre de cámara responde al valor nuevo.
+6. Confirmar RESTABLECER CONTROLES y que tamaño, posición y sensibilidad vuelven a valores predeterminados.
+7. En el Samsung 1600×720, confirmar que no hay franjas negras laterales, que HUD/menú/controles no están cortados y que el campo visual se amplía sin deformar la imagen.
+8. Repetir movimiento con joystick, salto, cámara táctil, minería y guardado; probar Atrás de Android y comprobar que no queda ningún input atascado.
+9. Abrir DBG y copiar el JSON para revisar `screen_pixels`, `viewport_pixels`, `content_scale_mode` y `content_scale_aspect`.
 
-No intentar completar todos los biomas, el planeta esférico exterior, el subsuelo profundo, inventario/drops completos, árbol tecnológico, sistema solar, ni la primera fábrica automatizada. Se mantienen en el GDD; no deben retrasar la primera experiencia reconocible y jugable.
+### Criterios de cierre
 
-### Criterios de aceptación
+- El menú, pausa y reanudación son utilizables en el teléfono.
+- Ambos controles pueden redimensionarse y moverse; sus preferencias sobreviven al reinicio.
+- La cámara usa la sensibilidad guardada.
+- La pantalla horizontal panorámica se aprovecha sin barras ni controles recortados.
+- Minería, colisión, persistencia y DBG no presentan regresiones.
+- APK estable durante una sesión; no aparece un problema de rendimiento o calentamiento que no existiera antes.
 
-- APK instalable y estable en SM-A035M.
-- El mundo deja de parecer un plano de prueba vacío y se entiende como una región inicial coherente.
-- El robot tiene escala corporal de 2 m, una silueta legible y movimiento/control compatibles con el juego en primera persona.
-- Minería táctil, colisión y persistencia existentes siguen funcionando sin regresiones.
-- Los dos módulos iniciales están representados en el diseño; el taladro puede mostrarse durante la minería y la tala se prueba cuando el árbol esté integrado.
-- La interfaz 2D continúa nítida y el rendimiento se registra en el mundo real, no en una escena vacía.
+### Siguiente entregable después de cerrar 0.3.6
 
+Retomar la primera rebanada visual jugable del planeta inicial y el robot humanoide de 2 m: pequeña región voxel 1×1×1 m, robot con módulos preinstalados de taladro y tala y controles ya validados. Ese trabajo no se abre en paralelo hasta cerrar la prueba de interfaz.
 
 ## 3. Método de decisiones compartidas
 
