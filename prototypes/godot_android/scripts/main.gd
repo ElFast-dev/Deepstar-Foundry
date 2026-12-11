@@ -835,6 +835,10 @@ func _apply_benchmark_settings(scale_value: float, aa_index: int) -> void:
 	_antialiasing_mode_index = clampi(aa_index, 0, ANTIALIASING_OPTIONS.size() - 1)
 	get_viewport().scaling_3d_scale = _resolution_3d_scale
 	_apply_antialiasing_mode()
+	if _player != null:
+		_player.call("set_look_sensitivity", _look_sensitivity)
+	if _hud_root != null:
+		_apply_mobile_controls_layout()
 
 
 func _get_antialiasing_label_for_index(index: int) -> String:
@@ -1341,7 +1345,7 @@ func _build_menu_page(page: String) -> void:
 				MIN_JOYSTICK_SIZE,
 				MAX_JOYSTICK_SIZE,
 				8.0,
-				" px",
+				"",
 				0,
 				Callable(self, "_on_joystick_size_changed")
 			)
@@ -1351,7 +1355,7 @@ func _build_menu_page(page: String) -> void:
 				MIN_JUMP_BUTTON_SIZE,
 				MAX_JUMP_BUTTON_SIZE,
 				8.0,
-				" px",
+				"",
 				0,
 				Callable(self, "_on_jump_button_size_changed")
 			)
@@ -1780,6 +1784,8 @@ func _build_debug_report() -> Dictionary:
 		"locale": OS.get_locale(),
 		"screen_pixels": str(DisplayServer.screen_get_size()),
 		"viewport_pixels": str(get_viewport().get_visible_rect().size),
+		"content_scale_mode": str(ProjectSettings.get_setting("display/window/stretch/mode", "disabled")),
+		"content_scale_aspect": str(ProjectSettings.get_setting("display/window/stretch/aspect", "keep")),
 		"screen_dpi": DisplayServer.screen_get_dpi(),
 		"screen_scale": DisplayServer.screen_get_scale(),
 		"screen_refresh_rate_hz": DisplayServer.screen_get_refresh_rate(),
@@ -1843,7 +1849,7 @@ func _build_debug_report() -> Dictionary:
 		"generated_at_utc": Time.get_datetime_string_from_system(true),
 		"game": {
 			"name": str(ProjectSettings.get_setting("application/config/name")),
-			"prototype_build": "android-menu-controls-035",
+			"prototype_build": "android-menu-controls-responsive-036",
 			"debug_build": OS.is_debug_build(),
 			"session_uptime_seconds": _get_uptime_seconds(),
 			"mining_active": _mining_active,

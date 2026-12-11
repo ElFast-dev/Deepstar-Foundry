@@ -44,6 +44,39 @@ func _run_test() -> void:
 	if not jump_button.text.contains("\n"):
 		_fail("The jump button icon and label must be displayed on separate lines.")
 		return
+	if str(ProjectSettings.get_setting("display/window/stretch/mode", "disabled")) != "canvas_items":
+		_fail("The project must preserve crisp canvas-item UI scaling.")
+		return
+	if str(ProjectSettings.get_setting("display/window/stretch/aspect", "keep")) != "expand":
+		_fail("Landscape mobile builds must expand to wider aspect ratios instead of pillarboxing.")
+		return
+
+	var hud_root: Control = main.get("_hud_root") as Control
+	var original_hud_size: Vector2 = hud_root.size
+	for simulated_viewport in [Vector2(1280.0, 720.0), Vector2(1600.0, 720.0)]:
+		hud_root.size = simulated_viewport
+		main.call("_layout_hud")
+		main.call("_build_menu_page", "controls")
+		var joystick_control: Control = main.get("_joystick") as Control
+		var jump_control: Control = main.get("_jump_button") as Control
+		for control in [joystick_control, jump_control]:
+			if control.position.x < 0.0 or control.position.y < 0.0:
+				_fail("A mobile control moved outside the viewport at " + str(simulated_viewport) + ".")
+				return
+			if control.position.x + control.size.x > simulated_viewport.x or control.position.y + control.size.y > simulated_viewport.y:
+				_fail("A mobile control was clipped at " + str(simulated_viewport) + ".")
+				return
+		var menu_root: Control = main.get("_menu_root") as Control
+		var menu_panel: Control = main.get("_menu_panel") as Control
+		if menu_root.size.distance_to(simulated_viewport) > 1.0:
+			_fail("The main menu did not adapt to the expanded viewport.")
+			return
+		if menu_panel.position.x < 0.0 or menu_panel.position.y < 0.0 or menu_panel.position.x + menu_panel.size.x > simulated_viewport.x or menu_panel.position.y + menu_panel.size.y > simulated_viewport.y:
+			_fail("The controls menu was clipped at " + str(simulated_viewport) + ".")
+			return
+	hud_root.size = original_hud_size
+	main.call("_layout_hud")
+
 
 	main.call("_build_menu_page", "controls")
 	var menu_content: VBoxContainer = main.get("_menu_content") as VBoxContainer
@@ -52,14 +85,36 @@ func _run_test() -> void:
 		_fail("The controls page must expose joystick size, jump size and camera sensitivity sliders.")
 		return
 
+	main.call("_on_joystick_size_changed", 208.0)
 	main.call("_on_jump_button_size_changed", 176.0)
+	main.call("_on_look_sensitivity_changed", 0.00325)
 	main.call("_save_debug_preferences")
 	var config := ConfigFile.new()
 	if config.load("user://deepstar_settings.cfg") != OK:
 		_fail("The customized controls preferences were not saved.")
 		return
+	if not is_equal_approx(float(config.get_value("controls", "joystick_size", -1.0)), 208.0):
+		_fail("The customized joystick size was not persisted.")
+		return
 	if not is_equal_approx(float(config.get_value("controls", "jump_button_size", -1.0)), 176.0):
 		_fail("The customized jump-button size was not persisted.")
+		return
+	if not is_equal_approx(float(config.get_value("controls", "look_sensitivity", -1.0)), 0.00325):
+		_fail("The camera sensitivity was not persisted.")
+		return
+	main.set("_joystick_size", 188.0)
+	main.set("_jump_button_size", 144.0)
+	main.set("_look_sensitivity", 0.0025)
+	main.call("_load_debug_preferences")
+	if not is_equal_approx(float(main.get("_joystick_size")), 208.0) or not is_equal_approx(float(main.get("_jump_button_size")), 176.0):
+		_fail("Saved control sizes were not restored when preferences were reloaded.")
+		return
+	if not is_equal_approx(float(main.get("_look_sensitivity")), 0.00325):
+		_fail("Saved camera sensitivity was not restored when preferences were reloaded.")
+		return
+	var player: Node = main.get("_player") as Node
+	if not is_equal_approx(float(player.get("_look_sensitivity")), 0.00325):
+		_fail("The player camera did not receive the restored look sensitivity.")
 		return
 
 	main.call("_begin_controls_layout_editing")
@@ -92,6 +147,28 @@ func _run_test() -> void:
 	if not joystick.position.is_equal_approx(joystick_handle.position):
 		_fail("The visual drag handle did not follow the joystick.")
 		return
+	var jump_handle: Control = main.get("_jump_layout_handle") as Control
+	var jump_start_position: Vector2 = jump_button.position
+	var jump_drag_state: Dictionary = {"touch_index": -1, "mouse_active": false}
+	var jump_touch_down := InputEventScreenTouch.new()
+	jump_touch_down.index = 8
+	jump_touch_down.pressed = true
+	jump_touch_down.position = jump_handle.position + Vector2(30.0, 30.0)
+	main.call("_handle_layout_drag_event", jump_touch_down, jump_button, jump_handle, jump_drag_state)
+	var jump_touch_drag := InputEventScreenDrag.new()
+	jump_touch_drag.index = 8
+	jump_touch_drag.relative = Vector2(-26.0, -18.0)
+	main.call("_handle_layout_drag_event", jump_touch_drag, jump_button, jump_handle, jump_drag_state)
+	var jump_touch_up := InputEventScreenTouch.new()
+	jump_touch_up.index = 8
+	jump_touch_up.pressed = false
+	main.call("_handle_layout_drag_event", jump_touch_up, jump_button, jump_handle, jump_drag_state)
+	if jump_button.position.distance_to(jump_start_position) < 10.0:
+		_fail("Dragging the jump button handle did not move the control.")
+		return
+	if not jump_button.position.is_equal_approx(jump_handle.position):
+		_fail("The visual drag handle did not follow the jump button.")
+		return
 
 	main.call("_finish_controls_layout_editing")
 	if bool(main.get("_controls_layout_editing")):
@@ -108,6 +185,12 @@ func _run_test() -> void:
 	var actual_joystick_center: Vector2 = joystick.position + joystick.size * 0.5
 	if saved_joystick_center.distance_to(actual_joystick_center) > 2.0:
 		_fail("The moved joystick position was not persisted.")
+		return
+	var saved_jump_ratio: Vector2 = config.get_value("controls", "jump_center_ratio", Vector2.ZERO)
+	var saved_jump_center: Vector2 = saved_jump_ratio * (main.get("_hud_root") as Control).size
+	var actual_jump_center: Vector2 = jump_button.position + jump_button.size * 0.5
+	if saved_jump_center.distance_to(actual_jump_center) > 2.0:
+		_fail("The moved jump-button position was not persisted.")
 		return
 
 	main.call("_reset_controls_layout")
@@ -126,7 +209,7 @@ func _run_test() -> void:
 		return
 	main.call("_resume_game")
 	main.queue_free()
-	print("Deepstar Foundry UI tests passed: startup menu, pause/resume, square jump target, control sliders, touch dragging and settings persistence.")
+	print("Deepstar Foundry UI tests passed: startup menu, pause/resume, square jump, expandable landscape layout, 16:9/20:9 bounds, control sizes, camera sensitivity, joystick/jump dragging and settings persistence.")
 	quit(0)
 
 
