@@ -2,6 +2,7 @@ extends Node3D
 ## Android voxel prototype: visible touch controls, timed mining and diagnostics.
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
+const BENCHMARK_RUNNER_SCRIPT: Script = preload("res://scripts/benchmark_runner.gd")
 const VIEW_DISTANCE: int = 32
 const AUTOSAVE_INTERVAL: float = 20.0
 const EXCAVATION_RANGE: float = 7.0
@@ -68,6 +69,13 @@ var _hud_root: Control
 var _debug_panel: PanelContainer
 var _debug_info_label: Label
 var _debug_status_label: Label
+var _benchmark_button: Button
+var _benchmark_export_button: Button
+var _benchmark_copy_button: Button
+var _benchmark_status_label: Label
+var _benchmark_runner: Node
+var _benchmark_last_result: Dictionary = {}
+var _benchmark_running: bool = false
 var _joystick: Control
 var _jump_button: Button
 var _selection_outline: MeshInstance3D
@@ -456,6 +464,58 @@ func _create_debug_panel() -> void:
 	antialiasing_option.item_selected.connect(_on_antialiasing_mode_selected)
 	panel_column.add_child(antialiasing_option)
 
+	var benchmark_separator := HSeparator.new()
+	panel_column.add_child(benchmark_separator)
+
+	var benchmark_title := Label.new()
+	benchmark_title.text = "LABORATORIO DE PRUEBAS AUTOMÁTICAS"
+	benchmark_title.add_theme_font_size_override("font_size", 15)
+	benchmark_title.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0))
+	panel_column.add_child(benchmark_title)
+
+	var benchmark_help := Label.new()
+	benchmark_help.text = "Mide las 15 combinaciones de escala y suavizado sin cambiar nada manualmente. Congela personaje/cámara y conserva el mundo."
+	benchmark_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	benchmark_help.add_theme_font_size_override("font_size", 12)
+	benchmark_help.add_theme_color_override("font_color", Color(0.72, 0.82, 0.90))
+	panel_column.add_child(benchmark_help)
+
+	_benchmark_button = _make_hud_button(
+		"INICIAR PRUEBA AUTOMÁTICA",
+		Vector2(0.0, 48.0),
+		Color(0.12, 0.36, 0.42)
+	)
+	_benchmark_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_benchmark_button.pressed.connect(_start_automatic_benchmark)
+	panel_column.add_child(_benchmark_button)
+
+	_benchmark_export_button = _make_hud_button(
+		"EXPORTAR ZIP A DESCARGAS",
+		Vector2(0.0, 44.0),
+		Color(0.12, 0.36, 0.28)
+	)
+	_benchmark_export_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_benchmark_export_button.disabled = true
+	_benchmark_export_button.pressed.connect(_open_benchmark_export_dialog)
+	panel_column.add_child(_benchmark_export_button)
+
+	_benchmark_copy_button = _make_hud_button(
+		"COPIAR RESUMEN PARA EL CHAT",
+		Vector2(0.0, 44.0),
+		Color(0.18, 0.28, 0.40)
+	)
+	_benchmark_copy_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_benchmark_copy_button.disabled = true
+	_benchmark_copy_button.pressed.connect(_copy_benchmark_summary)
+	panel_column.add_child(_benchmark_copy_button)
+
+	_benchmark_status_label = Label.new()
+	_benchmark_status_label.text = "Aún no se ha ejecutado ningún benchmark."
+	_benchmark_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_benchmark_status_label.add_theme_font_size_override("font_size", 12)
+	_benchmark_status_label.add_theme_color_override("font_color", Color(0.70, 0.86, 0.76))
+	panel_column.add_child(_benchmark_status_label)
+
 	var fps_toggle := CheckButton.new()
 	fps_toggle.text = "Mostrar FPS y memoria en pantalla"
 	fps_toggle.button_pressed = false
@@ -724,6 +784,118 @@ func _set_block_outline_enabled(enabled: bool) -> void:
 	_record_debug_event(
 		"Contorno del bloque: " + ("activado" if enabled else "desactivado")
 	)
+
+
+func _apply_benchmark_settings(scale_value: float, aa_index: int) -> void:
+	# Benchmark-only override: do not save temporary settings into the user's preferences.
+	_resolution_3d_scale = clampf(scale_value, 0.70, 1.0)
+	_antialiasing_mode_index = clampi(aa_index, 0, ANTIALIASING_OPTIONS.size() - 1)
+	get_viewport().scaling_3d_scale = _resolution_3d_scale
+	_apply_antialiasing_mode()
+
+
+func _get_antialiasing_label_for_index(index: int) -> String:
+	return ANTIALIASING_OPTIONS[clampi(index, 0, ANTIALIASING_OPTIONS.size() - 1)]
+
+
+func _start_automatic_benchmark() -> void:
+	if _benchmark_running:
+		return
+	_benchmark_running = true
+	_benchmark_last_result.clear()
+	_benchmark_button.disabled = true
+	_benchmark_export_button.disabled = true
+	_benchmark_copy_button.disabled = true
+	_benchmark_status_label.text = "Prueba en curso. Tiempo estimado: alrededor de 2 minutos."
+	_update_debug_status("Benchmark iniciado. No cierres el juego mientras se mide.")
+	_benchmark_runner = BENCHMARK_RUNNER_SCRIPT.new() as Node
+	add_child(_benchmark_runner)
+	var result_variant: Variant = await _benchmark_runner.call("run_suite", self)
+	if result_variant is Dictionary:
+		_benchmark_last_result = result_variant
+	_benchmark_runner.queue_free()
+	_benchmark_runner = null
+	_benchmark_running = false
+	_benchmark_button.disabled = false
+
+	if not bool(_benchmark_last_result.get("success", false)):
+		var error_message: String = str(_benchmark_last_result.get("error", "Error desconocido"))
+		_benchmark_status_label.text = "La prueba no pudo guardarse: " + error_message
+		_update_debug_status("Benchmark incompleto: " + error_message)
+		return
+
+	_benchmark_export_button.disabled = false
+	_benchmark_copy_button.disabled = false
+	var completed: int = int(_benchmark_last_result.get("completed_steps", 0))
+	var total: int = int(_benchmark_last_result.get("total_steps", 0))
+	var captures: int = int(_benchmark_last_result.get("capture_count", 0))
+	var was_cancelled: bool = bool(_benchmark_last_result.get("cancelled", false))
+	_benchmark_status_label.text = (
+		"Resultados guardados: %d/%d pruebas · %d capturas. %s"
+		% [completed, total, captures, "Cancelada (resultado parcial)." if was_cancelled else "Completa."]
+	)
+	_update_debug_status("Benchmark listo. Exporta el ZIP y adjúntalo al chat.")
+	_record_debug_event("Benchmark gráfico automático finalizado: %d de %d pruebas." % [completed, total])
+	_open_benchmark_export_dialog()
+
+
+func _copy_benchmark_summary() -> void:
+	if _benchmark_last_result.is_empty():
+		return
+	var summary_text: String = str(_benchmark_last_result.get("summary_text", ""))
+	if summary_text.is_empty():
+		_update_debug_status("No hay resumen de benchmark para copiar.")
+		return
+	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		DisplayServer.clipboard_set(summary_text)
+		_update_debug_status("Resumen del benchmark copiado. Pégalo en el chat.")
+	else:
+		_update_debug_status("Portapapeles no disponible; exporta el ZIP.")
+
+
+func _open_benchmark_export_dialog() -> void:
+	if _benchmark_last_result.is_empty():
+		return
+	var zip_path: String = str(_benchmark_last_result.get("zip_path", ""))
+	if zip_path.is_empty() or not FileAccess.file_exists(zip_path):
+		_update_debug_status("No se encuentra el ZIP del benchmark.")
+		return
+
+	var dialog := FileDialog.new()
+	dialog.title = "Guardar resultados de Deepstar Foundry"
+	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	dialog.access = FileDialog.ACCESS_FILESYSTEM
+	dialog.use_native_dialog = OS.has_feature("mobile")
+	dialog.filters = PackedStringArray(["*.zip;Paquete ZIP;application/zip"])
+	dialog.current_file = str(_benchmark_last_result.get("zip_filename", "Deepstar_Benchmark.zip"))
+	dialog.file_selected.connect(_on_benchmark_export_file_selected)
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered_ratio(0.85)
+
+
+func _on_benchmark_export_file_selected(destination_uri: String) -> void:
+	if _benchmark_last_result.is_empty():
+		return
+	var source_path: String = str(_benchmark_last_result.get("zip_path", ""))
+	var source_file: FileAccess = FileAccess.open(source_path, FileAccess.READ)
+	if source_file == null:
+		_update_debug_status("No se pudo abrir el ZIP temporal del benchmark.")
+		return
+	var package_bytes: PackedByteArray = source_file.get_buffer(source_file.get_length())
+	source_file.close()
+
+	# On Android the native Storage Access Framework returns a content URI,
+	# which FileAccess can write to directly.
+	var destination_file: FileAccess = FileAccess.open(destination_uri, FileAccess.WRITE)
+	if destination_file == null:
+		_update_debug_status("Android no permitió guardar el ZIP en esa ubicación.")
+		return
+	destination_file.store_buffer(package_bytes)
+	destination_file.flush()
+	destination_file.close()
+	_update_debug_status("ZIP exportado correctamente. Adjunta ese archivo al chat.")
+	_record_debug_event("Paquete ZIP del benchmark exportado por el selector de archivos.")
 
 
 func _on_resolution_scale_selected(index: int) -> void:
@@ -1038,7 +1210,7 @@ func _build_debug_report() -> Dictionary:
 		"generated_at_utc": Time.get_datetime_string_from_system(true),
 		"game": {
 			"name": str(ProjectSettings.get_setting("application/config/name")),
-			"prototype_build": "android-voxel-direct-touch-aa-032",
+			"prototype_build": "android-voxel-auto-benchmark-033",
 			"debug_build": OS.is_debug_build(),
 			"session_uptime_seconds": _get_uptime_seconds(),
 			"mining_active": _mining_active,
