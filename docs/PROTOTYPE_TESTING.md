@@ -438,18 +438,21 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 
 ## 17. Primera rebanada visual — APK 0.4.0
 
-**Estado de esta rama:** implementación propuesta; pendiente de CI Linux, exportación Android ARM64 y validación física. No debe considerarse una APK aprobada hasta superar esas comprobaciones.
+**Estado de esta rama:** CI Linux y exportación Android ARM64 completadas con éxito en el run `48877558233`, commit `231b95a2bd2a560f6d7b19b244dbbb9bce956472`. La validación física en el Samsung SM-A035M sigue pendiente; por tanto, no se considera todavía una versión aceptada por el propietario.
 
 - Versión propuesta: `0.4.0`, versionCode `11`; se conserva el package ID y la firma de depuración de CI para permitir la actualización sin borrar preferencias o partidas.
 - Escala del jugador: cápsula de colisión de 1,85 m, centro a 0,925 m y cámara a 1,68 m. La altura de cámara es un parámetro inicial del prototipo, no una decisión definitiva sobre la anatomía del robot.
 - Biblioteca voxel: IDs 1–6 corresponden a piedra, tierra, grava, carbón, cobre e hierro. La generación base sigue siendo plana y determinista.
 - Al entrar por primera vez al mundo en una sesión, se espera a que la región cercana esté editable. Se añade una muestra pequeña de tierra, grava, un afloramiento de roca y cobre reemplazando únicamente piedra base intacta o aire; después se guarda por el flujo SQLite existente. Si el jugador ya excavó o cambió esas posiciones, no se restaura ni se sobrescribe su trabajo.
 - Referencias visuales decorativas y provisionales: formación rocosa/cobre, árbol estilizado, robot procedural de 1,85 m y silueta industrial. Son meshes de muestra sin colisión ni gameplay; no son los assets finales ni el modelo 3D que controla al jugador.
-- CI añadirá una prueba que inspecciona los elementos de la escena, mide el volumen renderizado del robot de referencia y comprueba la cápsula del jugador.
+- CI Linux pasó la prueba de composición visual, midió el robot procedural en 1,85 m (50 meshes) y comprobó la cápsula del jugador, su centro y la cámara. También pasaron los tests existentes de menú/controles, DBG/JSON, benchmark y generación/excavación/persistencia SQLite.
+- El afloramiento solo se siembra cuando todos sus bloques de soporte siguen siendo piedra base intacta; si el jugador ya modificó esa huella en un mundo anterior, se omite para no colocar roca sobre terreno excavado.
+- CI Android ARM64 exportó el APK y verificó que contiene la biblioteca nativa Voxel Tools.
+- Artefacto Android ARM64: [APK 0.4.0](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48877558233/artifacts/16570556261), artefacto ID `16570556261`, tamaño 31.647.522 bytes. Creado el 11 de diciembre de 2026; caduca el 25 de diciembre de 2026 a las 16:18:22, hora de Panamá.
 
 ### Validación física requerida para 0.4.0
 
-1. Instalar la APK como actualización sobre 0.3.7, sin desinstalar ni borrar datos.
+1. Descargar e instalar la APK 0.4.0 como actualización sobre 0.3.7, sin desinstalar ni borrar datos.
 2. Entrar al mundo y comprobar que el personaje ya no tiene una cápsula de 2 m; revisar movimiento, colisión, salto y altura visual de cámara.
 3. Comprobar la composición de prueba: afloramiento, cobre, parche de suelo, árbol, robot de referencia y silueta industrial.
 4. Extraer algunos bloques de la muestra y salir/volver a entrar para comprobar que la modificación se conserva y que el contenido no reaparece sobre el trabajo del jugador.
