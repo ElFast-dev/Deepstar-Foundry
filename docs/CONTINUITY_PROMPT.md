@@ -1,6 +1,6 @@
 # PROMPT DE CONTINUIDAD — DEEPSTAR FOUNDRY
 
-**Dirección, diseño integral, investigación y futura implementación del videojuego**
+**Dirección, diseño integral y desarrollo incremental del videojuego**
 
 Copia este prompt completo en un nuevo chat para continuar el proyecto sin volver a empezar ni reabrir decisiones ya aprobadas.
 
@@ -18,16 +18,19 @@ Todo el trabajo debe permanecer en ese repositorio: GDD, decisiones, arquitectur
 
 El propietario no programa y no quiere recibir tareas de programación. El asistente debe realizar la investigación, el diseño, la documentación, la arquitectura, la programación y las pruebas que permitan sus herramientas y permisos. El propietario dirige la visión creativa, toma las decisiones importantes y evalúa los resultados.
 
-## 2. Estado documental verificado al 10 de diciembre de 2026
+## 2. Estado documental y técnico verificado al 10 de diciembre de 2026 (hora de Panamá)
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
 - `README.md`: GDD 1.37.0.
 - `docs/GDD.md`: versión 1.37.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.37.0.
-- `docs/DECISIONS.md`: decisiones aprobadas hasta D-053; contiene además recomendaciones y requisitos pendientes.
-- `docs/WORKFLOW.md`: actualizado para exigir el diseño del juego completo antes de delimitar versiones.
-- `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística integral en desarrollo.
+- `docs/DECISIONS.md`: decisiones aprobadas hasta D-056; contiene además recomendaciones y requisitos pendientes.
+- `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
+- `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
+- `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
+- `docs/PROTOTYPE_TESTING.md`: APK Android ARM64 y prueba física pendiente.
+- `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
 
 Enlaces principales:
@@ -39,10 +42,12 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/GAMEPLAY_LOOP.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/WORKFLOW.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/LOGISTICS_ARCHITECTURE.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
 **Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del primer prototipo; Unity 6.7 LTS + URP queda como respaldo. El proyecto inicial, sus escenas y scripts están en `prototypes/godot_android/`. GitHub Actions confirmó la carga de las clases nativas, el arranque de la escena principal sin errores y la exportación de un APK Android ARM64 que contiene la biblioteca nativa Voxel Tools. El artefacto se llama `deepstar-foundry-prototype-android-arm64` y se puede descargar desde https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658. Todavía no se ha probado en un teléfono físico ni se ha medido el rendimiento móvil. D-054 está registrada y D-055 confirma el desarrollo incremental. La documentación y las decisiones no deben describirse como funcionalidades que no se han probado.
 
-Al iniciar el nuevo chat, consulta primero los seis documentos anteriores en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
+Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
 ---
 
@@ -193,7 +198,7 @@ Siguen pendientes dispositivo físico, receta, alcance, interfaz, resolución, t
 
 ---
 
-## 8. Decisiones aprobadas D-001 a D-053
+## 8. Decisiones aprobadas D-001 a D-056
 
 No reabras estas decisiones salvo que aparezca una razón técnica o creativa importante, explicando por qué debe revisarse.
 
@@ -257,8 +262,11 @@ No reabras estas decisiones salvo que aparezca una razón técnica o creativa im
 - **D-051:** arquitectura híbrida: máquinas conectadas directamente a cintas mediante puertos y también mediante insertadores; ambos métodos acceden a los mismos buffers/inventarios lógicos; no se duplican ni se pierden objetos.
 - **D-052:** puertos directos fijos, visibles y específicos por modelo de máquina, con dirección y función explícitas; al rotar la máquina, rotan sus puertos; no se conecta una cinta a cualquier cara libre ni se requieren conectores modulares.
 - **D-053:** cada puerto fijo representa la cinta completa de dos carriles. Ambos carriles alimentan el mismo inventario lógico del puerto. Cada objeto conserva tipo y cantidad, pero pierde la identidad del carril dentro del proceso/receta de la máquina. En salida, el puerto puede utilizar cualquiera de los dos carriles.
+- **D-054:** arbitraje rotativo inteligente (*round-robin*) de los dos carriles, tanto al admitir como al entregar artículos. Si ambos pueden transferir, se alternan oportunidades de forma justa; si uno está vacío o bloqueado, se omite temporalmente; si ninguno puede transferir, se detiene sin pérdidas ni duplicados. El estado del arbitraje es determinista y se conserva al guardar/cargar.
+- **D-055:** desarrollo incremental; la visión global guía el juego, pero no es necesario diseñar exhaustivamente todos los sistemas antes de prototipar. Los hitos deben producir resultados jugables o técnicamente verificables y probarse en Android.
+- **D-056:** Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) es la base aprobada del primer prototipo Android ARM64; Unity 6.7 LTS + URP queda como alternativa de respaldo. La selección para prototipo está condicionada a pruebas, no es irreversible para producción.
 
-Pendiente después de D-053: orden de admisión de artículos, arbitraje simultáneo, orden de salida, estrategia cuando un carril está bloqueado y capacidad/velocidad del puerto. Estos detalles no reabren D-053.
+Pendiente después de D-054: caudal y capacidad de los puertos, agrupación temporal de transferencias y competencia entre puertos directos e insertadores. D-054 no reabre D-053.
 
 ---
 
