@@ -175,3 +175,44 @@ CI confirmó que la prueba de contacto se inicia fuera de la antigua zona fija d
 
 **Instalación de 0.3.1:** instalar la APK como una segunda app. No es necesario desinstalar 0.3.0 ni perder su mundo; tampoco desinstalar la aplicación 0.1.0. Mantener el package ID `org.deepstarfoundry.prototype.touchdebug031` para que las próximas builds de pruebas se actualicen sobre esta nueva instalación.
 
+## 9. Resultado físico de la APK 0.3.1 y siguiente iteración
+
+El propietario confirmó en el Samsung SM-A035M:
+- La selección desde distintas posiciones de pantalla funciona y el contorno aparece bajo el dedo, aunque se considera mejorable.
+- El arrastre del mismo dedo actualiza el objetivo y gira la cámara sin interrumpir la minería; también se considera mejorable.
+- Joystick, salto, DBG, guardado, minería y las demás funciones probadas no presentan regresiones reportadas.
+
+### Capturas y métricas
+
+Las tres capturas muestran **56, 58 y 59 FPS**, tiempos de fotograma de **32,3; 32,4 y 30,4 ms**, VRAM de **57,9; 62,3 y 66,1 MiB**, y RAM del proceso cercana a **49,5 MiB**. Por la VRAM, el orden parece corresponder a escalas 70 %, 85 % y 100 %, pero las imágenes no muestran el ajuste activo; se conserva como inferencia, no como dato confirmado.
+
+Los informes JSON registran las escalas 3D en orden 100 %, 85 % y 70 %:
+
+| Escala 3D | FPS | TIME_PROCESS (ms) | Física (ms) | VRAM (bytes) |
+|---:|---:|---:|---:|---:|
+| 100 % | 54 | 32,451 | 2,766 | 68.509.424 |
+| 85 % | 60 | 15,888 | 2,609 | 64.777.456 |
+| 70 % | 59 | 32,264 | 2,763 | 60.221.680 |
+
+Los informes y capturas muestran un comportamiento cercano a 60 FPS, pero las muestras no son un benchmark controlado. FPS cuenta el último segundo y TIME_PROCESS mide un fotograma concreto; sus valores no tienen que coincidir de forma recíproca. El uso de memoria gráfica crece al subir la escala. La memoria estática del proceso se mantiene alrededor de 49,5 MiB.
+
+Los tres informes confirman MSAA 2× (valor msaa_3d=1). Las imágenes aún muestran un escalonado leve en el horizonte. Sin una captura equivalente con antialiasing desactivado no se puede cuantificar cuánto suavizó MSAA 2×.
+
+## 10. APK 0.3.2 — refinamiento del tacto y comparación de antialiasing
+
+**Cambios implementados en el repositorio; CI pendiente:**
+- El jugador emite un evento de objetivo al tocar, arrastrar y soltar.
+- El contorno se recalcula inmediatamente en respuesta a esos eventos, en lugar de esperar el temporizador de 0,06 segundos. El refresco temporizado permanece como respaldo para escritorio.
+- DBG ofrece cinco métodos: MSAA 2×, MSAA 4×, SMAA 1×, FXAA y desactivado.
+- El ajuste se guarda localmente y el JSON registra MSAA, Screen-space AA y la opción elegida.
+- Versión del paquete: 0.3.2 (versionCode=5); mantiene el package ID org.deepstarfoundry.prototype.touchdebug031 y la firma estable para actualizar la app 0.3.1 sin borrar sus datos.
+
+### Próxima prueba física — APK 0.3.2
+- [ ] Comprobar si el contorno responde inmediatamente al tocar y arrastrar.
+- [ ] Comparar los cinco métodos en el mismo bloque, cámara, escala de resolución y luz.
+- [ ] Observar nitidez, suavizado, posible desenfoque y FPS.
+- [ ] Confirmar que cambiar de método desde DBG no provoca cuelgues ni regresiones.
+- [ ] Confirmar que la preferencia sobrevive al cerrar y reabrir.
+- [ ] Repetir controles, minería, colisión, guardado y JSON.
+
+**Instalación:** la 0.3.2 conserva el package ID de la app paralela 0.3.1. Debe actualizar esa app, sin desinstalar 0.3.1 ni tocar las aplicaciones 0.3.0 y 0.1.0.
