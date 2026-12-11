@@ -22,14 +22,14 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.45.0.
-- `docs/GDD.md`: versión 1.45.0.
+- `README.md`: GDD 1.46.0.
+- `docs/GDD.md`: versión 1.46.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.37.0.
-- `docs/DECISIONS.md`: decisiones aprobadas hasta D-059; contiene además recomendaciones y requisitos pendientes.
+- `docs/DECISIONS.md`: decisiones aprobadas hasta D-059; incluye la recomendación técnica R-015 para corregir mediciones del benchmark.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: pruebas físicas 0.1.0–0.3.1 y artefactos/criterios de 0.3.2 y 0.3.3.
+- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.3, análisis del primer benchmark físico y criterios de la APK 0.3.4.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
@@ -46,7 +46,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
-**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. El propietario probó físicamente 0.1.0–0.3.1. La 0.3.2 añade respuesta táctil inmediata y cinco modos AA; la 0.3.3 añade un laboratorio automático de benchmark con 15 combinaciones + 2 controles, cinco capturas, JSON/CSV y ZIP exportable. CI Linux y Android ARM64 pasaron en run 48751485250; artefacto 16503333407; la prueba física del laboratorio queda pendiente.
+**Estado real:** D-056 aprueba Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. El propietario probó físicamente las builds 0.1.0–0.3.1. El benchmark 0.3.3 ya se ejecutó en el SM-A035M: completó 17 muestras, pero los controles cayeron −9,96 % y el método de FPS necesitaba distinguir callbacks de fotogramas dibujados. La APK 0.3.4 incorpora la corrección (Engine.get_frames_drawn, callbacks separados, tiempo CPU/GPU cuando esté disponible y capturas PNG). CI Linux y Android ARM64 pasaron en run 48817461275; artefacto 16540506613. La validación física de 0.3.4 queda pendiente.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -312,14 +312,16 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: prueba física del laboratorio automático de la APK 0.3.3
+### Entregable activo: prueba física de la corrección del benchmark en la APK 0.3.4
 
-CI Linux y exportación ARM64 de 0.3.3 están aprobados (run 48751485250; artefacto 16503333407). El siguiente hito es actualizar la app paralela 0.3.2 a la APK 0.3.3 en el Samsung SM-A035M y ejecutar el laboratorio automático:
+CI Linux y exportación ARM64 de 0.3.4 están aprobados (run 48817461275; artefacto 16540506613). El siguiente hito es actualizar la app paralela 0.3.3 a la APK 0.3.4 en el Samsung SM-A035M y repetir el benchmark corregido:
 
 - Pulsar una sola vez **INICIAR PRUEBA AUTOMÁTICA**; no se deben cambiar manualmente escala ni AA.
-- Confirmar las 17 muestras: 15 combinaciones + 2 controles, con cinco capturas comparables al 85 %.
+- Confirmar las 17 muestras: 15 combinaciones + 2 controles, con cinco capturas PNG sin pérdida a 85 %.
 - Exportar `Deepstar_Benchmark_*.zip` mediante el selector nativo a Descargas y adjuntarlo al chat.
-- Comprobar JSON/CSV, dispositivo, configuraciones, FPS, p95/p99, VRAM, muestras de física y avisos de deriva.
+- Comprobar que `rendered_frames` calcula FPS y que `process_frame_callbacks` aparece como indicador separado.
+- Comprobar disponibilidad de tiempos CPU/GPU en JSON/CSV; si GPU devuelve cero, se identifica como no disponible.
+- Revisar p95/p99, VRAM, tiempos de física y avisos de deriva cercana al 10 %.
 - Confirmar que el juego restaura la escala y el AA originales y que personaje/cámara vuelven a responder.
 - Verificar que el mundo voxel y SQLite no se modificaron.
 - Confirmar que el botón de copiar resumen al portapapeles funciona.
@@ -331,13 +333,13 @@ CI Linux y exportación ARM64 de 0.3.3 están aprobados (run 48751485250; artefa
 - El joystick provisional, salto, panel DBG, copiar/guardar informe y estabilidad siguen funcionando.
 - Comparar escalas de resolución 3D 100 %, 85 % y 70 % en una escena equivalente, registrando FPS y sensación visual. La interfaz 2D debe seguir nítida.
 
-Instalación: 0.3.3 mantiene `org.deepstarfoundry.prototype.touchdebug031` y la misma firma estable que la app 0.3.2; debe actualizar esa aplicación. No desinstalar 0.3.2, 0.3.1, 0.3.0 ni la original 0.1.0.
+Instalación: 0.3.4 mantiene `org.deepstarfoundry.prototype.touchdebug031` y la misma firma estable que la app 0.3.3; debe actualizar esa aplicación. No desinstalar la original 0.1.0 ni borrar los datos de las versiones históricas.
 
 Guía, hash, dispositivo y criterios completos: `docs/PROTOTYPE_TESTING.md`. Diseño técnico: `docs/ANDROID_CONTROLS_AND_DEBUG.md`.
 
-### Después de validar 0.3.3 físicamente
+### Después de validar 0.3.4 físicamente
 
-- Analizar las métricas y capturas del benchmark 0.3.3; determinar qué escala/AA ofrece mejor equilibrio en SM-A035M y repetir si aparece una deriva superior al 10 %.
+- Analizar las métricas y capturas PNG del benchmark 0.3.4; solo entonces determinar qué escala/AA ofrece mejor equilibrio en SM-A035M. Repetir si la deriva vuelve a acercarse al 10 %.
 - Mantener el benchmark reutilizable cuando se añadan máquinas, vetas y contenido.
 - Rediseñar progresivamente el joystick; su aspecto actual es provisional y el propietario ya indicó que todavía no es el diseño definitivo.
 - Validar streaming y persistencia con sesiones más largas.
@@ -401,61 +403,43 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 ## 13. Estado de la iteración Android, minería y diagnóstico (11 de diciembre de 2026, Panamá)
 
-### Pruebas físicas comunicadas por el propietario
+### Validación física histórica
 
-**APK 0.1.0:** instalación/arranque, terreno, colisiones, controles básicos, excavación, guardado/persistencia y estabilidad inicial aprobados.
+- **0.1.0:** instalación/arranque, mundo, colisiones, movimiento, cámara, salto, excavación, guardado y estabilidad básica confirmados.
+- **0.2.0:** joystick visible (funcional, diseño provisional), cámara, minería mantenida, salto, panel DBG, copiar/guardar informe y estabilidad confirmados.
+- **0.3.0:** minería mantenida, cambio de objetivo sin levantar, progreso por voxel retenido cinco segundos, colisión, persistencia SQLite, salto, DBG, JSON y estabilidad confirmados.
+- **0.3.1:** selección bajo el dedo y arrastre confirmados; joystick, salto, DBG, guardado y minería sin regresiones. El usuario considera mejorables la respuesta del contorno y el antialiasing.
+- **0.3.2:** añade refresco táctil inmediato y cinco modos AA; no consta prueba física separada.
+- **0.3.3:** primer laboratorio de benchmark ejecutado físicamente en SM-A035M; 17/17 muestras, cinco capturas JPG y ZIP generado/adjuntado.
 
-**APK 0.2.0:** joystick visible (funcional, pero provisional), cámara fluida, minería mantenida, salto, panel DBG, copiar/guardar informe y estabilidad confirmados.
+### Análisis físico de benchmark 0.3.3
 
-**APK 0.3.0:** minería mantenida, cambio de objetivo sin levantar el dedo, progreso por voxel con retención de cinco segundos, colisión, persistencia SQLite, salto, DBG, informe JSON y estabilidad confirmados.
+Dispositivo: SM-A035M, Mali-G57, Android 13, Vulkan/Mobile, 1280×720 de viewport.
 
-**APK 0.3.1:** selección bajo el dedo y arrastre confirmados; joystick, salto, DBG, guardado y minería sin regresiones. El propietario considera que respuesta del contorno y suavizado pueden mejorarse. Los tres informes confirman MSAA 2× activo; las capturas todavía muestran escalonado residual.
+Controles a 85 % + MSAA 2×: 60,07 FPS al inicio y 54,09 al final, deriva −9,96 %. El primer laboratorio calculaba FPS usando callbacks process_frame, en vez de separar de forma explícita los frames realmente dibujados. Las mediciones de TIME_PROCESS tampoco concordaban uniformemente con los promedios de callbacks. Las capturas JPG de MSAA 2× y AA desactivado eran idénticas píxel a píxel; esto no basta para declarar que MSAA no tiene efecto, dado el carácter simple de la escena y la compresión JPG.
 
-**APK 0.3.2:** implementó refresco táctil inmediato y selector de MSAA 2×/4×, SMAA, FXAA y desactivado. No se ha registrado una prueba física separada de esta versión.
+No se ha fijado todavía una escala ni un AA definitivos. 70 % fue la escala más prometedora en esa primera pasada, con cuatro métodos cerca de 60 FPS y SMAA alrededor de 50 FPS, pero la deriva y los problemas de métrica impiden convertirlo en una conclusión.
 
-### APK 0.3.3 — laboratorio automático de benchmark
+### APK 0.3.4 — benchmark corregido
 
-CI Linux y Android ARM64 superada en el run **48751485250**. Artefacto: [APK 0.3.3](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48751485250/artifacts/16503333407).
+CI Linux y Android ARM64 superada en run **48817461275**. Artefacto: [APK 0.3.4](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48817461275/artifacts/16540506613).
 
-- Versión `0.3.3`, versionCode `6`.
-- Package ID `org.deepstarfoundry.prototype.touchdebug031`; actualiza la app de prueba 0.3.2 con la misma firma estable.
-- Nombre visible: `Deepstar Foundry — Prueba 0.3.3`.
-- Artefacto ID `16503333407`, ZIP de 31.609.051 bytes.
-- Creado el 11 de diciembre de 2026 a las 04:11:09 y expira el 25 de diciembre de 2026 a las 04:11:07, hora de Panamá.
+- Versión `0.3.4`, versionCode `7`.
+- Package ID `org.deepstarfoundry.prototype.touchdebug031`; actualiza la app de prueba 0.3.3 con la misma firma estable.
+- Artefacto ID `16540506613`, ZIP de 31.612.604 bytes.
+- Creado el 11 de diciembre de 2026 a las 10:48:34 y expira el 25 de diciembre de 2026 a las 10:48:31, hora de Panamá.
 
-El DBG añade **INICIAR PRUEBA AUTOMÁTICA**, **EXPORTAR ZIP A DESCARGAS** y **COPIAR RESUMEN PARA EL CHAT**. El laboratorio ejecuta 15 combinaciones (3 escalas 3D × 5 métodos AA) en orden aleatorio registrado, con una referencia 85 % + MSAA 2× antes y después. Cada configuración tiene 2 s de estabilización y 5 s de medición. Congela personaje/cámara, oculta el HUD y no modifica terreno ni SQLite. Captura cinco imágenes comparables a escala 85 %. El paquete ZIP contiene `results.json`, `results.csv`, `captures/` con cinco JPG y `README.txt`.
+La 0.3.4 calcula FPS con el contador de fotogramas realmente dibujados (Engine.get_frames_drawn), registra por separado el ritmo de callbacks process_frame, activa métricas CPU/GPU de RenderingServer cuando el driver las proporciona y guarda las cinco capturas en PNG sin pérdida. La advertencia de deriva se muestra al acercarse al umbral (8–10 %) además de marcarlo al llegar al 10 %.
 
-Las métricas incluyen FPS calculados por frames/duración monotónica, FPS mínimo por intervalos aproximados de un segundo, distribución de frame time (media, mediana, p95, p99 y máximo), tiempo de física, draw calls, objetos renderizados, memoria gráfica y memoria estática disponible. No informa tiempo GPU dedicado, temperatura física ni RAM total si la plataforma no las expone.
+CI Linux validó matriz, estadísticas, CSV, ZIP, PNG, inicio, DBG e integración voxel/SQLite. Android ARM64 exportó el APK y verificó la biblioteca nativa Voxel Tools. Que el Mali-G57 suministre tiempos GPU efectivos solo podrá confirmarse en el dispositivo.
 
-**CI:** la suite Linux validó carga de escena, DBG, matriz de 15 configuraciones, semilla reproducible, estadísticas, CSV, empaquetado ZIP y persistencia voxel/SQLite. El job Android exportó ARM64 y verificó la biblioteca nativa Voxel Tools. La prueba real en el teléfono sigue pendiente.
+### Siguiente prueba física — APK 0.3.4
 
-### Siguiente prueba física — APK 0.3.3
+1. Actualizar la aplicación paralela 0.3.3 a la 0.3.4. No desinstalar ni borrar datos.
+2. Abrir una zona representativa, dejar estabilizar el mundo y mantener quieto el teléfono.
+3. Abrir DBG y pulsar **INICIAR PRUEBA AUTOMÁTICA** una sola vez; no cambiar manualmente escalas ni AA.
+4. Guardar el ZIP en Descargas usando el selector nativo y adjuntarlo al chat.
+5. Confirmar 17 muestras, cinco PNG, `rendered_frames`, `process_frame_callbacks` y estado de disponibilidad GPU/CPU.
+6. Confirmar advertencia cuando la deriva se acerque al 10 %, restauración de preferencias y persistencia intacta de SQLite.
 
-1. Actualizar la app de prueba 0.3.2 con la 0.3.3. No desinstalar ninguna aplicación.
-2. Abrir el mundo en una zona representativa, esperar a que se estabilice y dejar el teléfono quieto.
-3. Abrir DBG y pulsar **INICIAR PRUEBA AUTOMÁTICA**. No hay que cambiar manualmente resolución ni AA. Duración nominal de unos 2 minutos más capturas/ZIP; se puede cancelar, pero el resultado quedará marcado como parcial.
-4. Al terminar, elegir Descargas en el selector nativo y guardar el ZIP.
-5. Adjuntar el ZIP al chat. Alternativamente, usar COPIAR RESUMEN PARA EL CHAT, aunque el resumen no incluye capturas.
-6. Revisar que hay 17 filas de resultados (15 configuraciones + 2 controles), cinco capturas JPG, preferencias originales restauradas y mundo/SQLite intacto.
-
-**No desinstalar:** la 0.3.3 actualiza `org.deepstarfoundry.prototype.touchdebug031`, que es la app paralela de prueba. Mantener instaladas la original 0.1.0 y las apps históricas 0.3.0/0.3.1; no borrar sus datos.
-
-### Historial de validación gráfica 0.3.1
-
-Las tres capturas compartidas mostraron 56–59 FPS, tiempos HUD de 30,4–32,4 ms, VRAM de 57,9–66,1 MiB y memoria estática de app cercana a 49,5 MiB. Los informes JSON registraron escalas 100/85/70 % con 54/60/59 FPS, pero las capturas no mostraban la escala activa; no vincularlas como si el emparejamiento estuviera confirmado. Los tiempos de frame y FPS provienen de ventanas de medida distintas y no son recíprocos exactos.
-
-## REGLA FINAL
-
-El objetivo es construir Deepstar Foundry, no crear documentos indefinidamente.
-
-Diseña el juego completo con coherencia. Comprueba las dependencias. Registra las decisiones. Delimita versiones coherentes. Valida la tecnología. Comienza el prototipo y desarrolla el videojuego real.
-
-El propietario dirige la visión y las decisiones importantes. El asistente ejecuta la investigación, diseño, documentación, arquitectura, programación y pruebas posibles, informando honestamente de lo realizado y de lo que aún no está implementado.
-
-### Historial de validación 0.3.0 y corrección 0.3.1
-
-El propietario confirmó físicamente en 0.3.0 joystick, cámara, minería mantenida, cambio de objetivo sin levantar, progreso por voxel con retención de cinco segundos, expiración, colisión, persistencia SQLite, salto, DBG, copia/guardado JSON y estabilidad sin calentamiento excesivo. El contorno, sin embargo, se dibujaba desde el centro de la cámara, mientras que el requisito real es seleccionar en la coordenada de toque. Se registró D-058.
-
-Las muestras 3D de 0.3.0 fueron 60 FPS al 70 %, 56 al 85 % y 40 al 100 %; posiciones y orientaciones variaron, así que no se deben presentar como benchmark controlado. Hubo dientes de sierra en las tres escalas.
-
-La APK 0.3.1 cambia el raycast a la coordenada táctil, actualiza el punto durante arrastre, conserva la rotación de cámara y contacto de minería, y activa MSAA 2×. La CI completa pasó en run 48722868112; artefacto ID 16490852901. Usa un package ID paralelo para preservar los datos de 0.3.0 y una firma estable de depuración para futuras actualizaciones. Esta firma no es de producción.
+**No desinstalar:** la 0.3.4 actualiza `org.deepstarfoundry.prototype.touchdebug031`, que es la app paralela de prueba. Mantener la original 0.1.0 y no borrar datos históricos.
