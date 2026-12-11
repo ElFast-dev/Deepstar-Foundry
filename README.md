@@ -18,16 +18,16 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 
 ## Estado del proyecto
 
-**Fase:** prototipo Android; las pruebas físicas 0.1.0 y 0.2.0 están aprobadas, y la tercera iteración 0.3.0 está exportada por CI.  
-**Versión del GDD:** 1.41.0.  
+**Fase:** prototipo Android; 0.1.0, 0.2.0 y 0.3.0 pasaron pruebas físicas. La APK correctiva 0.3.1 pasó CI completa y está pendiente de validación en el teléfono.  
+**Versión del GDD:** 1.42.0.  
 **Motor base:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
-**Entregable activo:** segunda prueba física de la APK 0.3.0: contorno de bloque, minería por contacto continuo, memoria por bloque de cinco segundos y ajuste de resolución 3D.
+**Entregable activo:** prueba física de la APK 0.3.1: selección del bloque bajo el dedo, continuidad durante arrastre y calidad/rendimiento de MSAA 2×.
 
-D-054 define el arbitraje de carriles; D-055 establece el desarrollo incremental; D-056 fija la base tecnológica; D-057 define selección por contorno y minería táctil.
+D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección en la coordenada real del dedo.
 
-**Estado real:** la APK 0.3.0 pasó el workflow completo en Linux y Android ARM64 (run 48716651901). CI comprobó los gestos, la ausencia del botón MINAR/barra, contorno, retención de cinco segundos, opciones DBG y persistencia voxel. El propietario ya confirmó en el Samsung SM-A035M que la APK 0.2.0 funcionaba; ahora falta validar físicamente la 0.3.0.
+**Estado real:** la APK 0.3.0 fue probada físicamente: minería, cambio de objetivo, retención por voxel, colisión, persistencia, salto, DBG, JSON y estabilidad funcionaron. El feedback pidió seleccionar bajo el dedo y suavizar aliasing. La APK 0.3.1 incorpora el rayo desde el punto táctil y MSAA 2×; el workflow completo pasó Linux y Android ARM64 (run 48722189816). Está pendiente la prueba física de 0.3.1.
 
-**APK Android ARM64 0.3.0:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901/artifacts/16488742482).
+**APK Android ARM64 0.3.1:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722189816/artifacts/16490583691).
 
 ## Regla central de desarrollo
 

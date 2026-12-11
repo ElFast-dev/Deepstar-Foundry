@@ -45,8 +45,8 @@ La escena solo genera piedra ID 1. Los perfiles de tierra, grava, carbón, cobre
 
 El workflow CI verifica las clases nativas, el arranque y el HUD, simula la pulsación derecha para minar y el arrastre para mirar, valida la serialización/guardado del informe JSON DBG y prueba la generación, excavación y persistencia SQLite.
 
-El workflow CI 48716651901 pasó la batería ampliada en Linux y Android ARM64. Incluye la ausencia de botón/barra, el contorno del voxel, el gesto derecho continuo, el avance de minería por bloque y su ventana de retención, las opciones DBG, la persistencia y la exportación. El artefacto [APK 0.3.0](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48716651901/artifacts/16488742482) tiene 31.567.390 bytes comprimidos. Mantiene el package ID `org.deepstarfoundry.prototype.touchdebug`, por lo que actualiza la aplicación de prueba 0.2.0 sin reemplazar la primera instalación 0.1.0.
+La APK 0.3.0 fue probada físicamente y confirmó minería táctil, progreso por bloque, retención, colisión, persistencia, salto, DBG y estabilidad. El propietario aclaró que la selección debe seguir el punto del dedo y reportó dientes de sierra. La APK correctiva [0.3.1](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722189816/artifacts/16490583691) usa rayo desde la coordenada táctil, MSAA 2× y firma de depuración estable. CI Linux y Android ARM64 pasó en run 48722189816.
 
 ## Estado
 
-Los archivos de este prototipo constituyen el primer código fuente del proyecto. El propietario ya validó físicamente la base y la APK 0.2.0. La nueva versión 0.3.0 incorpora selección visual del voxel, minería por contacto continuo y memoria de avance de cinco segundos por bloque; está exportada y pasó CI. Sigue pendiente la prueba táctil en el Samsung SM-A035M. El joystick sigue marcado como provisional.
+Los archivos de este prototipo constituyen el código fuente del prototipo Android. Las builds 0.1.0, 0.2.0 y 0.3.0 fueron validadas físicamente. La APK 0.3.1 está exportada y pasó CI; falta validarla en el Samsung SM-A035M para confirmar selección bajo el dedo y antialiasing. El joystick continúa provisional.

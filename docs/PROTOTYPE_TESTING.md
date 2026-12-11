@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** las builds 0.1.0 y 0.2.0 fueron probadas por el propietario. La tercera iteración 0.3.0 fue exportada y pasó CI en Linux y Android ARM64; su prueba física queda pendiente.
+> **Estado:** las builds 0.1.0, 0.2.0 y 0.3.0 fueron probadas físicamente. La 0.3.0 validó minería, gestos, retención, colisión y persistencia; el propietario señaló dos mejoras pendientes: selección exactamente bajo el dedo y bordes dentados en 3D. La 0.3.1 corrige ambas mediante rayo táctil y MSAA 2×; CI Linux y Android ARM64 pasaron, y queda la prueba física de esta build.
 
 ---
 
@@ -51,6 +51,8 @@ La temperatura física y la RAM total del dispositivo no están disponibles medi
 
 ## 3. APK 0.3.0 — artefacto Android ARM64
 
+La ficha del artefacto 0.3.0 se conserva como registro histórico. La prueba física posterior está documentada en la sección 7.
+
 - **Versión:** 0.3.0.
 - **Paquete:** `org.deepstarfoundry.prototype.touchdebug` (actualiza la aplicación de pruebas 0.2.0).
 - **Nombre:** Deepstar Foundry — Minería.
@@ -64,9 +66,11 @@ La temperatura física y la RAM total del dispositivo no están disponibles medi
 
 Los dos trabajos del workflow terminaron en éxito. Linux validó la escena, gestos, memoria de minería por bloque, contorno, ausencia del botón/barra, ajustes de diagnóstico, JSON y persistencia voxel. Android exportó el APK e incluyó la biblioteca nativa Voxel Tools en `lib/arm64-v8a/`.
 
-**Instalación:** abre el ZIP y ejecuta el APK que contiene. Android debería actualizar la app de pruebas 0.2.0 porque mantiene el mismo identificador. No desinstales la app 0.1.0 original: usa un identificador diferente y conserva su mundo/datos como respaldo.
+**Problema de firma identificado:** la APK 0.3.0 se generó con una clave de depuración temporal diferente de la usada en builds anteriores, por lo que Android no permitió actualizar la 0.2.0 y fue necesario desinstalar la app de pruebas. El workflow ahora utiliza una misma clave de depuración para la 0.3.1 y las siguientes builds. Como la 0.3.0 instalada utiliza el certificado temporal anterior, la transición 0.3.0 → 0.3.1 puede requerir una desinstalación única de la app de pruebas; esto elimina el mundo y demás datos privados de esa app. Mantén instalada la app original 0.1.0: tiene otro identificador y no se debe desinstalar ni borrar. La clave estable publicada en el repositorio es exclusivamente de depuración/pruebas; nunca se utilizará para una versión de producción.
 
-## 4. APK 0.3.0 — nueva interacción de minería
+## 4. APK 0.3.0 — nueva interacción de minería (comportamiento probado)
+
+La 0.3.0 resaltaba el bloque desde el centro de la cámara. Ese comportamiento era diferente de la selección directa bajo el dedo que el propietario esperaba; D-058 corrige esta especificación en la 0.3.1.
 
 La tercera iteración contiene:
 
@@ -125,30 +129,48 @@ GitHub Actions comprueba:
 8. Serialización JSON, actualización del panel y guardado del informe.
 9. Generación voxel, excavación, persistencia SQLite y exportación Android ARM64 con biblioteca nativa.
 
-El run Linux/Android anterior de la misma iteración pasó esta batería ampliada en la parte Linux y exportó Android. El flujo dedicado a la versión del paquete 0.3.0 debe completar también la exportación y el artefacto antes de declarar la build entregable.
+En la ejecución 48721974419 pasó Linux y la exportación ARM64 con una clave temporal. La build corregida con la identidad de firma estable pasó completamente en la ejecución 48722189816: ambos trabajos (Linux y Android ARM64) terminaron en éxito y se publicó el artefacto 16490583691 de la APK 0.3.1.
 
-## 7. Lista de comprobación física para la APK 0.3.0
+## 7. Resultado de la prueba física de la APK 0.3.0
 
-- [ ] La APK 0.3.0 instala/actualiza la aplicación de pruebas sin borrar la app original 0.1.0.
-- [ ] El joystick visible permite moverse; su diseño sigue siendo provisional.
-- [ ] El contorno aparece en el bloque al que apunta la cámara.
-- [ ] La opción DBG permite desactivar y reactivar el contorno.
-- [ ] No aparece botón MINAR ni barra de progreso.
-- [ ] Mantener el dedo en la zona derecha rompe el bloque señalado al completar el tiempo.
-- [ ] Mientras se mantiene el dedo, arrastrar cambia la cámara sin detener la minería.
-- [ ] Cambiar de bloque no borra el avance del bloque anterior.
-- [ ] Volver al bloque anterior antes de cinco segundos reanuda el avance.
-- [ ] Soltar el dedo conserva el avance durante cinco segundos.
-- [ ] Tras más de cinco segundos sin trabajarlo, el bloque empieza de cero.
-- [ ] Mantener el dedo y mirar hacia un bloque distinto permite trabajar el nuevo objetivo sin soltarlo.
-- [ ] La colisión desaparece al romper el bloque.
-- [ ] El bloque excavado permanece ausente después de cerrar y abrir de nuevo.
-- [ ] Saltar funciona junto con el joystick y la cámara.
-- [ ] El panel DBG continúa abriendo/cerrando sin bloquear controles cuando está oculto.
-- [ ] Copiar/guardar JSON continúa funcionando.
-- [ ] Escala 3D 100/85/70 aplica el cambio y la interfaz 2D se mantiene nítida.
-- [ ] Se anotan FPS y tiempos tras dejar estabilizar cada escala durante la misma escena.
-- [ ] La sesión continúa estable y sin calentamiento excesivo.
+El propietario confirmó que funcionaron el joystick, cámara, minería mantenida, cambio de objetivo sin levantar el dedo, progreso independiente por voxel, reanudación dentro de cinco segundos, reinicio tras expirar el plazo, colisión al romper bloques, persistencia tras cerrar/reabrir, salto, panel DBG, copia/guardado JSON y estabilidad sin calentamiento excesivo.
 
-**Importante:** instala la APK 0.3.0 sobre la aplicación 0.2.0 de pruebas (mismo package ID). No desinstales la aplicación original 0.1.0 ni borres sus datos. La versión de pruebas conserva su propio almacenamiento.
+El contorno y su opción DBG funcionaban, pero la selección se resolvía desde el centro de la cámara. El propietario aclaró que la selección debe corresponder al píxel bajo su dedo para que la minería táctil sea cómoda. También observó dientes de sierra en todas las escalas 3D, aunque la interfaz 2D permanecía nítida. Estos dos hallazgos originaron D-058 y la APK 0.3.1.
+
+### Mediciones recibidas
+
+| Escala 3D | FPS | TIME_PROCESS (ms) | Física (ms) | Draw calls | Objetos renderizados | Memoria de vídeo (bytes) | Hora Panamá |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 70 % | 60 | 21,154 | 6,723 | 55 | 866 | 56.220.608 | 00:04:30 |
+| 85 % | 56 | 30,864 | 4,615 | 49 | 841 | 59.288.864 | 00:07:17 |
+| 100 % | 40 | 34,246 | 9,880 | 54 | 860 | 61.027.136 | 00:08:54 |
+
+Los tres reportes fueron generados el 11 de diciembre de 2026 en el Samsung SM-A035M, con Mali-G57, Vulkan/Mobile y pantalla de 60 Hz. Las capturas se realizaron en posiciones/orientaciones distintas y no representan un benchmark repetible; sugieren que 70 % rindió mejor en esas sesiones, pero no aíslan causalmente el efecto de la resolución. FPS es el recuento del último segundo y TIME_PROCESS es el tiempo de un fotograma concreto. La memoria estática del juego fue aproximadamente 49,6–49,7 MiB. No hubo calentamiento excesivo ni inestabilidad reportados.
+
+## 8. APK 0.3.1 — corrección de selección y antialiasing
+
+- **Versión:** 0.3.1; `versionCode=4`.
+- **Paquete:** `org.deepstarfoundry.prototype.touchdebug`.
+- **CI completa:** [run 48722189816](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722189816).
+- **Artefacto ZIP Android ARM64:** [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48722189816/artifacts/16490583691).
+- **Artefacto ID:** `16490583691`; tamaño ZIP: 31.569.424 bytes.
+- **Creación:** 11 de diciembre de 2026, 00:40:04 hora de Panamá.
+- **Caducidad:** 25 de diciembre de 2026, 00:40:01 hora de Panamá.
+- **Firma:** clave estable de depuración usada por este workflow a partir de 0.3.1. Solo sirve para prototipos de prueba; no es una credencial de publicación.
+
+El cambio de selección utiliza `Camera3D.project_ray_origin()` y `project_ray_normal()` con la coordenada real del dedo. El mismo dedo actualiza la selección mientras arrastra y gira la cámara; los controles GUI y joystick mantienen prioridad. En móvil no se resalta un voxel sin contacto activo; escritorio mantiene el objetivo central. Se añade MSAA 2× para suavizar las aristas geométricas 3D, independientemente de la escala 100/85/70 %. La nueva build también incluye en DBG el valor de MSAA.
+
+CI confirmó que la prueba de contacto se inicia fuera de la antigua zona fija derecha, que el rayo táctil difiere del rayo central, que el arrastre actualiza el punto objetivo sin liberar minería, que el contorno/DBG y MSAA 2× se reportan correctamente, y que continúan pasando la integración voxel/SQLite y la exportación ARM64 con biblioteca nativa. Esto no sustituye la prueba visual y táctil en el teléfono.
+
+### Próxima verificación física — APK 0.3.1
+
+- [ ] Tocar un bloque visible en distintas posiciones de pantalla y confirmar que el contorno rodea el bloque bajo el dedo, no el centro.
+- [ ] Arrastrar sin levantar el mismo dedo: el contorno debe seguir el dedo, la cámara debe girar y la minería no debe detenerse.
+- [ ] Confirmar que el joystick, SALTAR, DBG y demás controles no inician minería al tocarse.
+- [ ] Comparar MSAA 2× encendido con el resultado visual anterior: deben reducirse los dientes de sierra en las aristas 3D.
+- [ ] Observar FPS, frame time, estabilidad y temperatura percibida con MSAA 2×; no asumir que no tiene coste.
+- [ ] Repetir 70/85/100 % en la misma posición, orientación y actividad durante períodos iguales para obtener una comparación más controlada.
+- [ ] Reconfirmar controles, colisión, SQLite, DBG y JSON sin regresiones.
+
+**Precaución de instalación:** al pasar de 0.3.0 a 0.3.1 puede ser necesario desinstalar únicamente la app de pruebas 0.3.0 debido al certificado temporal con el que se firmó esa build. Desinstalarla elimina su almacenamiento privado y el mundo de prueba. No desinstales la app original 0.1.0 ni borres sus datos. Desde 0.3.1, las siguientes builds del workflow usarán la misma clave estable de depuración.
 
