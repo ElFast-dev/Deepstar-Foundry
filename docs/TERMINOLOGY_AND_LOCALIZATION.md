@@ -1,0 +1,253 @@
+# Nomenclatura y localización — Deepstar Foundry
+
+> **Estado:** requisito bilingüe confirmado; reglas de nomenclatura recomendadas; términos de catálogo marcados como candidatos hasta que el propietario los apruebe.
+> **Idiomas iniciales:** español latinoamericano y English.
+> **Locales recomendados:** `es-419` y `en`.
+> **Motor:** Godot 4.7.2-stable.
+> **Decisiones relacionadas:** D-066 y D-067; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
+
+## 1. Objetivo
+
+Cada concepto del juego debe tener un nombre canónico en español latinoamericano y su equivalente funcional en inglés. No se debe elegir una palabra distinta cada vez que aparece un objeto en el GDD, una pantalla, una receta, una descripción, un tutorial o un mensaje de error.
+
+La localización no será una traducción literal palabra por palabra. Las dos versiones deben comunicar la misma función, identidad y nivel tecnológico con términos naturales para sus respectivos idiomas.
+
+Este documento es la fuente central de términos. Cuando se apruebe un término, se actualizarán aquí primero las equivalencias y después los documentos, las fichas de datos y la interfaz que lo utilicen.
+
+## 2. Idiomas y códigos
+
+### Español latinoamericano
+
+- Nombre mostrado al jugador: **Español (Latinoamérica)**.
+- Identificador de locale recomendado: `es-419`.
+- Se utilizará español latinoamericano neutral, sin modismos específicos de un solo país.
+- Evitar formas propias del español peninsular cuando haya una alternativa habitual y natural en Latinoamérica.
+- Los nombres deben ser claros para jugadores de distintos países latinoamericanos; no depender de jerga técnica que no ayude a entender la función.
+
+### English
+
+- Nombre mostrado al jugador: **English**.
+- Identificador recomendado: `en` (inglés general, no limitado de entrada a Estados Unidos o Reino Unido).
+- Usar inglés internacional claro y consistente.
+- Evitar regionalismos innecesarios y expresiones que solo se entiendan en una región.
+
+Unicode CLDR reconoce `es-419` como Spanish (Latin America). Godot permite registrar locales y traducciones; la etiqueta de BCP 47 puede ser normalizada internamente por el motor (por ejemplo, Godot documenta la normalización de `en-US` a `en_US`). Al integrar los archivos se verificará el locale normalizado con la versión fijada de Godot 4.7.2, en lugar de asumir que el formato externo y el interno son idénticos.
+
+## 3. Reglas de nomenclatura
+
+1. **Un concepto, un término canónico.** No alternar sin motivo entre sinónimos como taladro, perforadora, taladro minero y perforadora minera para la misma máquina.
+2. **Distinguir objeto, función y proceso.** El módulo del robot que transforma una mano no es la misma entidad que la perforadora industrial colocada en el terreno. La fundición es un proceso; el horno es la máquina.
+3. **Nombrar por función y después por tecnología.** Cuando una familia tenga versiones distintas, mantener la misma raíz y especificar su fuente de energía o capacidad: perforadora minera de combustión / perforadora minera eléctrica.
+4. **Preferir nombres comprensibles en la interfaz.** Los términos técnicos internos pueden ser más cortos que los nombres mostrados al jugador. Por ejemplo, el código puede usar `output_buffer`, mientras la UI dice «Almacenamiento de salida».
+5. **No usar el color como único diferenciador.** Los nombres de máquinas y recursos deben permitir reconocerlos y distinguirlos sin depender del color.
+6. **No inventar abreviaturas para ahorrar espacio.** Primero se ajusta el diseño de la interfaz; solo se acortan nombres cuando exista una razón real y el concepto siga claro.
+7. **Evitar títulos de tecnología inconsistentes.** No mezclar sin un patrón «básico», «Mk I», «de combustión», «primitivo» y «manual» como si significaran el mismo nivel.
+8. **Mantener gramática natural en cada idioma.** Se permite que el orden de palabras cambie entre español e inglés para conservar claridad y naturalidad.
+9. **Distinguir los nombres del mundo y los del inventario.** Una roca del terreno, un bloque de mineral y el objeto extraído pueden necesitar nombres distintos.
+10. **Los nombres propios del universo se mantienen como nombres propios**, salvo que se apruebe una traducción narrativa específica. «Madre» puede tener equivalente «Mother» como nombre/título de personaje, pero debe mantenerse uniforme en todo el lore.
+
+## 4. Propuesta de glosario bilingüe inicial
+
+**Importante:** las siguientes son recomendaciones de nomenclatura para revisar y aprobar. No sustituyen silenciosamente las expresiones que ya aparecen en decisiones aprobadas. Cuando un término actual esté mezclado o sea ambiguo, se indica la normalización recomendada.
+
+| Concepto | Español latinoamericano recomendado | English recomendado | Observaciones |
+|---|---|---|---|
+| Herramienta integrada del robot para extraer minerales | Módulo de minería | Mining module | Sustituye en la UI la ambigüedad entre «módulo de picar» y «módulo de taladro». La descripción explica que despliega un taladro compacto. |
+| Módulo corporal para cortar árboles | Módulo de tala | Woodcutting module | Mantiene la función clara; no confundirlo con una herramienta manual separada. |
+| Máquina de extracción inicial | Perforadora minera de combustión | Combustion mining drill | Nombre recomendado para distinguirla del taladro compacto del robot. |
+| Versión industrial eléctrica futura | Perforadora minera eléctrica | Electric mining drill | Mantiene la raíz de la familia y cambia solo la tecnología. |
+| Máquina inicial fabricada principalmente con piedra | Horno de piedra | Stone furnace | Candidato que ya aparece en R-007. Reservar «fundición» para el proceso. |
+| Proceso de convertir mineral en metal | Fundición | Smelting | Nombre del proceso, no nombre de la máquina. |
+| Máquina/categoría que realiza fundición | Horno de fundición / fundición | Smelter | La traducción y el nombre final dependen de la familia de hornos que se diseñe. |
+| Transporte de objetos | Cinta transportadora | Conveyor belt | Usar siempre el mismo término en recetas, puertos y tutoriales. |
+| Brazo que transfiere objetos entre puntos | Brazo insertador | Inserter | El nombre español describe el objeto físico; el inglés conserva el término habitual de la categoría de máquinas de automatización. |
+| Máquina que divide/combina flujos de cintas | Divisor de cintas | Belt splitter | No reducir a «divisor» en UI cuando pueda confundirse con otro dispositivo. |
+| Mineral de hierro como objeto del inventario | Mineral de hierro | Iron ore | Evitar alternarlo con «mena de hierro» en la interfaz. |
+| Mineral de cobre como objeto del inventario | Mineral de cobre | Copper ore | Mantener paralelismo con hierro. |
+| Bloque voxel que contiene hierro | Bloque de mineral de hierro | Iron ore block | Distinguir del objeto extraído que se guarda en inventario. |
+| Bloque voxel que contiene cobre | Bloque de mineral de cobre | Copper ore block | Igual que el bloque de hierro. |
+| Depósito geológico | Depósito mineral | Ore deposit | Concepto geológico, puede contener muchos bloques. |
+| Formación geológica de un mineral | Veta de hierro / veta de cobre | Iron deposit / copper deposit | Usar «veta» para el cuerpo geológico; no para un solo ítem. |
+| Roca ordinaria del terreno | Roca común | Common rock | Distinguir de «piedra», que es el producto extraído. |
+| Producto de roca extraída | Piedra | Stone | Nombre de inventario y de receta. |
+| Lingote de hierro | Lingote de hierro | Iron ingot | Forma de metal ya procesado. |
+| Lingote de cobre | Lingote de cobre | Copper ingot | Forma de metal ya procesado. |
+| Madera usada como combustible/producto | Madera | Wood | «Tronco» / «Log» se reservaría para un objeto que represente un tronco completo, si el juego lo incorpora. |
+| Almacenamiento interno lógico de productos | Almacenamiento de salida | Output storage | En documentación técnica puede llamarse buffer de salida; en UI evitar «buffer». |
+| Fuente que alimenta las máquinas eléctricas | Red eléctrica | Power grid | No confundir con «red de cintas» / conveyor network. |
+| Energía restante de la unidad de combustible actual | Energía restante | Fuel energy remaining | Más claro que «desgaste del combustible», que puede confundirse con daño o durabilidad. |
+| Producto(s) almacenado(s) en la salida | Productos de salida | Output products | Etiqueta de interfaz. |
+
+## 5. Distinciones importantes: taladro, perforadora y minería
+
+La palabra «taladro» no es incorrecta. Es apropiada para describir la herramienta compacta que aparece en la mano del robot. Sin embargo, conviene evitar usarla como nombre genérico de toda la maquinaria minera.
+
+Propuesta:
+
+- **Taladro compacto:** forma física que adopta la extremidad del robot.
+- **Módulo de minería:** módulo corporal instalado que permite que el robot realice la acción de minar.
+- **Perforadora minera:** máquina industrial fija que excava el terreno verticalmente.
+- **Perforadora minera de combustión:** primer modelo industrial.
+- **Perforadora minera eléctrica:** modelo posterior.
+
+Esta distinción deja claro si el jugador está hablando de una herramienta corporal o de una instalación industrial.
+
+En inglés se conservará la misma distinción conceptual:
+- Compact drill: herramienta física.
+- Mining module: módulo del robot.
+- Mining drill: máquina industrial.
+- Combustion mining drill / Electric mining drill: modelos por fuente energética.
+
+## 6. Fichas de máquina y datos localizables
+
+Los datos de una máquina nunca deben utilizar su nombre mostrado como identificador interno.
+
+Ejemplo de identificadores técnicos estables:
+
+- `machine.mining_drill.combustion`
+- `machine.mining_drill.electric`
+- `module.robot.mining`
+- `module.robot.woodcutting`
+- `machine.furnace.stone`
+- `machine.inserter.combustion`
+- `logistics.conveyor_belt.basic`
+- `logistics.belt_splitter.basic`
+- `resource.iron_ore`
+- `resource.copper_ore`
+- `resource.coal`
+- `resource.stone`
+
+Los identificadores son ejemplos de esquema; el formato definitivo puede ser mayúsculas con guiones bajos para claves de traducción. Una vez utilizado en partidas guardadas o datos persistentes, un ID no debe cambiar solo porque cambie el nombre visible.
+
+La ficha de datos de cada máquina debe referenciar una clave traducible, no almacenar directamente «Perforadora minera de combustión» como nombre fijo. La lógica debe consultar el ID estable y la interfaz solicitar su texto para el idioma actual.
+
+## 7. Arquitectura de localización recomendada en Godot
+
+### 7.1 Claves únicas, no nombres visibles como claves
+
+Godot recomienda utilizar identificadores únicos para cadenas de juegos porque permiten corregir o renombrar un texto sin tener que modificar la referencia que utilizan las traducciones.
+
+Ejemplos:
+- `MACHINE_MINING_DRILL_COMBUSTION_NAME`
+- `MACHINE_MINING_DRILL_COMBUSTION_DESCRIPTION`
+- `MODULE_ROBOT_MINING_NAME`
+- `RESOURCE_IRON_ORE_NAME`
+- `UI_FUEL_ENERGY_REMAINING`
+- `UI_OUTPUT_BLOCKED`
+- `STATUS_NO_ACCESSIBLE_RESOURCE`
+
+No se utilizará el texto visible en pantalla como lógica de recetas, clasificación de recursos, guardado o identificación de máquinas.
+
+### 7.2 Archivo de traducción
+
+Para las primeras dos lenguas recomiendo comenzar con un CSV UTF-8 versionado en Git, editable como una tabla:
+
+`keys,es_419,en`
+
+La primera columna contiene IDs estables; las otras columnas contienen las traducciones. Cada clave debe ser única. Godot importa CSV como traducciones y permite configurar el importador desde el editor.
+
+El uso de CSV facilita mantener terminología y textos de interfaz en una sola tabla. Si el proyecto crece hasta necesitar comentarios de traductor, cadenas largas, revisión de traducciones o colaboración externa, podemos migrar a gettext PO sin cambiar los IDs de los textos.
+
+Godot también admite PO; tiene mejores herramientas para traducción colaborativa y control de cambios de strings, a cambio de una sintaxis y mantenimiento algo más complejos.
+
+### 7.3 Plurales y textos dinámicos
+
+No formar frases concatenando palabras y números. La gramática cambia entre idiomas y el plural no siempre se resuelve con añadir una «s».
+
+Ejemplo conceptual:
+- Incorrecto: `cantidad + " mineral"`.
+- Correcto: una clave traducible con la cantidad y la forma plural gestionadas por el sistema de traducción.
+
+Godot 4.7 admite formas plurales y contextos en CSV desde Godot 4.6, y dispone de `tr_n()` para las variantes plurales. Para nombres idénticos con significados diferentes se usarán IDs distintos o contextos de traducción.
+
+### 7.4 Formato numérico y unidades
+
+- Mantener unidades físicas comunes: W, kW, MW, J, MJ, m, s, ítems/s, etc.
+- Localizar el formato de números: por ejemplo, `0,25` en español y `0.25` en inglés.
+- No traducir ni modificar los valores internos para que coincidan con la forma mostrada.
+- Las unidades se guardan en datos normalizados y se presentan de acuerdo con la localización.
+- Utilizar el formateador de números del motor o una función central de formato, no crear formatos independientes en cada interfaz.
+
+### 7.5 Selección de idioma
+
+La versión del juego debe:
+- detectar inicialmente el idioma del dispositivo cuando exista una coincidencia clara;
+- permitir cambiar el idioma manualmente desde Ajustes;
+- guardar la selección manual;
+- no cambiarla automáticamente después de que el jugador haya elegido un idioma;
+- permitir cambiar de idioma sin reiniciar la partida;
+- conservar nombres de objetos, descripciones, recetas, tutoriales, avisos, menús y opciones sincronizados.
+
+La opción de idioma debe tener los nombres mostrados «Español (Latinoamérica)» y «English».
+
+## 8. Reglas editoriales y control de calidad
+
+Cada término nuevo debe tener:
+- ID estable.
+- Nombre español.
+- Nombre inglés.
+- Categoría (máquina, herramienta, recurso, bloque, proceso, estado, interfaz, lore).
+- Descripción funcional.
+- Contexto de uso y posibles términos prohibidos o confundibles.
+- Estado: propuesto, aprobado, retirado.
+
+Control de calidad antes de aprobar una traducción:
+1. Comprobar que el término describe exactamente el mismo objeto en ambos idiomas.
+2. Revisar que su nombre no colisione con otro objeto o con un recurso del inventario.
+3. Comprobar la longitud en botones, paneles y pantallas de móvil.
+4. Revisar plurales, cantidades y frases dinámicas.
+5. Probar caracteres acentuados, eñes, apóstrofos y caracteres especiales en el dispositivo Android.
+6. Buscar strings sin traducir y entradas no utilizadas.
+7. Probar el cambio de idioma con la partida abierta y después de cerrar/reabrir el juego.
+8. Verificar que partidas guardadas, recetas y lógica no cambian al cambiar el idioma.
+
+La build de CI debe comprobar que las claves usadas existen en ambos idiomas y que no hay IDs duplicados. Una traducción vacía debe generar un fallo o una alerta visible en CI, no aparecer silenciosamente como una cadena técnica.
+
+## 9. Ejemplo de panel de la perforadora
+
+Etiquetas recomendadas para la interfaz; todavía son candidatas:
+
+| Español latinoamericano | English |
+|---|---|
+| Combustible | Fuel |
+| Energía restante | Fuel energy remaining |
+| Progreso de extracción | Mining progress |
+| Productos de salida | Output products |
+| Recursos accesibles | Accessible resources |
+| Sin combustible | No fuel |
+| Sin recursos accesibles | No accessible resources |
+| Material demasiado duro | Material too hard |
+| Salida bloqueada | Output blocked |
+| Trabajando | Working |
+| En espera | Idle |
+
+La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste de una unidad de combustible» en la interfaz. La máquina no está desgastando el combustible mecánicamente; está consumiendo la energía que contiene.
+
+## 10. Alcance y decisiones pendientes
+
+Confirmado por D-067:
+- El juego tendrá español latinoamericano e inglés.
+
+Confirmado por el proyecto:
+- El robot tiene módulos de minería y tala.
+- La primera máquina automática es una perforadora minera de combustión.
+- La perforación es vertical y puede extraer roca normal y minerales.
+- La logística incluye cintas transportadoras, insertadores y divisores.
+- El proyecto tiene horno de piedra como candidato inicial de máquina de fundición.
+
+Todavía no aprobado:
+- Los términos concretos de la tabla de glosario.
+- Si «Horno de piedra» será el nombre final visible o si se preferirá otro.
+- Si «Módulo de minería» reemplazará definitivamente los nombres históricos «módulo de picar» y «módulo de taladro».
+- El nombre final en inglés para el insertador y su versión de combustión.
+- El nombre y la traducción de todas las máquinas y recursos futuros.
+- Los textos completos de interfaz, tutoriales, recetas y descripción de objetos.
+
+## 11. Referencias técnicas
+
+- Godot 4.7 — Importing translations: https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_translations.html
+- Godot 4.7 — Localization using spreadsheets: https://docs.godotengine.org/en/4.7/tutorials/i18n/localization_using_spreadsheets.html
+- Godot — Localization using gettext (PO): https://docs.godotengine.org/en/latest/tutorials/i18n/localization_using_gettext.html
+- Godot — TranslationServer: https://docs.godotengine.org/en/latest/classes/class_translationserver.html
+- Unicode CLDR — locale identifiers: https://www.unicode.org/reports/tr35/
+- Unicode CLDR — Spanish locale data, including Latin American Spanish: https://www.unicode.org/cldr/charts/47/summary/es.html
