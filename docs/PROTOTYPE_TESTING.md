@@ -438,7 +438,7 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 
 ## 17. Primera rebanada visual — APK 0.4.0
 
-**Estado de esta rama:** CI Linux y exportación Android ARM64 completadas con éxito en el run `48877558233`, commit `231b95a2bd2a560f6d7b19b244dbbb9bce956472`. La validación física en el Samsung SM-A035M sigue pendiente; por tanto, no se considera todavía una versión aceptada por el propietario.
+**Estado actual:** CI Linux y Android ARM64 completadas con éxito en el run `48897520489`, commit `0c23e0bc61d3eb5dcccfa78ec9801b341fcadd00`. La validación física en el Samsung SM-A035M sigue pendiente; por tanto, no se considera todavía una versión aceptada por el propietario.
 
 - Versión propuesta: `0.4.0`, versionCode `11`; se conserva el package ID y la firma de depuración de CI para permitir la actualización sin borrar preferencias o partidas.
 - Escala del jugador: cápsula de colisión de 1,85 m, centro a 0,925 m y cámara a 1,68 m. La altura de cámara es un parámetro inicial del prototipo, no una decisión definitiva sobre la anatomía del robot.
@@ -448,7 +448,17 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 - CI Linux pasó la prueba de composición visual, midió el robot procedural en 1,85 m (50 meshes) y comprobó la cápsula del jugador, su centro y la cámara. También pasaron los tests existentes de menú/controles, DBG/JSON, benchmark y generación/excavación/persistencia SQLite.
 - El afloramiento solo se siembra cuando todos sus bloques de soporte siguen siendo piedra base intacta; si el jugador ya modificó esa huella en un mundo anterior, se omite para no colocar roca sobre terreno excavado.
 - CI Android ARM64 exportó el APK y verificó que contiene la biblioteca nativa Voxel Tools.
-- Artefacto Android ARM64: [APK 0.4.0](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48877558233/artifacts/16570556261), artefacto ID `16570556261`, tamaño 31.647.522 bytes. Creado el 11 de diciembre de 2026; caduca el 25 de diciembre de 2026 a las 16:18:22, hora de Panamá.
+- Artefacto Android ARM64 actualizado: [APK 0.4.0](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48897520489/artifacts/16580512451), artefacto ID `16580512451`, tamaño 31.664.543 bytes. Creado el 11 de diciembre de 2026; caduca el 25 de diciembre de 2026 a las 18:26:01, hora de Panamá. Este es el artefacto que contiene la primera base bilingüe.
+
+
+### Localización bilingüe incluida en 0.4.0
+
+- La build incorpora `translations/game.csv` con 118 claves y dos columnas de traducción (`es` para español latinoamericano y `en` para inglés).
+- La preferencia del juego conserva `auto`, `es-419` o `en` en `user://deepstar_settings.cfg`. Godot 4.7.2 carga los recursos internos `es` y `en`; la preferencia semántica `es-419` se mapea al locale interno `es` sin cambiar el contenido, que está redactado en español latinoamericano neutral.
+- El selector de idioma está en Ajustes y permite cambiar entre Automático, Español (Latinoamérica) e English sin reiniciar la partida.
+- Están localizados el menú, ajustes, controles, gráficos, HUD, panel DBG, estados de benchmark, informes y nombres de bloques minables, junto con los tres nombres canónicos aprobados por D-068.
+- CI importó los CSV en Linux y en la preparación Android; la prueba verificó 118 entradas únicas, ausencia de claves duplicadas/vacías, recursos de traducción cargados, nombres aprobados en ambos idiomas, selector de Ajustes, cambio de idioma y persistencia de `es-419`.
+- La cobertura no representa todavía la localización completa de todos los sistemas futuros: máquinas, inventario, recetas, tecnologías, tutoriales y lore deberán incorporar claves cuando se implementen.
 
 ### Validación física requerida para 0.4.0
 
