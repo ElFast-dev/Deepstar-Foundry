@@ -3,7 +3,7 @@
 > **Motor:** Godot 4.7.2-stable  
 > **Voxel:** Voxel Tools 1.7 GDExtension `v1.7x`  
 > **Dispositivo físico probado:** Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600 × 720 a 60 Hz.  
-> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. El benchmark automático 0.3.3 se ejecutó físicamente en el SM-A035M; se detectaron problemas de validez en la medición y deriva cercana al 10 %. La APK 0.3.4 corrige el método; CI Linux y Android ARM64 superadas en run 48817461275; prueba física de la corrección pendiente.
+> **Estado:** 0.1.0–0.3.1 fueron probadas físicamente. El benchmark 0.3.3 permitió detectar y corregir problemas de medición. La APK 0.3.4 también fue probada físicamente en SM-A035M: 17/17 muestras, cinco PNG, tiempos CPU/GPU disponibles y deriva de control +1,02 %. CI Linux y Android ARM64 superadas en run 48817461275.
 
 ---
 
@@ -262,7 +262,7 @@ Estos hallazgos originan R-015 y la corrección técnica de la APK 0.3.4. No se 
 
 ## 12. APK 0.3.4 — corrección del benchmark
 
-**CI Linux y Android ARM64 superadas** en el run 48817461275.
+**CI Linux y Android ARM64 superadas** en el run 48817461275; la prueba física también se completó el 11 de diciembre de 2026.
 
 - Versión del paquete: 0.3.4 (versionCode=7).
 - Mantiene el package ID org.deepstarfoundry.prototype.touchdebug031 y la firma estable; actualiza la aplicación de prueba 0.3.3 sin borrar sus datos.
@@ -294,3 +294,69 @@ CI Linux comprobó la matriz, estadísticas, CSV, generación del ZIP y capturas
 6. Revisar las cinco capturas PNG y confirmar que las preferencias originales y el mundo SQLite permanecen intactos.
 
 **No desinstalar:** la 0.3.4 actualiza org.deepstarfoundry.prototype.touchdebug031, la aplicación paralela de pruebas. Mantener la original 0.1.0 y las apps históricas; no borrar sus datos.
+
+## 13. Resultados físicos de APK 0.3.4 — ejecución 20261211_160824
+
+**Resultado:** prueba completada correctamente. El propietario compartió `Deepstar_Benchmark_20261211_160824.zip`.
+
+### Integridad y dispositivo
+
+- 17/17 muestras: 15 combinaciones gráficas y 2 controles 85 % + MSAA 2×.
+- Cinco capturas PNG sin pérdida, 1280×720. El ZIP contiene `results.json`, `results.csv`, `README.txt` y `captures/`.
+- Samsung SM-A035M, Android 13, Mali-G57, Vulkan/Mobile, pantalla 1600×720, viewport 1280×720, 60 Hz; Godot 4.7.2-stable.
+- Tiempo CPU y GPU del viewport disponibles en las 17 muestras.
+- Posición del jugador (0, 0.000798, 0) y cámara (0,0,0) registradas; el reporte indica que el terreno/SQLite no fue modificado.
+
+### Estabilidad de la sesión
+
+| Control | FPS promedio |
+|---|---:|
+| Antes | 59,05 |
+| Después | 59,66 |
+
+Deriva: **+1,02 %**. La primera ejecución 0.3.3 había registrado −9,96 %; esta 0.3.4 permaneció estable entre controles y no emitió advertencia. No equivale a medir temperatura del SoC.
+
+### Matriz de resultados
+
+| Escala 3D | AA | FPS | GPU media (ms) | GPU p95 (ms) | VRAM media (MiB) |
+|---:|---|---:|---:|---:|---:|
+| 70 % | Desactivado | 54,09 | 11,84 | 17,11 | 63,78 |
+| 70 % | FXAA | 59,24 | 12,85 | 13,84 | 65,54 |
+| 70 % | MSAA 2× | 60,26 | 10,48 | 10,91 | 67,35 |
+| 70 % | MSAA 4× | 60,07 | 11,70 | 12,10 | 77,78 |
+| 70 % | SMAA 1× | 56,07 | 14,61 | 15,11 | 71,79 |
+| 85 % | Desactivado | 60,06 | 12,45 | 12,86 | 65,95 |
+| 85 % | FXAA | 40,18 | 17,19 | 21,00 | 68,57 |
+| 85 % | MSAA 2× | 50,08 | 13,77 | 17,24 | 71,69 |
+| 85 % | MSAA 4× | 56,86 | 13,96 | 15,47 | 86,67 |
+| 85 % | SMAA 1× | 40,17 | 18,40 | 19,91 | 78,39 |
+| 100 % | Desactivado | 40,11 | 21,96 | 23,99 | 67,86 |
+| 100 % | FXAA | 40,11 | 18,99 | 21,03 | 67,86 |
+| 100 % | MSAA 2× | 55,27 | 14,71 | 16,10 | 75,50 |
+| 100 % | MSAA 4× | 43,11 | 16,14 | 17,47 | 95,98 |
+| 100 % | SMAA 1× | 39,81 | 22,08 | 24,16 | 81,01 |
+
+### Lectura técnica
+
+- 70 % + MSAA 2× fue el mejor resultado de rendimiento: 60,26 FPS, GPU media 10,48 ms y p95 10,91 ms.
+- 70 % + MSAA 4× también mantuvo 60,07 FPS; su GPU p95 fue 12,10 ms y su VRAM media 77,78 MiB, frente a 67,35 MiB con MSAA 2×.
+- A 85 %, sin AA alcanzó 60,06 FPS. MSAA 4× alcanzó 56,86 FPS. SMAA y FXAA bajaron a unos 40 FPS.
+- A 100 %, los modos sin AA, SMAA y FXAA quedaron cerca de 40 FPS. MSAA 2× alcanzó 55,27 FPS; MSAA 4×, 43,11 FPS.
+- Tiempo de renderizado CPU: aproximadamente 0,90–1,43 ms. GPU: 10,48–22,08 ms. La carga más costosa aparece del lado GPU; la métrica CPU de RenderingServer solo cubre operaciones de renderizado, no todos los scripts ni la simulación.
+
+### Revisión objetiva de las imágenes
+
+- Los PNG de MSAA 2× y antialiasing desactivado son idénticos byte por byte (0 píxeles diferentes). El informe, sin embargo, registra MSAA 2× (`msaa_3d=1`) y desactivado (`msaa_3d=0`) correctamente.
+- MSAA 4× difiere de la imagen sin AA en 9.157 píxeles de 921.600 (0,994 %), concentrados en los bordes de la geometría/horizonte.
+- SMAA cambia 81.937 píxeles (8,89 %) y FXAA 90.090 (9,78 %), con cambios de postprocesado más extendidos.
+- Una diferencia de píxeles no equivale por sí sola a una medida de calidad. La escena es muy sencilla y no permite concluir que MSAA 2× no funcione en otras geometrías; hay que evaluarlo con un robot, árboles y estructuras de mundo representativas.
+
+### Limitación del monitor TIME_PROCESS
+
+El p95 de `Performance.TIME_PROCESS` permaneció entre 18 y 43 ms incluso en algunas muestras que generaron cerca de 60 FPS. La documentación de Godot avisa de que algunos monitores de Performance pueden retrasarse hasta un segundo; muestrear repetidamente un monitor retrasado y tratar cada lectura como un intervalo independiente puede distorsionar su distribución. El FPS basado en fotogramas realmente dibujados (`Engine.get_frames_drawn`) y el tiempo GPU de RenderingServer son los indicadores principales de esta ejecución. El campo TIME_PROCESS se conserva como monitor del motor, pero su p95 no se emplea para clasificar las configuraciones.
+
+### Conclusión y siguiente etapa
+
+El benchmark 0.3.4 queda validado. No se fijará todavía un ajuste gráfico definitivo: 70 % + MSAA 2× es el mejor candidato de rendimiento, y 70 % + MSAA 4× es un candidato de mayor suavizado geométrico, pero las capturas disponibles son solo a 85 %. Se conserva el selector DBG y no se requiere repetir inmediatamente la misma escena.
+
+El siguiente hito es construir una escena visualmente representativa con el planeta inicial y el robot humanoide de 2 m. Se reevaluará el perfil gráfico cuando exista geometría real de mundo/personaje, sin repetir benchmarks idénticos cada vez que se cambie un detalle menor.
