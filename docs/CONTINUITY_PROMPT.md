@@ -22,14 +22,14 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 En la rama `main`, los archivos relevantes se verificaron y sincronizaron:
 
-- `README.md`: GDD 1.48.0.
-- `docs/GDD.md`: versión 1.48.0.
-- `docs/GAMEPLAY_LOOP.md`: versión 1.38.0.
-- `docs/DECISIONS.md`: decisiones confirmadas hasta D-060 y recomendaciones técnicas R-015/R-016/R-017 sobre benchmark, calidad visual y adaptación panorámica.
+- `README.md`: GDD 1.49.0.
+- `docs/GDD.md`: versión 1.49.0.
+- `docs/GAMEPLAY_LOOP.md`: versión 1.39.0.
+- `docs/DECISIONS.md`: decisiones confirmadas hasta D-061 y recomendaciones técnicas R-015/R-016/R-017 sobre benchmark, calidad visual y adaptación panorámica.
 - `docs/WORKFLOW.md`: desarrollo incremental; prototipos tempranos y un único entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.4; CI y artefactos Android 0.3.5/0.3.6; prueba física de la 0.3.6 pendiente.
+- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.6; APK 0.3.7 exportada, CI aprobada y validación física pendiente.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
 - Este archivo: `docs/CONTINUITY_PROMPT.md`.
@@ -46,7 +46,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
 
-**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú provisional y controles personalizables. La 0.3.6 añade `canvas_items + expand`, pruebas CI para 1280×720/1600×720, persistencia de tamaños y sensibilidad, y arrastre de ambos controles. CI Linux y Android ARM64 superada en run 48839651406; artefacto 16553457355. La prueba física de 0.3.6 está pendiente. El siguiente bloque tras validar la interfaz será la primera rebanada del planeta y robot.
+**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.4 completó el benchmark físico (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 introdujo el menú y controles personalizables. La 0.3.6 fue validada físicamente en SM-A035M: menú, controles, persistencia, pantalla completa 1600×720, minería y sistemas principales funcionan; se detectó que algunos botones quedaban debajo del contenido desplazable. La 0.3.7 coloca las acciones de navegación, restauración y confirmación en una barra fija inferior. CI Linux y Android ARM64 superada en run 48860585793; artefacto 16560684865. La prueba física de 0.3.7 está pendiente.
 
 Al iniciar el nuevo chat, consulta primero README, GDD, DECISIONS, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en GitHub. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -199,7 +199,7 @@ Siguen pendientes dispositivo físico, receta, alcance, interfaz, resolución, t
 
 ---
 
-## 8. Decisiones aprobadas D-001 a D-060
+## 8. Decisiones aprobadas D-001 a D-061
 
 No reabras estas decisiones salvo que aparezca una razón técnica o creativa importante, explicando por qué debe revisarse.
 
@@ -312,28 +312,28 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
 
-### Entregable activo: validación física de la APK 0.3.6 — menú, controles y pantalla panorámica
+### Entregable activo: validación física de la APK 0.3.7 — barra fija de acciones del menú
 
-La APK 0.3.6 pasó CI Linux y Android ARM64. El benchmark se considera cerrado; no repetir la misma escena vacía. No abrir la rebanada visual del mundo/robot hasta que el propietario confirme el funcionamiento del menú y la nueva disposición panorámica en el Samsung.
+La APK 0.3.6 está validada físicamente por el propietario. Funcionan menú, pausa/reanudación, personalización de controles, sensibilidad, persistencia, restablecimiento, pantalla panorámica, minería y sistemas principales. El defecto restante era que el propietario tenía que deslizar algunos menús para llegar a botones de navegación/confirmación.
+
+La APK 0.3.7 implementa D-061: los botones salir, volver, restablecer y TERMINAR Y GUARDAR se encuentran en una barra fija separada del `ScrollContainer`. El contenido sigue desplazándose cuando sea necesario; el footer no se mueve. CI Linux y Android ARM64 superadas en run `48860585793`; artefacto [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865).
 
 #### Qué debe validarse
 
-1. Instalar 0.3.6 como actualización de la app de pruebas 0.3.5; no desinstalar ni borrar datos.
-2. Menú inicial, ENTRAR AL MUNDO/CONTINUAR, AJUSTES, SALIR, pausa con MENÚ y reanudación.
-3. Tamaño del joystick (144–240; 188 por defecto), botón SALTAR cuadrado (120–200; 144 por defecto) y sensibilidad de cámara (0,0010–0,0050; 0,0025 por defecto).
-4. Mover ambos controles con los tiradores y guardar. Cerrar completamente y reabrir; comprobar que tamaños, posiciones y sensibilidad se restauran.
-5. Comprobar RESTABLECER CONTROLES y que SALTAR sigue cuadrado y cómodo.
-6. En pantalla 1600×720, confirmar que `canvas_items + expand` elimina las franjas negras laterales sin deformar el mundo y que menú/HUD/joystick/SALTAR no quedan fuera de pantalla.
-7. Repetir movimiento, cámara, salto, minería, contorno, DBG y persistencia. Comprobar Atrás de Android y que no se atasca ningún input al pausar.
-8. Copiar el informe JSON si hay cualquier problema; revisar `screen_pixels`, `viewport_pixels`, `content_scale_mode` y `content_scale_aspect`.
-
-#### Qué no debe considerarse final
-
-El menú es provisional y no define todavía ranuras de guardado, creación de varias partidas ni diseño artístico final. Los rangos y tamaños son valores iniciales del prototipo. La adaptación panorámica está cubierta por CI en 1280×720 y 1600×720, pero su resultado real debe confirmarse en el teléfono.
+1. Instalar 0.3.7 como actualización de 0.3.6; no desinstalar ni borrar datos.
+2. Confirmar que SALIR DEL PROTOTIPO permanece visible en el menú principal.
+3. Confirmar que VOLVER AL MENÚ PRINCIPAL permanece visible en AJUSTES.
+4. En CONTROLES TÁCTILES, comprobar que RESTABLECER CONTROLES y VOLVER A AJUSTES están siempre visibles.
+5. En EDITAR POSICIONES EN PANTALLA, comprobar que TERMINAR Y GUARDAR aparece de inmediato y no requiere deslizar.
+6. Mover ambos controles, terminar y verificar que tamaños y posiciones se guardan.
+7. En PANTALLA Y GRÁFICOS, comprobar VOLVER A AJUSTES fijo.
+8. Si el contenido se desplaza, comprobar que el footer permanece inmóvil y que una página nueva vuelve al inicio.
+9. Comprobar controles, cámara, salto, minería, guardado, pausa, Atrás de Android y pantalla 1600×720.
 
 #### Después de cerrar esta prueba
 
 El siguiente entregable será la primera rebanada visual jugable del planeta inicial y del robot humanoide de 2 m: zona pequeña voxel 1×1×1 m, terreno legible, robot modular con taladro y tala preinstalados, preservando minería y controles táctiles.
+
 
 ### Tecnología aprobada
 
@@ -382,15 +382,15 @@ Integrar gradualmente la perforadora, horno de piedra, cintas y el insertador de
 
 Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o integración voxel solo ante bloqueos reproducibles que justifiquen el coste.
 
-**Estado honesto:** la APK 0.3.4 pasó CI y validación física. La APK 0.3.5/0.3.6 pasó CI Linux/Android ARM64, pero la nueva interfaz y el ajuste panorámico requieren la prueba física del propietario. No afirmar que 0.3.6 está validada en un teléfono.
+**Estado honesto:** la APK 0.3.6 fue validada físicamente en el SM-A035M. La APK 0.3.7 pasó CI Linux/Android ARM64 y está lista para la prueba de su barra fija del menú; no afirmar que 0.3.7 está validada físicamente hasta recibir la comprobación del propietario.
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD 1.48.0, DECISIONS, WORKFLOW, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING; confirma el estado de la APK 0.3.6.
-2. La primera tarea es probar físicamente la APK 0.3.6 en el SM-A035M: menú, pausa/reanudación, sliders, edición de posiciones de joystick/SALTAR, persistencia después del reinicio y aspecto `expand` en 1600×720.
-3. No reabras el benchmark del terreno vacío; ya está validado y solo se repetirá cuando la escena gráfica cambie sustancialmente.
-4. Tras cerrar la 0.3.6, retoma la primera rebanada visual jugable del planeta y robot de 2 m.
-5. Antes de arte final, prepara una dirección visual concreta con referencias para planeta, atmósfera, terreno, vegetación/rocas, silueta y materiales del robot. Mantén voxel de 1 m³ y módulos iniciales de taladro/tala.
+1. Consulta README, GDD 1.49.0, DECISIONS hasta D-061, WORKFLOW y PROTOTYPE_TESTING; confirma el estado de la APK 0.3.7.
+2. La primera tarea es probar físicamente 0.3.7 en el SM-A035M: barra fija en menú principal, ajustes, controles, gráficos y editor de posiciones; confirmar que TERMINAR Y GUARDAR no requiere deslizar.
+3. Comprueba que el contenido sigue pudiendo desplazarse cuando hace falta, pero las acciones fijas no se mueven ni quedan ocultas.
+4. No repitas el benchmark del terreno vacío; ya está validado y se repetirá cuando el contenido gráfico cambie sustancialmente.
+5. Tras cerrar 0.3.7, retoma la primera rebanada visual jugable del planeta y robot de 2 m, con voxel de 1 m³ y módulos iniciales de taladro/tala.
 6. Construye primero un greybox pequeño, jugable y medible; preserva minería, controles, salto, colisión y persistencia.
 7. Usa 70 % + MSAA 2× como referencia de rendimiento, no como preset definitivo, hasta probar geometría real.
 8. Distingue siempre qué está validado por CI y qué se ha probado físicamente.
@@ -407,7 +407,8 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 - **0.3.3:** primer benchmark físico completado, pero con deriva −9,96 % y cálculo de FPS por callbacks.
 - **0.3.4:** benchmark corregido y validado físicamente; 17/17 muestras, cinco PNG, tiempos CPU/GPU disponibles y deriva +1,02 %.
 - **0.3.5:** menú principal provisional, pausa/reanudación, ajustes y controles personalizables; CI pasada, prueba física pendiente.
-- **0.3.6:** adaptación horizontal `expand` y pruebas ampliadas; CI Linux/Android ARM64 pasada, validación física pendiente.
+- **0.3.6:** adaptación horizontal `expand` y pruebas ampliadas; CI Linux/Android ARM64 y validación física en SM-A035M superadas.
+- **0.3.7:** barra fija para acciones de navegación/confirmación; CI Linux/Android ARM64 pasada, validación física pendiente.
 
 ### Resultados físicos del benchmark 0.3.4
 
@@ -424,13 +425,15 @@ Las capturas de MSAA 2× y AA desactivado a 85 % son idénticas byte por byte; M
 - Versión `0.3.4`, versionCode `7`, package ID `org.deepstarfoundry.prototype.touchdebug031`.
 - Actualiza la aplicación de prueba 0.3.3 con la misma firma; no desinstalar la aplicación original 0.1.0 ni borrar los datos de prueba.
 
-### APK 0.3.6 — validación física pendiente
+### APK 0.3.6 — validación física completada
 
-CI Linux y Android ARM64 superada en run `48839651406`; artefacto [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355). Versión `0.3.6`, versionCode `9`, package ID `org.deepstarfoundry.prototype.touchdebug031`; actualiza 0.3.5 sin desinstalar ni borrar datos.
+CI Linux y Android ARM64 superada en run `48839651406`; artefacto [APK 0.3.6](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48839651406/artifacts/16553457355). Versión `0.3.6`, versionCode `9`, package ID `org.deepstarfoundry.prototype.touchdebug031`. El propietario confirmó menú, pausa, controles personalizables, persistencia, pantalla completa 1600×720, minería y sistemas principales. Identificó la necesidad de fijar las acciones inferiores del menú.
 
-La prueba del teléfono debe cubrir menú, pausa, sliders, tamaño y posición de ambos controles, sensibilidad, persistencia al reiniciar, reset y aspecto expandido 1600×720. Copiar el informe DBG si aparece alguna diferencia.
+### APK 0.3.7 — barra fija de acciones, validación física pendiente
 
-### Próximo entregable después de validar 0.3.6: planeta inicial y robot humanoide
+CI Linux y Android ARM64 superada en run `48860585793`; artefacto [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865). Versión `0.3.7`, versionCode `10`, mismo package ID. Probar que salir, volver, restablecer y TERMINAR Y GUARDAR permanecen siempre visibles mientras el contenido puede seguir desplazándose.
+
+### Próximo entregable después de validar 0.3.7: planeta inicial y robot humanoide
 
 Construir una primera región de superficie reconocible, con voxel de terreno 1×1×1 m, y el primer robot humanoide de 2 m. Comenzar con dirección visual aprobable y greybox pequeño; mantener módulos preinstalados de taladro/tala y despliegue automático de extremidades. No abarcar todavía múltiples biomas, sistema solar, todo el subsuelo, inventario/drops completos o fábrica avanzada.
 
