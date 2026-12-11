@@ -162,9 +162,10 @@ La primera prueba física 0.3.4 (run 20261211_160824) completó 17/17 muestras y
 - [x] DBG 0.3.2 ofrece MSAA 2×/4×, SMAA 1×, FXAA y desactivado; la opción se guarda y se registra en JSON.
 - [x] Menú principal/pausa, tamaños configurables, sensibilidad de cámara, edición de posiciones y restauración implementados en 0.3.5.
 - [x] CI de 0.3.6: aspecto expandido, pruebas 1280×720/1600×720, límites de controles/menú, persistencia de ambos controles y sensibilidad, y arrastre independiente; run 48839651406.
-- [ ] Validación física de 0.3.6 en SM-A035M: menú, personalización, reinicio, sensibilidad y ausencia de franjas/recortes en 1600×720.
+- [x] Validación física de 0.3.6 en SM-A035M: menú, personalización, reinicio, sensibilidad y ausencia de franjas/recortes en 1600×720.
 - [ ] Prueba física de la respuesta táctil inmediata y comparación visual/rendimiento de los cinco métodos en 0.3.2.
 - [x] Informe JSON, guardado local y copia al portapapeles.
+- [x] Validación física de la barra fija de acciones en APK 0.3.7 aceptada por el propietario el 11 de diciembre de 2026.
 - [ ] Drops, inventario, herramientas y balance final de minería.
 
 Los resultados de las pruebas del teléfono y el artefacto de la siguiente APK se registran en [PROTOTYPE_TESTING.md](PROTOTYPE_TESTING.md).
@@ -209,15 +210,6 @@ Las acciones principales se separan del `ScrollContainer` y se colocan en una ba
 
 Solo el contenido central puede desplazarse. El editor oculta su ScrollContainer y muestra directamente TERMINAR Y GUARDAR. Cambiar de página restablece el desplazamiento al inicio. La barra inferior tiene botones de al menos 52 unidades de interfaz.
 
-### Validación física pendiente — APK 0.3.7
+### Validación física completada — APK 0.3.7
 
-1. Actualizar 0.3.6 a 0.3.7 sin desinstalar ni borrar datos.
-2. Comprobar que SALIR DEL PROTOTIPO está siempre visible en el menú principal.
-3. Abrir AJUSTES y confirmar que VOLVER AL MENÚ PRINCIPAL está fijo.
-4. Abrir CONTROLES TÁCTILES y comprobar que RESTABLECER CONTROLES y VOLVER A AJUSTES están visibles sin desplazarse al final.
-5. Abrir EDITAR POSICIONES EN PANTALLA y confirmar que TERMINAR Y GUARDAR aparece sin deslizar, se puede pulsar y sale del modo de edición.
-6. Mover joystick y SALTAR; terminar y comprobar que las posiciones se guardan.
-7. Abrir PANTALLA Y GRÁFICOS y comprobar que VOLVER A AJUSTES está fijo.
-8. Cuando el contenido central necesite desplazarse, verificar que sigue respondiendo al gesto táctil y que el footer permanece inmóvil.
-9. Cambiar entre páginas y confirmar que cada una empieza arriba.
-10. Repetir cámara, joystick, salto, minería, pausa, persistencia y botón Atrás de Android.
+El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien. Se cierra la validación física de la barra fija del menú. La versión mantiene las acciones críticas fuera del contenido desplazable y conserva el contenido central desplazable cuando es necesario.
