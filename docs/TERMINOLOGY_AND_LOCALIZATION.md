@@ -1,6 +1,6 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; ocho términos canónicos aprobados por D-068 y D-069; primera base de localización implementada parcialmente en 0.4.0 (118 claves). El resto del catálogo sigue siendo propuesto hasta su aprobación.
+> **Estado:** requisito bilingüe confirmado; ocho términos canónicos aprobados por D-068 y D-069; R-019 documenta una propuesta investigada de nomenclatura de recursos todavía pendiente de aprobación. La base CSV de 118 claves permanece sin cambios.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
@@ -120,7 +120,7 @@ Esta sección propone una separación terminológica para que el mundo voxel, la
 
 **Reglas que se desprenden de este modelo:**
 
-1. El bloque del mundo y el objeto que deja caer pueden tener nombres distintos. Por ejemplo, «Bloque de mineral de hierro» deja caer «Mineral de hierro».
+1. El bloque del mundo y el objeto que deja caer pueden tener nombres distintos. Si en el futuro se fabrica un bloque comprimido con carbón, debe llamarse «Bloque compacto de carbón / Compressed coal block» para no confundirlo con la celda natural del depósito. Por ejemplo, «Bloque de mineral de hierro» deja caer «Mineral de hierro».
 2. «Depósito mineral» es el término general para la formación geológica completa. «Veta» solo se utiliza si la forma geológica corresponde a una veta; la geometría de los depósitos de Deepstar Foundry puede ser más variada.
 3. «Afloramiento» nombra únicamente la parte visible del depósito, no la reserva subterránea completa.
 4. «Carbón» es el nombre del recurso y del combustible. El bloque del mundo puede llamarse «Bloque de carbón»; el objeto de inventario es «Carbón».
@@ -398,6 +398,10 @@ La nomenclatura de inventario recomendada para la primera familia es:
 | Piedra | Piedra | Stone |
 
 Estas son propuestas editoriales, no una aprobación global de todos los nombres de recursos. El nombre de la celda voxel y el del objeto extraído deben poder diferenciarse en descripciones, documentación e IDs aunque la UI use un nombre corto cuando el contexto sea inequívoco.
+
+### Estado de R-019
+
+R-019 es una recomendación de nomenclatura, no una decisión aprobada. Sus propuestas no cambian la terminología de la interfaz ni el CSV actual. La decisión D-046 conserva por ahora su término histórico «veta» con el alcance que el propietario aprobó; cualquier precisión morfológica (depósito general, veta, manto) debe confirmarse antes de modificar el GDD o el contenido visible.
 
 ## 10. Alcance y decisiones pendientes
 
