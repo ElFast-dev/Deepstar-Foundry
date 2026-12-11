@@ -39,10 +39,10 @@ La cápsula representa la escala de prueba del robot de 2 metros; no es su model
 
 ## Comprobaciones
 
-El smoke test de CI verifica que la extensión registra las clases necesarias. La escena también debe abrirse y ejecutarse en el editor para validar generación, colisiones, excavación y persistencia.
+El smoke test de CI verifica que la extensión registra las clases necesarias, arranca la escena y ejecuta una prueba independiente de generación, excavación y persistencia SQLite.
 
-GitHub Actions verifica la carga de las clases nativas en Linux, el arranque de la escena principal sin errores y la exportación de un APK Android ARM64 de depuración. El último artefacto correcto es [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680040180/artifacts/16471297658), de 31.528.081 bytes, con la biblioteca nativa bajo `lib/arm64-v8a/`. El artefacto se conserva 14 días. La exportación confirma el empaquetado, no el rendimiento ni la ejecución en un teléfono; esas pruebas físicas siguen pendientes.
+GitHub Actions verifica la carga de las clases nativas en Linux, el arranque de la escena principal sin errores y la exportación de un APK Android ARM64 de depuración. El último artefacto correcto es [deepstar-foundry-prototype-android-arm64](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48680882366/artifacts/16470874562), de 31.534.352 bytes, con la biblioteca nativa bajo `lib/arm64-v8a/`. El artefacto se conserva 14 días. La exportación confirma el empaquetado, no el rendimiento ni la ejecución en un teléfono; esas pruebas físicas siguen pendientes.
 
 ## Estado
 
-Los archivos de este prototipo constituyen el primer código fuente del proyecto. GitHub Actions ha verificado la instalación de Voxel Tools 1.7x, el registro de sus clases, el arranque de la escena principal en Linux, la exportación del APK Android ARM64 y la inclusión de la biblioteca nativa. Sigue pendiente instalarlo y probarlo en un teléfono real, especialmente controles táctiles, visualización del terreno, excavación, colisiones y guardado/carga.
+Los archivos de este prototipo constituyen el primer código fuente del proyecto. GitHub Actions ha verificado la instalación de Voxel Tools 1.7x, el registro de sus clases, el arranque de la escena principal, la generación de terreno, excavación, persistencia SQLite, exportación del APK Android ARM64 y la inclusión de la biblioteca nativa. Sigue pendiente instalarlo y probarlo en un teléfono real, especialmente controles táctiles, visualización del terreno, excavación, colisiones y guardado/carga.
