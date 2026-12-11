@@ -401,6 +401,8 @@ Los perfiles de tierra/grava/carbón/cobre/hierro están definidos, pero el mund
 
 **Estado actual:** la APK 0.2.0 de controles/DBG ya pasó el workflow completo CI y está exportada; la segunda prueba física del joystick, minería mantenida y portapapeles sigue pendiente. La primera APK 0.1.0 se mantiene instalada como respaldo; la nueva APK usa otro package ID para instalarse en paralelo sin borrar sus datos.
 
+Artefacto vigente de Android ARM64: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610/artifacts/16478160072. Run 48692719610; artefacto 16478160072; ZIP 31.560.954 bytes; SHA-256 `a672c5f29b33eadffde85a71f1e3be1188567056999c260e34cbc8cd78312045`. APK 0.2.0, package `org.deepstarfoundry.prototype.touchdebug`; instalar en paralelo a la 0.1.0, sin desinstalar la original.
+
 ## REGLA FINAL
 
 El objetivo es construir Deepstar Foundry, no crear documentos indefinidamente.
