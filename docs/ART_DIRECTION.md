@@ -152,7 +152,7 @@ La escena deberá comprobarse desde la cámara de primera persona y en vistas de
 
 1. El terreno se reconoce como voxel modificable y conserva la escala de 1 m³ por bloque.
 2. El robot se percibe como un humanoide industrial de 1,85 m y mantiene una silueta clara.
-3. Taladro y tala se entienden como módulos corporales, no como herramientas independientes.
+3. El Módulo de minería y el módulo para la tala se entienden como módulos corporales; el taladro compacto y la herramienta de tala son sus formas funcionales desplegadas.
 4. Las formas naturales y las máquinas contrastan sin parecer assets de juegos diferentes.
 5. Las rocas y muestras de mineral se distinguen sin depender exclusivamente de efectos luminosos.
 6. El resultado sigue siendo legible en la pantalla 1600 × 720 del SM-A035M.
