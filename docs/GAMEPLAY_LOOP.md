@@ -3,7 +3,7 @@
 > **Versión:** 1.37.0  
 > **Estado:** decisiones fundacionales registradas; diseño global y prototipos tempranos avanzan de forma iterativa.  
 > **Fecha:** 10 de diciembre de 2026  
-> **Entregable activo:** evaluar el motor y validar en Android una primera base jugable de personaje en primera persona y terreno voxel editable.
+> **Entregable activo:** validar en un teléfono Android ARM64 el primer APK de depuración exportado por CI: personaje, terreno, controles táctiles, excavación y persistencia.
 
 ## 1. Objetivo
 
