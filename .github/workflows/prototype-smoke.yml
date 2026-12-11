@@ -5,6 +5,7 @@ on:
     paths:
       - "prototypes/godot_android/**"
       - "tools/setup_voxel_tools.py"
+      - "tools/import_godot_translations.sh"
       - ".github/workflows/prototype-smoke.yml"
   pull_request:
     paths:
@@ -51,7 +52,7 @@ jobs:
         run: godot --version
 
       - name: Import project resources and CSV translations
-        run: godot --headless --editor --path prototypes/godot_android --import --quit
+        run: bash tools/import_godot_translations.sh prototypes/godot_android
 
 
       - name: Verify native Voxel Tools classes
@@ -142,7 +143,7 @@ jobs:
         run: python tools/setup_voxel_tools.py --project prototypes/godot_android
 
       - name: Import Android project resources and translations
-        run: godot --headless --editor --path prototypes/godot_android --import --quit
+        run: bash tools/import_godot_translations.sh prototypes/godot_android
 
       - name: Configure Godot Android SDK paths
         shell: bash
