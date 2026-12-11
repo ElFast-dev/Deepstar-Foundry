@@ -1,13 +1,14 @@
 extends Node3D
 ## Small technical scene used to validate Godot + Voxel Tools on Android.
-## It intentionally starts with a flat test world, not the final planet generator.
+## Voxel classes are instantiated through ClassDB after the bootstrap autoload
+## has loaded the native extension. This avoids GDScript compile-order coupling.
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const VIEW_DISTANCE: int = 32
 const AUTOSAVE_INTERVAL: float = 20.0
 const EXCAVATION_RANGE: float = 7.0
 
-var _terrain: VoxelTerrain
+var _terrain: Node3D
 var _player: CharacterBody3D
 var _camera: Camera3D
 var _status_label: Label
@@ -16,10 +17,14 @@ var _is_exiting: bool = false
 
 func _ready() -> void:
 	_create_environment()
-	_create_voxel_terrain()
+	if not _create_voxel_terrain():
+		push_error("Prototype stopped: VoxelTerrain could not be initialized.")
+		get_tree().quit(1)
+		return
 	_create_player()
 	_create_hud()
 	_start_autosave_timer()
+	print("Deepstar Foundry: prototype world and player initialized.")
 
 
 func _create_environment() -> void:
@@ -50,49 +55,71 @@ func _create_environment() -> void:
 	add_child(sun)
 
 
-func _create_voxel_terrain() -> void:
-	_terrain = VoxelTerrain.new()
-	_terrain.name = "VoxelTerrain"
-	_terrain.mesh_block_size = 16
-	_terrain.max_view_distance = VIEW_DISTANCE
-	_terrain.generate_collisions = true
-	_terrain.use_gpu_generation = false
+func _instantiate_voxel_class(class_name: String) -> Object:
+	if not ClassDB.class_exists(class_name):
+		push_error("Voxel Tools class is not registered: " + class_name)
+		return null
 
-	var library := VoxelBlockyLibrary.new()
+	var instance: Object = ClassDB.instantiate(class_name)
+	if instance == null:
+		push_error("Could not instantiate Voxel Tools class: " + class_name)
+	return instance
+
+
+func _create_voxel_terrain() -> bool:
+	_terrain = _instantiate_voxel_class("VoxelTerrain") as Node3D
+	if _terrain == null:
+		return false
+
+	_terrain.name = "VoxelTerrain"
+	_terrain.set("mesh_block_size", 16)
+	_terrain.set("max_view_distance", VIEW_DISTANCE)
+	_terrain.set("generate_collisions", true)
+	_terrain.set("use_gpu_generation", false)
+
+	var library := _instantiate_voxel_class("VoxelBlockyLibrary") as Resource
+	var air_model := _instantiate_voxel_class("VoxelBlockyModelEmpty") as Resource
+	var ground_model := _instantiate_voxel_class("VoxelBlockyModelCube") as Resource
+	if library == null or air_model == null or ground_model == null:
+		return false
 
 	# Voxel ID 0 is air; solid ground uses ID 1.
-	var air_model := VoxelBlockyModelEmpty.new()
-	library.add_model(air_model)
+	library.call("add_model", air_model)
+	ground_model.set("color", Color(0.46, 0.49, 0.51, 1.0))
+	ground_model.set("collision_aabbs", [AABB(Vector3.ZERO, Vector3.ONE)])
+	library.call("add_model", ground_model)
+	library.call("bake")
 
-	var ground_model := VoxelBlockyModelCube.new()
-	ground_model.color = Color(0.46, 0.49, 0.51, 1.0)
-	ground_model.collision_aabbs = [AABB(Vector3.ZERO, Vector3.ONE)]
-	library.add_model(ground_model)
-	library.bake()
+	var mesher := _instantiate_voxel_class("VoxelMesherBlocky") as Resource
+	if mesher == null:
+		return false
+	mesher.set("library", library)
+	_terrain.set("mesher", mesher)
 
-	var mesher := VoxelMesherBlocky.new()
-	mesher.library = library
-	_terrain.mesher = mesher
-
-	# The first test uses CPU-generated flat terrain to isolate plugin,
-	# chunk streaming, collision and edit behavior from GPU compute support.
-	var generator := VoxelGeneratorFlat.new()
-	generator.channel = VoxelBuffer.CHANNEL_TYPE
-	generator.height = 0.0
-	generator.voxel_type = 1
-	_terrain.generator = generator
+	# Use CPU generation in the first test. TYPE is the blocky voxel channel.
+	var generator := _instantiate_voxel_class("VoxelGeneratorFlat") as Resource
+	if generator == null:
+		return false
+	var type_channel: int = ClassDB.class_get_integer_constant("VoxelBuffer", "CHANNEL_TYPE")
+	generator.set("channel", type_channel)
+	generator.set("height", 0.0)
+	generator.set("voxel_type", 1)
+	_terrain.set("generator", generator)
 
 	# Only modified blocks are stored; untouched terrain is regenerated.
-	var stream := VoxelStreamSQLite.new()
-	stream.database_path = "user://deepstar_prototype_world.sqlite"
-	_terrain.stream = stream
+	var stream := _instantiate_voxel_class("VoxelStreamSQLite") as Resource
+	if stream == null:
+		return false
+	stream.set("database_path", "user://deepstar_prototype_world.sqlite")
+	_terrain.set("stream", stream)
 
 	var terrain_material := StandardMaterial3D.new()
 	terrain_material.vertex_color_use_as_albedo = true
 	terrain_material.roughness = 0.95
-	_terrain.material_override = terrain_material
+	_terrain.set("material_override", terrain_material)
 
 	add_child(_terrain)
+	return true
 
 
 func _create_player() -> void:
@@ -102,6 +129,18 @@ func _create_player() -> void:
 	_player.mine_requested.connect(_excavate_target)
 	add_child(_player)
 	_camera = _player.get_node("Camera3D") as Camera3D
+
+	var viewer := _instantiate_voxel_class("VoxelViewer") as Node3D
+	if viewer == null:
+		push_error("Could not create VoxelViewer.")
+		get_tree().quit(1)
+		return
+
+	viewer.name = "VoxelViewer"
+	viewer.set("view_distance", VIEW_DISTANCE)
+	viewer.set("requires_visuals", true)
+	viewer.set("requires_collisions", true)
+	_camera.add_child(viewer)
 
 
 func _create_hud() -> void:
@@ -128,19 +167,21 @@ func _excavate_target() -> void:
 	if _terrain == null or _camera == null:
 		return
 
-	var voxel_tool := _terrain.get_voxel_tool()
-	voxel_tool.channel = VoxelBuffer.CHANNEL_TYPE
+	var voxel_tool: Object = _terrain.call("get_voxel_tool")
+	var type_channel: int = ClassDB.class_get_integer_constant("VoxelBuffer", "CHANNEL_TYPE")
+	voxel_tool.set("channel", type_channel)
 
 	var ray_origin: Vector3 = _camera.global_position
 	var ray_direction: Vector3 = -_camera.global_basis.z
-	var hit = voxel_tool.raycast(ray_origin, ray_direction, EXCAVATION_RANGE)
+	var hit = voxel_tool.call("raycast", ray_origin, ray_direction, EXCAVATION_RANGE)
 
 	if hit == null:
 		_status_label.text = "No hay un bloque dentro del alcance de excavación."
 		return
 
-	voxel_tool.set_voxel(hit.position, 0)
-	_status_label.text = "Bloque excavado en " + str(hit.position)
+	var hit_position: Vector3i = hit.get("position")
+	voxel_tool.call("set_voxel", hit_position, 0)
+	_status_label.text = "Bloque excavado en " + str(hit_position)
 
 
 func _start_autosave_timer() -> void:
@@ -155,7 +196,7 @@ func _start_autosave_timer() -> void:
 
 func _save_modified_blocks() -> void:
 	if _terrain != null:
-		_terrain.save_modified_blocks()
+		_terrain.call("save_modified_blocks")
 
 
 func _notification(what: int) -> void:
@@ -169,9 +210,9 @@ func _save_and_exit() -> void:
 	_is_exiting = true
 
 	if _terrain != null:
-		var tracker = _terrain.save_modified_blocks()
+		var tracker = _terrain.call("save_modified_blocks")
 		if tracker != null:
-			while not tracker.is_complete():
+			while not tracker.call("is_complete"):
 				await get_tree().process_frame
 
 	get_tree().quit()
