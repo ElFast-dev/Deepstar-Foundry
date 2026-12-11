@@ -100,7 +100,7 @@ func _run_test() -> void:
 		return
 	var center_ray: Dictionary = main.call(
 		"_get_selection_ray",
-		get_viewport().get_visible_rect().size * 0.5
+		main.get_viewport().get_visible_rect().size * 0.5
 	)
 	var touch_ray: Dictionary = main.call("_get_selection_ray", initial_aim_position)
 	var center_direction: Vector3 = center_ray["direction"]
