@@ -399,9 +399,11 @@ La prueba CI adicional de gestos simula toque derecho sostenido (inicia minería
 
 Los perfiles de tierra/grava/carbón/cobre/hierro están definidos, pero el mundo de esta build sigue generando solo piedra ID 1; drops, herramientas e inventario no existen aún. Los tiempos son provisionales.
 
-**Estado actual:** la APK 0.2.0 de controles/DBG ya pasó el workflow completo CI y está exportada; la segunda prueba física del joystick, minería mantenida y portapapeles sigue pendiente. La primera APK 0.1.0 se mantiene instalada como respaldo; la nueva APK usa otro package ID para instalarse en paralelo sin borrar sus datos.
+**Estado actual:** el propietario probó físicamente la APK 0.2.0 y confirmó que el joystick, cámara, minería, salto, DBG, copiar/guardar informe y estabilidad funcionan; el joystick queda provisional. La siguiente APK 0.3.0 elimina el botón MINAR/barra, introduce contorno opcional, minería continua mientras se gira la cámara y memoria por bloque durante 5 segundos. Las pruebas ampliadas de Linux pasaron y la exportación Android 0.3.0 está en marcha. La aplicación de pruebas mantiene el package ID separado de la instalación original 0.1.0.
 
-Artefacto vigente de Android ARM64: https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48692719610/artifacts/16478160072. Run 48692719610; artefacto 16478160072; ZIP 31.560.954 bytes; SHA-256 `a672c5f29b33eadffde85a71f1e3be1188567056999c260e34cbc8cd78312045`. APK 0.2.0, package `org.deepstarfoundry.prototype.touchdebug`; instalar en paralelo a la 0.1.0, sin desinstalar la original.
+El perfil físico recibido es Samsung SM-A035M / Android 13 / Mali-G57 / Vulkan Mobile / pantalla 1600×720 a 60 Hz / 8 núcleos lógicos. El nombre del procesador está vacío en Android; la variante exacta de RAM no está confirmada. Los dos informes muestran 31 y 37 FPS, sin calentamiento excesivo comunicado. La nueva opción DBG 3D 100/85/70 permitirá medir el impacto antes de fijar la calidad predeterminada.
+
+Artefacto 0.2.0 histórico: run 48692719610, artefacto 16478160072. La APK 0.3.0 conservará el package `org.deepstarfoundry.prototype.touchdebug` para actualizar la aplicación de pruebas 0.2.0; la app original 0.1.0 usa otro package ID y no se debe desinstalar.
 
 ## REGLA FINAL
 
