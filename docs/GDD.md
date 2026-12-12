@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.61.0  
+> **Versión:** 1.62.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -310,7 +310,11 @@ D-070 aprueba los nombres Mineral de hierro / Iron ore, Mineral de cobre / Coppe
 
 El Servicio Geológico Mexicano distingue recursos metálicos, rocas/minerales industriales y combustibles fósiles; define la mena como el mineral del que se extrae un elemento útil y clasifica el carbón dentro de combustibles fósiles. La RAE/ASALE también define «mena» como el mineral del que se extrae un metal tal y como aparece en el yacimiento. Por claridad de interfaz, la propuesta prefiere «Mineral de hierro/cobre» y reserva «mena» para texto técnico. «Carbón» no debe llamarse «mineral de carbón» en contenido nuevo.
 
-R-020 propone utilizar «Depósito mineral / Mineral deposit» como término general para un cuerpo geológico que contiene mineralización; reservar «Veta / Vein» para una geometría alargada relacionada con fracturas; utilizar «Manto / Seam» para una formación tabular de carbón; y «Afloramiento / Outcrop» para la parte expuesta en superficie. La redacción de D-046 ya utiliza «depósito mineral» como término general; D-019, D-038, D-047 y parte del texto explicativo del GDD usan «veta» con un alcance más amplio. La propuesta busca armonizar la terminología futura con D-046, sin cambiar sus reglas de generación, tamaño o riqueza. Esta aclaración sigue pendiente de confirmación del propietario.
+R-020 propone usar **Yacimiento mineral / Mineral deposit** como nombre visible general en español latinoamericano e inglés para el cuerpo geológico que contiene mineralización. El Servicio Geológico Mexicano reconoce «depósito de minerales» y «yacimiento mineral» como denominaciones equivalentes; Codelco también usa «yacimiento» en su glosario, por lo que se recomienda «Yacimiento mineral» en la interfaz. Se propone reservar **Veta / Vein** para una morfología alargada relacionada con fracturas, **Manto de carbón / Coal seam** para una formación tabular y **Afloramiento / Outcrop** para la parte expuesta.
+
+R-020 también propone distinguir **Indicio geológico / Geological clue** para las pistas visibles del terreno y **Anomalía de prospección / Prospecting anomaly** para la señal indirecta del escáner. De acuerdo con D-047, la primera señal solo indica una zona/dirección probable e intensidad aproximada; no debe presentarse como «Yacimiento encontrado» ni revelar coordenadas exactas, profundidad o reserva. Una anomalía puede orientar la búsqueda, pero no confirma por sí sola la presencia, composición ni cantidad de un depósito.
+
+La propuesta distingue ocurrencia mineral, yacimiento, recurso mineral, reserva mineral en sentido económico, reserva interna del bloque (contador de juego según D-021) y cantidad accesible. La reserva interna por bloque es una abstracción de jugabilidad y no una certificación minera profesional. D-046 ya utiliza «depósito mineral» como término general. D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» con un alcance más amplio. R-020 busca armonizar la nomenclatura visible futura sin cambiar las mecánicas de D-046/D-047 ni reescribir decisiones históricas. Sigue pendiente de confirmación del propietario.
 
 También deben mantenerse diferenciados:
 - Roca común / piedra extraída.
@@ -949,6 +953,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.62.0 — 11 de diciembre de 2026
+
+- Se amplía R-020 con «Yacimiento mineral / Mineral deposit» como nombre visible recomendado para el cuerpo geológico.
+- Se distinguen indicios geológicos visibles, anomalías indirectas de prospección y yacimientos confirmados.
+- Se aclara la diferencia entre ocurrencia mineral, recurso, reserva económica, reserva interna por bloque y cantidad accesible.
+- R-020 sigue pendiente de aprobación; no se modifican D-046, D-047 ni las reglas de generación/prospección.
 
 ### Revisión 1.61.0 — 11 de diciembre de 2026
 
