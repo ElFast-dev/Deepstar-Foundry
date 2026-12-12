@@ -314,7 +314,7 @@ R-020 propone usar **Yacimiento mineral / Mineral deposit** como nombre visible 
 
 R-020 también propone distinguir **Indicio geológico / Geological clue** para las pistas visibles del terreno y **Anomalía de prospección / Prospecting anomaly** para la señal indirecta del escáner. De acuerdo con D-047, la primera señal solo indica una zona/dirección probable e intensidad aproximada; no debe presentarse como «Yacimiento encontrado» ni revelar coordenadas exactas, profundidad o reserva. Una anomalía puede orientar la búsqueda, pero no confirma por sí sola la presencia, composición ni cantidad de un depósito.
 
-La propuesta distingue ocurrencia mineral, yacimiento, recurso mineral, reserva mineral en sentido económico, reserva interna del bloque (contador de juego según D-021) y cantidad accesible. La reserva interna por bloque es una abstracción de jugabilidad y no una certificación minera profesional. D-046 ya utiliza «depósito mineral» como término general. D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» con un alcance más amplio. R-020 busca armonizar la nomenclatura visible futura sin cambiar las mecánicas de D-046/D-047 ni reescribir decisiones históricas. Sigue pendiente de confirmación del propietario.
+La propuesta distingue ocurrencia mineral, yacimiento, recurso mineral, reserva mineral en sentido económico, reserva interna del bloque (contador de juego según D-021) y cantidad accesible. La reserva interna por bloque es una abstracción de jugabilidad y no una certificación minera profesional. Para la interfaz se recomienda «Contenido restante / Remaining contents» al mostrar el contador de un bloque, evitando que el jugador confunda ese valor con una reserva minera económicamente recuperable. D-046 ya utiliza «depósito mineral» como término general. D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» con un alcance más amplio. R-020 busca armonizar la nomenclatura visible futura sin cambiar las mecánicas de D-046/D-047 ni reescribir decisiones históricas. Sigue pendiente de confirmación del propietario.
 
 También deben mantenerse diferenciados:
 - Roca común / piedra extraída.
@@ -958,7 +958,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 - Se amplía R-020 con «Yacimiento mineral / Mineral deposit» como nombre visible recomendado para el cuerpo geológico.
 - Se distinguen indicios geológicos visibles, anomalías indirectas de prospección y yacimientos confirmados.
-- Se aclara la diferencia entre ocurrencia mineral, recurso, reserva económica, reserva interna por bloque y cantidad accesible.
+- Se aclara la diferencia entre ocurrencia mineral, recurso, reserva económica, reserva interna por bloque y cantidad accesible; se propone «Contenido restante / Remaining contents» como etiqueta clara del contador de un bloque.
 - R-020 sigue pendiente de aprobación; no se modifican D-046, D-047 ni las reglas de generación/prospección.
 
 ### Revisión 1.61.0 — 11 de diciembre de 2026
