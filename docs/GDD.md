@@ -1216,7 +1216,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ### Revisión 1.23.0 — 10 de diciembre de 2026
 
-- Se refleja D-046 como modelo aprobado de tamaño y riqueza de vetas.
+- Se refleja D-046 como modelo aprobado de tamaño y riqueza de depósitos minerales; algunas explicaciones históricas usaban «veta» en sentido amplio.
 - Se incorpora R-006 como propuesta de descubrimiento de depósitos enterrados mediante indicios físicos y prospección progresiva, antes de su aprobación como D-047.
 - Se añaden referencias del USGS sobre cartografía geológica, estudios geoquímicos y geofísicos, y precedentes de escáner en juegos de automatización.
 
