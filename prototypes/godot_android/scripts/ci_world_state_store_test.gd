@@ -55,7 +55,8 @@ func _run_test() -> void:
 	if str(latest.get("status", "")) != "ok" or int(latest.get("generation", 0)) != 2:
 		_fail("Latest snapshot did not load: " + str(latest))
 		return
-	if (latest.get("state", {}) as Dictionary).get("inventory", []) != second_state["inventory"]:
+	var latest_state: Dictionary = latest.get("state", {})
+	if JSON.stringify(latest_state.get("inventory", [])) != JSON.stringify(second_state["inventory"]):
 		_fail("Loaded inventory does not match the latest snapshot.")
 		return
 
@@ -73,7 +74,8 @@ func _run_test() -> void:
 	):
 		_fail("The older valid snapshot was not recovered: " + str(recovered))
 		return
-	if (recovered.get("state", {}) as Dictionary).get("inventory", []) != first_state["inventory"]:
+	var recovered_state: Dictionary = recovered.get("state", {})
+	if JSON.stringify(recovered_state.get("inventory", [])) != JSON.stringify(first_state["inventory"]):
 		_fail("Recovered state does not match the previous complete snapshot.")
 		return
 
