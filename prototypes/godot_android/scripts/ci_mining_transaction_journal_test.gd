@@ -90,11 +90,39 @@ func _run_test() -> void:
 		_fail("Repeating the same prepare step must be idempotent.")
 		return
 
-	var competing_operation: Dictionary = operation.duplicate(true)
-	competing_operation["operation_id"] = "world-a|2,4,6|cycle-99"
+	var next_deposit_cycle: Dictionary = deposit_model.call("consume_cycle", deposit_after, 9)
+	if not bool(next_deposit_cycle.get("ok", false)):
+		_fail("Could not build a valid competing next-cycle fixture.")
+		return
+	var next_operation_id: String = journal.call(
+		"build_operation_id",
+		"world-a",
+		position,
+		int(next_deposit_cycle["state"]["cycle_index"])
+	)
+	var competing_reward: Dictionary = planner.call(
+		"plan_reward",
+		next_operation_id,
+		"iron_ore",
+		1,
+		inventory.call("to_snapshot"),
+		2,
+		stack_limits,
+		Vector3i(position[0], position[1], position[2])
+	)
+	var competing_operation := {
+		"world_id": "world-a",
+		"operation_id": next_operation_id,
+		"voxel_position": position,
+		"voxel_id": 6,
+		"item_id": "iron_ore",
+		"deposit_before": deposit_after,
+		"deposit_after": next_deposit_cycle["state"],
+		"reward_plan": competing_reward
+	}
 	var competing: Dictionary = journal.call("prepare_operation", prepared["state"], competing_operation)
 	if bool(competing.get("ok", true)) or str(competing.get("error", "")) != "transaction_in_progress":
-		_fail("A second operation must not overtake an unresolved transaction.")
+		_fail("A valid next-cycle operation must not overtake an unresolved transaction.")
 		return
 
 	var recovery: Dictionary = journal.call("get_recovery_instructions", prepared["state"])
