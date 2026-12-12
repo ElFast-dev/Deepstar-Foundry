@@ -13,7 +13,7 @@ on:
       - "prototypes/godot_android/**"
       - "tools/setup_voxel_tools.py"
       - "tools/import_godot_translations.sh"
-      - ".github/keys/**
+      - ".github/keys/**"
       - ".github/workflows/prototype-smoke.yml"
   workflow_dispatch:
 

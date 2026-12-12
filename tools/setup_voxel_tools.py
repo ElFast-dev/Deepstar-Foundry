@@ -167,7 +167,7 @@ def install_plugin(archive_path: Path, project_directory: Path) -> None:
         )
 
     (target_directory / MARKER_NAME).write_text(
-        f"{REPOSITORY}@{RELEASE_TAG}\n",
+        f"{REPOSITORY}@{RELEASE_TAG} sha256={EXPECTED_ARCHIVE_SHA256}\n",
         encoding="utf-8",
     )
 

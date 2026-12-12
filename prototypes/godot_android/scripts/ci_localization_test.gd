@@ -136,10 +136,12 @@ func _validate_csv() -> bool:
 		"MINAR"
 	])
 	for script_path in script_paths:
-		var script_source: String = FileAccess.get_file_as_string(script_path)
-		if script_source.is_empty() and FileAccess.get_error() != OK:
+		var script_file := FileAccess.open(script_path, FileAccess.READ)
+		if script_file == null:
 			_fail("Could not read project script: " + script_path)
 			return false
+		var script_source: String = script_file.get_as_text()
+		script_file.close()
 		for result in key_regex.search_all(script_source):
 			var source_key: String = result.get_string(1)
 			if non_translation_tokens.has(source_key):
