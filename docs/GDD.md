@@ -444,6 +444,10 @@ El GDD ya establece que la primera fundición convierte mineral metálico en lin
 
 La primera perforadora debe poder construirse antes de que la minería industrial esté operativa y sin recetas circulares. Ningún material candidato de R-021 se debe introducir como requisito del primer ciclo hasta verificar que el jugador puede obtenerlo antes de necesitarlo.
 
+**Comprobación de dependencias — propuesta R-021:** el primer ciclo debe poder comenzar con recolección manual de madera, piedra y minerales accesibles; un Horno de piedra alimentado directamente con madera; fundición inicial a lingotes; fabricación manual de los componentes estrictamente necesarios para la perforadora; y puesta en marcha de esta con combustible disponible desde el inicio. La perforadora debe mantener la extracción y el buffer mixto sin exigir una red logística para la primera demostración de automatización. Estos límites protegen D-027, D-033 a D-045 y D-035; las recetas exactas y sus cantidades siguen pendientes.
+
+El carbón existe desde la generación y el módulo inicial puede extraerlo si el jugador lo encuentra (D-033, D-038 y D-039). Su posición en una «primera expansión» describe el ritmo de descubrimiento, no un bloqueo tecnológico. El uso electrónico del cobre para sensores y módulos debe avanzar antes de la red eléctrica (D-040/D-047). Como recomendación de progresión aún no aprobada, conviene que la rama del primer sensor sea paralela a la fabricación de la perforadora, salvo que se justifique expresamente que el sensor sea un requisito para una mejora posterior.
+
 #### Formas de materiales y nomenclatura candidata
 
 - **Placa / Plate:** pieza metálica plana fabricada. «Placa de hierro / Iron plate» y «Placa de cobre / Copper plate» son candidatos para construcción y fabricación; son objetos de inventario, no bloques.
