@@ -18,6 +18,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 - [Flujo profesional de producción de arte](docs/ASSET_PRODUCTION_PIPELINE.md) — Blender, materiales, modelos voxel, integración Godot, automatización y criterios de calidad.
 - [Propuesta de la primera perforadora](docs/FIRST_MINING_DRILL_PROPOSAL.md) — revisión de combustible, minería por columnas, energía, contaminación, logística, datos y simulación.
 - [Nomenclatura y localización](docs/TERMINOLOGY_AND_LOCALIZATION.md) — glosario español latinoamericano/inglés, reglas de nombres, IDs estables y configuración de idiomas.
+- [Catálogo de recursos y materiales](docs/RESOURCE_AND_MATERIAL_CATALOG.md) — propuesta bilingüe de recursos, materiales procesados, componentes y cadenas industriales (R-021).
 - [Prompt de continuidad](docs/CONTINUITY_PROMPT.md) — contexto y estado del proyecto para continuar en otro chat.
 
 ## Estado del proyecto
