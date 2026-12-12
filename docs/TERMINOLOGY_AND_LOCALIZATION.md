@@ -401,14 +401,17 @@ Ejemplo: un depósito de hierro contiene bloques de mineral de hierro; cada bloq
 
 | Concepto | Español propuesto | English propuesto | Alcance |
 |---|---|---|---|
-| Término general | Depósito mineral | Mineral deposit | Cuerpo/zona geológica que contiene mineralización; puede ser masivo, diseminado, lenticular, estratiforme o una veta. |
-| Morfología alargada relacionada con fracturas | Veta mineral | Mineral vein | Un subtipo de depósito, no un sinónimo de todos los depósitos. |
-| Formación tabular o estratiforme de carbón | Manto de carbón | Coal seam / coal bed | Capa de carbón alojada entre estratos; no se llamará veta si su geometría es estratiforme. |
-| Parte expuesta en la superficie | Afloramiento | Outcrop | Porción de una unidad o cuerpo geológico que aparece en superficie. |
-| Concentración geológica conocida o estimada | Recurso mineral | Mineral resource | Material natural cuya ubicación, cantidad o calidad se conoce o estima con distintos grados de certeza. |
-| Cantidad recuperable bajo criterios definidos | Reserva mineral | Mineral reserve | Parte del recurso que puede recuperarse según las condiciones técnicas y económicas establecidas. |
+| Cuerpo geológico general | **Yacimiento mineral** (nombre visible recomendado) | **Mineral deposit** | Cuerpo o zona geológica con concentración de materiales de interés. Puede ser masivo, diseminado, lenticular, estratiforme o tener morfología de veta. En español latinoamericano también se encuentra «depósito de minerales»; se recomienda «yacimiento mineral» como etiqueta del juego. |
+| Concentración mineral sin confirmar como yacimiento explotable | Ocurrencia mineral | Mineral occurrence | Término técnico para una concentración mineral que puede tener interés geológico sin implicar tamaño, ley o viabilidad suficientes para explotarla. No necesita mostrarse al jugador. |
+| Forma alargada relacionada con fracturas | Veta mineral | Mineral vein | Subtipo morfológico de yacimiento, no sinónimo de todo cuerpo mineralizado. |
+| Formación tabular o estratiforme de carbón | Manto de carbón | Coal seam / coal bed | Capa de carbón alojada entre estratos; no llamarla veta si su geometría es estratiforme. |
+| Parte de una formación visible en superficie | Afloramiento | Outcrop | Parte de una unidad o cuerpo geológico que aparece expuesta en la superficie. |
+| Pista visual observable en el terreno | Indicio geológico | Geological clue | Coloración, roca, cristales o formas superficiales que sugieren una formación; es una pista, no una confirmación de depósito. |
+| Señal detectada por el escáner | Anomalía de prospección / Anomalía detectada | Prospecting anomaly / Detected anomaly | Señal indirecta que puede indicar mineralización. No confirma por sí sola que exista un yacimiento, ni fija su centro, profundidad o reserva. D-047 conserva que la primera señal indica una zona/dirección probable e intensidad aproximada. |
+| Concentración natural conocida o estimada | Recurso mineral | Mineral resource | Material natural cuya localización, cantidad o calidad se conoce o estima con distintos grados de certeza. |
+| Cantidad económicamente recuperable | Reserva mineral | Mineral reserve | Parte de un recurso que puede recuperarse bajo condiciones técnicas y económicas definidas; no es sinónimo de todo el material geológico existente. |
 
-**Compatibilidad con D-046:** la decisión aprobada ya utiliza «depósito mineral» como término general para los cuerpos geológicos tridimensionales y suma las reservas de sus bloques mineralizados. La confusión procede de otras decisiones y de texto explicativo anterior que usaron «veta» en sentido amplio. R-020 recomienda armonizar los textos futuros con D-046, reservando «veta» para una morfología específica y «manto» para formaciones tabulares. No se cambia la nomenclatura histórica de D-019, D-038 o D-047 ni se altera la generación, el escáner o la extracción sin confirmación del propietario.
+**Compatibilidad con D-046 y D-047:** D-046 utiliza «depósito mineral» como categoría general; D-019, D-038, D-047 y parte de textos explicativos anteriores emplearon «veta» de forma amplia. R-020 propone que los textos nuevos del juego utilicen **«Yacimiento mineral / Mineral deposit»** como nombre visible general, «veta mineral» y «manto de carbón» como morfologías específicas, «indicio geológico» para las pistas superficiales y «anomalía de prospección» para la señal indirecta del escáner. Esto no cambia la generación, las reservas por bloque ni el funcionamiento de prospección aprobado en D-046/D-047. La terminología visible solo se actualizará después de la aprobación del propietario.
 
 ### 9.1.4 Recurso, reserva y cantidad accesible en Deepstar Foundry
 
@@ -416,13 +419,15 @@ La terminología profesional distingue recurso mineral y reserva mineral según 
 
 Para evitar confusiones, se propone:
 
-- **Recurso:** material geológico presente o estimado en una zona, descubierto o todavía no descubierto.
-- **Reserva interna del bloque:** contador de unidades de material que conserva cada voxel, según D-021. Es una abstracción funcional de juego, no una certificación minera profesional.
-- **Reserva del depósito:** suma de las reservas internas de todos sus bloques mineralizados.
+- **Ocurrencia mineral:** concentración natural que puede ser de interés geológico, aunque todavía no se haya confirmado como un yacimiento de tamaño/calidad explotable.
+- **Yacimiento mineral:** cuerpo geológico generado en el mundo que contiene una o varias zonas mineralizadas.
+- **Recurso mineral:** cantidad natural identificada o estimada dentro de un yacimiento; el grado de certeza depende de la información geológica disponible.
+- **Reserva mineral (uso geológico/económico):** parte de un recurso recuperable bajo condiciones técnicas y económicas definidas. No se debe presentar como equivalente a todo el contenido geológico.
+- **Reserva interna del bloque (uso de juego):** contador de unidades que conserva cada voxel según D-021. Es una abstracción de jugabilidad, no una certificación minera ni una reserva económica profesional.
 - **Cantidad accesible:** parte que una máquina concreta puede extraer ahora, teniendo en cuenta profundidad, bloques de cobertura, dureza compatible y alcance.
-- **Cantidad descubierta/estimada:** información que el escáner ha revelado con su nivel de precisión. No equivale necesariamente a la reserva total real.
+- **Cantidad estimada o señalada:** información que el escáner ha revelado con su nivel de precisión. D-047 no permite que el primer sensor muestre coordenadas exactas, profundidad ni reserva; solo una zona/dirección probable e intensidad aproximada de anomalía.
 
-Esta separación permite que el mundo tenga recursos enterrados, que el escáner revele información gradual y que una perforadora no pueda minar un material demasiado duro aunque todavía exista reserva en ese bloque.
+La primera señal del escáner debe llamarse «Anomalía detectada» o «Señal de prospección», no «Yacimiento encontrado». Esto evita afirmar que una señal indirecta confirma un depósito o revela su posición exacta. Las pistas visuales de la superficie se pueden denominar «Indicios geológicos».
 
 ## 10. Alcance y decisiones pendientes
 
@@ -478,6 +483,9 @@ Todavía no aprobado:
 - U.S. Geological Survey, Silicon Statistics and Information: distingue el elemento silicio del material sílice (SiO₂), que puede existir como cuarzo o cuarcita y sirve de materia prima industrial: https://www.usgs.gov/centers/national-minerals-information-center/silicon-statistics-and-information
 - U.S. Geological Survey, Silica Statistics and Information: clasifica arena/grava silícea, cuarzo de alta pureza y otras formas de sílice industrial: https://www.usgs.gov/centers/national-minerals-information-center/silica-statistics-and-information
 - U.S. Energy Information Administration, «Crude oil, petroleum products, and petroleum»: el petróleo crudo es una mezcla líquida de hidrocarburos; los productos petrolíferos resultan de su procesamiento: https://www.eia.gov/tools/faqs/faq.php?id=40&t=9
+- Servicio Geológico Mexicano, «Yacimientos minerales»: usa «Depósito de minerales o Yacimiento Mineral» para describir una acumulación mineral formada por procesos geológicos; referencia para preferir «Yacimiento mineral» como nombre visible en español latinoamericano: https://www.sgm.gob.mx/Web/MuseoVirtual/Aplicaciones_geologicas/Yacimientos-minerales.html
+- Codelco, Glosario de conceptos mineros: «Yacimiento» como masa de roca con minerales en cantidad suficiente para extracción; también define anomalías geofísicas como señales indirectas que orientan la exploración: https://www.codelco.com/nosotros/preguntas-frecuentes/glosario y https://www.codelcoeduca.cl/codelcoeduca/site/edic/base/port/glosario.html
+- USGS, Interpretation of geochemical anomalies: una anomalía puede asociarse a mineralización, pero también tener otras causas y no confirma por sí sola un depósito; https://pubs.usgs.gov/of/1984/0782/report.pdf#page=21
 - U.S. Geological Survey, From Maybe to Mineable: terms to describe mineral resources and reserves (agosto de 2026): distingue recursos no descubiertos, recursos identificados con distintos grados de certeza y reservas recuperables: https://www.usgs.gov/media/images/maybe-mineable-terms-describe-mineral-resources-and-reserves
 - U.S. Geological Survey, NGMDB Geologic Map Feature Class Model — Outcrop: uso cartográfico del término para la intersección de una unidad geológica con una superficie de referencia; para el juego se conserva la definición visual sencilla de parte expuesta del depósito: https://pubs.usgs.gov/of/2005/1428/richard/index.html
 - U.S. Energy Information Administration, Glossary — Coal: «coal bed» también se denomina «coal seam», base para «manto de carbón» cuando la geometría sea tabular: https://www.eia.gov/TOOLS/GLOSSARY/index.php?id=coal
