@@ -188,11 +188,11 @@ Esta propuesta permitiría experimentar una cadena temprana de perforadora → i
 - **Trabajar manualmente:** talar y extraer con los dos módulos iniciales; recoger materiales directamente en el inventario cuando haya espacio.
 - **Crear la primera transformación:** construir o disponer de una fundición que no dependa de metales que ella misma debe producir; alimentarla con madera y obtener lingotes.
 - **Fabricar la primera máquina:** utilizar la fabricación básica del robot para preparar lo que requiera la perforadora, evitando componentes intermedios que no tengan una función demostrada.
-- **Automatizar la extracción:** situar la perforadora sobre la vertical de una zona geológica objetivo, cargar madera y dejar que retire roca común (piedra) y después mena si alcanza el depósito, agotando los bloques correspondientes por etapas.
+- **Automatizar la extracción:** situar la perforadora sobre la vertical de una zona geológica objetivo, cargar madera y dejar que retire **Roca común**, que produce **Piedra**, y después **Mineral de hierro** o **Mineral de cobre** si alcanza esos bloques mineralizados, agotándolos por etapas.
 - **Cerrar el circuito de salida:** retirar manualmente el mineral del buffer hasta que exista una solución logística posterior. El buffer lleno debe detener la máquina y mostrar el motivo.
 - **Repetir y ampliar:** usar el tiempo liberado de la extracción manual para explorar otros yacimientos, preparar nuevas ubicaciones y ampliar la producción.
 
-**Perforación de roca — D-045:** el depósito puede estar cubierto. La perforadora retira roca normal y la registra como piedra; cuando alcanza bloques mineralizados, los extrae como la mena correspondiente. El jugador no necesita ver un afloramiento en la superficie, pero debe contar con indicios o información para elegir el punto de perforación. La combinación de indicios físicos y sensor de prospección está aprobada en D-047; su dispositivo, receta, alcance e interfaz siguen pendientes de especificación.
+**Perforación de roca — D-045:** el depósito puede estar cubierto. La perforadora retira **Roca común** y genera **Piedra**; cuando alcanza bloques mineralizados, extrae el **Mineral de hierro**, el **Mineral de cobre** u otro recurso compatible que corresponda. El jugador no necesita ver un afloramiento en la superficie, pero debe contar con indicios o información para elegir el punto de perforación. La combinación de indicios físicos y sensor de prospección está aprobada en D-047; su dispositivo, receta, alcance e interfaz siguen pendientes de especificación.
 
 **Papel del cobre:** se funde desde el primer ciclo, pero no se fuerza dentro de la perforadora mecánica. Su primer uso debe materializar D-040 mediante sensores del escáner o componentes electrónicos de módulos del robot. La función inicial del sensor queda definida a nivel de diseño por D-047; su receta, dispositivo físico e integración concreta en el escáner todavía se deben definir.
 
@@ -716,7 +716,7 @@ La clasificación indica cuándo el jugador probablemente descubrirá o empezar�
 
 **Todos los recursos del catálogo que se incluyan en el planeta forman parte de su distribución geológica desde la generación del mundo. No aparecen cuando el jugador desbloquea una tecnología.**
 
-- Las ubicaciones y tipos de veta se determinan por las reglas geológicas del planeta y los parámetros/semilla de la partida.
+- Las ubicaciones de los yacimientos y sus morfologías se determinan por las reglas geológicas del planeta y los parámetros/semilla de la partida.
 - Los depósitos pueden estar expuestos, enterrados bajo roca, en cuevas, en regiones lejanas o en capas profundas.
 - El jugador no tiene que ver todos los recursos al salir de la cápsula. Un depósito enterrado o remoto existe aunque todavía no sea visible ni conocido.
 - La exploración, la excavación y el escáner permiten revelar, localizar o conocer mejor depósitos que ya existen.
@@ -727,10 +727,10 @@ La clasificación indica cuándo el jugador probablemente descubrirá o empezar�
 ### 21.4 Capacidad del módulo básico de picar — D-039
 
 El módulo básico de picar puede extraer desde el principio, sin mejora adicional:
-- Hierro.
-- Cobre.
+- Mineral de hierro (bloques mineralizados).
+- Mineral de cobre (bloques mineralizados).
 - Carbón.
-- Piedra.
+- Roca común (que produce el objeto Piedra al agotarse).
 
 No requiere una mejora para esos cuatro materiales. El módulo de tala inicial se encarga de cortar árboles. La progresión de módulos podrá añadir nuevas funciones, materiales o mayor eficiencia, pero no bloqueará estos cuatro recursos básicos tras un nivel tecnológico.
 
@@ -747,7 +747,7 @@ Que el robot pueda picar carbón desde el inicio no significa que el carbón est
 La progresión pasa a funcionar así:
 
 1. El planeta contiene los recursos desde su generación.
-2. El jugador comienza en una región donde puede encontrar hierro, cobre, madera y piedra sin bloquear el ciclo inicial.
+2. El jugador comienza en una región donde puede encontrar Mineral de hierro, Mineral de cobre, Madera y Roca común (que produce Piedra) sin bloquear el ciclo inicial.
 3. El carbón, caliza, agua y otros depósitos también existen, pero sus ubicaciones pueden estar más alejadas, enterradas o en distintas capas geológicas.
 4. El jugador los descubre mediante exploración, exposición física y capacidades de información del escáner.
 5. Las nuevas tecnologías permiten extraer, procesar o transportar esos recursos de formas más eficientes.
@@ -796,7 +796,7 @@ Ejemplo: X=100, Y=70, Z=-200 significa 100 bloques al este del origen, altura 70
 
 El jugador comienza dentro de un radio de **1.000 bloques alrededor de (0, 0, 0)**. Para diseñar el punto de aparición se interpreta provisionalmente que el radio se calcula en el plano horizontal X/Z y que Y corresponde a la elevación válida de la superficie donde se coloca el robot.
 
-La región de inicio debe ofrecer una oportunidad razonable de localizar hierro, cobre, madera y piedra sin revelar desde la superficie todos los recursos enterrados o remotos.
+La región de inicio debe ofrecer una oportunidad razonable de localizar Mineral de hierro, Mineral de cobre, Madera y Roca común (que produce Piedra) sin revelar desde la superficie todos los recursos enterrados o remotos.
 
 ### 22.3 Implicaciones para el tamaño del mundo
 
