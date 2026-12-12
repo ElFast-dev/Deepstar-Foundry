@@ -1,10 +1,10 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; catorce nombres canónicos iniciales aprobados por D-068, D-069 y D-070; D-071 aprueba además la convención geológica/prospección y la etiqueta «Contenido restante / Remaining contents». R-019 queda aprobado en nomenclatura por D-070 y D-071; R-021 mantiene pendiente la selección de otros materiales y recetas. El CSV conserva 118 claves y los IDs técnicos.
+> **Estado:** requisito bilingüe confirmado; catorce nombres iniciales de módulos, máquinas, logística y recursos aprobados por D-068, D-069 y D-070; D-071 aprueba la terminología geológica y de prospección. R-021 organiza los materiales industriales y componentes, pero sigue pendiente de evaluación y aprobación. El CSV conserva 118 claves y sus IDs técnicos.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
-> **Decisiones relacionadas:** D-066, D-067, D-068, D-069 y D-070; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
+> **Decisiones relacionadas:** D-066, D-067, D-068, D-069, D-070 y D-071; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
 
 ## 1. Objetivo
 
@@ -104,8 +104,11 @@ Esta sección establece la separación terminológica para que el mundo voxel, l
 | Capa del juego | Concepto | Español recomendado | English recomendado | Qué identifica |
 |---|---|---|---|---|
 | Geología | Cuerpo subterráneo general | Yacimiento mineral (nombre visible recomendado) | Mineral deposit | Formación 3D completa que contiene recursos; puede ser ramificada, masiva, irregular o estar parcialmente enterrada. «Depósito mineral» permanece como sinónimo técnico/histórico. |
-| Geología | Formación alargada asociada a fractura | Veta mineral | Mineral vein | Morfología concreta; no es sinónimo de cualquier yacimiento. |\n| Geología | Formación tabular de carbón | Manto de carbón | Coal seam | Capa de carbón entre estratos. |
-| Geología | Parte visible en superficie | Afloramiento | Outcrop | Porción expuesta que puede dar pistas sobre lo que continúa bajo tierra. |
+| Geología | Formación alargada asociada a fractura | **Veta** | **Vein** | Morfología concreta; no es sinónimo de cualquier yacimiento. Aprobado por D-071. |
+| Geología | Formación tabular de carbón | **Manto de carbón** | **Coal seam** | Capa de carbón entre estratos. Aprobado por D-071. |
+| Geología | Parte visible en superficie | **Afloramiento** | **Outcrop** | Porción expuesta que puede dar pistas sobre lo que continúa bajo tierra. Aprobado por D-071. |
+| Prospección | Pista visible del terreno | **Indicio geológico** | **Geological clue** | Rasgo de la superficie que puede orientar la búsqueda, sin confirmar un yacimiento. Aprobado por D-071. |
+| Prospección | Señal indirecta del escáner | **Anomalía de prospección** | **Prospecting anomaly** | Señal geológica indirecta que orienta la exploración, pero no confirma por sí sola un yacimiento. Aprobado por D-071. |
 | Mundo voxel | Material no mineralizado | Roca común | Common rock | Material del terreno que puede cubrir un depósito. |
 | Mundo voxel | Celda mineralizada de hierro | Bloque de mineral de hierro | Iron ore block | Bloque destruible con reserva interna; no es el objeto de inventario. |
 | Mundo voxel | Celda mineralizada de cobre | Bloque de mineral de cobre | Copper ore block | Igual distinción entre bloque y producto. |
@@ -193,20 +196,57 @@ Para evitar que el catálogo se convierta en una lista plana, cada recurso deber
 5. No tratar «carbón», «carbón vegetal», «coque» y «carbono» como sinónimos.
 6. Reservar unidades y magnitudes para el tipo apropiado: una reserva de bloque/depósito es una cantidad de recurso; una receta produce objetos; la potencia es W/kW y la energía es J/MJ.
 
-### 4.7 Depósito, veta, manto, reserva y recurso
+### 4.7 Terminología geológica aprobada por D-071
 
-D-046 utiliza «depósito mineral» como término general para los cuerpos geológicos pequeños, medianos y grandes, cuya reserva se calcula sumando las reservas de sus bloques. Otras decisiones históricas (D-019, D-038 y D-047) y parte del texto explicativo anterior del GDD usaron «veta» con un alcance más amplio. R-020 propone armonizar la terminología futura con la redacción operativa de D-046, sin cambiar las mecánicas de generación, prospección ni extracción.
+D-071 armoniza los nombres visibles nuevos con el modelo de D-046 y D-047. D-046 conserva su redacción histórica «depósitos minerales» como término general; otras decisiones y explicaciones anteriores utilizaron «veta» con un alcance más amplio. No se reescriben las decisiones históricas: la convención aprobada se aplica al contenido nuevo y a las futuras interfaces.
 
-La recomendación de terminología futura es:
+- **Yacimiento mineral / Mineral deposit:** nombre visible general del cuerpo geológico generado en el mundo.
+- **Depósito mineral / Mineral deposit:** sinónimo técnico/histórico que se conserva al citar D-046 o explicar terminología geológica; no se utilizará como una segunda etiqueta de interfaz.
+- **Veta / Vein:** morfología alargada asociada a fracturas; es un subtipo, no el nombre genérico de todos los yacimientos.
+- **Manto de carbón / Coal seam:** formación tabular o estratiforme de carbón.
+- **Afloramiento / Outcrop:** parte del yacimiento expuesta en superficie.
+- **Indicio geológico / Geological clue:** pista visible del terreno que puede sugerir mineralización, sin confirmarla.
+- **Anomalía de prospección / Prospecting anomaly:** señal indirecta producida por la lectura del escáner. Orienta la exploración, pero no confirma por sí sola el yacimiento.
+- **Ocurrencia mineral / Mineral occurrence:** concentración natural de interés geológico que no implica por sí misma un yacimiento de tamaño o calidad explotable.
+- **Recurso mineral / Mineral resource:** concentración natural identificada o estimada con distintos grados de certeza.
+- **Reserva mineral / Mineral reserve:** parte de un recurso recuperable en condiciones técnicas y económicas definidas. No equivale a la cantidad total de material que existe en el subsuelo.
+- **Reserva interna del bloque:** contador técnico de unidades almacenadas en un voxel, conforme a D-021. Es una abstracción del juego, no una reserva económica.
+- **Contenido restante / Remaining contents:** etiqueta visible aprobada para el contador de unidades que quedan dentro de un bloque.
+- **Cantidad accesible / Accessible amount:** parte del contenido que una máquina concreta puede extraer ahora, teniendo en cuenta profundidad, cobertura, dureza y alcance.
 
-- **Yacimiento mineral / Mineral deposit:** nombre visible recomendado para una concentración geológica explotable o potencialmente explotable. «Depósito mineral / Mineral deposit» se conserva como traducción técnica e histórica de la redacción de D-046, no como una segunda etiqueta de interfaz.
-- **Veta / Vein:** subtipo cuya geometría se relaciona con una fractura o estructura alargada.
-- **Manto / Seam:** subtipo tabular o estratiforme, especialmente apropiado para una formación de carbón cuando su geometría lo justifique.
-- **Afloramiento / Outcrop:** porción visible en superficie de una formación geológica.
-- **Recurso / Resource:** cantidad geológica conocida o estimada, incluso si no toda es recuperable.
-- **Reserva / Reserve:** cantidad recuperable según las condiciones y tecnología definidas. Dentro de Deepstar Foundry, D-021 usa «reserva interna» como contador de cada bloque; mantener ese significado funcional aunque sea una abstracción de juego.
+La primera señal del escáner, según D-047, comunica una zona/dirección probable e intensidad aproximada. No se debe presentar como «Yacimiento confirmado» ni revelar coordenadas exactas, profundidad o reserva. Las pistas visuales pueden aparecer como «Indicios geológicos»; la señal indirecta del equipo como «Anomalía de prospección detectada».
 
-Esta recomendación requiere una aclaración del propietario porque parte del vocabulario histórico (D-019, D-038, D-047 y texto explicativo anterior del GDD) usa «veta» de manera amplia, aunque D-046 utiliza «depósitos minerales» como término general. Se propone «Yacimiento mineral» para los textos visibles nuevos, dejando «depósito mineral» en las referencias históricas/técnicas. Hasta que se apruebe, las decisiones D-019, D-021, D-038, D-046 y D-047 conservan sus términos originales.
+Esta convención no modifica la generación determinista, la clasificación por tamaño/riqueza, las reservas por bloque, la extracción ni la precisión funcional aprobada en D-046/D-047.
+
+### 4.8 Nomenclatura de materiales industriales y componentes — R-021, pendiente
+
+Los nombres de esta sección son candidatos, no una aprobación de recetas ni de nuevos objetos. Se usarán únicamente si el material entra en una cadena con una función concreta.
+
+| Forma o función | Español latinoamericano propuesto | English propuesto | Criterio |
+|---|---|---|---|
+| Pieza metálica plana | Placa de hierro / Placa de cobre | Iron plate / Copper plate | Material semielaborado para estructuras y componentes; no es un bloque voxel. |
+| Pieza metálica alargada | Barra de hierro / Barra de cobre | Iron rod / Copper rod | Nombre provisional; decidir «barra» o «varilla» según su geometría. No crear dos formas equivalentes. |
+| Conductor fino | Alambre de cobre | Copper wire | Candidato para bobinas o electrónica si se necesita un conductor distinto del cable. |
+| Conductor preparado o aislado | Cable de cobre | Copper cable | Separarlo del alambre solo si aislamiento, construcción o función cambian recetas y usos. |
+| Componente de transmisión mecánica | Engranaje de hierro | Iron gear | Pieza funcional para mecanismos; no es una máquina completa. |
+| Componente electrónico | Circuito electrónico | Electronic circuit | Componente funcional; no confundirlo con una placa de circuito si el soporte físico no se modela aparte. |
+| Componente eléctrico | Bobina de cobre | Copper coil | Candidato para sensores, motores o generadores cuando tenga una función propia. |
+| Material biológico preparado | Tablón de madera | Wooden plank | Candidato si la madera preparada habilita construcciones o recetas distintas de la madera en bruto. |
+| Material de construcción | Ladrillo de piedra / Bloque de piedra | Stone brick / Stone block | Elegir según aspecto y función; no confundir con Piedra / Stone extraída. |
+| Aleación | Acero | Steel | Material distinto del hierro; recetas y método de producción siguen pendientes. |
+
+**Reglas para las formas industriales:**
+
+- **Placa / Plate:** pieza plana fabricada. Es un objeto de inventario, no un bloque colocable por defecto.
+- **Barra / Rod:** pieza sólida alargada. Si la forma fuera muy fina o cilíndrica, se puede valorar «Varilla / Rod»; no mantener «barra» y «varilla» como objetos separados sin una función y geometría distintas.
+- **Alambre / Wire:** conductor metálico fino.
+- **Cable / Cable:** uno o varios conductores preparados o aislados. Mantenerlo separado de alambre solo si la distinción afecta su aspecto, instalación o recetas.
+- **Tubo / Pipe:** pieza hueca destinada a conducir fluidos; no es una barra sólida.
+- **Engranaje / Gear:** componente dentado de transmisión; no es sinónimo de mecanismo completo.
+- **Circuito electrónico / Electronic circuit:** componente funcional; «placa de circuito / circuit board» se reserva para el soporte físico si el juego lo representa por separado.
+
+Cada material nuevo debe justificar su icono, modelo, clave de localización, espacio de inventario y presencia en recetas. No añadir trituración, lavado, concentración, refinado, aleación o moldeo como etapas obligatorias solo por realismo. Una etapa se incorpora cuando aporta una decisión jugable: separar ganga, mejorar rendimiento, escoger una ruta de producción, obtener un subproducto útil o habilitar una tecnología.
+
 
 ## 5. Distinciones importantes: taladro, perforadora y minería
 
@@ -399,7 +439,7 @@ Ejemplo: un depósito de hierro contiene bloques de mineral de hierro; cada bloq
 
 ### 9.1.3 Terminología geológica aprobada por D-071
 
-| Concepto | Español propuesto | English propuesto | Alcance |
+| Concepto | Español aprobado | English aprobado | Alcance |
 |---|---|---|---|
 | Cuerpo geológico general | **Yacimiento mineral** (nombre visible recomendado) | **Mineral deposit** | Cuerpo o zona geológica con concentración de materiales de interés. Puede ser masivo, diseminado, lenticular, estratiforme o tener morfología de veta. En español latinoamericano también se encuentra «depósito de minerales»; se recomienda «yacimiento mineral» como etiqueta del juego. |
 | Concentración mineral sin confirmar como yacimiento explotable | Ocurrencia mineral | Mineral occurrence | Término técnico para una concentración mineral que puede tener interés geológico sin implicar tamaño, ley o viabilidad suficientes para explotarla. No necesita mostrarse al jugador. |
@@ -413,18 +453,18 @@ Ejemplo: un depósito de hierro contiene bloques de mineral de hierro; cada bloq
 
 **Compatibilidad con D-046 y D-047:** D-046 utiliza «depósito mineral» como categoría general; D-019, D-038, D-047 y parte de textos explicativos anteriores emplearon «veta» de forma amplia. D-071 establece que los textos nuevos del juego utilicen **«Yacimiento mineral / Mineral deposit»** como nombre visible general, «veta mineral» y «manto de carbón» como morfologías específicas, «indicio geológico» para las pistas superficiales y «anomalía de prospección» para la señal indirecta del escáner. Esto no cambia la generación, las reservas por bloque ni el funcionamiento de prospección aprobado en D-046/D-047. La terminología visible nueva debe seguir D-071; las referencias históricas mantienen su redacción original.
 
-### 9.1.4 Recurso, reserva y cantidad accesible en Deepstar Foundry
+### 9.1.4 Recurso, reserva y cantidad accesible en Deepstar Foundry (D-071)
 
 La terminología profesional distingue recurso mineral y reserva mineral según la certeza geológica y la posibilidad de recuperación. El USGS define las reservas como la parte del recurso que puede extraerse económicamente en el momento de la evaluación; el Servicio Geológico Mexicano también diferencia recursos identificados y reservas recuperables. Estas definiciones no deben copiarse literalmente como un modelo económico en el juego.
 
-Para evitar confusiones, se propone:
+Para evitar confusiones, D-071 establece:
 
 - **Ocurrencia mineral:** concentración natural que puede ser de interés geológico, aunque todavía no se haya confirmado como un yacimiento de tamaño/calidad explotable.
 - **Yacimiento mineral:** cuerpo geológico generado en el mundo que contiene una o varias zonas mineralizadas.
 - **Recurso mineral:** cantidad natural identificada o estimada dentro de un yacimiento; el grado de certeza depende de la información geológica disponible.
 - **Reserva mineral (uso geológico/económico):** parte de un recurso recuperable bajo condiciones técnicas y económicas definidas. No se debe presentar como equivalente a todo el contenido geológico.
 - **Reserva interna del bloque (uso técnico del juego):** contador de unidades que conserva cada voxel según D-021. Es una abstracción de jugabilidad, no una certificación minera ni una reserva económica profesional.
-- **Contenido restante (etiqueta de interfaz propuesta):** nombre sencillo para mostrar al inspeccionar un bloque cuántas unidades quedan dentro. English: **Remaining contents**. Mantener «reserva interna» para documentación y datos del sistema, no como etiqueta obligatoria para el jugador.
+- **Contenido restante / Remaining contents (etiqueta de interfaz aprobada por D-071):** nombre sencillo para mostrar al inspeccionar un bloque cuántas unidades quedan dentro. Mantener «reserva interna» para documentación técnica y datos del sistema.
 - **Cantidad accesible:** parte que una máquina concreta puede extraer ahora, teniendo en cuenta profundidad, bloques de cobertura, dureza compatible y alcance. No es lo mismo que el contenido restante de un solo bloque ni que la reserva total del yacimiento.
 - **Cantidad estimada o señalada:** información que el escáner ha revelado con su nivel de precisión. D-047 no permite que el primer sensor muestre coordenadas exactas, profundidad ni reserva; solo una zona/dirección probable e intensidad aproximada de anomalía.
 
@@ -459,6 +499,15 @@ Confirmado por D-070:
 - Piedra / Stone.
 - Madera / Wood.
 
+Confirmado por D-071:
+- Yacimiento mineral / Mineral deposit.
+- Veta / Vein.
+- Manto de carbón / Coal seam.
+- Afloramiento / Outcrop.
+- Indicio geológico / Geological clue.
+- Anomalía de prospección / Prospecting anomaly.
+- Contenido restante / Remaining contents.
+
 Confirmado por el proyecto:
 - El robot tiene módulos de minería y tala.
 - La primera máquina automática es una perforadora minera de combustión.
@@ -467,7 +516,7 @@ Confirmado por el proyecto:
 - El proyecto tiene horno de piedra como candidato inicial de máquina de fundición.
 
 Todavía no aprobado:
-- La convención aprobada por D-071: «Yacimiento mineral / Mineral deposit» como nombre visible general, «veta» y «manto de carbón» como morfologías específicas, y la separación entre indicios, anomalías, recurso, reserva y cantidad accesible.
+- Los materiales industriales y componentes candidatos de R-021.
 - Los términos concretos del resto del catálogo.
 - Si «Módulo de tala / Woodcutting module» será el nombre final visible de la capacidad de tala del robot.
 - El nombre y la traducción de todas las máquinas y recursos futuros.
