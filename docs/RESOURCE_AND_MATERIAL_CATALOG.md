@@ -77,58 +77,101 @@ Mantener conceptos separados:
 No introducir carbón vegetal o coque como etapas obligatorias si no ofrecen una ventaja clara: densidad energética, menor contaminación, temperatura de proceso o requisito metalúrgico.
 
 ### 4.4 Caliza, cal, cemento y concreto
-**Caliza / Limestone → cal / Lime → cemento / Cement → concreto / Concrete** es una cadena posible, no una obligación.
 
-- Caliza: roca/mineral industrial extraído.
-- Cal: producto de calcinación de caliza.
-- Cemento: aglomerante hidráulico fabricado mediante procesos y materias primas específicos.
-- Concreto: material compuesto que utiliza cemento, agua y agregados.
+Hay dos rutas diferentes que no deben confundirse:
 
-Si el juego necesita construir estructuras de concreto, puede tener sentido introducir cemento y concreto. La cal solo debe existir como etapa independiente si se usa en otro proceso o aporta una decisión relevante.
+**Ruta simplificada para materiales de construcción:** caliza y otras materias primas adecuadas → cemento → concreto. Si el juego representa el proceso industrial con mayor detalle, la ruta del cemento Portland puede incluir preparación de materias primas, formación de clínker y molienda del clínker con yeso.
+
+- **Caliza / Limestone:** roca industrial natural; por sí sola no es cemento ni cal.
+- **Clínker / Clinker:** producto intermedio obtenido al calentar una mezcla controlada de materias primas calcáreas, arcillosas y correctoras. Es opcional como objeto de inventario: puede ser una fase interna de la máquina si no aporta una decisión logística.
+- **Cemento / Cement:** aglomerante fabricado al moler clínker con yeso y, según el tipo, otros materiales.
+- **Concreto / Concrete:** material compuesto que utiliza cemento, agua y agregados como arena y grava o piedra triturada.
+- **Cal viva / Quicklime:** producto distinto que se obtiene al calcinar caliza. Puede alimentar una cadena propia de tratamiento químico o metalúrgico.
+- **Cal apagada / Hydrated lime:** producto de hidratar cal viva. Solo debe aparecer si existe una receta o función que la requiera.
+
+**Corrección de diseño:** la cal no debe aparecer como una etapa obligatoria entre caliza y cemento. La producción de cal es una ruta independiente; el clínker es el intermediario característico de la producción de cemento Portland. Para una primera versión del juego se puede abstraer el clínker dentro de la receta del cemento, sin perder una decisión jugable.
 
 ### 4.5 Cuarzo, sílice, vidrio y silicio
-Mantener separados:
-- Cuarzo / Quartz: mineral natural.
-- Sílice / Silica: dióxido de silicio como material o compuesto.
-- Vidrio / Glass: material fabricado a partir de materias primas apropiadas.
-- Silicio / Silicon: elemento refinado de alta pureza, si se incorpora a electrónica avanzada.
 
-No usar «cuarzo», «sílice» y «silicio» como nombres intercambiables. El vidrio puede ser una ruta industrial útil sin obligar a fabricar silicio; la ruta electrónica de silicio requiere justificar procesos de pureza y tecnología.
+Mantener separados estos conceptos:
+
+- **Cuarzo / Quartz:** mineral natural compuesto por dióxido de silicio cristalino.
+- **Sílice / Silica:** dióxido de silicio como materia prima o compuesto; puede presentarse como arena silícea, cuarzo o cuarcita. No toda sílice industrial tiene que convertirse en un objeto llamado «cuarzo».
+- **Vidrio / Glass:** material fabricado a partir de materias primas silíceas y otros componentes adecuados. No requiere producir silicio metálico.
+- **Silicio / Silicon:** elemento químico obtenido mediante un proceso de reducción de materiales silíceos; el silicio de alta pureza para semiconductores requiere etapas de purificación adicionales.
+
+Una ruta de vidrio y una ruta de silicio son ramas distintas. El juego puede utilizar cuarzo o arena silícea para vidrio sin exigir que el jugador fabrique silicio. Si se incorpora electrónica avanzada, la ruta de silicio debe justificar su coste energético, sus máquinas y su progresión; no debe añadirse como paso artificial para todo circuito. Para la interfaz se recomienda mantener «Cuarzo / Quartz» para el recurso natural y «Silicio / Silicon» para el material elemental procesado. La sílice puede quedar como término de proceso o producto separado solo si una receta la necesita.
 
 ### 4.6 Azufre y química industrial
 Azufre / Sulfur puede alimentar productos químicos, por ejemplo ácido sulfúrico / Sulfuric acid, si el juego incorpora baterías, tratamiento de minerales u otros procesos que lo necesiten. No introducir reactivos o recipientes solo para alargar una cadena.
 
 ### 4.7 Petróleo e hidrocarburos
-Petróleo crudo / Crude oil es un fluido natural, no una placa o bloque de inventario convencional. El refinado puede producir combustibles, lubricantes y materias primas para polímeros.
 
-Candidatos: Combustible refinado / Refined fuel; Lubricante / Lubricant; Polímero / Polymer; Plástico / Plastic, si se diferencia funcionalmente del polímero base.
+**Petróleo crudo / Crude oil** es el nombre recomendado para el recurso fluido natural. «Hidrocarburos / Hydrocarbons» describe una familia de compuestos, no un producto único de inventario.
 
-La cadena debe justificar instalaciones, transporte de fluidos, almacenamiento y efectos ambientales. No fijar todavía fracciones ni recetas.
+El refinado puede producir combustibles, gases, lubricantes y materias primas para polímeros. La cadena debe justificar la infraestructura de extracción, bombeo, almacenamiento y transporte de fluidos, así como sus efectos ambientales.
+
+Candidatos: **Combustible refinado / Refined fuel**, **Lubricante / Lubricant**, **Gas combustible / Fuel gas** y **Plástico / Plastic**. «Polímero / Polymer» puede mantenerse como categoría o material técnico cuando la receta lo necesite; no crear a la vez Polímero y Plástico si representan el mismo producto y no tienen funciones diferentes.
+
+No fijar todavía fracciones, recetas, cantidades, tiempos ni un árbol petroquímico completo.
 
 ### 4.8 Bauxita, alúmina y aluminio
-**Bauxita / Bauxite → alúmina / Alumina → aluminio / Aluminum.**
 
-Bauxita es la materia prima mineral; alúmina es el producto refinado intermedio; aluminio es el metal obtenido posteriormente. No llamar «aluminio» a la bauxita. El aluminio puede justificar estructuras ligeras o carcasas si el peso importa en construcción, vehículos, energía o costes.
+**Bauxita / Bauxite → alúmina / Alumina → aluminio / Aluminum** es una secuencia conceptualmente correcta y útil como cadena avanzada.
+
+- **Bauxita:** recurso mineral natural del que se produce alúmina; no es aluminio metálico.
+- **Alúmina:** óxido de aluminio obtenido habitualmente mediante el proceso Bayer. Puede representarse como producto intermedio si el refinado aporta una decisión industrial.
+- **Aluminio:** metal producido posteriormente a partir de alúmina mediante electrólisis. Su utilidad en el juego debe distinguirlo del hierro: menor masa, estructuras ligeras, carcasas o aplicaciones eléctricas si esas propiedades tienen consecuencias jugables.
+
+No es necesario simular todas las etapas químicas reales, pero sí conservar la distinción entre bauxita, alúmina y aluminio.
 
 ### 4.9 Níquel y aleaciones especiales
-Níquel / Nickel debe incorporarse únicamente si habilita una familia útil: aleaciones resistentes, piezas sometidas a calor/corrosión o componentes especializados. Si el juego no modela esas propiedades ni las necesita en recetas, puede posponerse o excluirse.
+
+Si el jugador extrae el recurso natural, el nombre provisional más claro es **Mineral de níquel / Nickel ore**; «Níquel / Nickel» debe reservarse para el metal procesado o para una etiqueta técnica que no confunda mena y elemento.
+
+El níquel solo merece incorporarse si habilita una diferencia reconocible: aleaciones resistentes a corrosión o altas temperaturas, piezas especializadas o una familia de baterías. Si el juego no modela ninguna de esas funciones, puede posponerse o excluirse. El uso del níquel en aceros inoxidables y superaleaciones es una razón industrial real para considerarlo, pero no obliga a incluirlo en 1.0.0.
+
+### 4.10 Convenciones recomendadas para formas y componentes
+
+Estas convenciones refinan los nombres candidatos de R-021; no aprueban objetos ni recetas:
+
+| Concepto | Español recomendado | English recomendado | Criterio de uso |
+|---|---|---|---|
+| Pieza metálica plana | Placa de hierro / Placa de cobre | Iron plate / Copper plate | Mantener «placa» si es una pieza plana y relativamente rígida; no confundir con una lámina muy delgada. |
+| Pieza metálica alargada | Barra o varilla de hierro | Iron bar / Iron rod | Elegir una sola forma según la geometría del modelo. «Barra» puede ser prismática; «varilla» suele leerse como más delgada o cilíndrica. No crear ambas sin una función distinta. |
+| Conductor metálico simple | Alambre de cobre | Copper wire | Conductor individual, normalmente sin la protección/aislamiento que caracterizaría un cable terminado. |
+| Conductor preparado | Cable de cobre | Copper cable | Usarlo como objeto separado solo si incorpora aislamiento, cubierta, varios conductores o una función de instalación que el alambre no cumple. |
+| Componente inductivo | Bobina | Coil | La bobina es un devanado de conductor; nombrarla «de cobre» solo si la composición importa al jugador. |
+| Componente electrónico funcional | Circuito electrónico | Electronic circuit | Conjunto funcional abstracto; no presupone que el jugador fabrique una placa física por separado. |
+| Soporte físico de electrónica | Placa de circuito impreso | Printed circuit board (PCB) | Concepto distinto del circuito electrónico; incorporarlo solo si la placa se manipula como producto independiente. |
+| Pieza dentada de transmisión | Engranaje | Gear | No fijar hierro o acero en el nombre hasta que el material sea una propiedad relevante de la receta o del desempeño. |
+| Estructura lineal de soporte | Perfil estructural | Structural profile | Preferible como familia genérica; «viga» describe una forma/uso concreto y no debe ser sinónimo universal de perfil. |
+
+**Recomendaciones de simplificación:**
+
+- No introducir a la vez barra y varilla, alambre y cable, circuito y placa de circuito impreso si no existe una diferencia visible, logística o de receta.
+- Un motor suele ser un conjunto electromecánico integrado, no una pieza simple. Un sensor puede ser un dispositivo o subconjunto funcional. Clasificarlos según lo que el jugador fabrica y utiliza, no solo por el nombre.
+- «Módulo de control» y «unidad de energía» son demasiado genéricos para fijarlos como objetos. Antes se debe definir si representan una placa, un dispositivo electrónico, una fuente de alimentación, un sistema de distribución o un módulo del robot.
+- Evitar los nombres con material añadido («engranaje de hierro», «bobina de cobre») salvo que existan variantes de material con propiedades o recetas diferentes.
 
 ## 5. Reglas de diseño del catálogo
 
-1. **Uso antes que realismo:** cada material debe aparecer en una receta, construcción, mejora, combustible o sistema con una razón comprensible.
-2. **No duplicar funciones:** si dos objetos sirven para lo mismo y no existe una decisión significativa, fusionar o eliminar uno.
-3. **Cada etapa debe aportar algo:** beneficio, refinado o fabricación debe crear una propiedad, elección, mejora de eficiencia o puerta de progresión.
-4. **No obligar a todas las cadenas a ser iguales:** el hierro puede fundirse directamente; el petróleo puede necesitar refinado; el agua puede entrar como fluido.
-5. **Separar mundo e inventario:** bloque voxel, recurso extraído, fluido, material procesado y componente son entidades distintas.
-6. **Mantener tipos de materia coherentes:** sólido, fluido, gas y energía no deben tratarse como el mismo tipo de objeto logístico.
-7. **Identidad bilingüe estable:** cada concepto tiene una clave técnica estable y nombres es-419/en; nunca usar la traducción como ID.
-8. **No añadir traducciones prematuras al CSV:** incorporar claves cuando exista la interfaz, receta o inventario y probar ambos idiomas.
-9. **Evitar recetas de relleno:** no exigir una pieza intermedia solo para aumentar el número de pasos.
-10. **Revisar el coste sistémico:** cada recurso nuevo afecta generación geológica, prospección, minería, almacenamiento, cintas de dos carriles, recetas, UI, traducciones, balance y rendimiento.
+1. **Uso antes que realismo:** cada material debe habilitar una receta, construcción, mejora, combustible o sistema con una razón comprensible.
+2. **Una identidad jugable por objeto:** dos nombres distintos solo justifican dos ítems si cambian la forma, propiedad, función, logística, receta o progresión.
+3. **Cada etapa debe aportar algo:** trituración, beneficio, refinado o fabricación deben crear una elección, mejorar el rendimiento, separar un material útil, habilitar una tecnología o cambiar el comportamiento del producto.
+4. **No obligar a todas las cadenas a ser iguales:** hierro puede tener una ruta de fundición directa; cobre puede incorporar beneficio/refinado si la progresión lo necesita; petróleo requiere procesos de fluidos; agua puede entrar directamente como fluido.
+5. **Separar fuente y producto:** un yacimiento, veta, manto, árbol o cuerpo de agua del mundo no es lo mismo que el objeto, material o fluido que el jugador obtiene.
+6. **Mantener independientes familia, estado y logística:** sólido, líquido, gas y energía son atributos de materia o sistema. No convertir un líquido en objeto sólido apilable sin justificar un recipiente o embalaje.
+7. **Subproductos como ramas, no como peajes:** ganga, estéril, relaves, escoria y chatarra no se deben añadir automáticamente. Representarlos solo si influyen en almacenamiento, contaminación, recuperación, reciclaje o decisiones de proceso.
+8. **Identidad bilingüe estable:** cada concepto tiene una clave técnica estable y nombres es-419/en; nunca usar la traducción como ID.
+9. **No añadir traducciones prematuras al CSV:** incorporar claves cuando exista la interfaz, receta o inventario y probar ambos idiomas.
+10. **Evitar recetas de relleno:** no exigir una pieza intermedia solo para aumentar el número de pasos.
+11. **Revisar el coste sistémico:** cada recurso nuevo afecta generación geológica, prospección, extracción, transporte, almacenamiento, fluidos, recetas, UI, traducciones, balance, guardado y rendimiento.
+12. **Diseñar desde las necesidades finales:** partir de una máquina, módulo o construcción que el jugador necesita y retroceder por sus ingredientes, evitando introducir componentes sin consumidores reales.
 
 ## 6. Ficha obligatoria para evaluar un material nuevo
 
-Antes de aprobarlo, documentar: nombre canónico español/inglés; tipo de materia; forma en el mundo; método de extracción; máquinas compatibles; procesos y productos; usos concretos; momento de descubrimiento/extracción/procesamiento; alternativas; almacenamiento/transporte; identidad visual; y razón por la que merece existir frente a una alternativa más sencilla.
+Antes de aprobarlo, documentar: nombre canónico español/inglés; entidad natural de origen; tipo y estado de materia; forma del mundo y objeto obtenido; método de extracción; máquinas compatibles; proceso y entradas/salidas; función concreta y consumidores; etapa de progresión; alternativas; almacenamiento/transporte; subproductos o residuos; identidad visual; e impacto en generación, balance y rendimiento. Añadir además qué decisión jugable aporta y por qué no basta una alternativa más sencilla.
 
 ## 7. Referencias y alcance
 
