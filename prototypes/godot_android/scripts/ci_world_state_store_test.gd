@@ -56,8 +56,8 @@ func _run_test() -> void:
 		_fail("Latest snapshot did not load: " + str(latest))
 		return
 	var latest_state: Dictionary = latest.get("state", {})
-	if JSON.stringify(latest_state.get("inventory", [])) != JSON.stringify(second_state["inventory"]):
-		_fail("Loaded inventory does not match the latest snapshot.")
+	if not _values_match(latest_state, second_state):
+		_fail("Loaded state does not match the latest snapshot: " + str(latest_state))
 		return
 
 	# Damage the newest slot. The other complete copy must still load.
@@ -75,8 +75,8 @@ func _run_test() -> void:
 		_fail("The older valid snapshot was not recovered: " + str(recovered))
 		return
 	var recovered_state: Dictionary = recovered.get("state", {})
-	if JSON.stringify(recovered_state.get("inventory", [])) != JSON.stringify(first_state["inventory"]):
-		_fail("Recovered state does not match the previous complete snapshot.")
+	if not _values_match(recovered_state, first_state):
+		_fail("Recovered state does not match the previous complete snapshot: " + str(recovered_state))
 		return
 
 	# A new save must replace the damaged alternate copy, not the valid backup.
@@ -117,3 +117,29 @@ func _fail(message: String) -> void:
 	push_error("World state store test failed: " + message)
 	_remove_test_files()
 	quit(1)
+
+
+func _values_match(actual: Variant, expected: Variant) -> bool:
+	if typeof(actual) != typeof(expected):
+		return false
+	if actual is Dictionary:
+		var actual_dictionary: Dictionary = actual
+		var expected_dictionary: Dictionary = expected
+		if actual_dictionary.size() != expected_dictionary.size():
+			return false
+		for key in expected_dictionary.keys():
+			if not actual_dictionary.has(key):
+				return false
+			if not _values_match(actual_dictionary[key], expected_dictionary[key]):
+				return false
+		return true
+	if actual is Array:
+		var actual_array: Array = actual
+		var expected_array: Array = expected
+		if actual_array.size() != expected_array.size():
+			return false
+		for index in range(expected_array.size()):
+			if not _values_match(actual_array[index], expected_array[index]):
+				return false
+		return true
+	return actual == expected
