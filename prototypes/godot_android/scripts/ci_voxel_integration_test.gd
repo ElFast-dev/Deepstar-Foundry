@@ -3,6 +3,7 @@ extends SceneTree
 ## This runs headless on CI and uses the same native extension as the game prototype.
 
 const DEPOSIT_MODEL_SCRIPT: Script = preload("res://scripts/mineral_deposit_state.gd")
+const DEPOSIT_METADATA: Script = preload("res://scripts/deposit_metadata.gd")
 const EXTENSION_RESOURCE_PATH: String = "res://addons/zylann.voxel/voxel.gdextension"
 const EXTENSION_PATH_SUFFIX: String = "/addons/zylann.voxel/voxel.gdextension"
 const SAVE_PATH: String = "user://deepstar_ci_persistence.sqlite"
@@ -90,8 +91,8 @@ func _run_test() -> void:
 		quit(1)
 		return
 	var expected_metadata: Dictionary = metadata_result["metadata"]
-	voxel_tool.call("set_voxel_metadata", METADATA_VOXEL, expected_metadata)
-	var metadata_before_save: Variant = voxel_tool.call("get_voxel_metadata", METADATA_VOXEL)
+	DEPOSIT_METADATA.write(voxel_tool, METADATA_VOXEL, expected_metadata)
+	var metadata_before_save: Variant = DEPOSIT_METADATA.read(voxel_tool, METADATA_VOXEL)
 	if not _metadata_matches(metadata_before_save, expected_metadata):
 		push_error("VoxelTool did not return the metadata immediately after setting it: " + str(metadata_before_save))
 		quit(1)
@@ -153,7 +154,7 @@ func _run_test() -> void:
 		quit(1)
 		return
 
-	var reloaded_metadata: Variant = reloaded_tool.call("get_voxel_metadata", METADATA_VOXEL)
+	var reloaded_metadata: Variant = DEPOSIT_METADATA.read(reloaded_tool, METADATA_VOXEL)
 	if not _metadata_matches(reloaded_metadata, expected_metadata):
 		push_error(
 			"Per-voxel metadata did not survive SQLite save/reload after the voxel became air. Received: "
@@ -247,11 +248,11 @@ func _test_transaction_coordinator(
 		coordinator.free()
 		return false
 	voxel_tool.call("set_voxel", first_position, 6)
-	voxel_tool.call("set_voxel_metadata", first_position, {"deepstar": first_before})
+	DEPOSIT_METADATA.write(voxel_tool, first_position, {"deepstar": first_before})
 	voxel_tool.call("set_voxel", depleted_position, 6)
-	voxel_tool.call("set_voxel_metadata", depleted_position, {"deepstar": depleted_before})
-	var first_seed_metadata: Variant = voxel_tool.call("get_voxel_metadata", first_position)
-	var depleted_seed_metadata: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	DEPOSIT_METADATA.write(voxel_tool, depleted_position, {"deepstar": depleted_before})
+	var first_seed_metadata: Variant = DEPOSIT_METADATA.read(voxel_tool, first_position)
+	var depleted_seed_metadata: Variant = DEPOSIT_METADATA.read(voxel_tool, depleted_position)
 	if (
 		not _metadata_matches(first_seed_metadata, {"deepstar": first_before})
 		or not _metadata_matches(depleted_seed_metadata, {"deepstar": depleted_before})
@@ -264,8 +265,8 @@ func _test_transaction_coordinator(
 		push_error("Could not save the initial real iron-ore voxel fixtures.")
 		coordinator.free()
 		return false
-	var first_saved_metadata: Variant = voxel_tool.call("get_voxel_metadata", first_position)
-	var depleted_saved_metadata: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	var first_saved_metadata: Variant = DEPOSIT_METADATA.read(voxel_tool, first_position)
+	var depleted_saved_metadata: Variant = DEPOSIT_METADATA.read(voxel_tool, depleted_position)
 	if (
 		not _metadata_matches(first_saved_metadata, {"deepstar": first_before})
 		or not _metadata_matches(depleted_saved_metadata, {"deepstar": depleted_before})
@@ -298,8 +299,8 @@ func _test_transaction_coordinator(
 		push_error("Initial metadata round-trip terrain did not load the fixture area.")
 		coordinator.free()
 		return false
-	var seed_reload_first: Variant = voxel_tool.call("get_voxel_metadata", first_position)
-	var seed_reload_depleted: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	var seed_reload_first: Variant = DEPOSIT_METADATA.read(voxel_tool, first_position)
+	var seed_reload_depleted: Variant = DEPOSIT_METADATA.read(voxel_tool, depleted_position)
 	if (
 		int(voxel_tool.call("get_voxel", first_position)) != 6
 		or int(voxel_tool.call("get_voxel", depleted_position)) != 6
@@ -379,7 +380,7 @@ func _test_transaction_coordinator(
 		return false
 
 	# Distinguish an in-memory sibling metadata loss from a SQLite reload loss.
-	var sibling_metadata_after_apply: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	var sibling_metadata_after_apply: Variant = DEPOSIT_METADATA.read(voxel_tool, depleted_position)
 	if not _metadata_matches(sibling_metadata_after_apply, {"deepstar": depleted_before}):
 		push_error("Updating the first voxel removed sibling metadata in the live VoxelBuffer before closing Terrain. Metadata=%s" % str(sibling_metadata_after_apply))
 		coordinator.free()
@@ -417,7 +418,7 @@ func _test_transaction_coordinator(
 	var disk_voxel_id: int = int(voxel_tool.call("get_voxel", first_position))
 	var disk_metadata: Dictionary = deposit_model.call(
 		"from_voxel_metadata",
-		voxel_tool.call("get_voxel_metadata", first_position)
+		DEPOSIT_METADATA.read(voxel_tool, first_position)
 	)
 	if (
 		disk_voxel_id != 6
@@ -428,7 +429,7 @@ func _test_transaction_coordinator(
 		coordinator.free()
 		return false
 	var depleted_disk_voxel_id: int = int(voxel_tool.call("get_voxel", depleted_position))
-	var depleted_disk_metadata: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	var depleted_disk_metadata: Variant = DEPOSIT_METADATA.read(voxel_tool, depleted_position)
 	if (
 		depleted_disk_voxel_id != 6
 		or not _metadata_matches(depleted_disk_metadata, {"deepstar": depleted_before})
@@ -475,7 +476,7 @@ func _test_transaction_coordinator(
 		return false
 
 	var first_voxel_id: int = int(voxel_tool.call("get_voxel", first_position))
-	var first_metadata: Dictionary = deposit_model.call("from_voxel_metadata", voxel_tool.call("get_voxel_metadata", first_position))
+	var first_metadata: Dictionary = deposit_model.call("from_voxel_metadata", DEPOSIT_METADATA.read(voxel_tool, first_position))
 	if (
 		first_voxel_id != 6
 		or not bool(first_metadata.get("ok", false))
@@ -535,7 +536,7 @@ func _test_transaction_coordinator(
 		coordinator.free()
 		return false
 
-	var zero_metadata: Dictionary = deposit_model.call("from_voxel_metadata", voxel_tool.call("get_voxel_metadata", depleted_position))
+	var zero_metadata: Dictionary = deposit_model.call("from_voxel_metadata", DEPOSIT_METADATA.read(voxel_tool, depleted_position))
 	var final_snapshot: Dictionary = store.call("load_snapshot", WORLD_STATE_PATH, WORLD_ID)
 	var final_state: Dictionary = final_snapshot.get("state", {})
 	var final_pickups: Array = final_state.get("pickups", [])
@@ -698,10 +699,10 @@ func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dict
 	var type_channel: int = ClassDB.class_get_integer_constant("VoxelBuffer", type_channel_name)
 	source_buffer.call("set_voxel", 6, first_local_position.x, first_local_position.y, first_local_position.z, type_channel)
 	source_buffer.call("set_voxel", 6, second_local_position.x, second_local_position.y, second_local_position.z, type_channel)
-	source_buffer.call("set_voxel_metadata", first_local_position, {"deepstar": first_state})
-	source_buffer.call("set_voxel_metadata", second_local_position, {"deepstar": second_state})
-	var source_first: Variant = source_buffer.call("get_voxel_metadata", first_local_position)
-	var source_second: Variant = source_buffer.call("get_voxel_metadata", second_local_position)
+	DEPOSIT_METADATA.write(source_buffer, first_local_position, {"deepstar": first_state})
+	DEPOSIT_METADATA.write(source_buffer, second_local_position, {"deepstar": second_state})
+	var source_first: Variant = DEPOSIT_METADATA.read(source_buffer, first_local_position)
+	var source_second: Variant = DEPOSIT_METADATA.read(source_buffer, second_local_position)
 	if (
 		not _metadata_matches(source_first, {"deepstar": first_state})
 		or not _metadata_matches(source_second, {"deepstar": second_state})
@@ -740,8 +741,8 @@ func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dict
 			restored_buffer,
 			bool(mode["decompress"])
 		)
-		var restored_first: Variant = restored_buffer.call("get_voxel_metadata", first_local_position)
-		var restored_second: Variant = restored_buffer.call("get_voxel_metadata", second_local_position)
+		var restored_first: Variant = DEPOSIT_METADATA.read(restored_buffer, first_local_position)
+		var restored_second: Variant = DEPOSIT_METADATA.read(restored_buffer, second_local_position)
 		if (
 			not _metadata_matches(restored_first, {"deepstar": first_state})
 			or not _metadata_matches(restored_second, {"deepstar": second_state})

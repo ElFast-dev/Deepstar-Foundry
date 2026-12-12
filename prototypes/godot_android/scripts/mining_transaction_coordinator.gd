@@ -5,6 +5,7 @@ extends Node
 const STORE_SCRIPT: Script = preload("res://scripts/world_state_store.gd")
 const JOURNAL_SCRIPT: Script = preload("res://scripts/mining_transaction_journal.gd")
 const DEPOSIT_SCRIPT: Script = preload("res://scripts/mineral_deposit_state.gd")
+const DEPOSIT_METADATA: Script = preload("res://scripts/deposit_metadata.gd")
 const MAX_SAVE_WAIT_FRAMES: int = 600
 
 var _store: Object
@@ -68,7 +69,7 @@ func apply_pending_operation(world_state: Dictionary, terrain: Node) -> Dictiona
 	if current_id != source_id and current_id != target_id:
 		return _failure("voxel_conflict", "The loaded voxel is neither the expected source nor the intended result.")
 	# Metadata must be the exact before-state or after-state to prevent stale operations.
-	var current_metadata: Variant = tool.call("get_voxel_metadata", position)
+	var current_metadata: Variant = DEPOSIT_METADATA.read(tool, position)
 	var current_deposit_result: Dictionary = _deposit.call("from_voxel_metadata", current_metadata)
 	if not bool(current_deposit_result.get("ok", false)):
 		return _failure("missing_deposit_metadata", "The voxel has no valid mineral metadata; refusing to infer its reserve.")
@@ -80,7 +81,7 @@ func apply_pending_operation(world_state: Dictionary, terrain: Node) -> Dictiona
 	if not _deposit_matches(current_deposit, before_result["state"]) and not _deposit_matches(current_deposit, after_result["state"]):
 		return _failure("deposit_state_conflict", "Voxel metadata differs from both the expected before-state and after-state.")
 	# Absolute assignments are idempotent and can be repeated after a crash.
-	tool.call("set_voxel_metadata", position, instructions["voxel_metadata"])
+	DEPOSIT_METADATA.write(tool, position, instructions["voxel_metadata"])
 	tool.call("set_voxel", position, target_id)
 	var tracker: Object = terrain.call("save_modified_blocks")
 	if tracker == null:
