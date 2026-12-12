@@ -20,6 +20,7 @@ from pathlib import Path, PurePosixPath
 
 REPOSITORY = "Zylann/godot_voxel"
 RELEASE_TAG = "v1.7x"
+EXPECTED_ARCHIVE_SHA256 = "600737572a5e25541ba6f503e842a3717ba19afafa5474510a6ceff995a1d2d8"
 USER_AGENT = "DeepstarFoundry-Prototype-Setup/1.0"
 PLUGIN_RELATIVE_PATH = PurePosixPath("addons/zylann.voxel")
 MARKER_NAME = ".deepstar_voxel_tools_version"
@@ -193,7 +194,7 @@ def main() -> int:
 
     plugin_directory = project_directory / PLUGIN_RELATIVE_PATH
     marker = plugin_directory / MARKER_NAME
-    expected_marker = f"{REPOSITORY}@{RELEASE_TAG}\n"
+    expected_marker = f"{REPOSITORY}@{RELEASE_TAG} sha256={EXPECTED_ARCHIVE_SHA256}\n"
 
     if not arguments.force and marker.is_file() and marker.read_text(encoding="utf-8") == expected_marker:
         print(f"Voxel Tools {RELEASE_TAG} is already installed at {plugin_directory}")
@@ -206,6 +207,11 @@ def main() -> int:
             archive_path = Path(temporary_directory) / asset_name
             checksum = download_asset(asset_url, archive_path)
             print(f"Downloaded archive SHA-256: {checksum}")
+            if checksum.lower() != EXPECTED_ARCHIVE_SHA256:
+                raise RuntimeError(
+                    "Voxel Tools archive SHA-256 does not match the pinned official release digest. "
+                    f"Expected {EXPECTED_ARCHIVE_SHA256}, received {checksum}."
+                )
             install_plugin(archive_path, project_directory)
 
         print(f"Installed Voxel Tools {RELEASE_TAG} into {plugin_directory}")

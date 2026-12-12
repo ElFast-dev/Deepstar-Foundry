@@ -6,13 +6,20 @@ on:
       - "prototypes/godot_android/**"
       - "tools/setup_voxel_tools.py"
       - "tools/import_godot_translations.sh"
+      - ".github/keys/**"
       - ".github/workflows/prototype-smoke.yml"
   pull_request:
     paths:
       - "prototypes/godot_android/**"
       - "tools/setup_voxel_tools.py"
+      - "tools/import_godot_translations.sh"
+      - ".github/keys/**
       - ".github/workflows/prototype-smoke.yml"
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -31,7 +38,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: prototypes/godot_android/addons/zylann.voxel
-          key: deepstar-voxel-tools-v1.7x-godot-4.7.2
+          key: deepstar-voxel-tools-v1.7x-godot-4.7.2-60073757
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -105,7 +112,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: prototypes/godot_android/addons/zylann.voxel
-          key: deepstar-voxel-tools-v1.7x-godot-4.7.2
+          key: deepstar-voxel-tools-v1.7x-godot-4.7.2-60073757
 
       - name: Set up Python
         uses: actions/setup-python@v5

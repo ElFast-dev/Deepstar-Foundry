@@ -46,14 +46,14 @@ Archivos principales verificados en esta rama:
 Enlaces principales:
 
 - https://github.com/ElFast-dev/Deepstar-Foundry
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/README.md
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/GDD.md
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/DECISIONS.md
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/GAMEPLAY_LOOP.md
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/WORKFLOW.md
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/LOGISTICS_ARCHITECTURE.md
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/ENGINE_EVALUATION.md
-- https://github.com/ElFast-dev/Deepstar-Foundry/blob/main/docs/PROTOTYPE_TESTING.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/README.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/GDD.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/DECISIONS.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/GAMEPLAY_LOOP.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/WORKFLOW.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/LOGISTICS_ARCHITECTURE.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/ENGINE_EVALUATION.md
+- https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/PROTOTYPE_TESTING.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/ART_DIRECTION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/TERMINOLOGY_AND_LOCALIZATION.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/ASSET_PRODUCTION_PIPELINE.md
@@ -212,81 +212,30 @@ Siguen pendientes dispositivo físico, receta, alcance, interfaz, resolución, t
 
 ---
 
-## 8. Decisiones aprobadas D-001 a D-071
+## 8. Decisiones aprobadas y registro canónico — D-001 a D-072
 
-No reabras estas decisiones salvo que aparezca una razón técnica o creativa importante, explicando por qué debe revisarse.
+La fuente completa y autoritativa de las decisiones es `docs/DECISIONS.md`. No mantener aquí una copia abreviada de D-001 a D-059 que pueda quedar desactualizada; consultar ese registro antes de proponer cambios y respetar las decisiones confirmadas.
 
-### Fundacionales D-001 a D-042
+Decisiones recientes que condicionan directamente el trabajo actual:
 
-- **D-001:** nombre Deepstar Foundry.
-- **D-002:** plataforma de lanzamiento Android.
-- **D-003:** cámara principal en primera persona.
-- **D-004:** combinación de exploración, construcción voxel y automatización industrial.
-- **D-005:** escáner conectado a un mapa estratégico del mismo mundo.
-- **D-006:** capacidades del escáner progresivas.
-- **D-007:** planeta visualmente esférico desde el espacio, sin exigir mundo jugable esférico.
-- **D-008:** objetivo final de enviar recursos a Madre.
-- **D-009:** objetivo de Madre y objetivo del núcleo independientes; se puede continuar después.
-- **D-010:** otros planetas del sistema solar como expansión futura.
-- **D-011:** desarrollo y documentación en GitHub.
-- **D-012:** GDD dentro del repositorio.
-- **D-013:** el asistente se encarga del trabajo técnico que pueda ejecutar; el propietario no programa.
-- **D-014:** un único entregable principal activo y sin desviaciones.
-- **D-015:** decisiones importantes compartidas.
-- **D-016:** progresión híbrida entre exploración e industria.
-- **D-017:** bloque completo de terreno = 1 m³.
-- **D-018:** minería combinada de bloques voxel y vetas industriales.
-- **D-020:** excavación industrial física por etapas.
-- **D-021:** reserva interna por bloque; al agotarse desaparece permanentemente.
-- **D-022:** máquinas con buffer interno y salida logística cuando exista conexión compatible; se detienen con buffer lleno.
-- **D-023:** recogida manual va al inventario si cabe; si no, los recursos quedan en el mundo y se recogen al acercarse cuando exista espacio.
-- **D-024:** decisión histórica de 2 m, sustituida por D-062: robot humanoide de 1,85 m.
-- **D-025:** lore de Madre y sus Hijos; no es un juego centrado en historia.
-- **D-026:** dos objetivos finales independientes.
-- **D-027:** procesamiento progresivo.
-- **D-028:** cuerpo modular y transformación automática de extremidades.
-- **D-029:** cambios de módulos desde menú en cualquier lugar con módulos disponibles.
-- **D-030:** módulo básico de picar/minería al inicio.
-- **D-031:** combustible primero, electricidad después.
-- **D-032:** dos módulos iniciales: picar y tala.
-- **D-033:** madera como combustible inicial.
-- **D-034:** madera cruda directamente en la primera fundición; no requiere procesarse antes.
-- **D-035:** fabricación básica desde el robot; producción avanzada y continua en máquinas.
-- **D-036:** hierro y cobre como metales principales.
-- **D-037:** catálogo de recursos organizado según la opción B aprobada.
-- **D-038:** los recursos existen desde la generación del mundo y no aparecen por desbloqueos.
-- **D-039:** el módulo inicial extrae hierro, cobre, carbón y piedra.
-- **D-040:** cobre utilizado tempranamente en el escáner/sensores y electrónica de módulos.
-- **D-041:** aparición en un radio horizontal de 1.000 bloques alrededor del origen; detalles verticales pendientes.
-- **D-042:** frontera horizontal circular de radio aproximado de 30 millones de bloques.
+- **D-060:** menú principal provisional al iniciar; acceso al mundo, ajustes y salida; pausa y reanudación durante la partida; controles táctiles configurables.
+- **D-061:** acciones principales de navegación, salida, restablecimiento y confirmación siempre visibles en una barra fija, fuera del contenido desplazable.
+- **D-062:** robot humanoide de referencia de 1,85 m.
+- **D-063:** dirección visual voxel industrial estilizada.
+- **D-064:** cuadrícula universal de colocación alineada al mundo, con celdas de 1 × 1 × 1 m.
+- **D-065:** rotación horizontal normal en pasos de 90°.
+- **D-066:** primera Perforadora minera de combustión reparte turnos de forma rotativa y determinista entre las cuatro columnas del área 2 × 2.
+- **D-067:** idiomas iniciales: español latinoamericano (`es-419`) e inglés (`en`).
+- **D-068:** nombres canónicos de Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace.
+- **D-069:** nombres canónicos de Cinta transportadora / Conveyor belt, Insertador / Inserter, Divisor de cintas / Conveyor splitter, Carril / Lane e Insertador a combustión / Burner inserter.
+- **D-070:** nombres canónicos de Mineral de hierro / Iron ore, Mineral de cobre / Copper ore, Carbón / Coal, Roca común / Common rock, Piedra / Stone y Madera / Wood.
+- **D-071:** convención geológica y de prospección: Yacimiento mineral, Veta, Manto de carbón, Afloramiento, Indicio geológico, Anomalía de prospección y Contenido restante, con sus nombres ingleses en el glosario.
+- **D-072:** calidad antes que cantidad: cada sistema o contenido debe justificar su valor, complejidad, integración y nivel de calidad.
 
-### Decisiones industriales y geológicas D-043 a D-047
-
-- **D-043:** primera máquina automática de extracción = perforadora minera de combustión, alimentada inicialmente con madera, sin electricidad obligatoria, excava físicamente y almacena mineral en buffer.
-- **D-044:** perforación vertical descendente sobre la vertical de una zona geológica objetivo; la veta puede estar enterrada.
-- **D-045:** puede atravesar roca común/estéril para alcanzar depósitos enterrados; la roca extraída produce piedra y los bloques de mena producen su mineral.
-- **D-046:** depósitos pequeños/medianos/grandes por reserva total, afloramiento independiente y gradiente probabilístico de riqueza por distancia.
-- **D-047:** prospección híbrida con indicios físicos y sensor de cobre que indica anomalías sin revelar posición/profundidad/reserva exactas.
-
-### Decisiones logísticas D-048 a D-054
-
-- **D-048:** cintas básicas funcionan continuamente sin electricidad ni combustible.
-- **D-049:** insertadores de combustión con reserva interna y entrada separada de combustible; recarga manual inicial y automática posterior desde cinta dedicada; no consumen en reposo; si se quedan sin combustible conservan el objeto sujeto y se detienen; no roban materiales del flujo normal.
-- **D-050:** todas las cintas tienen dos carriles longitudinales independientes; ambos pueden transportar el mismo material o materiales diferentes.
-- **D-051:** arquitectura híbrida: máquinas conectadas directamente a cintas mediante puertos y también mediante insertadores; ambos métodos acceden a los mismos buffers/inventarios lógicos; no se duplican ni se pierden objetos.
-- **D-052:** puertos directos fijos, visibles y específicos por modelo de máquina, con dirección y función explícitas; al rotar la máquina, rotan sus puertos; no se conecta una cinta a cualquier cara libre ni se requieren conectores modulares.
-- **D-053:** cada puerto fijo representa la cinta completa de dos carriles. Ambos carriles alimentan el mismo inventario lógico del puerto. Cada objeto conserva tipo y cantidad, pero pierde la identidad del carril dentro del proceso/receta de la máquina. En salida, el puerto puede utilizar cualquiera de los dos carriles.
-- **D-054:** arbitraje rotativo inteligente (*round-robin*) de los dos carriles, tanto al admitir como al entregar artículos. Si ambos pueden transferir, se alternan oportunidades de forma justa; si uno está vacío o bloqueado, se omite temporalmente; si ninguno puede transferir, se detiene sin pérdidas ni duplicados. El estado del arbitraje es determinista y se conserva al guardar/cargar.
-- **D-055:** desarrollo incremental; la visión global guía el juego, pero no es necesario diseñar exhaustivamente todos los sistemas antes de prototipar. Los hitos deben producir resultados jugables o técnicamente verificables y probarse en Android.
-- **D-056:** Godot 4.7.2-stable oficial + Voxel Tools 1.7 GDExtension (`v1.7x`) es la base aprobada del primer prototipo Android ARM64; Unity 6.7 LTS + URP queda como alternativa de respaldo. La selección para prototipo está condicionada a pruebas, no es irreversible para producción.
-- **D-057:** minería táctil mantenida, sin botón MINAR ni barra; cada voxel conserva el progreso cinco segundos. El mismo dedo arrastra la cámara y cambia de bloque sin interrumpir la minería.
-- **D-058:** el bloque se selecciona en la coordenada real donde toca el dedo, no desde el centro de cámara. El contorno sigue esa posición durante el arrastre; HUD y joystick conservan prioridad. MSAA 2× se añade para suavizar aristas 3D.
-- **D-059:** laboratorio de benchmark integrado en DBG: 15 combinaciones de escala 3D/AA en orden aleatorio, dos controles 85 % + MSAA 2× antes/después, bloqueo de personaje/cámara, sin modificar SQLite, cinco capturas AA a 85 %, JSON/CSV/ZIP exportable por SAF; sin afirmar medidas de GPU/temperatura que no estén disponibles.
-
-Pendiente después de D-054: caudal y capacidad de los puertos, agrupación temporal de transferencias y competencia entre puertos directos e insertadores. D-054 no reabre D-053.
+R-021 continúa pendiente de aprobación. Su evaluación preliminar no aprueba recursos, materiales, componentes, máquinas, recetas ni cantidades. D-072 se aplica al evaluar todos esos candidatos.
 
 ---
-
+ 
 ## 9. Arquitectura logística actual
 
 Documento principal: `docs/LOGISTICS_ARCHITECTURE.md`.
@@ -397,10 +346,10 @@ Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o int
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD 1.60.0, DECISIONS hasta D-069, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, ASSET_PRODUCTION_PIPELINE, LOGISTICS_ARCHITECTURE, GAMEPLAY_LOOP, WORKFLOW, ART_DIRECTION y PROTOTYPE_TESTING.
+1. Consulta README, GDD 1.66.0, DECISIONS hasta D-072, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, ASSET_PRODUCTION_PIPELINE, LOGISTICS_ARCHITECTURE, RESOURCE_AND_MATERIAL_CATALOG, GAMEPLAY_LOOP, WORKFLOW, ART_DIRECTION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama activa.
 2. No repitas la prueba física de APK 0.3.7: ya fue aceptada por el propietario.
-3. La rebanada visual 0.4.0 y la base bilingüe inicial ya están implementadas y pasaron CI Linux/Android ARM64 en run 48904108942; no presentarlas como probadas físicamente.
-4. Próximo paso: instalar la APK 0.4.0 más reciente (run 48904108942) como actualización sobre 0.3.7 en Samsung SM-A035M, sin borrar datos; comprobar cambio de idioma, reinicio, guardado, legibilidad y controles a 1600×720.
+3. La rebanada visual 0.4.0 y la base bilingüe inicial están implementadas. Confirmar la ejecución CI más reciente asociada al HEAD antes de distribuir una APK; no presentarlas como probadas físicamente.
+4. Próximo paso: instalar como actualización sobre 0.3.7 el artefacto Android ARM64 de la ejecución CI más reciente asociada al HEAD de la PR, en Samsung SM-A035M y sin borrar datos; comprobar inicio, cambio de idioma, reinicio, guardado, legibilidad y controles a 1600×720.
 5. Mantén los límites documentados: robot/árbol/máquina son placeholders y la cobertura de localización es parcial; no afirmar que todos los sistemas futuros están traducidos.
 6. Mantén PR #1 en borrador hasta recibir validación física. No fusionar a `main` sin autorización.
 7. Distingue siempre qué está validado por CI y qué se ha probado físicamente.

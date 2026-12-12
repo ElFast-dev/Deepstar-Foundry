@@ -116,26 +116,71 @@ func _validate_csv() -> bool:
 			_fail("Required localization key is missing from CSV: " + required_key)
 			return false
 
-	# Scan uppercase string literals used by the Godot prototype. Localization
-	# identifiers are uppercase; these four are non-UI technical constants.
-	var main_source: String = FileAccess.get_file_as_string("res://scripts/main.gd")
+	# Scan every project GDScript file, including nested script folders.
+	# Localization IDs are uppercase; the listed tokens are technical constants
+	# or literal UI examples rather than translation identifiers.
+	var script_paths: Array[String] = []
+	if not _collect_script_paths("res://scripts", script_paths):
+		return false
+	script_paths.sort()
+
 	var key_regex := RegEx.new()
 	if key_regex.compile('"([A-Z][A-Z0-9_]{2,})"') != OK:
 		_fail("Could not compile localization-key validation expression.")
 		return false
-	var non_translation_tokens := PackedStringArray(["CHANNEL_TYPE", "DBG", "FXAA", "CPU"])
-	for result in key_regex.search_all(main_source):
-		var source_key: String = result.get_string(1)
-		if non_translation_tokens.has(source_key):
-			continue
-		if not seen.has(source_key):
-			_fail("A localization-like identifier used in main.gd is missing from CSV: " + source_key)
+	var non_translation_tokens := PackedStringArray([
+		"CHANNEL_TYPE",
+		"DBG",
+		"FXAA",
+		"CPU",
+		"MINAR"
+	])
+	for script_path in script_paths:
+		var script_source: String = FileAccess.get_file_as_string(script_path)
+		if script_source.is_empty() and FileAccess.get_error() != OK:
+			_fail("Could not read project script: " + script_path)
 			return false
+		for result in key_regex.search_all(script_source):
+			var source_key: String = result.get_string(1)
+			if non_translation_tokens.has(source_key):
+				continue
+			if not seen.has(source_key):
+				_fail(
+					"Localization-like identifier '%s' in %s is missing from CSV."
+					% [source_key, script_path]
+				)
+				return false
 
 	if count < REQUIRED_KEYS.size():
 		_fail("Localization CSV unexpectedly contains too few rows.")
 		return false
 	file.close()
+	return true
+
+
+func _collect_script_paths(directory_path: String, script_paths: Array[String]) -> bool:
+	var directory := DirAccess.open(directory_path)
+	if directory == null:
+		_fail("Could not open project script directory: " + directory_path)
+		return false
+
+	var open_error: Error = directory.list_dir_begin()
+	if open_error != OK:
+		_fail("Could not list project script directory: " + directory_path)
+		return false
+
+	var entry_name: String = directory.get_next()
+	while not entry_name.is_empty():
+		if entry_name != "." and entry_name != "..":
+			if directory.current_is_dir():
+				if not _collect_script_paths(directory_path.path_join(entry_name), script_paths):
+					directory.list_dir_end()
+					return false
+			elif entry_name.ends_with(".gd"):
+				script_paths.append(directory_path.path_join(entry_name))
+		entry_name = directory.get_next()
+
+	directory.list_dir_end()
 	return true
 
 
