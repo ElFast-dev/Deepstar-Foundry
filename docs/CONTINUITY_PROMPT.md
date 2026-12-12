@@ -284,14 +284,14 @@ Los meshes procedurales del robot, árbol y máquina son referencias provisional
 
 ### Hito activo: M1 — recolección manual e inventario persistente
 
-El prototipo elimina los bloques minados y guarda el terreno, pero todavía no entrega objetos al jugador ni dispone de un inventario persistente. Esta es la siguiente dependencia real del primer arco industrial.
+El prototipo elimina el voxel al completar una única barra de progreso y guarda el terreno, pero no entrega objetos al jugador ni dispone de un inventario persistente. También falta aplicar D-021: contenido restante por bloque mineralizado y extracción manual por ciclos/lotes. M1 debe corregir ese comportamiento aprobado, no limitarse a añadir una mochila.
 
 Objetivo de M1:
 `bloque extraíble → operación de minería → recurso obtenido → inventario → guardado → carga`
 
 El alcance se limita a recursos y nombres aprobados. Roca común produce Piedra; Mineral de hierro, Mineral de cobre y Carbón producen sus respectivos objetos. Tierra y grava de la escena 0.4.0 continúan como muestras visuales/técnicas hasta que exista una decisión que les asigne un papel. La Madera se implementará con la tala en M2.
 
-D-021 exige reservas por bloque y extracción por ciclos/lotes: no asumir cantidades finales ni convertir automáticamente cada bloque en una unidad. Los límites, apilamiento y comportamiento de inventario lleno deben quedar definidos antes de codificar el modelo final.
+D-021 exige contenido restante en cada bloque mineralizado y extracción manual por ciclos/lotes: el bloque permanece mientras tenga contenido y desaparece al agotarse. No asumir cantidades finales ni convertir automáticamente cada bloque en una unidad. La cantidad de Piedra de Roca común se debe especificar según D-045. Los límites, apilamiento y comportamiento de inventario lleno también deben definirse antes de codificar el modelo final.
 
 ### Tecnología y arquitectura
 
@@ -341,8 +341,8 @@ Se divide por dependencias, siguiendo el mapa maestro:
 - M1: recolección manual e inventario persistente.
 - M2: tala, fabricación básica y Horno de piedra.
 - M3: Perforadora minera de combustión y yacimiento mínimo para probarla.
-- M4: logística inicial, cuando la integración de R-007 esté aprobada.
-- M5: electrónica temprana y prospección.
+- M4: electrónica temprana y prospección tras la primera perforadora.
+- M5: logística inicial, cuando la integración de R-007 esté aprobada.
 
 No implementar todos los sistemas como una sola entrega.
 

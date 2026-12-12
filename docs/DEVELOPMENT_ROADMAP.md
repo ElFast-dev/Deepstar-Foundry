@@ -58,8 +58,8 @@ El orden sigue las dependencias del primer arco jugable del GDD y de `GAMEPLAY_L
 | M1 | Recolección manual e inventario persistente | Extraer recursos, recibir los objetos correctos y conservarlos al guardar/cargar | **Activo** |
 | M2 | Tala, fabricación básica y Horno de piedra | Obtener Madera, fabricar elementos básicos y procesar los primeros minerales | Siguiente |
 | M3 | Primera Perforadora minera de combustión | Construirla, colocarla, alimentarla y extraer sobre un Yacimiento mineral con buffer persistente | Después de M2 |
-| M4 | Logística inicial | Mover materiales automáticamente con reglas aprobadas | Requiere cerrar la integración de R-007 |
-| M5 | Electrónica temprana y prospección | Dar un uso jugable al cobre mediante el primer sensor, respetando D-047 | Después de la base de recursos |
+| M4 | Electrónica temprana y prospección | Usar los primeros lingotes de cobre en el sensor, respetando D-040 y D-047 | Después de M3 |
+| M5 | Logística inicial | Mover materiales automáticamente con reglas aprobadas | Requiere cerrar la integración de R-007 |
 | M6 | Expansión del mundo y progresión | Ampliar geología, profundidad, biomas, tecnologías y objetivos con calidad y rendimiento coherentes | Por definir cuando el núcleo lo sostenga |
 
 No se asignan números de versión a M1–M6 todavía. El número de una APK se decide cuando el alcance real de ese incremento esté implementado y comprobado; una etiqueta de versión nunca sustituye a los criterios de aceptación.
@@ -82,30 +82,37 @@ No se trata de crear de una vez la mochila definitiva con todos sus menús y mej
    - Mineral de cobre → Mineral de cobre.
    - Carbón → Carbón.
 3. Definir e implementar las reglas de capacidad, apilamiento y desbordamiento del inventario sin fijar cifras de balance por conveniencia técnica.
-4. Integrar la obtención de objetos con la minería manual existente, preservando la selección táctil y la retención de progreso por bloque de D-057.
-5. Guardar y cargar inventario y terreno de forma coherente, evitando duplicar o perder objetos al guardar, cargar, salir o repetir una acción.
-6. Mostrar el inventario con nombres y mensajes en español latinoamericano e inglés.
-7. Añadir pruebas automatizadas para extracción, cantidades, límites, persistencia, errores y traducciones; exportar y comprobar en Android.
+4. Implementar las reservas internas y la extracción manual por ciclos/lotes de D-021 para bloques mineralizados. Cada ciclo reduce el contenido restante; el voxel se retira solo cuando se agota. La cantidad por ciclo y los valores de reserva siguen pendientes de balance.
+5. Integrar el lote obtenido con el inventario, manteniendo la retención de progreso parcial de D-057 y sin conceder dos veces una misma extracción.
+6. Guardar y cargar contenido restante, inventario, recogibles y terreno de forma coherente, evitando duplicar o perder recursos.
+7. Mostrar el inventario con nombres y mensajes en español latinoamericano e inglés.
+8. Añadir pruebas automatizadas para reservas, ciclos, extracción, cantidades, límites, persistencia, errores y traducciones; exportar y comprobar en Android.
 
 **Reglas de alcance de M1:**
 - No añadir minerales ni materiales nuevos.
 - No convertir tierra o grava de la escena de referencia en objetos definitivos por el mero hecho de existir como IDs de prueba.
 - No dar por jugable la tala: el árbol 0.4.0 es decorativo. La obtención de Madera y el módulo de tala se incorporan en M2.
-- No asumir que cada bloque produce una unidad fija. D-021 establece reservas internas y extracción por ciclos/lotes; las cantidades y tasas deben definirse de forma coherente.
+- No asumir que cada bloque produce una unidad fija. D-021 establece reservas internas y extracción por ciclos/lotes: un bloque mineralizado debe poder entregar varios lotes y desaparecer solo al agotarse. Los valores de reserva y de producto por ciclo siguen pendientes.
+- No confundir el contenido restante de un bloque mineralizado con el número de objetos del inventario. D-021 controla el recurso; D-023 controla dónde va el lote producido.
+- La cantidad de Piedra obtenida de Roca común también necesita una regla clara conforme a D-045; no extrapolar automáticamente la reserva mineral de D-021 a toda roca sin especificarlo.
 - No implementar todavía hornos, recetas, perforadoras, cintas, insertadores, tecnologías ni el escáner como parte de M1.
 - No cambiar el funcionamiento aprobado de D-057 ni la persistencia de terreno validada para introducir el inventario.
 
 **Subentregas internas, en este orden:**
-- **M1-A — Contrato de objetos e inventario:** IDs, datos de objetos, reglas de apilamiento/capacidad, resultado al llenar el inventario y reglas de persistencia. Incluye comparar las alternativas de [INVENTORY_DESIGN_PROPOSAL.md](INVENTORY_DESIGN_PROPOSAL.md) y ejecutar una prueba técnica de persistencia antes de elegir el formato.
-- **M1-B — Modelo e integración:** sistema de inventario independiente de la interfaz y conexión con el resultado de la minería.
-- **M1-C — Guardado y recuperación:** carga/guardado coherente con el terreno y protección contra duplicación/pérdida.
-- **M1-D — Interfaz y localización:** visualización mínima utilizable, textos bilingües y estados claros.
-- **M1-E — Verificación:** pruebas CI, exportación Android y aceptación de las interacciones en el dispositivo objetivo.
+- **M1-A — Contrato de recursos, objetos e inventario:** IDs estables, mapeo bloque→producto, significado del contenido restante, ciclos/lotes de D-021, cantidad de Piedra según D-045, apilamiento/capacidad y comportamiento D-023. No fijar cifras sin aprobación.
+- **M1-B — Modelo de datos:** catálogo de objetos e inventario independientes de la interfaz; API para añadir, retirar y consultar lotes.
+- **M1-C — Integración de minería:** extracción repetible por ciclos, consumo del contenido restante, bloque agotado, concesión idempotente y recogibles del mundo.
+- **M1-D — Persistencia:** prueba técnica y guardado/carga coherente de reservas, inventario, recogibles y terreno; recuperación ante interrupciones.
+- **M1-E — Interfaz y localización:** visualización mínima utilizable, textos bilingües y estados claros.
+- **M1-F — Verificación:** pruebas CI, exportación Android y aceptación de las interacciones en el dispositivo objetivo.
 
 No se comienza M1-B hasta que M1-A resuelva las reglas que afectan a la experiencia del jugador. Los detalles técnicos reversibles se resolverán durante la implementación.
 
 **Criterios de cierre de M1:**
-- Cada bloque compatible entrega el objeto correcto y la cantidad determinada por las reglas aprobadas.
+- Los bloques mineralizados entregan lotes de acuerdo con sus reservas; permanecen mientras tengan contenido y desaparecen al agotarse.
+- La extracción manual conserva el avance parcial D-057 y no entrega dos veces un mismo ciclo.
+- Roca común produce Piedra con la cantidad definida para ese material, sin confundirla con la reserva de mena.
+- Cada lote entrega el objeto correcto y la cantidad determinada por las reglas aprobadas.
 - No se crean objetos duplicados ni se pierden objetos al guardar/cargar o repetir una acción.
 - El inventario conserva su estado entre sesiones.
 - Los casos de capacidad completa tienen un comportamiento definido y comprobado.
@@ -144,15 +151,15 @@ Debe incluir, en el orden que determine su especificación:
 
 `FIRST_MINING_DRILL_PROPOSAL.md` sigue siendo una propuesta por completar. No tratar como aprobados los valores, dimensiones, recetas, consumo o tasas que todavía estén marcados como recomendación.
 
-### M4 — Logística inicial
+### M4 — Electrónica temprana y prospección
+
+Después de la primera extracción automatizada y de producir los primeros lingotes de cobre, implementar el uso temprano del cobre y el sensor inicial conforme a D-040 y D-047. El primer sensor debe señalar zona/dirección probable e intensidad aproximada, no revelar coordenadas, profundidad ni reservas ocultas. El sensor no debe retrasar la primera perforadora ni exigir implementar el mapa estratégico completo.
+
+### M5 — Logística inicial
 
 Las decisiones D-048 a D-054 proporcionan una base para cintas, puertos y arbitraje. Sin embargo, R-007 sigue pendiente de integración/aprobación. La primera perforadora debe poder funcionar con su buffer y recogida manual; no debe quedar bloqueada por la logística.
 
 Antes de implementar la cadena automática se cierra su alcance: qué máquinas entran, qué transferencias se prueban y qué queda aplazado. No es necesario implementar toda la arquitectura logística de una vez.
-
-### M5 — Electrónica temprana y prospección
-
-Con el inventario y la primera fundición disponibles, desarrollar el uso temprano del cobre y el sensor inicial conforme a D-040 y D-047. El primer sensor debe señalar zona/dirección probable e intensidad aproximada, no revelar coordenadas, profundidad ni reservas ocultas.
 
 ### M6 — Expansión
 

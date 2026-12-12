@@ -11,7 +11,7 @@ Este documento define el problema del primer inventario y recomienda una arquite
 
 El primer objetivo jugable es:
 
-`bloque del terreno → extracción → lote de recurso → inventario o recogible del mundo → guardado → carga`
+`bloque con contenido restante → ciclo de extracción → lote de recurso → inventario o recogible del mundo → guardado → carga`
 
 El inventario debe servir primero para recoger recursos y, después, como fuente común para fabricación manual (D-035), módulos del robot, combustible y suministro de máquinas. No se va a construir todavía un sistema de almacenamiento industrial completo.
 
@@ -155,9 +155,13 @@ La representación visual del recogible (modelo, bolsa, fragmentos, contenedor o
 
 ### Cantidad extraída y reservas del bloque
 
-El sistema de inventario acepta lotes de cualquier cantidad, pero **no determina el rendimiento de la minería**.
+El inventario recibe lotes y no decide cuánto material existe. **La extracción debe respetar D-021:** cada bloque mineralizado tiene contenido restante; la minería manual trabaja por ciclos/lotes; cada ciclo completado consume contenido y entrega el lote correspondiente; el voxel permanece mientras tenga contenido y desaparece al agotarse.
 
-La cantidad debe proceder del sistema de reservas y ciclos de D-021. No implementar la regla simplista "un bloque roto = un objeto" como balance definitivo. Antes de conectar la minería, se debe definir cómo el progreso de la acción manual consume contenido restante y en qué momento se entrega el lote. Los tiempos actuales de `MINING_PROFILES` son datos provisionales del prototipo y no sustituyen esa especificación.
+El avance parcial de un ciclo debe seguir respetando D-057: se conserva por bloque durante cinco segundos desde la última interacción. Al completar un lote, la operación empieza el siguiente ciclo sin conceder de nuevo el lote anterior. No se implementa la regla simplista «un bloque roto = un objeto» como balance definitivo.
+
+Los valores de contenido restante, tamaño del lote, tiempo de ciclo y cantidad de objetos por lote siguen pendientes. Se podrán utilizar fixtures numéricos exclusivamente en pruebas automatizadas; no deben presentarse al jugador ni incorporarse al balance como valores aprobados.
+
+**Roca común requiere tratamiento explícito separado:** D-045 confirma que produce Piedra, pero no autoriza a copiar sin análisis el modelo de reserva mineral de D-021. La cantidad de Piedra por extracción debe quedar especificada en M1-A. Los tiempos actuales de `MINING_PROFILES` son datos provisionales del prototipo y no sustituyen esa especificación.
 
 ---
 
@@ -238,7 +242,10 @@ La interfaz se refinará con la prueba Android, con áreas táctiles suficientem
 ### Integración con recogida
 - Roca común genera Piedra.
 - Mineral de hierro, Mineral de cobre y Carbón generan sus objetos aprobados.
-- El resultado solo se concede si la extracción realmente se completa.
+- El resultado solo se concede cuando un ciclo de extracción realmente se completa.
+- Los bloques mineralizados siguen presentes mientras su contenido restante sea positivo y desaparecen al llegar a cero.
+- Cada lote reduce el contenido una sola vez; reintentar, recargar o duplicar un evento no repite la recompensa.
+- El avance parcial de un ciclo respeta los cinco segundos de retención D-057.
 - Al llenar parcialmente la mochila, el sobrante se conserva como recogible.
 - Acercarse al recogible transfiere lo posible; el sobrante sigue existiendo.
 - No se generan dos recogibles ni se concede dos veces el mismo lote ante eventos duplicados.
@@ -266,7 +273,8 @@ La interfaz se refinará con la prueba Android, con áreas táctiles suficientem
 | Modelo de capacidad | Ranuras con pilas; no peso/volumen | Recomendado; pendiente de aprobación |
 | Número de ranuras | Determinar con una prueba del primer arco y espacio real de UI | Abierto |
 | Máximo de pila | Configurable por objeto; no fijar valores antes de probar | Abierto |
-| Lote manual | Determinado por reservas/ciclos D-021, no por una regla rígida de un objeto por bloque | Abierto |
+| Contenido restante y lote manual | Ciclos/lotes D-021; desaparición del bloque al agotarse; valores pendientes | Abierto |
+| Piedra de roca común | Definir cantidad conforme a D-045, sin extrapolar sin más D-021 | Abierto |
 | Inventario parcialmente lleno | Añadir lo que cabe y dejar el resto en el mundo | Recomendado |
 | Recogibles cercanos | Una pila lógica por tipo/cantidad, con fusión controlada | Recomendado |
 | Persistencia | Prueba técnica de consistencia entre terreno y estado de partida antes de elegir formato | Bloqueador técnico de M1-C |
