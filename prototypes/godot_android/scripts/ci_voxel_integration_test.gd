@@ -262,6 +262,42 @@ func _test_transaction_coordinator(
 		coordinator.free()
 		return false
 
+	# First prove that both seeded metadata entries can be read from a newly opened
+	# terrain/SQLite stream before any mining transaction changes either voxel.
+	terrain.free()
+	voxel_tool = null
+	await process_frame
+	await process_frame
+	var seed_reload_stream: Resource = _create_sqlite_stream()
+	if seed_reload_stream == null:
+		push_error("Could not reopen SQLite after saving the initial mineral metadata.")
+		coordinator.free()
+		return false
+	var seed_reload_terrain: Node3D = _create_terrain(library, mesher, generator, seed_reload_stream)
+	if seed_reload_terrain == null:
+		push_error("Could not recreate VoxelTerrain for the initial metadata round-trip.")
+		coordinator.free()
+		return false
+	root.add_child(seed_reload_terrain)
+	terrain = seed_reload_terrain
+	voxel_tool = terrain.call("get_voxel_tool")
+	voxel_tool.set("channel", type_channel)
+	if not await _wait_until_area_is_editable(voxel_tool, AREA_TO_TEST, 360):
+		push_error("Initial metadata round-trip terrain did not load the fixture area.")
+		coordinator.free()
+		return false
+	var seed_reload_first: Variant = voxel_tool.call("get_voxel_metadata", first_position)
+	var seed_reload_depleted: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	if (
+		int(voxel_tool.call("get_voxel", first_position)) != 6
+		or int(voxel_tool.call("get_voxel", depleted_position)) != 6
+		or not _metadata_matches(seed_reload_first, {"deepstar": first_before})
+		or not _metadata_matches(seed_reload_depleted, {"deepstar": depleted_before})
+	):
+		push_error("Initial SQLite reload did not restore both ore metadata entries. First=%s Depleted=%s" % [str(seed_reload_first), str(seed_reload_depleted)])
+		coordinator.free()
+		return false
+
 	var inventory: RefCounted = INVENTORY_SCRIPT.new()
 	var inventory_config: Dictionary = inventory.call("configure", 2, stack_limits)
 	if not bool(inventory_config.get("ok", false)):
