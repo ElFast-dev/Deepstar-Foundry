@@ -1047,6 +1047,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - Se aclara que el estado físico, la logística, la energía y los subproductos son atributos o salidas transversales, no etapas obligatorias.
 - Se corrige la propuesta de cemento: la cal es una ruta independiente y el clínker puede quedar abstraído dentro del proceso de cemento.
 - Se añade una matriz preliminar de prioridades de recursos y una comprobación de dependencias con el primer ciclo industrial, sin aprobar nuevos recursos ni recetas.
+- Se armonizan las descripciones del arranque con D-070: Mineral de hierro/Mineral de cobre como recursos y Roca común (bloque) → Piedra (producto).
 - Se afinan candidatos bilingües para cobre, circuitos electrónicos, alambres/cables, barras/varillas, perfiles y níquel. R-021 sigue pendiente de aprobación; no se aprueban materiales ni recetas nuevas.
 
 ### Revisión 1.64.0 — 11 de diciembre de 2026
