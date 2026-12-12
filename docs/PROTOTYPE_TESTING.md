@@ -93,14 +93,14 @@ El joystick se conserva porque el propietario lo considera funcional, pero no se
 
 | ID | Perfil | Tiempo base provisional |
 |---:|---|---:|
-| 1 | Piedra | 1,6 s |
+| 1 | Roca común (produce Piedra) | 1,6 s |
 | 2 | Tierra | 0,55 s |
 | 3 | Grava | 0,9 s |
-| 4 | Mena de carbón | 2,0 s |
-| 5 | Mena de cobre | 2,2 s |
-| 6 | Mena de hierro | 2,6 s |
+| 4 | Carbón | 2,0 s |
+| 5 | Mineral de cobre | 2,2 s |
+| 6 | Mineral de hierro | 2,6 s |
 
-La escena sigue generando únicamente piedra ID 1. Los demás perfiles son datos preparados, no materiales ya disponibles en el mundo. Drops, inventario, herramientas, mejoras y modificadores todavía no están implementados.
+La escena sigue generando únicamente **Roca común** (ID 1); el objeto que produce al agotarse se denomina **Piedra**. Los demás perfiles son datos preparados, no materiales ya disponibles en el mundo. Drops, inventario, herramientas, mejoras y modificadores todavía no están implementados.
 
 ## 5. Panel DBG
 
