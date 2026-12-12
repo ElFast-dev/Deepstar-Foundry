@@ -186,7 +186,7 @@ func _run_test() -> void:
 
 	var before_corrupt_restore: Dictionary = restored.call("to_snapshot")
 	var fractional_snapshot: Dictionary = parsed_value.duplicate(true)
-	fractional_snapshot["slots"][0]["quantity"] = 1.5
+	fractional_snapshot["slots"][1]["quantity"] = 1.5
 	var fractional_restore: Dictionary = restored.call("restore_snapshot", fractional_snapshot)
 	if bool(fractional_restore.get("ok", true)):
 		_fail("A fractional slot quantity must be rejected during restore.")
@@ -196,7 +196,7 @@ func _run_test() -> void:
 		return
 
 	var unknown_snapshot: Dictionary = parsed_value.duplicate(true)
-	unknown_snapshot["slots"][0]["item_id"] = "unregistered_item"
+	unknown_snapshot["slots"][1]["item_id"] = "unregistered_item"
 	var unknown_restore: Dictionary = restored.call("restore_snapshot", unknown_snapshot)
 	if bool(unknown_restore.get("ok", true)):
 		_fail("A snapshot containing an unknown item ID must be rejected.")
@@ -206,7 +206,7 @@ func _run_test() -> void:
 		return
 
 	var oversized_snapshot: Dictionary = parsed_value.duplicate(true)
-	oversized_snapshot["slots"][0]["quantity"] = 6
+	oversized_snapshot["slots"][1]["quantity"] = 6
 	var oversized_restore: Dictionary = restored.call("restore_snapshot", oversized_snapshot)
 	if bool(oversized_restore.get("ok", true)):
 		_fail("A stack larger than the configured limit must be rejected.")

@@ -341,4 +341,4 @@ La implementación de datos se separa deliberadamente del balance:
 
 La prueba automatizada ci_inventory_model_test.gd se incorpora a CI para comprobar el catálogo, el mapeo voxel→objeto, la exclusión de Tierra/Grava, apilamiento, inserción parcial, retirada atómica, normalización de números enteros procedentes de JSON y rechazo de datos corruptos. Su aprobación no implica todavía que el inventario esté conectado a la minería, a la interfaz ni al guardado real de una partida.
 
-**Estado:** infraestructura M1-B en desarrollo; valores de balance y conexión al juego siguen pendientes.
+**Estado:** catálogo e inventario base implementados y probados en CI, run `48930868336` (Linux y Android ARM64 SUCCESS). La prueba cubre también rechazo de valores fraccionarios, IDs no registrados y pilas por encima del límite. Los valores de balance, la conexión al juego y la persistencia de partida integrada siguen pendientes.
