@@ -1,7 +1,7 @@
 # Catálogo de recursos y materiales — Deepstar Foundry
 
 > Estado: documento de trabajo para R-021; propuesta, no catálogo definitivo.
-> GDD de referencia: 1.65.0. Decisiones base: D-036, D-037, D-045, D-070, D-071 y D-072.
+> GDD de referencia: 1.66.0. Decisiones base: D-036, D-037, D-045, D-070, D-071 y D-072.
 > Idiomas: español latinoamericano (es-419) e inglés (en).
 
 ## 1. Propósito
