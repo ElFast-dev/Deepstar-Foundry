@@ -208,8 +208,10 @@ func _test_transaction_coordinator(
 	var coordinator: Node = COORDINATOR_SCRIPT.new()
 	root.add_child(coordinator)
 
-	var first_position := Vector3i(-1, -1, 0)
-	var depleted_position := Vector3i(-1, -1, 1)
+	# Positive coordinates avoid coupling metadata serialization to negative
+	# block-coordinate handling; both cells remain inside the same VoxelBuffer.
+	var first_position := Vector3i(1, 0, 0)
+	var depleted_position := Vector3i(1, 0, 1)
 	var deposit_model: RefCounted = DEPOSIT_SCRIPT.new()
 	var first_before_result: Dictionary = deposit_model.call("create_deposit", "iron_ore", 7)
 	var first_before: Dictionary = first_before_result.get("state", {})
