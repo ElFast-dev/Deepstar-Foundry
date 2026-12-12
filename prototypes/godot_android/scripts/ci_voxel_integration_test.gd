@@ -238,9 +238,27 @@ func _test_transaction_coordinator(
 	voxel_tool.call("set_voxel_metadata", first_position, {"deepstar": first_before})
 	voxel_tool.call("set_voxel", depleted_position, 6)
 	voxel_tool.call("set_voxel_metadata", depleted_position, {"deepstar": depleted_before})
+	var first_seed_metadata: Variant = voxel_tool.call("get_voxel_metadata", first_position)
+	var depleted_seed_metadata: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	if (
+		not _metadata_matches(first_seed_metadata, {"deepstar": first_before})
+		or not _metadata_matches(depleted_seed_metadata, {"deepstar": depleted_before})
+	):
+		push_error("Initial voxel metadata assignment failed. First=%s Depleted=%s" % [str(first_seed_metadata), str(depleted_seed_metadata)])
+		coordinator.free()
+		return false
 	var seed_tracker: Object = terrain.call("save_modified_blocks")
 	if seed_tracker == null or not await _wait_for_save(seed_tracker, 600):
 		push_error("Could not save the initial real iron-ore voxel fixtures.")
+		coordinator.free()
+		return false
+	var first_saved_metadata: Variant = voxel_tool.call("get_voxel_metadata", first_position)
+	var depleted_saved_metadata: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	if (
+		not _metadata_matches(first_saved_metadata, {"deepstar": first_before})
+		or not _metadata_matches(depleted_saved_metadata, {"deepstar": depleted_before})
+	):
+		push_error("Metadata was lost immediately after the initial SQLite save. First=%s Depleted=%s" % [str(first_saved_metadata), str(depleted_saved_metadata)])
 		coordinator.free()
 		return false
 
@@ -347,7 +365,16 @@ func _test_transaction_coordinator(
 		or not bool(disk_metadata.get("ok", false))
 		or int(disk_metadata.get("state", {}).get("remaining", -1)) != 4
 	):
-		push_error("The new VoxelTerrain did not restore the saved mining metadata from SQLite.")
+		push_error("The new VoxelTerrain did not restore the first mining metadata from SQLite.")
+		coordinator.free()
+		return false
+	var depleted_disk_voxel_id: int = int(voxel_tool.call("get_voxel", depleted_position))
+	var depleted_disk_metadata: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	if (
+		depleted_disk_voxel_id != 6
+		or not _metadata_matches(depleted_disk_metadata, {"deepstar": depleted_before})
+	):
+		push_error("The new VoxelTerrain did not restore the second mineral metadata from SQLite. Voxel=%d Metadata=%s" % [depleted_disk_voxel_id, str(depleted_disk_metadata)])
 		coordinator.free()
 		return false
 
