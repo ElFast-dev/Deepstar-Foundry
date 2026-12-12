@@ -24,10 +24,10 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 Archivos principales verificados en esta rama:
 
-- `README.md`: GDD 1.60.0.
-- `docs/GDD.md`: versión 1.60.0.
-- `docs/DECISIONS.md`: decisiones confirmadas hasta D-069.
-- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con ocho nombres canónicos aprobados por D-068 y D-069; R-019 añade una propuesta de vocabulario para recursos, geología, carbón, materiales procesados y componentes. Sigue pendiente de aprobación; no modificar el CSV de 118 claves hasta cerrar los nombres. La propuesta recomienda «depósito mineral» como término general y «veta» para una morfología concreta, pero D-046 ya usa «veta» con un alcance amplio; no cambiar esa decisión sin aprobación.
+- `README.md`: GDD 1.61.0.
+- `docs/GDD.md`: versión 1.61.0.
+- `docs/DECISIONS.md`: decisiones confirmadas hasta D-070; R-020 queda pendiente.
+- `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con ocho nombres canónicos aprobados por D-068 y D-069; R-019 se aprobó parcialmente con D-070: Mineral de hierro / Iron ore, Mineral de cobre / Copper ore, Carbón / Coal, Roca común / Common rock, Piedra / Stone y Madera / Wood. Las claves existentes `BLOCK_STONE_NAME` y `ORE_COAL_NAME` muestran Roca común y Carbón; las 118 claves y sus IDs se mantienen. R-020 propone aclarar depósito/veta/manto/afloramiento, pero está pendiente y no cambia D-046. La propuesta recomienda «depósito mineral» como término general y «veta» para una morfología concreta, pero D-046 ya usa «veta» con un alcance amplio; no cambiar esa decisión sin aprobación.
 - `docs/ASSET_PRODUCTION_PIPELINE.md`: flujo profesional de producción de assets.
 - `docs/FIRST_MINING_DRILL_PROPOSAL.md`: propuesta de la primera perforadora; el reparto rotativo de cuatro columnas está confirmado por D-066.
 - `docs/GAMEPLAY_LOOP.md`: ciclo de juego y progresión; revisar su versión actual al iniciar.
@@ -58,7 +58,7 @@ Enlaces principales:
 
 **Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.7 fue aceptada físicamente por el propietario el 11 de diciembre de 2026. D-062 fija el robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 y D-065 establecen la cuadrícula universal de 1 m y rotación en pasos de 90°; D-066 confirma extracción rotativa en cuatro columnas; D-067 define español latinoamericano e inglés; D-068 aprueba Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace; D-069 aprueba Cinta transportadora / Conveyor belt, Insertador / Inserter, Divisor de cintas / Conveyor splitter, Carril / Lane e Insertador a combustión / Burner inserter. La normalización de recursos (Mineral de hierro, Mineral de cobre, Carbón, Roca común, Piedra, depósitos, vetas y afloramientos) sigue pendiente de aprobación; no modificar el CSV hasta confirmarla. La rama `feature/visual-slice-040` contiene la primera rebanada visual 0.4.0 y una base de localización de 118 claves. GitHub Actions run `48897520489` pasó CI Linux y Android ARM64; artefacto [APK 0.4.0 bilingüe](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48897520489/artifacts/16580512451), ID `16580512451`, 31.664.543 bytes, caduca el 25 de diciembre de 2026 a las 18:26:01 hora de Panamá. La prueba física en Samsung SM-A035M sigue pendiente. PR #1 permanece abierta en borrador y `main` sigue intacta.
 
-Al iniciar el nuevo chat, consulta primero README, GDD 1.60.0, DECISIONS, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ART_DIRECTION, ASSET_PRODUCTION_PIPELINE, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama de trabajo vigente. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
+Al iniciar el nuevo chat, consulta primero README, GDD 1.61.0, DECISIONS, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ART_DIRECTION, ASSET_PRODUCTION_PIPELINE, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama de trabajo vigente. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
 ---
 
