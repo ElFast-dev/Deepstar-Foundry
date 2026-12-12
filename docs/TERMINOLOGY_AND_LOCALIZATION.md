@@ -1,6 +1,6 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; catorce nombres canónicos iniciales aprobados por D-068, D-069 y D-070. R-019 queda aprobado parcialmente por D-070 y D-071: se aceptan los seis nombres de recursos y la convención geológica/prospección. El CSV conserva 118 claves y los IDs técnicos.
+> **Estado:** requisito bilingüe confirmado; catorce nombres canónicos iniciales aprobados por D-068, D-069 y D-070; D-071 aprueba además la convención geológica/prospección y la etiqueta «Contenido restante / Remaining contents». R-019 queda aprobado en nomenclatura por D-070 y D-071; R-021 mantiene pendiente la selección de otros materiales y recetas. El CSV conserva 118 claves y los IDs técnicos.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
