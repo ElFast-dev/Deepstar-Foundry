@@ -310,11 +310,11 @@ D-070 aprueba los nombres Mineral de hierro / Iron ore, Mineral de cobre / Coppe
 
 El Servicio Geológico Mexicano distingue recursos metálicos, rocas/minerales industriales y combustibles fósiles; define la mena como el mineral del que se extrae un elemento útil y clasifica el carbón dentro de combustibles fósiles. La RAE/ASALE también define «mena» como el mineral del que se extrae un metal tal y como aparece en el yacimiento. Por claridad de interfaz, la propuesta prefiere «Mineral de hierro/cobre» y reserva «mena» para texto técnico. «Carbón» no debe llamarse «mineral de carbón» en contenido nuevo.
 
-R-020 propone usar **Yacimiento mineral / Mineral deposit** como nombre visible general en español latinoamericano e inglés para el cuerpo geológico que contiene mineralización. El Servicio Geológico Mexicano reconoce «depósito de minerales» y «yacimiento mineral» como denominaciones equivalentes; Codelco también usa «yacimiento» en su glosario, por lo que se recomienda «Yacimiento mineral» en la interfaz. Se propone reservar **Veta / Vein** para una morfología alargada relacionada con fracturas, **Manto de carbón / Coal seam** para una formación tabular y **Afloramiento / Outcrop** para la parte expuesta.
+D-071 establece **Yacimiento mineral / Mineral deposit** como nombre visible general en español latinoamericano e inglés para el cuerpo geológico que contiene mineralización. El Servicio Geológico Mexicano reconoce «depósito de minerales» y «yacimiento mineral» como denominaciones equivalentes; Codelco también usa «yacimiento» en su glosario, por lo que se adopta «Yacimiento mineral» en la interfaz. Se reserva **Veta / Vein** para una morfología alargada relacionada con fracturas, **Manto de carbón / Coal seam** para una formación tabular y **Afloramiento / Outcrop** para la parte expuesta.
 
-R-020 también propone distinguir **Indicio geológico / Geological clue** para las pistas visibles del terreno y **Anomalía de prospección / Prospecting anomaly** para la señal indirecta del escáner. De acuerdo con D-047, la primera señal solo indica una zona/dirección probable e intensidad aproximada; no debe presentarse como «Yacimiento encontrado» ni revelar coordenadas exactas, profundidad o reserva. Una anomalía puede orientar la búsqueda, pero no confirma por sí sola la presencia, composición ni cantidad de un depósito.
+D-071 también establece **Indicio geológico / Geological clue** para las pistas visibles del terreno y **Anomalía de prospección / Prospecting anomaly** para la señal indirecta del escáner. De acuerdo con D-047, la primera señal solo indica una zona/dirección probable e intensidad aproximada; no debe presentarse como «Yacimiento encontrado» ni revelar coordenadas exactas, profundidad o reserva. Una anomalía puede orientar la búsqueda, pero no confirma por sí sola la presencia, composición ni cantidad de un depósito.
 
-La propuesta distingue ocurrencia mineral, yacimiento, recurso mineral, reserva mineral en sentido económico, reserva interna del bloque (contador de juego según D-021) y cantidad accesible. La reserva interna por bloque es una abstracción de jugabilidad y no una certificación minera profesional. Para la interfaz se recomienda «Contenido restante / Remaining contents» al mostrar el contador de un bloque, evitando que el jugador confunda ese valor con una reserva minera económicamente recuperable. D-046 ya utiliza «depósito mineral» como término general. D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» con un alcance más amplio. D-071 aprueba esta convención visible y armoniza la nomenclatura futura sin cambiar las mecánicas de D-046/D-047 ni reescribir decisiones históricas.
+La propuesta distingue ocurrencia mineral, yacimiento, recurso mineral, reserva mineral en sentido económico, reserva interna del bloque (contador de juego según D-021) y cantidad accesible. La reserva interna por bloque es una abstracción de jugabilidad y no una certificación minera profesional. Para la interfaz se utiliza «Contenido restante / Remaining contents» al mostrar el contador de un bloque, evitando que el jugador confunda ese valor con una reserva minera económicamente recuperable. D-046 ya utiliza «depósito mineral» como término general. D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» con un alcance más amplio. D-071 aprueba esta convención visible y armoniza la nomenclatura futura sin cambiar las mecánicas de D-046/D-047 ni reescribir decisiones históricas.
 
 También deben mantenerse diferenciados:
 - Roca común / piedra extraída.
@@ -977,7 +977,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - Se amplía R-020 con «Yacimiento mineral / Mineral deposit» como nombre visible recomendado para el cuerpo geológico.
 - Se distinguen indicios geológicos visibles, anomalías indirectas de prospección y yacimientos confirmados.
 - Se aclara la diferencia entre ocurrencia mineral, recurso, reserva económica, reserva interna por bloque y cantidad accesible; se propone «Contenido restante / Remaining contents» como etiqueta clara del contador de un bloque.
-- R-020 sigue pendiente de aprobación; no se modifican D-046, D-047 ni las reglas de generación/prospección.
+- D-071 aprueba la nomenclatura de R-020; no se modifican D-046, D-047 ni las reglas de generación/prospección.
 
 ### Revisión 1.61.0 — 11 de diciembre de 2026
 
@@ -985,7 +985,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - Se distingue el bloque Roca común del producto extraído Piedra, y el recurso combustible Carbón de las menas metálicas.
 - Se actualiza el catálogo inicial y la nomenclatura vigente para reflejar D-070.
 - El CSV conserva sus 118 claves e IDs técnicos; se corrigen las etiquetas existentes de roca común y carbón y se amplía su prueba de localización.
-- Se incorpora R-020 como propuesta pendiente para precisar depósito mineral, veta, manto y afloramiento, sin reescribir D-046.
+- Se formaliza R-020 mediante D-071: yacimiento mineral, veta, manto, afloramiento, indicios, anomalías y contenido restante, sin reescribir D-046.
 
 ### Revisión 1.60.0 — 11 de diciembre de 2026
 
