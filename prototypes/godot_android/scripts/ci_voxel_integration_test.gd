@@ -223,6 +223,9 @@ func _test_transaction_coordinator(
 	var depleted_before: Dictionary = depleted_before_result.get("state", {})
 	var depleted_after_result: Dictionary = deposit_model.call("consume_cycle", depleted_before, 3)
 	var depleted_after: Dictionary = depleted_after_result.get("state", {})
+	if not _test_voxel_metadata_serializer(first_before, depleted_before):
+		coordinator.free()
+		return false
 	if (
 		not bool(first_before_result.get("ok", false))
 		or not bool(first_after_result.get("ok", false))
@@ -678,6 +681,42 @@ func _remove_previous_test_database() -> void:
 	for path in paths:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
+
+
+func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dictionary) -> bool:
+	if not ClassDB.class_exists("VoxelBuffer") or not ClassDB.class_exists("VoxelBlockSerializer"):
+		push_error("VoxelBuffer or VoxelBlockSerializer is unavailable for the metadata codec test.")
+		return false
+	var source_buffer: Object = ClassDB.instantiate("VoxelBuffer")
+	var restored_buffer: Object = ClassDB.instantiate("VoxelBuffer")
+	if source_buffer == null or restored_buffer == null:
+		push_error("Could not instantiate buffers for the metadata codec test.")
+		return false
+	source_buffer.call("create", 16, 16, 16)
+	restored_buffer.call("create", 16, 16, 16)
+	var first_local_position := Vector3i(0, 0, 1)
+	var second_local_position := Vector3i(1, 0, 1)
+	source_buffer.call("set_voxel_metadata", first_local_position, {"deepstar": first_state})
+	source_buffer.call("set_voxel_metadata", second_local_position, {"deepstar": second_state})
+	var compression_none: int = ClassDB.class_get_integer_constant("VoxelBlockSerializer", "COMPRESSION_NONE")
+	var encoded: PackedByteArray = VoxelBlockSerializer.serialize_to_byte_array(source_buffer, compression_none)
+	if encoded.is_empty():
+		push_error("VoxelBlockSerializer returned an empty metadata payload.")
+		return false
+	VoxelBlockSerializer.deserialize_from_byte_array(encoded, restored_buffer, false)
+	var restored_first: Variant = restored_buffer.call("get_voxel_metadata", first_local_position)
+	var restored_second: Variant = restored_buffer.call("get_voxel_metadata", second_local_position)
+	if (
+		not _metadata_matches(restored_first, {"deepstar": first_state})
+		or not _metadata_matches(restored_second, {"deepstar": second_state})
+	):
+		push_error(
+			"VoxelBlockSerializer lost sibling metadata before SQLite was involved. First=%s Second=%s"
+			% [str(restored_first), str(restored_second)]
+		)
+		return false
+	print("Deepstar Foundry voxel metadata serializer test passed: two adjacent dictionary entries survived.")
+	return true
 
 
 func _metadata_matches(actual: Variant, expected: Dictionary) -> bool:
