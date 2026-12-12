@@ -173,7 +173,33 @@ Estas convenciones refinan los nombres candidatos de R-021; no aprueban objetos 
 
 Antes de aprobarlo, documentar: nombre canónico español/inglés; entidad natural de origen; tipo y estado de materia; forma del mundo y objeto obtenido; método de extracción; máquinas compatibles; proceso y entradas/salidas; función concreta y consumidores; etapa de progresión; alternativas; almacenamiento/transporte; subproductos o residuos; identidad visual; e impacto en generación, balance y rendimiento. Añadir además qué decisión jugable aporta y por qué no basta una alternativa más sencilla.
 
-## 7. Referencias y alcance
+## 7. Prueba de consistencia con el primer ciclo industrial
+
+La taxonomía y los materiales candidatos deben respetar el ciclo inicial ya establecido por las decisiones del proyecto. Este apartado es una comprobación de dependencias, no una receta aprobada.
+
+| Sistema | Restricción de diseño ya establecida | Consecuencia para R-021 |
+|---|---|---|
+| Extracción manual inicial | El Módulo de minería puede extraer Mineral de hierro, Mineral de cobre, Carbón y Roca común; el Módulo de tala obtiene Madera (D-032 y D-039). | Los nombres aprobados de recursos y productos deben mantenerse. No inventar una nueva herramienta o recurso intermedio para estas acciones básicas. |
+| Primer combustible | La Madera está disponible al inicio y puede alimentar directamente el Horno de piedra (D-033 y D-034). | La primera fundición no puede exigir carbón, electricidad, coque ni un combustible preparado. |
+| Primer procesamiento | El primer horno convierte mineral metálico en lingotes (D-027), con madera como combustible inicial. | No añadir trituración, concentración o refinado previo de hierro/cobre como requisito sin una ventaja jugable aprobada. |
+| Primera perforadora | La perforadora minera de combustión utiliza combustible inicial, perfora verticalmente y trabaja sin conexión logística obligatoria; también excava Roca común y guarda Piedra y menas en su buffer (D-043 a D-045). | Su receta debe evitar ciclos: no puede requerir un producto que solo ella misma produce. La composición exacta sigue pendiente; R-021 no añade materiales ni componentes a esa receta. |
+| Cobre y electrónica temprana | El cobre debe dar lugar a sensores y componentes electrónicos para módulos del robot antes de la red eléctrica (D-040 y D-047). | Mantener la rama electrónica como uso temprano con identidad propia. No exigir una red eléctrica para que exista electrónica básica. |
+| Carbón | El carbón existe desde la generación; el jugador puede encontrarlo mediante exploración y el módulo inicial puede extraerlo si lo alcanza (D-033, D-038 y D-039). | «Primera expansión» describe el ritmo de descubrimiento, no un bloqueo tecnológico. No hacer aparecer depósitos al desbloquear una receta. |
+| Logística inicial | Las cintas básicas no consumen electricidad ni combustible (D-048); los insertadores de combustión tienen alimentación separada (D-049). | No tratar la cinta como una máquina eléctrica ni mezclar combustible de insertador con el flujo normal de objetos. La integración de la primera cadena logística se mantiene pendiente donde corresponda. |
+
+### Orden recomendado de dependencias, sin fijar recetas
+
+1. Recolección manual de Madera, Piedra y minerales accesibles.
+2. Construcción/obtención de un Horno de piedra que no dependa de lingotes todavía inexistentes.
+3. Fundición inicial directa con Madera para obtener Lingote de hierro y Lingote de cobre.
+4. Fabricación manual de los componentes estrictamente necesarios para construir la primera perforadora, sin estación física obligatoria para las recetas básicas (D-035).
+5. Puesta en marcha de la perforadora con combustible disponible al inicio; extracción vertical de Roca común y mineral y recogida manual del buffer.
+6. Desarrollo paralelo del uso electrónico del cobre para el sensor de prospección y módulos del robot.
+7. Expansión logística y de combustibles en el momento que resulte útil; no convertir la cinta o el insertador en prerequisitos para comprobar que la perforadora automatiza la extracción.
+
+**Recomendación de progresión:** salvo que una decisión posterior justifique lo contrario, el sensor de prospección y sus componentes electrónicos deberían ser una rama temprana paralela a la construcción de la primera perforadora, no un requisito circular para fabricar o activar esa misma máquina. Los indicios geológicos visibles siguen teniendo valor desde el principio (D-047). La señal del sensor debe conservar el grado de incertidumbre aprobado: zona/dirección probable e intensidad aproximada, no confirmación ni lectura de reservas.
+
+## 8. Referencias y alcance
 
 - GDD 7.7 y D-027: el procesamiento comienza con procesos fáciles de entender; una etapa adicional debe aportar decisión, función o resultado útil.
 - D-036 y D-040: hierro y cobre son los metales principales; el cobre tiene uso temprano en sensores y electrónica antes de la red eléctrica.
@@ -189,7 +215,7 @@ Antes de aprobarlo, documentar: nombre canónico español/inglés; entidad natur
 - Satisfactory Wiki, **Tutorial: Production line**: referencia práctica de tasas, división de ingredientes, buffers y cuellos de botella; es un referente de legibilidad y planificación, no una receta que deba copiarse: https://satisfactory.wiki.gg/wiki/Tutorial:Production_line
 - Factorio: referencia de claridad para rutas extracción → procesamiento → fabricación, no una fuente que determine el contenido de Deepstar Foundry: https://www.factorio.com/game/content
 
-## 8. Estado y resultado de la evaluación preliminar
+## 9. Estado y resultado de la evaluación preliminar
 
 R-021 ha recibido una **evaluación técnica preliminar**, pero sigue pendiente de aprobación del propietario. La recomendación es conservar su enfoque general y refinarlo con estas reglas:
 
