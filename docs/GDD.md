@@ -233,7 +233,7 @@ El robot humanoide no utiliza picos, hachas ni herramientas manuales convenciona
 
 - **Manos base:** tienen una forma humanoide y permiten las interacciones normales que no requieren una herramienta especializada.
 - **Módulos corporales:** se instalan en partes compatibles del cuerpo para añadir o sustituir funciones. La lista de partes modificables, los tipos de módulo, sus compatibilidades y sus mejoras todavía deben diseñarse.
-- **Módulo de minería — D-039 (nombre canónico D-068; la decisión histórica utiliza «módulo de picar»):** al tener instalado el módulo básico, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador extrae mena de hierro, mena de cobre, carbón o piedra común.
+- **Módulo de minería — D-039 (nombre canónico D-068; la decisión histórica utiliza «módulo de picar»):** al tener instalado el módulo básico, una de las manos puede transformarse automáticamente en un pequeño taladro cuando el jugador extrae **Mineral de hierro**, **Mineral de cobre**, **Carbón** o **Roca común**.
 - **Configuración inicial — D-030, D-032 y D-039:** al tomar el control después de la cinemática, el robot ya tiene instalado un Módulo de minería y un módulo para la tala. Puede picar hierro, cobre, carbón y piedra, y cortar árboles desde el comienzo.
 - **Módulo para la tala — D-032:** una extremidad compatible despliega automáticamente el módulo para la tala cuando el jugador realiza la acción de cortar un árbol y vuelve a su forma normal al terminar.
 - **Transformación automática:** el jugador no tiene que seleccionar manualmente un pico ni activar el taladro cada vez. El sistema detecta la acción y despliega el módulo instalado; al terminar la tarea, la extremidad vuelve automáticamente a su forma humanoide normal.
@@ -558,10 +558,10 @@ El propietario ha elegido la **opción A: perforadora minera de combustión** co
 
 La base natural del primer ciclo se mantiene deliberadamente pequeña:
 
-- **Mena de hierro:** se extrae con el Módulo de minería y se funde para obtener lingotes de hierro, destinados a la construcción mecánica y estructural.
-- **Mena de cobre:** se extrae con el Módulo de minería y se funde para obtener lingotes de cobre, destinados a sensores del escáner y componentes electrónicos de módulos del robot (D-040).
+- **Mineral de hierro:** se extrae con el Módulo de minería y se funde para obtener lingotes de hierro, destinados a la construcción mecánica y estructural.
+- **Mineral de cobre:** se extrae con el Módulo de minería y se funde para obtener lingotes de cobre, destinados a sensores del escáner y componentes electrónicos de módulos del robot (D-040).
 - **Madera:** se obtiene con el módulo para la tala y sirve como combustible inicial, sin procesamiento previo (D-033 y D-034).
-- **Piedra común:** se extrae desde el comienzo y puede servir como material de construcción inicial.
+- **Roca común:** bloque natural del terreno que el Módulo de minería puede extraer desde el comienzo; al agotarse, produce el objeto **Piedra**, que podrá emplearse en construcción cuando se definan sus usos.
 - **Carbón:** el Módulo de minería también puede extraerlo (D-039), pero no es requisito para arrancar la primera cadena; su uso como combustible de expansión llegará después de su descubrimiento y aprovechamiento.
 
 No se añaden nuevos minerales al primer ciclo. Los yacimientos existen desde la generación del mundo (D-038), aunque el jugador tenga que encontrarlos o exponerlos.
@@ -569,7 +569,7 @@ No se añaden nuevos minerales al primer ciclo. Los yacimientos existen desde la
 #### Cadena de progresión propuesta
 
 1. **Desembarco y exploración:** la cápsula aterriza, el robot sale con sus módulos básicos de picar y tala y el jugador toma el control.
-2. **Obtención manual:** el jugador consigue madera, piedra y mena de hierro/cobre mediante los módulos instalados. La recogida respeta el inventario y las reglas D-023.
+2. **Obtención manual:** el jugador consigue Madera, Piedra, Mineral de hierro y Mineral de cobre mediante los módulos instalados. La recogida respeta el inventario y las reglas D-023.
 3. **Primera fundición:** el jugador obtiene o fabrica una fundición básica y la alimenta con madera para transformar mena en lingotes.
 4. **Fabricación manual:** el robot utiliza su menú para fabricar los elementos básicos necesarios para construir la primera perforadora, sin exigir una estación de fabricación previa (D-035).
 5. **Primera automatización:** el jugador coloca la perforadora de combustión en un depósito accesible, la abastece de madera y observa cómo extrae mineral y modifica físicamente el terreno.
@@ -632,13 +632,13 @@ D-044 y D-045 permiten que la primera perforadora alcance un yacimiento enterrad
 
 - La exploración geológica real combina varios tipos de indicios. El USGS distingue información geológica (tipo de roca, estratigrafía y estructuras), geoquímica (muestras de suelo, roca y agua) y geofísica (respuestas magnéticas, gravitacionales, eléctricas y sísmicas). Estas señales permiten identificar zonas favorables y anomalías, pero no equivalen por sí solas a conocer con certeza la ubicación, el volumen y la ley de un depósito.
 - El USGS explica que los estudios geofísicos pueden identificar contrastes y estructuras bajo la superficie, y que los estudios geoquímicos de sedimentos pueden ayudar a dirigir la exploración hacia la fuente de una anomalía. Son indicios que reducen la incertidumbre, no una garantía automática de mineral explotable.
-- Satisfactory usa un escáner que señala la dirección y distancia de los tres nodos o grupos de recursos más cercanos del tipo seleccionado. La disponibilidad de tipos de recurso se amplía mediante hitos. Es un buen ejemplo de información direccional progresiva, aunque sus nodos no se agotan como las vetas voxel de Deepstar Foundry.
+- Satisfactory usa un escáner que señala la dirección y distancia de los tres nodos o grupos de recursos más cercanos del tipo seleccionado. La disponibilidad de tipos de recurso se amplía mediante hitos. Es un buen ejemplo de información direccional progresiva, aunque sus nodos no se agotan como los bloques mineralizados que componen los yacimientos voxel de Deepstar Foundry.
 - El radar de Factorio revela terreno y zonas del mapa por etapas de exploración, pero no funciona como detector exacto de mineral enterrado. Esto muestra la diferencia entre conocer el territorio y conocer el subsuelo.
 
 **Alternativas**
 
 1. **Solo indicios de superficie:** afloramientos, capas visibles, fragmentos minerales, coloraciones y formaciones geológicas permiten inferir dónde podría haber mineral. Es inmersivo y no exige crear una herramienta temprana, pero ofrece poca ayuda para depósitos totalmente enterrados.
-2. **Escaneo exacto desde el comienzo:** un sensor señala directamente la ubicación de la veta, su tipo y quizá su profundidad. Es cómodo y claro, pero puede convertir la exploración en seguir marcadores y reducir la incertidumbre geológica.
+2. **Escaneo exacto desde el comienzo:** un sensor señala directamente la ubicación del yacimiento, su tipo y quizá su profundidad. Es cómodo y claro, pero puede convertir la exploración en seguir marcadores y reducir la incertidumbre geológica.
 3. **Método híbrido progresivo — opción C elegida (D-047):** los indicios físicos ayudan desde el inicio; un primer sensor con componentes electrónicos basados en cobre informa de la dirección o zona probable y de la intensidad aproximada de una anomalía, sin revelar coordenadas exactas, volumen ni profundidad. Las mejoras posteriores del escáner añaden precisión, estimaciones y representación estratégica en el mapa.
 
 **Recomendación**
@@ -647,7 +647,7 @@ La alternativa 3 queda aprobada como D-047. Encaja con D-005, D-006 y D-040: el 
 
 La señal representa una anomalía geológica, no una identificación infalible de mena. En la prospección real, los métodos geofísicos miden propiedades físicas —por ejemplo, magnetismo, conductividad, polarizabilidad o densidad— que pueden señalar contrastes en el subsuelo, pero una anomalía no identifica por sí sola qué roca o mineral la produce. Deepstar Foundry simplificará esos datos para ofrecer una lectura jugable; el tipo de señal y los materiales detectables deberán tener coherencia interna.
 
-El primer sensor no debe garantizar que exista un yacimiento mineral justo en el centro de la anomalía. Podría señalar una zona geológica probable; el jugador tendría que interpretar la señal, elegir dónde perforar y confirmar el hallazgo al excavar. La señal debe derivarse de los datos geológicos generados desde el inicio del mundo (D-038 y D-046), no de vetas creadas al activar el escáner.
+El primer sensor no debe garantizar que exista un yacimiento mineral justo en el centro de la anomalía. Podría señalar una zona geológica probable; el jugador tendría que interpretar la señal, elegir dónde perforar y confirmar el hallazgo al excavar. La señal debe derivarse de los datos geológicos generados desde el inicio del mundo (D-038 y D-046), no de yacimientos creados al activar el escáner.
 
 **Estado:** decisión D-047 aprobada por el propietario (opción C) el 10 de diciembre de 2026. La dirección de diseño está cerrada; siguen pendientes el dispositivo físico, su receta, alcance, interfaz, resolución, tipos de señal, precisión cuantitativa y capacidades concretas de las mejoras. Estos detalles se definirán dentro del primer ciclo industrial y no deberán revelar coordenadas, profundidad ni reserva exacta en la etapa inicial.
 
