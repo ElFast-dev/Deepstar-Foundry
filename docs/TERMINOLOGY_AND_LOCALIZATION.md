@@ -1,6 +1,6 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; catorce nombres iniciales de módulos, máquinas, logística y recursos aprobados por D-068, D-069 y D-070; D-071 aprueba la terminología geológica y de prospección. R-021 organiza los materiales industriales y componentes, pero sigue pendiente de evaluación y aprobación. El CSV conserva 118 claves y sus IDs técnicos.
+> **Estado:** requisito bilingüe confirmado; catorce nombres iniciales de módulos, máquinas, logística y recursos aprobados por D-068, D-069 y D-070; D-071 aprueba la terminología geológica y de prospección. R-021 organiza los materiales industriales y componentes; recibió una evaluación técnica preliminar, pero sigue pendiente de aprobación. No añade nombres canónicos ni recetas. El CSV conserva 118 claves y sus IDs técnicos.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
