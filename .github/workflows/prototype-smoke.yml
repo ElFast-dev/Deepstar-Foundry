@@ -45,8 +45,8 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Download and verify pinned Voxel Tools GDExtension release
-        run: python tools/setup_voxel_tools.py --project prototypes/godot_android --force
+      - name: Install pinned Voxel Tools GDExtension (verify archive on cache miss)
+        run: python tools/setup_voxel_tools.py --project prototypes/godot_android
 
       - name: Confirm downloaded Voxel Tools stays outside version control
         run: git check-ignore -q prototypes/godot_android/addons/zylann.voxel/voxel.gdextension
