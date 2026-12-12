@@ -327,7 +327,7 @@ La prueba `scripts/ci_world_state_store_test.gd` comprueba:
 La prueba del almacén auxiliar no demuestra todavía la consistencia completa entre la minería, Voxel Tools y el inventario, ni sustituye los ensayos en Android. La prueba de integración voxel/SQLite se amplía para verificar metadata en un bloque agotado. Ambas son pruebas de infraestructura; la integración transaccional de M1 sigue pendiente.
 
 
-### M1-B — catálogo estable y modelo de inventario (12 de diciembre de 2026)
+### M1-B — catálogo estable y modelo de inventario (11 de diciembre de 2026)
 
 La implementación de datos se separa deliberadamente del balance:
 
@@ -341,10 +341,10 @@ La implementación de datos se separa deliberadamente del balance:
 
 La prueba automatizada ci_inventory_model_test.gd se incorpora a CI para comprobar el catálogo, el mapeo voxel→objeto, la exclusión de Tierra/Grava, apilamiento, inserción parcial, retirada atómica, normalización de números enteros procedentes de JSON y rechazo de datos corruptos. Su aprobación no implica todavía que el inventario esté conectado a la minería, a la interfaz ni al guardado real de una partida.
 
-**Estado:** catálogo e inventario base implementados y probados en CI, run `48930868336` (Linux y Android ARM64 SUCCESS). La prueba cubre también rechazo de valores fraccionarios, IDs no registrados y pilas por encima del límite. Los valores de balance, la conexión al juego y la persistencia de partida integrada siguen pendientes.
+**Estado:** catálogo e inventario base implementados; pruebas funcionales y casos reforzados de restauración aprobados en CI, run `48931223082` (Linux y Android ARM64 SUCCESS). La prueba cubre rechazo de valores fraccionarios, IDs no registrados y pilas por encima del límite. Los valores de balance, la conexión al juego y la persistencia de partida integrada siguen pendientes.
 
 
-### M1-A — modelo aislado de reservas por voxel (12 de diciembre de 2026)
+### M1-A — modelo aislado de reservas por voxel (11 de diciembre de 2026)
 
 Se añade el modelo mineral_deposit_state.gd como modelo de datos independiente de la minería visible. El estado versionado contiene resource_id, remaining y cycle_index. Solo admite los recursos mineralizados registrados para esta fase: coal, copper_ore e iron_ore; la Piedra de roca común no utiliza este sistema.
 
@@ -354,4 +354,4 @@ El estado puede convertirse en metadata bajo el namespace deepstar y restaurarse
 
 La prueba ci_mineral_deposit_state_test.gd usa cantidades ficticias únicamente como fixtures y comprueba ciclos sucesivos, ciclo final parcial, agotamiento, rechazo de una extracción posterior, round-trip de metadata, normalización de números integrales desde JSON y rechazo de reservas/costes fraccionarios o recursos no admitidos.
 
-**No implementado todavía:** asignación de reservas en generación del mundo, tiempos/progreso de ciclos D-057, fórmula de producto por ciclo, transacción con el inventario, persistencia real por coordenada ni integración a la interfaz. No se ha fijado ningún valor de balance.
+**Prueba CI:** la prueba del modelo D-021 pasó en `48931585673`, con Linux y Android ARM64 SUCCESS. **No implementado todavía:** asignación de reservas en generación del mundo, tiempos/progreso de ciclos D-057, fórmula de producto por ciclo, transacción con el inventario, persistencia real por coordenada ni integración a la interfaz. No se ha fijado ningún valor de balance.
