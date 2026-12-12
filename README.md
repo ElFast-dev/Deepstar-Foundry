@@ -24,12 +24,12 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 ## Estado del proyecto
 
 **Fase:** primera rebanada visual 0.4.0; CI Linux y Android ARM64 superadas; validación física en el SM-A035M pendiente.  
-**Versión del GDD:** 1.65.0.  
+**Versión del GDD:** 1.66.0.  
 **Motor base del prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
 **Dirección visual:** voxel industrial estilizado, aprobada por D-063. Las reglas están en docs/ART_DIRECTION.md; los tonos exactos y los assets finales se ajustarán con pruebas.
 **Entregable activo:** completar y validar la primera rebanada visual 0.4.0 y su primera base bilingüe. La hoja de referencia del robot sigue siendo conceptual, no definitiva.
 
-D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable; D-062 fija la altura de referencia del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 establece la cuadrícula universal de colocación de 1 m; D-065 la rotación normal en pasos de 90 grados; D-066 el reparto rotativo de extracción de la perforadora; D-067 los idiomas español latinoamericano e inglés; D-068 los tres primeros nombres canónicos bilingües; D-069 cinco nombres canónicos de logística; D-070 seis nombres canónicos de recursos y materiales; R-019 registra la nomenclatura por capas, D-071 aprueba la convención geológica y R-021, aún pendiente de aprobación, organiza la taxonomía industrial de materiales y componentes.
+D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable; D-062 fija la altura de referencia del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 establece la cuadrícula universal de colocación de 1 m; D-065 la rotación normal en pasos de 90 grados; D-066 el reparto rotativo de extracción de la perforadora; D-067 los idiomas español latinoamericano e inglés; D-068 los tres primeros nombres canónicos bilingües; D-069 cinco nombres canónicos de logística; D-070 seis nombres canónicos de recursos y materiales; R-019 registra la nomenclatura por capas, D-071 aprueba la convención geológica; D-072 establece la calidad antes que la cantidad como principio rector; R-021, aún pendiente de aprobación, organiza la taxonomía industrial de materiales y componentes.
 
 **Localización inicial:** Español (Latinoamérica) / English, 118 claves CSV, selector en Ajustes y preferencia persistente; cobertura actual de menú, controles, gráficos, HUD, DBG/benchmark/informes y nombres de bloques minables. D-070 actualiza las etiquetas Roca común y Carbón sin modificar las 118 claves ni sus IDs. Los catorce nombres iniciales de D-068/D-069/D-070 y los términos geológicos aprobados por D-071 están en el glosario; las claves de logística se incorporarán cuando sus máquinas e interfaces entren en el juego.
 
@@ -39,7 +39,7 @@ D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la
 
 ## Regla central de desarrollo
 
-Trabajamos con un único entregable activo. Se termina, se comprueba y se documenta antes de abrir trabajo nuevo. Las ideas que aparezcan durante el trabajo se registran en el backlog y no desplazan la prioridad activa, salvo que sean necesarias para desbloquearla.
+Trabajamos con un único entregable activo y priorizamos la calidad antes que la cantidad (D-072). Cada sistema o contenido nuevo debe aportar valor claro, integrarse con coherencia y cumplir criterios verificables. Preferimos ampliar el juego con menos elementos bien diseñados y terminados que con un catálogo extenso de contenido superficial o repetitivo. Los prototipos pueden ser provisionales cuando prueban una hipótesis; no se confunden con contenido final. El entregable activo se termina, comprueba y documenta antes de abrir trabajo nuevo. Las ideas nuevas se registran y no desplazan esa prioridad salvo que sean necesarias para desbloquearla.
 
 ## Plataforma
 
