@@ -13,6 +13,8 @@ const REQUIRED_KEYS := [
 	"MACHINE_FURNACE_STONE_NAME",
 	"ORE_IRON_NAME",
 	"ORE_COPPER_NAME",
+	"BLOCK_STONE_NAME",
+	"ORE_COAL_NAME",
 	"UI_FUEL_ENERGY_REMAINING"
 ]
 
@@ -39,7 +41,9 @@ func _run_test() -> void:
 		"MACHINE_MINING_DRILL_COMBUSTION_NAME": "Perforadora minera de combustión",
 		"MACHINE_FURNACE_STONE_NAME": "Horno de piedra",
 		"ORE_IRON_NAME": "Mineral de hierro",
-		"ORE_COPPER_NAME": "Mineral de cobre"
+		"ORE_COPPER_NAME": "Mineral de cobre",
+		"BLOCK_STONE_NAME": "Roca común",
+		"ORE_COAL_NAME": "Carbón"
 	}
 	for key in spanish_expected:
 		var actual: String = str(TranslationServer.translate(key))
@@ -54,7 +58,9 @@ func _run_test() -> void:
 		"MACHINE_MINING_DRILL_COMBUSTION_NAME": "Combustion mining drill",
 		"MACHINE_FURNACE_STONE_NAME": "Stone furnace",
 		"ORE_IRON_NAME": "Iron ore",
-		"ORE_COPPER_NAME": "Copper ore"
+		"ORE_COPPER_NAME": "Copper ore",
+		"BLOCK_STONE_NAME": "Common rock",
+		"ORE_COAL_NAME": "Coal"
 	}
 	for key in english_expected:
 		var actual: String = str(TranslationServer.translate(key))
