@@ -110,6 +110,9 @@ jobs:
       - name: Verify D-021 mineral deposit reserve cycles
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_mineral_deposit_state_test.gd
 
+      - name: Verify D-073 mining reward allocation and overflow pickups
+        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_mining_reward_planner_test.gd
+
   android-arm64-export:
     name: Android ARM64 debug APK
     runs-on: ubuntu-24.04

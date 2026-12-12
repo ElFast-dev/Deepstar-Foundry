@@ -355,3 +355,14 @@ El estado puede convertirse en metadata bajo el namespace deepstar y restaurarse
 La prueba ci_mineral_deposit_state_test.gd usa cantidades ficticias únicamente como fixtures y comprueba ciclos sucesivos, ciclo final parcial, agotamiento, rechazo de una extracción posterior, round-trip de metadata, normalización de números integrales desde JSON y rechazo de reservas/costes fraccionarios o recursos no admitidos.
 
 **Prueba CI:** la prueba del modelo D-021 pasó en `48931585673`, con Linux y Android ARM64 SUCCESS. **No implementado todavía:** asignación de reservas en generación del mundo, tiempos/progreso de ciclos D-057, fórmula de producto por ciclo, transacción con el inventario, persistencia real por coordenada ni integración a la interfaz. No se ha fijado ningún valor de balance.
+
+
+### M1-B — planificador de recompensa y sobrantes (11 de diciembre de 2026)
+
+Se añade mining_reward_planner.gd para preparar la distribución de un lote de objetos sin modificar el inventario activo. Recibe explícitamente ID de operación, ID de objeto, cantidad de producto, snapshot del inventario, capacidad/configuración de pilas y coordenada del voxel.
+
+El plan aplica el modelo de D-073 sobre una copia: primero completa pilas compatibles, ocupa ranuras vacías si quedan, registra cuánto entró y guarda el resto como un futuro recogible. El ID del recogible se deriva de la operación de origen, por lo que repetir la planificación de la misma operación genera la misma identidad. El plan incluye el snapshot anterior y el propuesto del inventario para que el coordinador transaccional pueda preparar y confirmar un cambio exacto.
+
+Este script solo produce datos. No crea todavía un nodo físico, no hace que el robot recoja objetos, no guarda el plan ni cambia el terreno. La cantidad de producto es una entrada y no fija el balance de extracción. La prueba ci_mining_reward_planner_test.gd cubre inserción parcial, inventario lleno, lote que cabe entero, identidad determinista del sobrante y ausencia de mutación del inventario activo.
+
+**Estado:** planificador de recompensa en CI; integración write-ahead, persistencia de recogibles y recogida automática siguen pendientes.

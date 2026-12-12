@@ -317,6 +317,8 @@ Estas prácticas se adaptan de referencias establecidas; no se impone Scrum ni u
 
 ### Avance técnico de M1 (11 de diciembre de 2026)
 
+- **M1-B — asignación de recompensa:** en desarrollo se incorpora un planificador puro que trabaja sobre una copia del inventario, separa cantidad aceptada y sobrante, y produce un ID determinista para el recogible. No modifica el inventario en vivo ni instancia todavía el objeto físico.
+
 - **M1-A — estado de yacimiento:** modelo de datos implementado y probado en CI, run `48931585673` (Linux y Android ARM64 SUCCESS). Guarda `resource_id`, `remaining` y `cycle_index`; consume una reserva indicada por configuración y el último ciclo solo consume el remanente. La cantidad de producto queda separada porque la equivalencia reserva→objeto no está aprobada. El estado agotado conserva `remaining = 0` para que el voxel en aire no regenere contenido.
 
 - **M1-A2 — guardado y recuperación:** prueba de metadata por voxel incluso cuando el voxel está agotado (tipo aire) y prueba del almacén auxiliar de dos copias superadas en CI, run `48929551977` (Linux y Android ARM64 SUCCESS). La transacción completa entre terreno e inventario todavía no está implementada. Esto valida las piezas aisladas; todavía no demuestra la transacción completa entre terreno e inventario.
