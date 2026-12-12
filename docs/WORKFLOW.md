@@ -164,3 +164,8 @@ Este proceso adapta prácticas de registros de decisiones (ADR): documentar cont
 - [Architecture Decision Records — plantillas y enfoques](https://github.com/architecture-decision-record/architecture-decision-record)
 - [Thoughtworks — Lightweight Architecture Decision Records](https://www.thoughtworks.com/content/dam/thoughtworks/documents/report/thoughtworks-enterprise-architecture-playbook.pdf)
 - [Atlassian — marco DACI para clarificar responsabilidades en decisiones](https://www.atlassian.com/es/team-playbook/plays/daci)
+
+
+### Protección de pruebas automatizadas
+
+Los comandos headless de Godot usados como pruebas deben tener un timeout individual de 60 segundos (con 5 segundos de gracia de terminación) y un mensaje de CI que permita identificar exactamente qué prueba se bloqueó. El timeout del job completo sigue siendo una protección secundaria para instalaciones, exportación y otros pasos no cubiertos por un test individual. No se debe aumentar el timeout para ocultar una espera infinita: primero se identifica y corrige la prueba o el proceso que se bloquea.

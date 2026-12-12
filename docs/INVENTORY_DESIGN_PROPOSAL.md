@@ -300,7 +300,7 @@ La interfaz se refinará con la prueba Android, con áreas táctiles suficientem
 | Piedra de roca común | Definir cantidad conforme a D-045, sin extrapolar sin más D-021 | Abierto |
 | Inventario parcialmente lleno | Añadir lo que cabe y dejar el resto en el mundo | **Aprobado por D-073** |
 | Recogibles cercanos | Una pila lógica por tipo/cantidad, con fusión controlada | Recomendado |
-| Persistencia | Estado de partida lateral versionado, copias alternas verificadas y reconciliación de terreno; probar fallos en CI/Android | **Recomendación técnica pendiente de prueba** |
+| Persistencia | Metadata por voxel + snapshot auxiliar versionado + diario write-ahead | **Piezas aisladas probadas; integración de runtime pendiente** |
 | Interfaz | Pantalla mínima con icono, nombre y cantidad; sin drag/drop avanzado todavía | Recomendado |
 
 ## 9. Conclusión
@@ -366,3 +366,33 @@ El plan aplica el modelo de D-073 sobre una copia: primero completa pilas compat
 Este script solo produce datos. No crea todavía un nodo físico, no hace que el robot recoja objetos, no guarda el plan ni cambia el terreno. La cantidad de producto es una entrada y no fija el balance de extracción. La prueba ci_mining_reward_planner_test.gd cubre inserción parcial, inventario lleno, lote que cabe entero, identidad determinista del sobrante y ausencia de mutación del inventario activo.
 
 **Estado:** planificador de recompensa en CI; integración write-ahead, persistencia de recogibles y recogida automática siguen pendientes.
+
+
+### M1-C1 — diario transaccional puro (12 de diciembre de 2026)
+
+Se incorpora `mining_transaction_journal.gd` como máquina de estados pura. Recibe una operación que ya contiene los estados anterior/siguiente del yacimiento y un plan de recompensa previamente calculado; no decide cantidades, recetas, tiempos ni balance.
+
+El diario:
+- Deriva un ID de operación determinista a partir de mundo, coordenada voxel y nuevo índice de ciclo.
+- Valida que el cambio de reserva avance exactamente un ciclo, no aumente el contenido restante y mantenga el mismo recurso.
+- Comprueba que el plan de recompensa se haya calculado sobre el snapshot de inventario vigente.
+- Permite solo una operación pendiente, evitando que dos recompensas basadas en el mismo inventario se pisen.
+- Conserva el estado preparado sin modificar el inventario activo.
+- Devuelve instrucciones para recuperar el voxel con su metadata objetivo; si el contenido restante es cero, ordena establecer el voxel como aire.
+- Finaliza el inventario y añade el recogible determinista una sola vez; repetir la finalización devuelve `already_completed`.
+- Mantiene una ventana acotada de IDs completados para reconocer reintentos recientes.
+
+La prueba `ci_mining_transaction_journal_test.gd` verifica la preparación, el bloqueo de un segundo ciclo, las instrucciones de recuperación, el cierre con inventario y recogible, los reintentos y el caso final de agotamiento. Está aprobada dentro del run `48935906661` (Linux y Android ARM64 SUCCESS).
+
+**Límite importante:** el diario aún es un modelo de estado y no un servicio conectado al mundo. El runtime deberá persistir primero el estado pendiente con `world_state_store.gd`, aplicar después el cambio del voxel, esperar a `VoxelSaveCompletionTracker` sin aborto y solo entonces guardar el inventario/recogible final. Si la aplicación se cierra con una operación pendiente, esa recuperación debe ejecutarse antes de habilitar otra extracción.
+
+### M1-C2 — integración pendiente y contrato de extracción abierto
+
+Antes de usar el diario desde `main.gd`, hay que especificar sin inventar valores:
+- tiempo de cada ciclo manual por material;
+- unidades de reserva consumidas por ciclo;
+- objetos producidos por ciclo y tratamiento del último ciclo parcial;
+- cantidad de Piedra obtenida de Roca común, separada de las reservas de mena;
+- interacción de los ciclos repetidos con la retención táctil de 5 segundos D-057.
+
+Hasta cerrar esas reglas, el catálogo, inventario, yacimiento, planificador y diario siguen siendo componentes comprobables por separado; no se les atribuye todavía comportamiento visible de minería.

@@ -1,7 +1,7 @@
 # Mapa maestro de desarrollo — Deepstar Foundry
 
 > **Versión del proceso:** 1.0  
-> **Actualizado:** 11 de diciembre de 2026 (hora de Panamá)  
+> **Actualizado:** 12 de diciembre de 2026 (hora de Panamá)  
 > **Hito 0.4.0:** aceptado por el propietario.  
 > **Hito activo:** M1 — recolección manual e inventario persistente.  
 > **Regla principal:** un solo hito activo y un resultado verificable a la vez.
@@ -303,7 +303,9 @@ Al cerrar cada hito:
 
 ## 7. Próximo paso concreto
 
-El modelo de capacidad ya está resuelto por D-073. El próximo trabajo técnico es **M1-A2 — contrato de guardado y recuperación**: probar cómo conservar en una misma instantánea lógica el inventario, contenido restante de bloques y recogibles, mientras Voxel Tools persiste la geometría de forma asíncrona. No se adelanta el horno ni la perforadora.
+D-073 y los modelos aislados de M1-A/M1-B ya están probados. El próximo trabajo es **M1-C2 — integrar el diario con el guardado real y VoxelTerrain**: guardar primero la operación pendiente mediante `world_state_store.gd`; aplicar después metadata y, si el yacimiento se agota, convertir el voxel en aire; llamar a `save_modified_blocks()` y esperar a que `VoxelSaveCompletionTracker` indique finalización sin aborto; solo entonces confirmar inventario y recogibles en una nueva instantánea. Al cargar, cualquier operación pendiente debe recuperarse antes de permitir otra extracción.
+
+Esta integración no debe conectarse a la minería visible hasta cerrar las reglas de juego que siguen abiertas: coste de reserva por ciclo, cantidad de producto por ciclo, tiempo de ciclo y cantidad de Piedra obtenida de Roca común. No se fijan valores de balance ni se adelanta el Horno de piedra o la Perforadora.
 
 ---
 
@@ -315,12 +317,13 @@ Estas prácticas se adaptan de referencias establecidas; no se impone Scrum ni u
 - [GitHub Projects — backlog, tablero y roadmap](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects): herramientas posibles para visualizar trabajo vinculado a issues y PRs. Por ahora, este documento Markdown será el único roadmap para no mantener dos tableros desincronizados.
 
 
-### Avance técnico de M1 (11 de diciembre de 2026)
+### Avance técnico de M1 (12 de diciembre de 2026)
 
-- **M1-B — asignación de recompensa:** en desarrollo se incorpora un planificador puro que trabaja sobre una copia del inventario, separa cantidad aceptada y sobrante, y produce un ID determinista para el recogible. No modifica el inventario en vivo ni instancia todavía el objeto físico.
+- **M1-A — estado de yacimiento:** el modelo `mineral_deposit_state.gd` está implementado y probado. Conserva `resource_id`, `remaining` y `cycle_index`; cada ciclo consume la reserva indicada por configuración y el último consume solo el remanente. La equivalencia reserva→objetos sigue abierta.
+- **M1-A2 — persistencia base:** la metadata por voxel sobrevive a guardar SQLite incluso cuando el voxel pasa a aire; el almacén auxiliar alterna dos snapshots versionados con SHA-256 y recupera la copia válida ante una truncación. Estas piezas están probadas por separado.
+- **M1-B — catálogo e inventario:** IDs estables, catálogo, ranuras/pilas, inserción parcial, retirada atómica y snapshots validados están implementados y probados. El planificador de recompensa separa unidades aceptadas y sobrantes, con IDs deterministas de recogibles.
+- **M1-C1 — diario transaccional puro:** `mining_transaction_journal.gd` valida la operación, permite una sola extracción pendiente, devuelve instrucciones de recuperación del voxel y finaliza el inventario/recogible una sola vez. El test demuestra prepare idempotente, bloqueo de operaciones simultáneas, recuperación del estado y ausencia de recompensas duplicadas.
+- **CI del HEAD `13abacc5fabbba3c2a2816aba8fc194fcac53b20`:** run [48935906661](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48935906661), Linux y Android ARM64 SUCCESS. Linux completó 22 comprobaciones; Android exportó el APK y verificó la biblioteca nativa.
+- **Protección contra bloqueos:** cada comando headless de prueba tiene un límite individual de 60 s y una gracia de terminación de 5 s. Los límites generales de los jobs permanecen como salvaguarda adicional.
 
-- **M1-A — estado de yacimiento:** modelo de datos implementado y probado en CI, run `48931585673` (Linux y Android ARM64 SUCCESS). Guarda `resource_id`, `remaining` y `cycle_index`; consume una reserva indicada por configuración y el último ciclo solo consume el remanente. La cantidad de producto queda separada porque la equivalencia reserva→objeto no está aprobada. El estado agotado conserva `remaining = 0` para que el voxel en aire no regenere contenido.
-
-- **M1-A2 — guardado y recuperación:** prueba de metadata por voxel incluso cuando el voxel está agotado (tipo aire) y prueba del almacén auxiliar de dos copias superadas en CI, run `48929551977` (Linux y Android ARM64 SUCCESS). La transacción completa entre terreno e inventario todavía no está implementada. Esto valida las piezas aisladas; todavía no demuestra la transacción completa entre terreno e inventario.
-- **M1-B — modelo de datos:** catálogo e inventario base implementados; pruebas funcionales y casos reforzados de restauración aprobados en CI, run `48931223082` (Linux y Android ARM64 SUCCESS). Los IDs estables están separados de los IDs voxel y de los nombres traducidos. La capacidad y los máximos de pila se reciben por configuración; los valores usados por las pruebas no son balance jugable. La conexión a minería y guardado por partida sigue pendiente.
-- **M1-C/M1-D — integración y persistencia de minería:** el modelo aislado de reserva ya está probado, pero la integración de minería queda bloqueada hasta definir la conversión entre reserva consumida y objetos producidos, el balance de Piedra de D-045 y el tiempo/tamaño de ciclo. Después se implementará y probará la transacción idempotente entre voxel, inventario y recogible.
+**No afirmar como implementado:** la minería actual en `main.gd` todavía elimina bloques sin conceder objetos; el diario aún no está conectado al `VoxelTerrain`, no invoca/espera el guardado asíncrono del terreno, no genera nodos físicos de recogibles y no hay interfaz de inventario visible. El paso siguiente es la integración real una vez definidos los parámetros de extracción que afectan al gameplay.

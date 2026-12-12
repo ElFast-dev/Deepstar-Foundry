@@ -496,3 +496,18 @@ La base de mantenimiento se probó en el commit `831cfb9f62332cde4fd7970e6deef58
 - Las pruebas de interfaz todavía muestran un aviso de Godot sobre anclas opuestas no equivalentes en `_layout_hud`. No ha hecho fallar CI; debe revisarse sin alterar la geometría que ya se validó físicamente en 0.3.7.
 
 Estas observaciones no invalidan la exportación ni la aceptación de 0.4.0. Los puntos no bloqueantes (icono de aplicación, posible migración de Android CLI y aviso de anclas HUD) se mantienen en el backlog y solo se abordarán cuando tengan prioridad y criterios propios. La PR #1 permanece en borrador hasta recibir autorización explícita para cambiar su estado o integrarla.
+
+
+---
+
+## CI de infraestructura M1 — 12 de diciembre de 2026
+
+**Run:** [48935906661 — SUCCESS](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48935906661)  
+**HEAD probado:** `13abacc5fabbba3c2a2816aba8fc194fcac53b20`.
+
+- Linux: todos los pasos pasaron, incluidas metadata voxel en aire, snapshots y recuperación, catálogo, inventario, ciclos de reserva, planificación de recompensa y diario transaccional. La prueba del diario verifica preparación, recuperación, serialización de una operación pendiente, confirmación una sola vez y estado de voxel agotado.
+- Android ARM64: exportación de APK completada; se comprobó que el paquete contiene la biblioteca nativa Voxel Tools.
+- El workflow aplica un timeout individual de **60 segundos** a cada comando headless de prueba de Godot, con 5 segundos de gracia para terminar el proceso. El timeout por test evita que una regresión de script deje el job esperando su límite global.
+- Esta ejecución valida infraestructura, modelos y exportación. **No es una nueva versión de juego aceptada ni una prueba física Android**. La 0.4.0 sigue siendo el último hito visual aceptado.
+
+La capa de minería real permanece fuera del alcance de esta validación: el diario todavía no llama a `VoxelTerrain.save_modified_blocks()`, no espera el tracker desde un servicio del juego y no instancia recogibles físicos ni muestra el inventario.

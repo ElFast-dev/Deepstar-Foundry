@@ -18,9 +18,9 @@ Todo el trabajo debe permanecer en ese repositorio: GDD, decisiones, arquitectur
 
 El propietario no programa y no quiere recibir tareas de programación. El asistente debe realizar la investigación, el diseño, la documentación, la arquitectura, la programación y las pruebas que permitan sus herramientas y permisos. El propietario dirige la visión creativa, toma las decisiones importantes y evalúa los resultados.
 
-## 2. Estado documental y técnico verificado al 11 de diciembre de 2026 (hora de Panamá)
+## 2. Estado documental y técnico verificado al 12 de diciembre de 2026 (hora de Panamá)
 
-**Rama de trabajo de este estado:** `feature/visual-slice-040`. La versión 0.4.0 fue aceptada por el propietario el 11 de diciembre de 2026; ya no está pendiente de validación. CI Linux y Android ARM64 pasaron en los runs `48918284273` y `48918537768`; el segundo verifica la sincronización documental sobre el HEAD anterior a este mapa. Consultar el HEAD real antes de continuar. No asumir que los cambios están integrados en `main`: la PR #1 permanece abierta en borrador y no se debe fusionar sin autorización.
+**Rama de trabajo de este estado:** `feature/visual-slice-040`. La versión 0.4.0 fue aceptada por el propietario el 11 de diciembre de 2026; ya no está pendiente de validación. El HEAD verificado de esta tanda es `13abacc5fabbba3c2a2816aba8fc194fcac53b20`; CI Linux y Android ARM64 pasaron en el run `48935906661`. Consultar el HEAD real antes de continuar. No asumir que los cambios están integrados en `main`: la PR #1 permanece abierta en borrador y no se debe fusionar sin autorización.
 
 Archivos principales verificados en esta rama:
 
@@ -30,7 +30,9 @@ Archivos principales verificados en esta rama:
 - `docs/DECISIONS.md`: decisiones confirmadas hasta D-073; D-072 establece calidad antes que cantidad; D-073 aprueba el inventario por ranuras/pilas y recogida parcial; R-021 sigue pendiente de aprobación.
 - `docs/WORKFLOW.md`: reglas para ejecutar un único hito activo; remite el orden y los criterios al mapa maestro.
 - `docs/DEVELOPMENT_ROADMAP.md`: mapa rector de hitos, prioridades, Definition of Ready/Done, alcance y secuencia de implementación.
-- `docs/INVENTORY_DESIGN_PROPOSAL.md`: especificación del inventario aprobado por D-073, con límites numéricos y persistencia técnica todavía pendientes de prueba.
+- `docs/INVENTORY_DESIGN_PROPOSAL.md`: especificación del inventario aprobado por D-073, el diario transaccional M1-C1 y la integración M1-C2 pendiente.
+- `prototypes/godot_android/scripts/mining_transaction_journal.gd`: máquina de estados pura para preparar, recuperar y finalizar una operación de minería sin duplicar recompensas; todavía no está conectada al terreno real.
+- `prototypes/godot_android/scripts/ci_mining_transaction_journal_test.gd`: prueba CI de preparación, bloqueo, recuperación, finalización idempotente y agotamiento del voxel.
 - `docs/RESOURCE_AND_MATERIAL_CATALOG.md`: catálogo de trabajo para R-021, con evaluación técnica preliminar de siete familias funcionales, prioridad de recursos, cadenas de cemento/sílice/aluminio/níquel, comprobación de dependencias del primer ciclo y evaluación D-072 de componentes mínimos para Horno de piedra y Perforadora minera de combustión. Placa de hierro, Engranaje y Circuito electrónico siguen siendo candidatos; no hay recetas ni cantidades aprobadas.
 - `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con catorce nombres canónicos aprobados por D-068, D-069 y D-070; R-019 se aprobó en nomenclatura con D-070 y D-071: Mineral de hierro / Iron ore, Mineral de cobre / Copper ore, Carbón / Coal, Roca común / Common rock, Piedra / Stone y Madera / Wood. Las claves existentes `BLOCK_STONE_NAME` y `ORE_COAL_NAME` muestran Roca común y Carbón; las 118 claves y sus IDs se mantienen. D-071 aprueba «Yacimiento mineral / Mineral deposit» como nombre visible general (con «depósito mineral» como sinónimo técnico/histórico), «veta» para una morfología alargada, «manto de carbón» para capas tabulares, «afloramiento» para la parte expuesta, «indicio geológico» para pistas superficiales y «anomalía de prospección» para la señal indirecta del escáner. D-046 usa «depósito mineral» como término general; D-019, D-038 y D-047 y textos explicativos anteriores usan «veta» de forma amplia. La anomalía no confirma por sí sola un yacimiento ni debe revelar coordenadas, profundidad o reserva con el primer sensor. D-071 aprueba «Contenido restante / Remaining contents» como etiqueta UI del contador por bloque, dejando «reserva interna» como término técnico. D-071 aprueba esta convención y no cambia las decisiones históricas.
 - `docs/ASSET_PRODUCTION_PIPELINE.md`: flujo profesional de producción de assets.
@@ -351,13 +353,13 @@ No implementar todos los sistemas como una sola entrega.
 
 Ampliar generación geológica, profundidad, biomas, energía, tecnologías, escáner, mapa y objetivos cuando la base de extracción/fabricación/automatización lo justifique. No construir de golpe el planeta completo ni todo el catálogo de recursos.
 
-**Estado honesto:** 0.3.7 y 0.4.0 están aceptadas por el propietario. M1 es el único hito activo; todavía no existe inventario real implementado.
+**Estado honesto:** 0.3.7 y 0.4.0 están aceptadas por el propietario. M1 es el único hito activo. Ya existe catálogo, modelo de inventario, planificador de recompensas y diario transaccional, todos probados aisladamente; todavía no hay inventario visible ni integración con la minería real. `main.gd::_finish_mining_block()` aún retira el voxel y guarda el terreno sin conceder objetos.
 
 ## 12. Primera acción en el nuevo chat
 
 1. Consultar primero `README.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/DECISIONS.md`, `docs/GDD.md`, `docs/WORKFLOW.md`, `docs/GAMEPLAY_LOOP.md`, `docs/PROTOTYPE_TESTING.md` y la especificación del sistema que se vaya a tocar.
 2. No repetir la aceptación de 0.3.7 ni de 0.4.0. Ambas versiones están aceptadas por el propietario.
-3. Continuar con M1-A2: probar el contrato de guardado/recuperación; el modelo por ranuras, pilas y recogida parcial ya está aprobado en D-073. Mantener pendientes las cantidades y capacidades hasta que existan pruebas de balance.
+3. Continuar con M1-C2: integrar el diario con `world_state_store.gd` y `VoxelTerrain`, con la secuencia preparar→guardar intención→aplicar metadata/aire→esperar `VoxelSaveCompletionTracker` sin aborto→confirmar inventario/recogibles→guardar estado final. Antes de activar esa integración en gameplay, cerrar el tiempo/coste de ciclo y la cantidad de producto por ciclo, incluida la Piedra de Roca común. No fijar cifras por conveniencia.
 4. No adelantar horno, recetas, perforadora, cintas, insertadores ni recursos candidatos mientras M1 siga activo.
 5. Mantener los nombres canónicos D-068/D-069/D-070/D-071 y ambos idiomas. No convertir tierra/grava de la escena de muestra en recursos jugables sin justificación.
 6. Mantener PR #1 abierta en borrador y `main` intacta hasta recibir autorización expresa para cambiar el estado o fusionar.
@@ -401,6 +403,6 @@ CI Linux y Android ARM64 superada en run `48839651406`; artefacto [APK 0.3.6](ht
 
 CI Linux y Android ARM64 superada en run `48860585793`; artefacto [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865). Versión `0.3.7`, versionCode `10`, mismo package ID. El propietario aceptó físicamente la barra fija de acciones el 11 de diciembre de 2026.
 
-### Próximo entregable: M1 — recolección manual e inventario persistente
+### Próximo entregable: M1-C2 — integración del diario y la minería persistente
 
-La rebanada visual 0.4.0 está aceptada. El siguiente resultado jugable es que la minería manual entregue los objetos correctos y que estos se conserven en un inventario al guardar y cargar. Primero se cierra M1-A (reglas de IDs, apilamiento, capacidad, desbordamiento y persistencia); después se implementa el modelo y su interfaz. No empezar fabricación ni el Horno de piedra antes de cerrar este hito.
+La rebanada visual 0.4.0 está aceptada. El catálogo, inventario por ranuras, modelo de reservas, planificador de recompensa y diario transaccional ya tienen pruebas aisladas aprobadas. El siguiente resultado será que una extracción manual real actualice el contenido restante del voxel y entregue una sola vez el lote al inventario o al recogible persistente. Antes de conectarlo al gameplay hay que cerrar los parámetros de ciclo D-021/D-057 y la producción de Piedra D-045. No empezar fabricación ni el Horno de piedra antes de cerrar M1.

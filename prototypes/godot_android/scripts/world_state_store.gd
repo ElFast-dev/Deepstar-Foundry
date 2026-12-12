@@ -146,7 +146,11 @@ func _read_candidate(base_path: String, slot: String) -> Dictionary:
 	var file_text: String = file.get_as_text()
 	file.close()
 
-	var envelope_value: Variant = JSON.parse_string(file_text)
+	var envelope_parser := JSON.new()
+	var envelope_parse_error: Error = envelope_parser.parse(file_text)
+	if envelope_parse_error != OK:
+		return {"exists": true, "valid": false, "slot": slot, "reason": "invalid_envelope"}
+	var envelope_value: Variant = envelope_parser.data
 	if not envelope_value is Dictionary:
 		return {"exists": true, "valid": false, "slot": slot, "reason": "invalid_envelope"}
 	var envelope: Dictionary = envelope_value
@@ -159,7 +163,11 @@ func _read_candidate(base_path: String, slot: String) -> Dictionary:
 	if _sha256(payload_text) != str(checksum_value).to_lower():
 		return {"exists": true, "valid": false, "slot": slot, "reason": "checksum_mismatch"}
 
-	var payload_value_parsed: Variant = JSON.parse_string(payload_text)
+	var payload_parser := JSON.new()
+	var payload_parse_error: Error = payload_parser.parse(payload_text)
+	if payload_parse_error != OK:
+		return {"exists": true, "valid": false, "slot": slot, "reason": "invalid_payload"}
+	var payload_value_parsed: Variant = payload_parser.data
 	if not payload_value_parsed is Dictionary:
 		return {"exists": true, "valid": false, "slot": slot, "reason": "invalid_payload"}
 	var payload: Dictionary = payload_value_parsed
