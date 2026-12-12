@@ -67,6 +67,10 @@ func plan_reward(
 		"overflow_quantity": overflow,
 		"inventory_before": source_snapshot.duplicate(true),
 		"inventory_after": staged_inventory.call("to_snapshot"),
+		"inventory_configuration": {
+			"slot_count": slot_count,
+			"stack_limits": stack_limits.duplicate(true)
+		},
 		"pickup": planned_pickup
 	}
 

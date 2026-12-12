@@ -4,13 +4,17 @@ extends RefCounted
 ## apply/save the voxel metadata, await VoxelSaveCompletionTracker, then finalize.
 
 const DEPOSIT_MODEL_SCRIPT: Script = preload("res://scripts/mineral_deposit_state.gd")
+const ITEM_CATALOG_SCRIPT: Script = preload("res://scripts/item_catalog.gd")
+const INVENTORY_MODEL_SCRIPT: Script = preload("res://scripts/inventory_model.gd")
 const MAX_COMPLETED_OPERATION_IDS: int = 128
 
 var _deposit_model: Object
+var _item_catalog: Object
 
 
 func _init() -> void:
 	_deposit_model = DEPOSIT_MODEL_SCRIPT.new()
+	_item_catalog = ITEM_CATALOG_SCRIPT.new()
 
 
 func build_operation_id(world_id: String, voxel_position: Array, cycle_index: int) -> String:
@@ -51,6 +55,9 @@ func prepare_operation(world_state_value: Variant, operation_value: Variant) -> 
 	var voxel_id: int = _to_positive_integer(operation.get("voxel_id", null))
 	if voxel_id < 1:
 		return _failure("invalid_voxel_id", "The source voxel ID must be positive.")
+	var item_id_from_voxel: String = str(_item_catalog.call("get_product_for_voxel", voxel_id))
+	if item_id_from_voxel.is_empty() or item_id_from_voxel != str(operation.get("item_id", "")):
+		return _failure("voxel_item_mismatch", "The source voxel does not map to the requested item ID in the approved item catalogue.")
 
 	var deposit_before_result: Dictionary = _deposit_model.call("validate_state", operation.get("deposit_before", null))
 	var deposit_after_result: Dictionary = _deposit_model.call("validate_state", operation.get("deposit_after", null))
@@ -123,8 +130,43 @@ func prepare_operation(world_state_value: Variant, operation_value: Variant) -> 
 		return _failure("missing_inventory", "World state must contain the current inventory snapshot.")
 	if not _values_match(inventory_value, reward_plan.get("inventory_before", null)):
 		return _failure("stale_inventory_snapshot", "The reward plan was not built from the currently saved inventory.")
-	if not reward_plan.get("inventory_after", null) is Dictionary:
-		return _failure("invalid_inventory_after", "The reward plan must contain a valid next inventory snapshot.")
+
+	var configuration_value: Variant = reward_plan.get("inventory_configuration", null)
+	if not configuration_value is Dictionary:
+		return _failure("missing_inventory_configuration", "Reward plan must contain the inventory configuration used to validate its snapshots.")
+	var configuration: Dictionary = configuration_value
+	var configured_slots: int = _to_positive_integer(configuration.get("slot_count", null))
+	var stack_limits_value: Variant = configuration.get("stack_limits", null)
+	if configured_slots < 1 or not stack_limits_value is Dictionary:
+		return _failure("invalid_inventory_configuration", "Reward plan inventory configuration is invalid.")
+	var stack_limits: Dictionary = stack_limits_value
+
+	var inventory_before_model: RefCounted = INVENTORY_MODEL_SCRIPT.new()
+	var before_configure: Dictionary = inventory_before_model.call("configure", configured_slots, stack_limits)
+	if not bool(before_configure.get("ok", false)):
+		return _failure("invalid_inventory_configuration", str(before_configure.get("message", "Inventory configuration rejected.")))
+	var before_restore: Dictionary = inventory_before_model.call("restore_snapshot", inventory_value)
+	if not bool(before_restore.get("ok", false)):
+		return _failure("invalid_inventory_before", "Current inventory snapshot failed validation.")
+	var totals_before: Dictionary = inventory_before_model.call("get_item_totals")
+
+	var after_snapshot_value: Variant = reward_plan.get("inventory_after", null)
+	if not after_snapshot_value is Dictionary:
+		return _failure("invalid_inventory_after", "Reward plan must contain a valid next inventory snapshot.")
+	var inventory_after_model: RefCounted = INVENTORY_MODEL_SCRIPT.new()
+	var after_configure: Dictionary = inventory_after_model.call("configure", configured_slots, stack_limits)
+	if not bool(after_configure.get("ok", false)):
+		return _failure("invalid_inventory_configuration", "Could not configure inventory validator for the next snapshot.")
+	var after_restore: Dictionary = inventory_after_model.call("restore_snapshot", after_snapshot_value)
+	if not bool(after_restore.get("ok", false)):
+		return _failure("invalid_inventory_after", "Next inventory snapshot failed validation.")
+	var totals_after: Dictionary = inventory_after_model.call("get_item_totals")
+	for item_id_variant in _item_catalog.call("get_item_ids"):
+		var item_id: String = str(item_id_variant)
+		var actual_delta: int = int(totals_after.get(item_id, 0)) - int(totals_before.get(item_id, 0))
+		var expected_delta: int = accepted_quantity if item_id == str(operation.get("item_id", "")) else 0
+		if actual_delta != expected_delta:
+			return _failure("invalid_inventory_delta", "Inventory snapshot does not match the accepted mining reward quantity.")
 
 	var pickup_value: Variant = reward_plan.get("pickup", {})
 	if not pickup_value is Dictionary:
