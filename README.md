@@ -11,6 +11,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 - [Arquitectura logística](docs/LOGISTICS_ARCHITECTURE.md) — cintas, insertadores, divisores, conexiones y reglas de transporte.
 - [Gameplay loop](docs/GAMEPLAY_LOOP.md) — progresión general y primer ciclo industrial.
 - [Mapa maestro de desarrollo](docs/DEVELOPMENT_ROADMAP.md) — hitos, orden, prioridades y criterios de entrada/salida.
+- [Propuesta de inventario y recogida](docs/INVENTORY_DESIGN_PROPOSAL.md) — alternativas, datos, recogida, persistencia y pruebas para M1-A.
 - [Reglas de trabajo](docs/WORKFLOW.md) — cómo mantenemos el foco y cerramos cada entregable.
 - [Evaluación del motor](docs/ENGINE_EVALUATION.md) — decisión técnica, riesgos y criterios de validación del primer prototipo.
 - [Prueba del primer APK](docs/PROTOTYPE_TESTING.md) — artefacto Android ARM64 y resultados de la prueba física.

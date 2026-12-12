@@ -66,6 +66,8 @@ No se asignan números de versión a M1–M6 todavía. El número de una APK se 
 
 ### M1 — Recolección manual e inventario persistente (hito activo)
 
+La propuesta técnica que analiza opciones y riesgos está en [INVENTORY_DESIGN_PROPOSAL.md](INVENTORY_DESIGN_PROPOSAL.md). Sus recomendaciones no se consideran decisiones aprobadas hasta que el propietario las acepte.
+
 **Objetivo:** cerrar el primer ciclo real entre el terreno y los recursos del jugador:
 
 `bloque extraíble → operación de minería → recurso obtenido → inventario → guardado → carga`
@@ -94,7 +96,7 @@ No se trata de crear de una vez la mochila definitiva con todos sus menús y mej
 - No cambiar el funcionamiento aprobado de D-057 ni la persistencia de terreno validada para introducir el inventario.
 
 **Subentregas internas, en este orden:**
-- **M1-A — Contrato de objetos e inventario:** IDs, datos de objetos, reglas de apilamiento/capacidad, resultado al llenar el inventario y reglas de persistencia.
+- **M1-A — Contrato de objetos e inventario:** IDs, datos de objetos, reglas de apilamiento/capacidad, resultado al llenar el inventario y reglas de persistencia. Incluye comparar las alternativas de [INVENTORY_DESIGN_PROPOSAL.md](INVENTORY_DESIGN_PROPOSAL.md) y ejecutar una prueba técnica de persistencia antes de elegir el formato.
 - **M1-B — Modelo e integración:** sistema de inventario independiente de la interfaz y conexión con el resultado de la minería.
 - **M1-C — Guardado y recuperación:** carga/guardado coherente con el terreno y protección contra duplicación/pérdida.
 - **M1-D — Interfaz y localización:** visualización mínima utilizable, textos bilingües y estados claros.
