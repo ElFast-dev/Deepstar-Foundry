@@ -111,7 +111,7 @@ jobs:
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_mineral_deposit_state_test.gd
 
       - name: Verify D-073 mining reward allocation and overflow pickups
-        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_mining_reward_planner_test.gd
+        run: timeout 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_mining_reward_planner_test.gd
 
   android-arm64-export:
     name: Android ARM64 debug APK
