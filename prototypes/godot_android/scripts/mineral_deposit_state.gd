@@ -5,15 +5,17 @@ extends RefCounted
 
 const SCHEMA_VERSION: int = 1
 const METADATA_NAMESPACE: String = "deepstar"
-const DEPOSIT_RESOURCE_IDS: Array[String] = [
-	"coal",
-	"copper_ore",
-	"iron_ore"
-]
+const ITEM_CATALOG_SCRIPT: Script = preload("res://scripts/item_catalog.gd")
+
+var _catalog: Object
+
+
+func _init() -> void:
+	_catalog = ITEM_CATALOG_SCRIPT.new()
 
 
 func create_deposit(resource_id: String, initial_reserve: Variant) -> Dictionary:
-	if not DEPOSIT_RESOURCE_IDS.has(resource_id):
+	if not _catalog.call("is_mineral_deposit_resource", resource_id):
 		return _failure("invalid_resource", "The resource ID is not a supported mineral deposit.")
 	var reserve: int = _to_positive_integer(initial_reserve)
 	if reserve < 1:
@@ -42,7 +44,7 @@ func validate_state(state_value: Variant) -> Dictionary:
 	if typeof(resource_id_value) != TYPE_STRING:
 		return _failure("invalid_resource", "Mineral deposit resource ID must be a string.")
 	var resource_id: String = str(resource_id_value)
-	if not DEPOSIT_RESOURCE_IDS.has(resource_id):
+	if not _catalog.call("is_mineral_deposit_resource", resource_id):
 		return _failure("invalid_resource", "Mineral deposit resource ID is not supported.")
 
 	var remaining: int = _to_non_negative_integer(state.get("remaining", null))

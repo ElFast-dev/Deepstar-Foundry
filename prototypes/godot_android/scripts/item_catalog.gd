@@ -4,16 +4,20 @@ extends RefCounted
 
 const ITEM_DEFINITIONS: Dictionary = {
 	"stone": {
-		"name_key": "ITEM_STONE_NAME"
+		"name_key": "ITEM_STONE_NAME",
+		"mineral_deposit": false
 	},
 	"coal": {
-		"name_key": "ITEM_COAL_NAME"
+		"name_key": "ITEM_COAL_NAME",
+		"mineral_deposit": true
 	},
 	"copper_ore": {
-		"name_key": "ITEM_COPPER_ORE_NAME"
+		"name_key": "ITEM_COPPER_ORE_NAME",
+		"mineral_deposit": true
 	},
 	"iron_ore": {
-		"name_key": "ITEM_IRON_ORE_NAME"
+		"name_key": "ITEM_IRON_ORE_NAME",
+		"mineral_deposit": true
 	}
 }
 
@@ -42,6 +46,11 @@ func get_item_ids() -> Array:
 	item_ids.sort()
 	return item_ids
 
+
+func is_mineral_deposit_resource(item_id: String) -> bool:
+	if not ITEM_DEFINITIONS.has(item_id):
+		return false
+	return bool((ITEM_DEFINITIONS[item_id] as Dictionary).get("mineral_deposit", false))
 
 func get_product_for_voxel(voxel_id: int) -> String:
 	return str(VOXEL_PRODUCTS.get(voxel_id, ""))

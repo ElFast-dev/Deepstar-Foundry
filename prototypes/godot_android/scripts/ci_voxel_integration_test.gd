@@ -2,6 +2,7 @@ extends SceneTree
 ## Runtime integration test for Voxel Tools block generation, editing and SQLite persistence.
 ## This runs headless on CI and uses the same native extension as the game prototype.
 
+const DEPOSIT_MODEL_SCRIPT: Script = preload("res://scripts/mineral_deposit_state.gd")
 const EXTENSION_RESOURCE_PATH: String = "res://addons/zylann.voxel/voxel.gdextension"
 const EXTENSION_PATH_SUFFIX: String = "/addons/zylann.voxel/voxel.gdextension"
 const SAVE_PATH: String = "user://deepstar_ci_persistence.sqlite"
@@ -71,13 +72,24 @@ func _run_test() -> void:
 		quit(1)
 		return
 
-	var expected_metadata := {
-		"deepstar": {
-			"resource_id": "iron_ore",
-			"remaining": 17,
-			"cycle_index": 2
-		}
-	}
+	var deposit_model: RefCounted = DEPOSIT_MODEL_SCRIPT.new()
+	var deposit_created: Dictionary = deposit_model.call("create_deposit", "iron_ore", 21)
+	if not bool(deposit_created.get("ok", false)):
+		push_error("Could not initialize the mineral deposit metadata fixture.")
+		quit(1)
+		return
+	var deposit_cycle_one: Dictionary = deposit_model.call("consume_cycle", deposit_created["state"], 2)
+	var deposit_cycle_two: Dictionary = deposit_model.call("consume_cycle", deposit_cycle_one.get("state", {}), 2)
+	if not bool(deposit_cycle_one.get("ok", false)) or not bool(deposit_cycle_two.get("ok", false)):
+		push_error("Could not advance the mineral deposit metadata fixture.")
+		quit(1)
+		return
+	var metadata_result: Dictionary = deposit_model.call("to_voxel_metadata", deposit_cycle_two.get("state", {}))
+	if not bool(metadata_result.get("ok", false)):
+		push_error("Could not serialize the mineral deposit into voxel metadata.")
+		quit(1)
+		return
+	var expected_metadata: Dictionary = metadata_result["metadata"]
 	voxel_tool.call("set_voxel_metadata", METADATA_VOXEL, expected_metadata)
 	var metadata_before_save: Variant = voxel_tool.call("get_voxel_metadata", METADATA_VOXEL)
 	if not _metadata_matches(metadata_before_save, expected_metadata):
@@ -284,7 +296,8 @@ func _metadata_matches(actual: Variant, expected: Dictionary) -> bool:
 	var actual_deepstar: Dictionary = actual_dictionary.get("deepstar", {})
 	var expected_deepstar: Dictionary = expected.get("deepstar", {})
 	return (
-		str(actual_deepstar.get("resource_id", "")) == str(expected_deepstar.get("resource_id", ""))
+		int(actual_deepstar.get("schema_version", -1)) == int(expected_deepstar.get("schema_version", -2))
+		and str(actual_deepstar.get("resource_id", "")) == str(expected_deepstar.get("resource_id", ""))
 		and int(actual_deepstar.get("remaining", -1)) == int(expected_deepstar.get("remaining", -2))
 		and int(actual_deepstar.get("cycle_index", -1)) == int(expected_deepstar.get("cycle_index", -2))
 	)
