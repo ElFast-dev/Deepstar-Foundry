@@ -609,6 +609,8 @@ No se añaden nuevos minerales al primer ciclo. Los yacimientos existen desde la
 
 Esta cadena es la estructura de diseño del primer ciclo, no una afirmación de que ya esté implementada en un prototipo.
 
+**Aplicación de D-072 al contenido del primer ciclo:** el Horno de piedra y la Perforadora minera de combustión deben construirse con una selección reducida de materiales y componentes que justifiquen su función. Las piezas visibles de sus modelos no se convertirán automáticamente en objetos de inventario. Placa de hierro, Engranaje y Circuito electrónico se mantienen como candidatos sujetos a demostrar usos concretos y reutilización; no son ingredientes aprobados. La evaluación preliminar está en `docs/RESOURCE_AND_MATERIAL_CATALOG.md`, sección 8.
+
 #### Geometría de la primera perforadora — decisiones D-044 y D-045
 
 La primera perforadora trabaja en **vertical descendente**. Se instala sobre la vertical de una zona geológica objetivo; el yacimiento puede estar enterrado bajo roca normal y no necesita estar completamente expuesta en la superficie. La cabeza de perforación avanza hacia abajo y modifica físicamente el terreno. Si el objetivo no contiene mena dentro de la profundidad operativa, la perforadora solo habrá extraído roca común; la profundidad máxima y la señal de final de perforación todavía deben especificarse.
@@ -1077,6 +1079,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - Se registra D-072: calidad antes que cantidad como principio rector del diseño y de la producción.
 - Se definen criterios para aceptar contenido, reducir redundancias, comprobar integración y calidad técnica, y distinguir prototipos de entregables representativos.
 - Se establece que el alcance se reduce o aplaza antes de rebajar el estándar del conjunto cuando una incorporación amenaza la calidad, el rendimiento o la coherencia.
+- Se evalúan los componentes del Horno de piedra y la Perforadora minera de combustión para evitar transformar cada pieza visual en un ítem o ingrediente; Placa de hierro, Engranaje y Circuito electrónico siguen siendo candidatos sujetos a prueba de reutilización.
 
 ### Revisión 1.65.0 — 11 de diciembre de 2026
 
