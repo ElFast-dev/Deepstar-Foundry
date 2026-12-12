@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.64.0  
+> **Versión:** 1.65.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -408,16 +408,17 @@ No se aprobarán placas, barras, engranajes ni otras recetas hasta saber qué m�
 
 R-021 propone ordenar el catálogo de objetos y materiales por su estado y función industrial. Las categorías son una taxonomía, **no una secuencia obligatoria**: una cadena puede saltarse etapas cuando no aporten una decisión útil.
 
-| Nivel funcional | Categoría | Ejemplos actuales o candidatos | Propósito |
+| Familia funcional | Categoría | Ejemplos actuales o candidatos | Propósito |
 |---|---|---|---|
-| 1 | Recursos naturales extraídos | Mineral de hierro, Mineral de cobre, Carbón, Piedra, Madera; más adelante rocas industriales y fluidos | Material que el jugador obtiene del planeta. Los seis nombres iniciales están definidos por D-070. |
-| 2 | Productos de preparación o beneficio (opcional) | Material triturado, lavado, separado o concentrado | Mejorar ley/rendimiento, separar ganga o habilitar una ruta alternativa. No se exige por realismo ni para cada mineral. |
-| 3 | Materiales primarios transformados | Lingote de hierro, Lingote de cobre; futuros metales refinados y aleaciones | Salida de fundición, refinado o tratamiento industrial. |
-| 4 | Materiales industriales normalizados | Placas, barras/varillas, alambres/cables, tubos, perfiles, vidrio, cemento | Semielaborados con una forma y función reconocibles. Cada forma debe justificar un uso distinto. |
-| 5 | Componentes fabricados | Engranajes, bobinas, circuitos, motores, carcasas, mecanismos y piezas especializadas | Componentes que combinan materiales normalizados y habilitan máquinas, módulos y dispositivos. |
-| 6 | Conjuntos y sistemas | Módulos del robot, unidades de control, equipos, máquinas e infraestructura | Productos finales que integran componentes y desbloquean capacidades. |
+| 1 | Fuentes naturales del mundo | Yacimientos minerales, vetas, mantos, árboles, cuerpos de agua y depósitos de fluidos | Entidades y formaciones que existen en el planeta antes de ser extraídas o recolectadas. No son necesariamente objetos de inventario. |
+| 2 | Recursos extraídos o recolectados | Mineral de hierro, Mineral de cobre, Carbón, Piedra, Madera y, si se incorpora, Agua | Productos que el jugador obtiene del mundo y puede almacenar, transportar o consumir. Los nombres iniciales aprobados se rigen por D-070. |
+| 3 | Productos de preparación o beneficio (opcionales) | Mineral triturado, material lavado, fracciones clasificadas o concentrado | Preparar el recurso, separar mena de ganga, mejorar la ley o habilitar una ruta alternativa. No se exige por realismo ni para cada recurso. |
+| 4 | Materiales industriales procesados | Lingotes, metales refinados, aleaciones, vidrio, cemento, concreto, polímeros y combustibles preparados | Sustancias obtenidas mediante procesos térmicos, químicos o físicos con una propiedad o uso distinto al recurso original. |
+| 5 | Materiales semielaborados | Placas, barras o varillas, alambres, cables, tubos y perfiles | Formas de material que facilitan fabricación, montaje o construcción. Cada forma debe tener una diferencia funcional o física clara. |
+| 6 | Componentes fabricados | Engranajes, bobinas, circuitos electrónicos, carcasas y mecanismos | Piezas con una función mecánica, eléctrica, electrónica o estructural definida. |
+| 7 | Conjuntos, equipos y máquinas | Módulos del robot, sensores ensamblados, unidades de control, máquinas e infraestructura | Productos integrados que cumplen una función completa; una máquina colocable no es lo mismo que un componente de inventario. |
 
-Los **fluidos y productos químicos** son una familia transversal, no una etapa fija: agua, petróleo crudo, ácidos, soluciones y otros materiales podrán entrar en distintas fases solo cuando exista una necesidad de proceso concreta.
+Los **estados físicos y el tipo de transporte** son atributos transversales, no etapas de producción: un recurso o producto puede ser sólido, líquido o gaseoso y requerir inventarios, depósitos, tuberías o recipientes distintos. La energía es un flujo o reserva cuantificada del sistema, no un objeto material que deba entrar automáticamente en el inventario. Los fluidos y productos químicos —agua, petróleo crudo, ácidos y soluciones— solo se incorporarán cuando una función de proceso concreta los justifique. Los subproductos y residuos —por ejemplo, escoria, relaves o chatarra— también son salidas laterales y solo se representarán como objetos si tienen una función jugable, ambiental o de reciclaje.
 
 #### Convenciones para distinguir objeto, material, bloque y máquina
 
