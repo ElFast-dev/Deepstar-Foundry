@@ -2,16 +2,26 @@ name: Deepstar Foundry prototype smoke test
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "prototypes/godot_android/**"
       - "tools/setup_voxel_tools.py"
+      - "tools/import_godot_translations.sh"
+      - ".github/keys/**"
       - ".github/workflows/prototype-smoke.yml"
   pull_request:
     paths:
       - "prototypes/godot_android/**"
       - "tools/setup_voxel_tools.py"
+      - "tools/import_godot_translations.sh"
+      - ".github/keys/**"
       - ".github/workflows/prototype-smoke.yml"
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}-${{ github.event_name }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -24,21 +34,24 @@ jobs:
 
     steps:
       - name: Checkout Deepstar Foundry
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Restore pinned Voxel Tools package cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: prototypes/godot_android/addons/zylann.voxel
-          key: deepstar-voxel-tools-v1.7x-godot-4.7.2
+          key: deepstar-voxel-tools-v1.7x-godot-4.7.2-60073757
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
-      - name: Install pinned Voxel Tools GDExtension
+      - name: Install pinned Voxel Tools GDExtension (verify archive on cache miss)
         run: python tools/setup_voxel_tools.py --project prototypes/godot_android
+
+      - name: Confirm downloaded Voxel Tools stays outside version control
+        run: git check-ignore -q prototypes/godot_android/addons/zylann.voxel/voxel.gdextension
 
       - name: Install Godot 4.7.2
         uses: chickensoft-games/setup-godot@v2
@@ -50,34 +63,60 @@ jobs:
       - name: Verify Godot version
         run: godot --version
 
+      - name: Import project resources and CSV translations
+        run: bash tools/import_godot_translations.sh prototypes/godot_android
+
+
       - name: Verify native Voxel Tools classes
-        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
+
+      - name: Verify Spanish and English localization
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_localization_test.gd
 
       - name: Start the real project scene and reject script/runtime errors
         shell: bash
         run: |
           set -o pipefail
           log_file="$RUNNER_TEMP/deepstar-project-startup.log"
-          godot --headless --path prototypes/godot_android --quit-after 5 2>&1 | tee "$log_file"
+          timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --quit-after 5 2>&1 | tee "$log_file"
           if grep -E "SCRIPT ERROR:|ERROR:" "$log_file"; then
             echo "Godot reported errors while starting the prototype scene."
             exit 1
           fi
           grep -F "Deepstar Foundry: Voxel Tools initialized before the main scene." "$log_file"
           grep -F "Deepstar Foundry: prototype world and player initialized." "$log_file"
+          grep -F "Deepstar Foundry: voxel industrial visual slice initialized." "$log_file"
           grep -F "Deepstar Foundry: visible touch controls and diagnostics initialized." "$log_file"
 
+      - name: Verify visual slice composition and 1.85 m robot scale
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_visual_slice_test.gd
+
       - name: Verify main menu, pause/resume and customizable touch controls
-        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_ui_test.gd
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_ui_test.gd
 
       - name: Verify diagnostics panel, JSON report and local save
-        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_debug_report_test.gd
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_debug_report_test.gd
 
       - name: Verify automatic benchmark matrix, statistics and ZIP package
-        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_benchmark_runner_test.gd
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_benchmark_runner_test.gd
 
       - name: Verify voxel generation, excavation and SQLite persistence
-        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_voxel_integration_test.gd
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_voxel_integration_test.gd
+
+      - name: Verify versioned world-state snapshots and backup recovery
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_world_state_store_test.gd
+
+      - name: Verify item catalogue and inventory model
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_inventory_model_test.gd
+
+      - name: Verify D-021 mineral deposit reserve cycles
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_mineral_deposit_state_test.gd
+
+      - name: Verify D-073 mining reward allocation and overflow pickups
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_mining_reward_planner_test.gd
+
+      - name: Verify idempotent mining transaction journal and recovery
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_mining_transaction_journal_test.gd
 
   android-arm64-export:
     name: Android ARM64 debug APK
@@ -87,27 +126,27 @@ jobs:
 
     steps:
       - name: Checkout Deepstar Foundry
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Restore pinned Voxel Tools package cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: prototypes/godot_android/addons/zylann.voxel
-          key: deepstar-voxel-tools-v1.7x-godot-4.7.2
+          key: deepstar-voxel-tools-v1.7x-godot-4.7.2-60073757
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v4.0.4
 
       - name: Install Android SDK packages required by Godot 4.7
         run: |
@@ -129,6 +168,9 @@ jobs:
 
       - name: Install pinned Voxel Tools GDExtension
         run: python tools/setup_voxel_tools.py --project prototypes/godot_android
+
+      - name: Import Android project resources and translations
+        run: bash tools/import_godot_translations.sh prototypes/godot_android
 
       - name: Configure Godot Android SDK paths
         shell: bash
@@ -153,13 +195,13 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
 
       - name: Verify Voxel Tools extension in Android export environment
-        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
+        run: timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android --script res://scripts/ci_smoke.gd
 
       - name: Export Android ARM64 APK
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/deepstar-artifacts"
-          godot --headless --path prototypes/godot_android \
+          timeout --signal=TERM --kill-after=5s 60s godot --headless --path prototypes/godot_android \
             --export-debug "Android ARM64" \
             "$RUNNER_TEMP/deepstar-artifacts/deepstar-foundry-prototype-arm64.apk"
 
@@ -168,7 +210,7 @@ jobs:
           unzip -l "$RUNNER_TEMP/deepstar-artifacts/deepstar-foundry-prototype-arm64.apk" | grep -i voxel
 
       - name: Upload Android ARM64 prototype APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deepstar-foundry-prototype-android-arm64
           path: ${{ runner.temp }}/deepstar-artifacts/deepstar-foundry-prototype-arm64.apk

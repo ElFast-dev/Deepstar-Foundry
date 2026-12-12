@@ -5,3 +5,6 @@ build/
 *.sqlite-shm
 *.sqlite-wal
 *.tmp
+
+# Downloaded third-party Voxel Tools GDExtension (installed by tools/setup_voxel_tools.py).
+addons/zylann.voxel/

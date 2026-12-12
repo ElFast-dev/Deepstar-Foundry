@@ -1,12 +1,13 @@
 ; Engine: Godot 4.7.2-stable
 ; Voxel dependency: Voxel Tools GDExtension 1.7 (tag v1.7x)
-; This is an early technical prototype, not the final production configuration.
+; First playable visual-slice prototype; art direction D-063.
+; This is still a prototype, not final production art.
 
 config_version=5
 
 [application]
 
-config/name="Deepstar Foundry - Technical Prototype"
+config/name="Deepstar Foundry - Visual Slice 0.4.0"
 run/main_scene="res://scenes/main.tscn"
 
 [autoload]
@@ -19,6 +20,11 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[internationalization]
+
+locale/fallback="es"
+locale/translations=PackedStringArray("res://translations/game.es.translation", "res://translations/game.en.translation")
 
 [rendering]
 

@@ -17,47 +17,43 @@ La selección del motor y las primeras pruebas del mundo, del personaje y de la 
 
 Las versiones se planificarán como etapas de una misma visión, pero el diseño detallado de los sistemas podrá continuar durante el desarrollo. Cada etapa debe conservar una experiencia coherente y producir algo que se pueda jugar, mostrar o medir.
 
+## 1.1 Calidad antes que cantidad — D-072
+
+La selección de trabajo y contenido seguirá D-072: es preferible entregar menos sistemas, mecánicas, assets o materiales, pero con una función clara, buena integración y calidad verificable, que ampliar el proyecto con elementos superficiales, repetitivos o incompletos.
+
+Antes de aceptar una ampliación relevante, el diseño debe explicar:
+- Qué experiencia, decisión o capacidad nueva aporta al jugador.
+- Por qué no basta con los sistemas u objetos que ya existen.
+- Qué dependencias añade a progresión, interfaz, recursos, arte, localización, balance, persistencia y rendimiento.
+- Cómo se comprobará que funciona y que alcanza el nivel de calidad esperado.
+
+Una propuesta que no aporte valor distintivo se fusionará, simplificará, aparcará o descartará. Si una ampliación amenaza el entregable activo o su estándar de calidad, se aplazará o se hará un intercambio explícito de prioridades; no se dispersará el esfuerzo ni se rebajará la calidad de todo.
+
+**No confundir calidad con perfeccionismo:** los prototipos pueden ser provisionales cuando su objetivo sea probar una hipótesis concreta. La rebanada representativa debe demostrar el nivel de experiencia, arte, usabilidad y rendimiento que buscamos. Una parte se considera terminada por sus criterios de aceptación y pruebas, no por seguir añadiendo microdetalle o pulido indefinidamente.
+
+No se establecen cuotas fijas de cantidad. La expansión está permitida cuando el núcleo jugable y el proceso de producción demuestren que podemos mantener una calidad coherente.
+
 ## 2. Un único entregable activo
 
-En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
+El orden oficial de trabajo se mantiene en `docs/DEVELOPMENT_ROADMAP.md`. Ese archivo es el documento rector para hitos, estado, prioridad, alcance y criterios de avance. Este workflow establece cómo ejecutarlos; no debe mantener una hoja de ruta paralela.
 
-**Entregable activo actual:** construir la primera rebanada visual jugable del planeta y del robot, aplicando la dirección voxel industrial estilizada aprobada en D-063.
+### Hito visual 0.4.0 — cerrado
 
-### Decisiones visuales ya aprobadas
+El propietario confirmó que la versión 0.4.0 está bien el 11 de diciembre de 2026. Se cierra la primera rebanada visual y la base bilingüe inicial. No se debe volver a solicitar esa validación ni repetir el checklist como condición para comenzar el siguiente hito.
 
-- **D-063:** voxel industrial estilizado. El terreno conservará su lectura voxel; los elementos construidos podrán utilizar formas submétricas elaboradas, placas, biseles y piezas mecánicas. El acabado será limpio, estilizado y reconocible, con una influencia industrial de ciencia ficción moderada, no semi-realista completa.
-- **D-062:** el robot humanoide medirá 1,85 m. El terreno mantiene bloques base de 1 × 1 × 1 m.
-- La hoja de ocho vistas aportada por el propietario es la referencia conceptual inicial del robot, no un asset aprobado ni un diseño definitivo. Su paleta amarilla/naranja, grafito, grises y azul/cian es provisional.
-- **docs/ART_DIRECTION.md** contiene las reglas de aplicación y las referencias de investigación. Debe consultarse antes de crear assets nuevos.
+La rebanada contiene referencias provisionales de robot, árbol y maquinaria; no son assets finales ni mecánicas implementadas. La localización de 118 claves es una base inicial que deberá ampliarse al construir nuevos sistemas.
 
-### Cierre de la APK 0.3.7
+### Entregable activo — M1: recolección manual e inventario persistente
 
-El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien. Se cierra la validación física de la mejora de usabilidad: las acciones principales del menú utilizan una barra fija separada del contenido desplazable. La CI Linux y Android ARM64 ya había superado la compilación en el run 48860585793.
+El prototipo actual permite extraer bloques y guardar los cambios del terreno, pero la operación de minería todavía no genera objetos para el jugador ni existe un inventario persistente. El siguiente paso es cerrar esa conexión antes de añadir fabricación, hornos o máquinas industriales.
 
-La 0.3.6 permanece como la versión cuya prueba física confirmó menú, pausa/reanudación, personalización y persistencia de controles, sensibilidad, pantalla panorámica 1600×720, minería, salto, cámara, guardado, DBG y botón Atrás.
+El objetivo de M1 es: bloque extraíble → resultado de minería → objeto correcto → inventario → guardado/carga. El alcance, la secuencia M1-A a M1-E y sus criterios están definidos en `docs/DEVELOPMENT_ROADMAP.md`.
 
-### Alcance de la primera rebanada visual
+No se fijan todavía el número de ranuras, tamaños de pila, cantidades de extracción, recetas ni capacidades. D-021 y D-070 deben respetarse. Los IDs técnicos no dependen de etiquetas traducidas; los nombres canónicos deben mantenerse en español latinoamericano e inglés.
 
-Crear una escena de prueba pequeña, no un bioma completo ni arte final. Debe incluir:
-- Un área representativa de terreno voxel (aproximadamente 16 × 16 m) con bloques de 1 m³, desnivel o corte de excavación y una formación rocosa.
-- Una muestra visual de mineral y una planta o árbol con silueta clara.
-- El robot de 1,85 m, sus módulos iniciales de taladro y tala y una vista de referencia que permita revisar su silueta completa.
-- Un objeto o una máquina industrial sencilla como prueba de contraste visual, sin implementar todavía la cadena industrial.
-- Una vista jugable en primera persona para revisar escala, lectura y materiales en el dispositivo objetivo.
+### Orden posterior
 
-### Criterios de cierre
-
-- El terreno se reconoce como voxel modificable y conserva la escala base de 1 m³.
-- El robot tiene una silueta humanoide industrial clara y una escala coherente de 1,85 m.
-- Taladro y tala se entienden como módulos corporales desplegables.
-- Naturaleza y maquinaria contrastan sin parecer assets de juegos diferentes.
-- Rocas y minerales se leen sin depender exclusivamente de luces o brillos.
-- La escena permanece legible en el SM-A035M a 1600 × 720.
-- Se revisan rendimiento, luces, materiales y efectos con una escena representativa. El 70 % + MSAA 2× sigue siendo una referencia de benchmark, no un preset gráfico definitivo.
-
-### Después de cerrar la primera rebanada
-
-Ajustar el lenguaje visual con la evaluación del propietario y las pruebas Android. Después ampliar el entorno y desarrollar los assets y sistemas jugables necesarios para avanzar hacia la primera cadena industrial, sin construir de una vez el planeta completo.
+Después de M1, el orden previsto es M2 (Madera, tala, fabricación básica y Horno de piedra), M3 (Perforadora minera de combustión), M4 (logística inicial, cuando R-007 se resuelva), M5 (electrónica temprana y prospección) y M6 (expansión del mundo/progresión). No iniciar varios hitos en paralelo ni asumir que propuestas pendientes están aprobadas.
 
 ## 3. Método de decisiones compartidas
 
@@ -116,11 +112,14 @@ No se abrirán investigaciones amplias, prototipos ni documentos secundarios por
 ## 6. Cuándo se considera terminado
 
 Un entregable solo se cierra cuando:
-- Cumple sus criterios de aceptación.
-- Se han realizado las comprobaciones apropiadas.
+- Cumple sus criterios de aceptación y el estándar de calidad acordado para su etapa.
+- Su función y comportamiento son comprensibles y coherentes con el resto del juego.
+- Se han realizado las comprobaciones apropiadas, incluidas las pruebas de integración, localización y rendimiento cuando correspondan.
 - Los problemas conocidos están corregidos o documentados.
 - Los archivos y decisiones están guardados en el repositorio.
 - El estado del proyecto está actualizado.
+
+Un prototipo no necesita arte final si está probando una hipótesis; no debe presentarse como contenido terminado. Una rebanada representativa sí debe demostrar una calidad visual, técnica y de experiencia sostenible.
 
 No se marcará como implementado o probado algo que solamente se haya propuesto o descrito.
 
@@ -165,3 +164,8 @@ Este proceso adapta prácticas de registros de decisiones (ADR): documentar cont
 - [Architecture Decision Records — plantillas y enfoques](https://github.com/architecture-decision-record/architecture-decision-record)
 - [Thoughtworks — Lightweight Architecture Decision Records](https://www.thoughtworks.com/content/dam/thoughtworks/documents/report/thoughtworks-enterprise-architecture-playbook.pdf)
 - [Atlassian — marco DACI para clarificar responsabilidades en decisiones](https://www.atlassian.com/es/team-playbook/plays/daci)
+
+
+### Protección de pruebas automatizadas
+
+Los comandos headless de Godot usados como pruebas deben tener un timeout individual de 60 segundos (con 5 segundos de gracia de terminación) y un mensaje de CI que permita identificar exactamente qué prueba se bloqueó. El timeout del job completo sigue siendo una protección secundaria para instalaciones, exportación y otros pasos no cubiertos por un test individual. No se debe aumentar el timeout para ocultar una espera infinita: primero se identifica y corrige la prueba o el proceso que se bloquea.

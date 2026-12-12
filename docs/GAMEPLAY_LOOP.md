@@ -1,9 +1,10 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.39.0  
+> **Versión:** 1.41.0
 > **Estado:** documento de diseño del ciclo de juego y progresión; el estado de las builds y la tarea técnica activa se rastrean en `docs/WORKFLOW.md`.  
 > **Fecha:** 11 de diciembre de 2026  
-> **Entregable activo:** consultar `docs/WORKFLOW.md`; la dirección visual D-063 está aprobada y la primera rebanada jugable es la prioridad actual.
+> **Entregable activo:** M1 — recolección manual e inventario persistente; consultar `docs/DEVELOPMENT_ROADMAP.md`. La rebanada visual 0.4.0 está aceptada y cerrada.
+> **Convención terminológica vigente — D-071:** en el texto de diseño nuevo, **Yacimiento mineral / Mineral deposit** es el término general; **Veta / Vein** se reserva para una morfología alargada asociada a fracturas. Se utilizan también **Manto de carbón / Coal seam**, **Afloramiento / Outcrop**, **Indicio geológico / Geological clue** y **Anomalía de prospección / Prospecting anomaly** con los alcances del glosario. Algunas secciones históricas de alternativas conservan «veta» en su sentido amplio original para no reescribir el registro de diseño; no deben copiarse como nomenclatura nueva de interfaz.
 
 ## 1. Objetivo
 
@@ -124,7 +125,7 @@ No propongo que todas las tecnologías tengan que usar exactamente la misma rece
 El ciclo principal acordado para continuar desarrollando es:
 
 1. **Explorar:** recorrer el mundo en primera persona como el robot humanoide de 1,85 metros.
-2. **Descubrir:** localizar vetas, recursos, muestras y puntos de interés.
+2. **Descubrir:** localizar yacimientos minerales, recursos, muestras, indicios geológicos y puntos de interés.
 3. **Extraer:** minar manualmente por ciclos/lotes o construir maquinaria que excava físicamente por etapas.
 4. **Recoger:** los recursos manuales entran directamente al inventario si hay espacio; los que no caben quedan como objetos en el mundo y se recogen al acercarse cuando exista espacio.
 5. **Transportar:** las máquinas acumulan producción en un buffer y la transfieren automáticamente al conectar logística compatible.
@@ -146,7 +147,7 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 ### Primer arco jugable ilustrativo
 
 1. Tras salir de la cápsula, el robot toma control y explora el área inmediata.
-2. Encuentra madera, piedra y vetas accesibles; aprende a extraer manualmente.
+2. Encuentra madera, piedra, indicios geológicos y yacimientos accesibles; aprende a extraer manualmente.
 3. Si el inventario tiene espacio, los recursos extraídos se guardan automáticamente. Si no, quedan en el suelo como objetos recogibles.
 4. Obtiene o construye una fundición básica que no dependa de lingotes que todavía no puede producir; la alimenta con madera y obtiene los primeros lingotes.
 5. Fabrica manualmente los elementos necesarios para su primera máquina de extracción: la perforadora minera de combustión (D-043).
@@ -155,12 +156,12 @@ La cinemática presenta la premisa sin convertir el comienzo en una secuencia la
 8. Utiliza los primeros lingotes de cobre en la electrónica del sensor de prospección o en componentes de módulos del robot, de acuerdo con D-040 y D-047; sus recetas concretas y su interfaz siguen pendientes.
 9. Repite y amplía la extracción, liberando tiempo de la minería manual para explorar y preparar nuevas instalaciones.
 
-Este arco ya tiene elegidas la máquina inicial, su orientación vertical, la capacidad de atravesar roca común y la prospección híbrida inicial (D-047). Siguen en especificación las recetas, la huella, la profundidad máxima, el buffer mixto, los valores de producción y los detalles funcionales del sensor. El modelo de tamaño y riqueza de las vetas está aprobado por D-046; faltan sus parámetros numéricos.
+Este arco ya tiene elegidas la máquina inicial, su orientación vertical, la capacidad de atravesar roca común y la prospección híbrida inicial (D-047). Siguen en especificación las recetas, la huella, la profundidad máxima, el buffer mixto, los valores de producción y los detalles funcionales del sensor. El modelo de tamaño y riqueza de los yacimientos está aprobado por D-046; faltan sus parámetros numéricos.
 
 
 ### Propuesta de logística inicial — R-007, pendiente de aprobación
 
-El propietario propone que el menú de fabricación manual muestre desde el comienzo las recetas de perforadoras mineras de combustión, hornos de piedra, cintas transportadoras básicas e insertadores de combustión. El jugador podría fabricar tantas perforadoras como permitan sus materiales. El insertador de combustión sería el único modelo disponible al principio: orientación fija, recogida por detrás, entrega delante, uso de combustible y velocidad más lenta que los insertadores futuros.
+El propietario propone que el menú de fabricación manual muestre desde el comienzo las recetas de perforadoras mineras de combustión, hornos de piedra, cintas transportadoras básicas e insertadores a combustión. El jugador podría fabricar tantas perforadoras como permitan sus materiales. El Insertador a combustión sería el único modelo disponible al principio: orientación fija, recogida por detrás, entrega delante, uso de combustible y velocidad más lenta que los insertadores futuros.
 
 Esta propuesta permitiría experimentar una cadena temprana de perforadora → insertador → cinta → insertador → horno, manteniendo el buffer interno de la máquina para permitir que siga operando sin logística conectada. Las cintas básicas sin electricidad ni combustible están aprobadas en D-048 y la alimentación de los insertadores está definida en D-049. Siguen pendientes los valores de consumo/capacidad del insertador, la selección de materiales y la clasificación de la piedra y las menas que salen de una misma perforadora.
 
@@ -183,15 +184,15 @@ Esta propuesta permitiría experimentar una cadena temprana de perforadora → i
 
 **Secuencia de experiencia prevista:**
 
-- **Comprender el mundo:** salir de la cápsula, explorar y localizar madera, piedra y vetas accesibles de hierro y cobre.
+- **Comprender el mundo:** salir de la cápsula, explorar y localizar madera, piedra e indicios de yacimientos de hierro y cobre.
 - **Trabajar manualmente:** talar y extraer con los dos módulos iniciales; recoger materiales directamente en el inventario cuando haya espacio.
 - **Crear la primera transformación:** construir o disponer de una fundición que no dependa de metales que ella misma debe producir; alimentarla con madera y obtener lingotes.
 - **Fabricar la primera máquina:** utilizar la fabricación básica del robot para preparar lo que requiera la perforadora, evitando componentes intermedios que no tengan una función demostrada.
-- **Automatizar la extracción:** situar la perforadora sobre la vertical de una zona geológica objetivo, cargar madera y dejar que retire roca común (piedra) y después mena si alcanza el depósito, agotando los bloques correspondientes por etapas.
+- **Automatizar la extracción:** situar la perforadora sobre la vertical de una zona geológica objetivo, cargar madera y dejar que retire **Roca común**, que produce **Piedra**, y después **Mineral de hierro** o **Mineral de cobre** si alcanza esos bloques mineralizados, agotándolos por etapas.
 - **Cerrar el circuito de salida:** retirar manualmente el mineral del buffer hasta que exista una solución logística posterior. El buffer lleno debe detener la máquina y mostrar el motivo.
-- **Repetir y ampliar:** usar el tiempo liberado de la extracción manual para explorar otras vetas, preparar nuevas ubicaciones y ampliar la producción.
+- **Repetir y ampliar:** usar el tiempo liberado de la extracción manual para explorar otros yacimientos, preparar nuevas ubicaciones y ampliar la producción.
 
-**Perforación de roca — D-045:** el depósito puede estar cubierto. La perforadora retira roca normal y la registra como piedra; cuando alcanza bloques mineralizados, los extrae como la mena correspondiente. El jugador no necesita ver la veta en la superficie, pero debe contar con indicios o información para elegir el punto de perforación. La combinación de indicios físicos y sensor de prospección está aprobada en D-047; su dispositivo, receta, alcance e interfaz siguen pendientes de especificación.
+**Perforación de roca — D-045:** el depósito puede estar cubierto. La perforadora retira **Roca común** y genera **Piedra**; cuando alcanza bloques mineralizados, extrae el **Mineral de hierro**, el **Mineral de cobre** u otro recurso compatible que corresponda. El jugador no necesita ver un afloramiento en la superficie, pero debe contar con indicios o información para elegir el punto de perforación. La combinación de indicios físicos y sensor de prospección está aprobada en D-047; su dispositivo, receta, alcance e interfaz siguen pendientes de especificación.
 
 **Papel del cobre:** se funde desde el primer ciclo, pero no se fuerza dentro de la perforadora mecánica. Su primer uso debe materializar D-040 mediante sensores del escáner o componentes electrónicos de módulos del robot. La función inicial del sensor queda definida a nivel de diseño por D-047; su receta, dispositivo físico e integración concreta en el escáner todavía se deben definir.
 
@@ -201,7 +202,7 @@ Esta propuesta permitiría experimentar una cadena temprana de perforadora → i
 
 **Geometría confirmada:** perforación vertical descendente (D-044). No se han decidido todavía el diámetro del pozo, la profundidad máxima ni la organización del buffer mixto.
 
-**Generación de vetas — D-046:** los depósitos pequeños, medianos y grandes se clasifican por su reserva total recuperable. El afloramiento visible es una pista independiente. La reserva total esperada y la probabilidad de depósitos grandes aumentan gradualmente con la distancia desde el punto de aparición, pero cada veta conserva variación individual. Frecuencia, volumen del cuerpo y reserva por bloque se generan como parámetros separados y deterministas por semilla/coordenadas.
+**Generación de yacimientos — D-046:** los depósitos pequeños, medianos y grandes se clasifican por su reserva total recuperable. El afloramiento visible es una pista independiente. La reserva total esperada y la probabilidad de depósitos grandes aumentan gradualmente con la distancia desde el punto de aparición, pero cada yacimiento conserva variación individual. Frecuencia, volumen del cuerpo y reserva por bloque se generan como parámetros separados y deterministas por semilla/coordenadas.
 
 **Cierre del entregable:** el primer ciclo estará definido cuando la receta de la fundición no sea circular, se conozcan los materiales y pasos de fabricación de la perforadora, esté elegida su geometría de trabajo, y queden especificados entrada de combustible, extracción física, buffer, recogida manual y estados de bloqueo. Después podrá construirse un prototipo mínimo para comprobar el bucle en Android.
 
@@ -287,8 +288,8 @@ Los minerales existen físicamente como bloques y vetas dentro del terreno. El j
 **Ventajas**
 - Conserva la exploración y excavación voxel.
 - Da a las fábricas una función minera clara y escalable.
-- Encontrar una veta puede convertirse en una oportunidad para construir una nueva instalación.
-- El escáner puede localizar y analizar vetas conocidas y ayudar a planificar redes mineras.
+- Encontrar un yacimiento puede convertirse en una oportunidad para construir una nueva instalación.
+- El escáner puede localizar y analizar yacimientos conocidos y ayudar a planificar redes mineras.
 - La progresión pasa de minería manual a operaciones industriales sin separar ambos sistemas.
 
 **Desventajas**
@@ -302,7 +303,7 @@ Los minerales existen físicamente como bloques y vetas dentro del terreno. El j
 
 Es el enfoque que mejor encaja con la identidad de Deepstar Foundry: el terreno voxel hace que la búsqueda y extracción de mineral sea tangible, mientras que la fábrica permite explotar depósitos a mayor escala.
 
-Una regla inicial que propongo: la minería manual sirve para obtener recursos, muestras y descubrir la composición del terreno; la minería industrial sirve para sostener una producción continua y ampliar la fábrica. No todas las vetas tienen que convertirse automáticamente en minas industriales: debe haber espacio para depósitos pequeños, recursos raros y hallazgos especiales.
+Una regla inicial que propongo: la minería manual sirve para obtener recursos, muestras y descubrir la composición del terreno; la minería industrial sirve para sostener una producción continua y ampliar la fábrica. No todos los yacimientos tienen que convertirse automáticamente en minas industriales: debe haber espacio para depósitos pequeños, recursos raros y hallazgos especiales.
 
 Esta recomendación no decide todavía:
 - Si las reservas de los yacimientos son finitas, regenerables o tienen excepciones.
@@ -326,13 +327,13 @@ La minería debe cumplir dos funciones complementarias:
 1. **Exploración y obtención manual:** el jugador descubre vetas, excava, obtiene recursos iniciales y recoge muestras para comprender qué ha encontrado.
 2. **Explotación industrial:** el jugador convierte un hallazgo geológico adecuado en una fuente de producción mediante maquinaria, transporte y procesamiento.
 
-La progresión resultante es: detectar indicios → investigar el terreno → descubrir una veta → extraer una muestra o cantidad inicial → evaluar su utilidad → instalar una explotación → transportar y procesar el mineral → utilizar la producción para ampliar la industria y desbloquear nuevas capacidades.
+La progresión resultante es: detectar indicios → investigar el terreno → descubrir un yacimiento → extraer una muestra o cantidad inicial → evaluar su utilidad → instalar una explotación → transportar y procesar el mineral → utilizar la producción para ampliar la industria y desbloquear nuevas capacidades.
 
-No todos los descubrimientos tienen que justificar una mina. Una veta pequeña o rara puede ser valiosa por sus muestras o por una receta concreta; una concentración abundante puede justificar una instalación permanente.
+No todos los descubrimientos tienen que justificar una mina. Un yacimiento pequeño o raro puede ser valioso por sus muestras o por una receta concreta; una concentración abundante puede justificar una instalación permanente.
 
 ### Siguiente decisión: cómo interactúa la minería industrial con el terreno voxel
 
-La decisión combinada define que existen vetas físicas y maquinaria industrial. El propietario añadió una precisión importante: una veta se compone de bloques voxel; al extraer manualmente un bloque, este entrega una o varias unidades de mineral, mientras que la veta completa puede contener una reserva agregada enorme para la producción industrial.
+La decisión combinada define que existen vetas físicas y maquinaria industrial. El propietario añadió una precisión importante: una veta se compone de bloques voxel; al extraer manualmente un bloque, este entrega una o varias unidades de mineral, mientras que el yacimiento completo puede contener una reserva agregada enorme para la producción industrial.
 
 La unidad exacta de esa reserva todavía no está fijada. Factorio utiliza cantidades de recurso por terreno y tasas de producción de unidades por segundo, mientras Minecraft asigna diferentes cantidades de objetos a bloques minerales concretos. Para Deepstar Foundry podemos conservar ambos niveles: objetos/unidades en la extracción manual y reservas agregadas en las explotaciones industriales.
 
@@ -565,7 +566,7 @@ La decisión fija la curva de complejidad; las máquinas, minerales, recetas, co
 
 ### Siguiente decisión: sistema modular del robot — D-028
 
-El propietario ha definido que el robot está formado por módulos corporales y no utiliza picos ni hachas convencionales. La mano tiene forma humanoide por defecto y, si se instala un módulo de taladro, se transforma automáticamente al iniciar la minería de hierro.
+El propietario ha definido que el robot está formado por módulos corporales y no utiliza picos ni hachas convencionales. La mano tiene forma humanoide por defecto y, si se instala el Módulo de minería, se transforma automáticamente al iniciar la minería de hierro.
 
 ### Investigación y precedentes
 
@@ -577,7 +578,7 @@ El propietario ha definido que el robot está formado por módulos corporales y 
 
 1. El jugador instala un módulo en una parte compatible del robot.
 2. El robot conserva la mano humanoide en su estado normal para interacciones comunes.
-3. Al iniciar una tarea compatible —por ahora, minar hierro con el módulo de taladro instalado— la mano cambia automáticamente a la forma funcional del módulo.
+3. Al iniciar una tarea compatible —por ahora, minar hierro con el Módulo de minería instalado— la mano cambia automáticamente a la forma funcional del módulo.
 4. La animación muestra el despliegue y funcionamiento de la herramienta integrada.
 5. Al terminar la tarea, la mano vuelve automáticamente a su forma humanoide.
 
@@ -587,7 +588,7 @@ La instalación, retirada, almacenamiento, compatibilidad entre módulos, mejora
 
 Recomiendo tratar los módulos como **equipamiento corporal instalado**, no como herramientas intercambiables que el robot sostiene. El cambio de forma debe ser automático cuando la acción y el módulo sean compatibles. Esto mantiene la identidad del protagonista y evita añadir al control táctil un botón para cambiar entre pico, hacha y taladro.
 
-Esta recomendación coincide con la regla automática de la mano-taladro aprobada; los detalles de gestión de módulos siguen abiertos.
+Esta recomendación coincide con la regla aprobada: la extremidad despliega el taladro compacto mediante el Módulo de minería cuando comienza una tarea compatible. Los detalles de gestión de módulos siguen abiertos.
 
 ### Gestión de módulos — decisión registrada D-029
 
@@ -641,7 +642,7 @@ El propietario eligió **C: madera al principio; otros combustibles se descubren
 - Otros combustibles, como el carbón, se descubren posteriormente mediante exploración y minería.
 - La llegada de nuevos combustibles debe ampliar las opciones y la escala industrial.
 
-Esta decisión conecta los dos módulos iniciales del robot con la primera fundición: el taladro obtiene minerales y el módulo de tala permite obtener el combustible inicial.
+Esta decisión conecta los dos módulos iniciales del robot con la primera fundición: el Módulo de minería permite extraer minerales y el módulo de tala permite obtener el combustible inicial.
 
 ### Referencias y lecciones
 
@@ -715,25 +716,25 @@ La clasificación indica cuándo el jugador probablemente descubrirá o empezar�
 
 **Todos los recursos del catálogo que se incluyan en el planeta forman parte de su distribución geológica desde la generación del mundo. No aparecen cuando el jugador desbloquea una tecnología.**
 
-- Las ubicaciones y tipos de veta se determinan por las reglas geológicas del planeta y los parámetros/semilla de la partida.
+- Las ubicaciones de los yacimientos y sus morfologías se determinan por las reglas geológicas del planeta y los parámetros/semilla de la partida.
 - Los depósitos pueden estar expuestos, enterrados bajo roca, en cuevas, en regiones lejanas o en capas profundas.
 - El jugador no tiene que ver todos los recursos al salir de la cápsula. Un depósito enterrado o remoto existe aunque todavía no sea visible ni conocido.
 - La exploración, la excavación y el escáner permiten revelar, localizar o conocer mejor depósitos que ya existen.
-- La progresión tecnológica puede mejorar el escáner, ampliar el alcance de la información, facilitar el acceso a regiones/capas o permitir procesar nuevos materiales; nunca crea vetas de la nada.
+- La progresión tecnológica puede mejorar el escáner, ampliar el alcance de la información, facilitar el acceso a regiones/capas o permitir procesar nuevos materiales; nunca crea yacimientos de la nada.
 - Si las regiones se calculan bajo demanda para ahorrar memoria, su contenido se determina de forma consistente a partir de las reglas y semilla del mundo. La generación técnica diferida de un chunk no equivale a hacer aparecer un depósito por progreso.
-- Las vetas agotadas por el jugador permanecen agotadas (D-021).
+- Los bloques agotados por el jugador permanecen agotados (D-021).
 
 ### 21.4 Capacidad del módulo básico de picar — D-039
 
 El módulo básico de picar puede extraer desde el principio, sin mejora adicional:
-- Hierro.
-- Cobre.
+- Mineral de hierro (bloques mineralizados).
+- Mineral de cobre (bloques mineralizados).
 - Carbón.
-- Piedra.
+- Roca común (que produce el objeto Piedra al agotarse).
 
 No requiere una mejora para esos cuatro materiales. El módulo de tala inicial se encarga de cortar árboles. La progresión de módulos podrá añadir nuevas funciones, materiales o mayor eficiencia, pero no bloqueará estos cuatro recursos básicos tras un nivel tecnológico.
 
-Que el robot pueda picar carbón desde el inicio no significa que el carbón esté necesariamente cerca de la cápsula: la veta existe en el planeta, pero el jugador tendrá que localizarla mediante exploración y excavación.
+Que el robot pueda picar carbón desde el inicio no significa que el carbón esté necesariamente cerca de la cápsula: el yacimiento existe en el planeta, pero el jugador tendrá que localizarlo mediante exploración y excavación.
 
 ### 21.5 Lecciones de los referentes
 
@@ -746,18 +747,18 @@ Que el robot pueda picar carbón desde el inicio no significa que el carbón est
 La progresión pasa a funcionar así:
 
 1. El planeta contiene los recursos desde su generación.
-2. El jugador comienza en una región donde puede encontrar hierro, cobre, madera y piedra sin bloquear el ciclo inicial.
+2. El jugador comienza en una región donde puede encontrar Mineral de hierro, Mineral de cobre, Madera y Roca común (que produce Piedra) sin bloquear el ciclo inicial.
 3. El carbón, caliza, agua y otros depósitos también existen, pero sus ubicaciones pueden estar más alejadas, enterradas o en distintas capas geológicas.
 4. El jugador los descubre mediante exploración, exposición física y capacidades de información del escáner.
 5. Las nuevas tecnologías permiten extraer, procesar o transportar esos recursos de formas más eficientes.
 6. Los recursos descubiertos se integran en cadenas industriales para construir nuevas capacidades.
 
-Por tanto, la progresión no consiste en “desbloquear que exista carbón”; consiste en descubrir dónde está, alcanzar la veta, extraerlo y aprender a aprovecharlo.
+Por tanto, la progresión no consiste en “desbloquear que exista carbón”; consiste en descubrir dónde está, alcanzar el yacimiento, extraer el recurso y aprender a aprovecharlo.
 
 ### Decisiones que siguen pendientes
 
 - Distribución concreta de los depósitos por bioma, región y profundidad.
-- Composición y tamaño de las vetas iniciales y remotas.
+- Composición y tamaño de los yacimientos iniciales y remotos.
 - Recetas concretas de componentes de cobre para el sensor y los módulos del robot.
 - Alcance, resolución, interfaz y precisión cuantitativa del sensor inicial y de las mejoras del escáner.
 - Cuáles de los recursos candidatos avanzados entrarán realmente en 1.0.0.
@@ -795,7 +796,7 @@ Ejemplo: X=100, Y=70, Z=-200 significa 100 bloques al este del origen, altura 70
 
 El jugador comienza dentro de un radio de **1.000 bloques alrededor de (0, 0, 0)**. Para diseñar el punto de aparición se interpreta provisionalmente que el radio se calcula en el plano horizontal X/Z y que Y corresponde a la elevación válida de la superficie donde se coloca el robot.
 
-La región de inicio debe ofrecer una oportunidad razonable de localizar hierro, cobre, madera y piedra sin revelar desde la superficie todos los recursos enterrados o remotos.
+La región de inicio debe ofrecer una oportunidad razonable de localizar Mineral de hierro, Mineral de cobre, Madera y Roca común (que produce Piedra) sin revelar desde la superficie todos los recursos enterrados o remotos.
 
 ### 22.3 Implicaciones para el tamaño del mundo
 
@@ -809,7 +810,7 @@ No cargaremos ni renderizaremos el mundo completo. La arquitectura debe separar 
 
 - Coordenadas globales de bloques/regiones guardadas como enteros (preferiblemente 64 bits para la capa lógica y persistencia).
 - Terreno dividido en chunks/regiones identificados por coordenadas globales.
-- Generación determinista por semilla y coordenadas de región; cargar un chunk bajo demanda calcula un contenido que ya estaba determinado por el mundo, no crea vetas por progreso.
+- Generación determinista por semilla y coordenadas de región; cargar un chunk bajo demanda calcula un contenido que ya estaba determinado por el mundo, no crea yacimientos por progreso.
 - Solo los chunks cercanos al jugador se mantienen cargados y con detalle completo.
 - Objetos activos, física y renderizado trabajan en coordenadas locales próximas al origen de escena.
 - El origen local se desplaza periódicamente (origin shifting) al viajar grandes distancias; las coordenadas globales del jugador, depósitos y construcciones no cambian.

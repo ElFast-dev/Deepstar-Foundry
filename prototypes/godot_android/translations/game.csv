@@ -1,0 +1,147 @@
+keys,es,en
+GAME_TITLE,DEEPSTAR FOUNDRY,DEEPSTAR FOUNDRY
+HUD_GAME_STATUS,DEEPSTAR FOUNDRY  |  PROTOTIPO ANDROID,DEEPSTAR FOUNDRY  |  ANDROID PROTOTYPE
+HUD_LOOK_HINT,MANTÉN SOBRE UN BLOQUE · ARRASTRA PARA MIRAR,AIM AT A BLOCK · DRAG TO LOOK
+HUD_MOVE,MOVER,MOVE
+HUD_JUMP_BUTTON,"▲
+SALTAR","▲
+JUMP"
+HUD_MENU,MENÚ,MENU
+HUD_DEBUG,DBG,DBG
+MENU_PROTOTYPE_SUBTITLE,PROTOTIPO JUGABLE · MENÚ PROVISIONAL,PLAYABLE PROTOTYPE · PROVISIONAL MENU
+MENU_WORLD_TAGLINE,EXPLORACIÓN · CONSTRUCCIÓN · AUTOMATIZACIÓN,EXPLORATION · BUILDING · AUTOMATION
+MENU_ENTER_WORLD,ENTRAR AL MUNDO,ENTER WORLD
+MENU_CONTINUE,CONTINUAR,CONTINUE
+MENU_SETTINGS,AJUSTES,SETTINGS
+MENU_EXIT_PROTOTYPE,SALIR DEL PROTOTIPO,EXIT PROTOTYPE
+MENU_TECHNICAL_NOTE,Prototipo técnico. El mundo se guarda automáticamente en este dispositivo.,Technical prototype. The world is saved automatically on this device.
+SETTINGS_TITLE,AJUSTES,SETTINGS
+SETTINGS_SUBTITLE,PERSONALIZA TU EXPERIENCIA,CUSTOMIZE YOUR EXPERIENCE
+SETTINGS_LANGUAGE_LABEL,IDIOMA,LANGUAGE
+LANGUAGE_AUTOMATIC,Automático (idioma del dispositivo),Automatic (device language)
+LANGUAGE_SPANISH_LATAM,Español (Latinoamérica),Spanish (Latin America)
+LANGUAGE_ENGLISH,English,English
+SETTINGS_TOUCH_CONTROLS,CONTROLES TÁCTILES,TOUCH CONTROLS
+SETTINGS_SCREEN_GRAPHICS,PANTALLA Y GRÁFICOS,DISPLAY AND GRAPHICS
+MENU_BACK_MAIN,VOLVER AL MENÚ PRINCIPAL,BACK TO MAIN MENU
+CONTROLS_TITLE,CONTROLES TÁCTILES,TOUCH CONTROLS
+CONTROLS_SUBTITLE,TAMAÑO · POSICIÓN · SENSIBILIDAD,SIZE · POSITION · SENSITIVITY
+CONTROL_JOYSTICK_SIZE,Tamaño del joystick,Joystick size
+CONTROL_JUMP_BUTTON_SIZE,Tamaño del botón SALTAR (cuadrado),JUMP button size (square)
+CONTROL_CAMERA_SENSITIVITY,Sensibilidad de cámara,Camera sensitivity
+CONTROL_EDIT_POSITIONS,EDITAR POSICIONES EN PANTALLA,EDIT ON-SCREEN POSITIONS
+CONTROL_RESET,RESTABLECER CONTROLES,RESET CONTROLS
+CONTROL_BACK_SETTINGS,VOLVER A AJUSTES,BACK TO SETTINGS
+CONTROL_HINT,Puedes cambiar el tamaño y arrastrar cada control hasta una posición cómoda. Los cambios se guardan en este dispositivo.,You can resize and drag each control to a comfortable position. Changes are saved on this device.
+CONTROL_EDIT_SUBTITLE,MUEVE LOS CONTROLES · TERMINAR PARA GUARDAR,MOVE THE CONTROLS · FINISH TO SAVE
+CONTROL_FINISH_SAVE,TERMINAR Y GUARDAR,FINISH AND SAVE
+CONTROL_MOVE_JOYSTICK,MOVER JOYSTICK,MOVE JOYSTICK
+CONTROL_MOVE_JUMP,MOVER SALTAR,MOVE JUMP BUTTON
+GRAPHICS_TITLE,PANTALLA Y GRÁFICOS,DISPLAY AND GRAPHICS
+GRAPHICS_SUBTITLE,OPCIONES DEL PROTOTIPO,PROTOTYPE OPTIONS
+GRAPHICS_RESOLUTION,Resolución 3D,3D resolution
+GRAPHICS_RESOLUTION_NATIVE,100 % — nativa,100% — native
+GRAPHICS_RESOLUTION_BALANCED,85 % — equilibrada,85% — balanced
+GRAPHICS_RESOLUTION_PERFORMANCE,70 % — rendimiento,70% — performance
+GRAPHICS_AA_LABEL,Suavizado de bordes,Anti-aliasing
+GRAPHICS_BACK_SETTINGS,VOLVER A AJUSTES,BACK TO SETTINGS
+AA_OPTION_MSAA_2X,MSAA 2× — actual,MSAA 2× — current
+AA_OPTION_MSAA_4X,MSAA 4× — mayor calidad/coste,MSAA 4× — higher quality/cost
+AA_OPTION_SMAA_1X,SMAA 1× — bordes claros,SMAA 1× — crisp edges
+AA_OPTION_FXAA,"FXAA — rápido, algo borroso","FXAA — fast, slightly blurry"
+AA_OPTION_DISABLED,Desactivado,Disabled
+DBG_PANEL_TITLE,DEPURACIÓN Y DIAGNÓSTICO,DEBUG AND DIAGNOSTICS
+DBG_BLOCK_OUTLINE,Marcar contorno del bloque apuntado,Highlight targeted block outline
+DBG_RESOLUTION_HELP,Resolución 3D (menor puede mejorar FPS),3D resolution (lower may improve FPS)
+DBG_AA_LABEL,Suavizado de bordes 3D,3D anti-aliasing
+DBG_BENCHMARK_TITLE,LABORATORIO DE PRUEBAS AUTOMÁTICAS,AUTOMATED TEST LAB
+DBG_BENCHMARK_HELP,Mide las 15 combinaciones de escala y suavizado sin cambiar nada manualmente. Congela personaje/cámara y conserva el mundo.,Measures all 15 scale and anti-aliasing combinations automatically. Locks the character/camera and preserves the world.
+DBG_BENCHMARK_START,INICIAR PRUEBA AUTOMÁTICA,START AUTOMATED TEST
+DBG_BENCHMARK_EXPORT,EXPORTAR ZIP A DESCARGAS,EXPORT ZIP TO DOWNLOADS
+DBG_BENCHMARK_COPY,COPIAR RESUMEN PARA EL CHAT,COPY SUMMARY FOR CHAT
+DBG_BENCHMARK_NOT_RUN,Aún no se ha ejecutado ningún benchmark.,No benchmark has been run yet.
+DBG_SHOW_FPS,Mostrar FPS y memoria en pantalla,Show FPS and memory on screen
+DBG_RECORD_EVENTS,Registrar historial de eventos,Record event history
+DBG_COPY_REPORT,COPIAR INFORME DEL TELÉFONO,COPY DEVICE REPORT
+DBG_SAVE_REPORT,GUARDAR INFORME EN EL JUEGO,SAVE REPORT IN GAME
+DBG_CLOSE,CERRAR,CLOSE
+DBG_STATUS_RECORDING_ON,Registro de eventos: activado,Event recording: enabled
+DBG_STATUS_RECORDING_OFF,Registro de eventos: desactivado,Event recording: disabled
+DBG_BENCHMARK_RUNNING,Prueba en curso. Tiempo estimado: alrededor de 2 minutos.,Test running. Estimated time: about 2 minutes.
+DBG_BENCHMARK_STARTED,Prueba iniciada. No cierres el juego mientras se mide.,Test started. Do not close the game while it is running.
+DBG_BENCHMARK_SAVE_FAILED,La prueba no pudo guardarse: {error},The test could not be saved: {error}
+DBG_BENCHMARK_INCOMPLETE,Prueba incompleta: {error},Test incomplete: {error}
+DBG_BENCHMARK_RESULTS,Resultados guardados: {completed}/{total} pruebas · {captures} capturas. {state},Results saved: {completed}/{total} tests · {captures} captures. {state}
+DBG_BENCHMARK_PARTIAL,Cancelada (resultado parcial).,Canceled (partial result).
+DBG_BENCHMARK_COMPLETE,Completa.,Complete.
+DBG_BENCHMARK_READY,Prueba lista. Exporta el ZIP y adjúntalo al chat.,Test ready. Export the ZIP and attach it to the chat.
+DBG_NO_BENCHMARK_SUMMARY,No hay resumen de prueba para copiar.,There is no test summary to copy.
+DBG_BENCHMARK_SUMMARY_COPIED,Resumen de la prueba copiado. Pégalo en el chat.,Test summary copied. Paste it into the chat.
+DBG_CLIPBOARD_UNAVAILABLE_EXPORT,Portapapeles no disponible; exporta el ZIP.,Clipboard unavailable; export the ZIP.
+DBG_BENCHMARK_ZIP_MISSING,No se encuentra el ZIP de la prueba.,The test ZIP could not be found.
+DBG_BENCHMARK_ZIP_OPEN_FAILED,No se pudo abrir el ZIP temporal de la prueba.,Could not open the temporary test ZIP.
+DBG_BENCHMARK_ZIP_SAVE_FAILED,Android no permitió guardar el ZIP en esa ubicación.,Android could not save the ZIP to that location.
+DBG_BENCHMARK_ZIP_EXPORTED,ZIP exportado correctamente. Adjunta ese archivo al chat.,ZIP exported successfully. Attach that file to the chat.
+DBG_STATUS_RESOLUTION,Resolución 3D: {value} %.,3D resolution: {value}%.
+DBG_STATUS_AA,Suavizado 3D: {value},3D anti-aliasing: {value}
+DBG_REPORT_COPIED,Informe completo copiado. Pégalo en el chat.,Full report copied. Paste it into the chat.
+DBG_REPORT_CLIPBOARD_UNAVAILABLE,El portapapeles no está disponible; usa GUARDAR INFORME.,Clipboard is unavailable; use SAVE REPORT.
+DBG_REPORT_SAVE_FAILED,No se pudo guardar el informe. Error: {error},Could not save the report. Error: {error}
+DBG_REPORT_SAVED,Informe guardado en el almacenamiento privado del juego.,Report saved to the game's private storage.
+STATUS_BLOCK_MINED,Bloque extraído: {resource},Block mined: {resource}
+STATUS_MOBILE_HELP,Joystick izquierdo: mover. Toca un bloque y mantén; arrastra para mirar o cambiar de objetivo.,Left joystick: move. Touch and hold a block; drag to look or change target.
+STATUS_DESKTOP_HELP,WASD: mover  |  Ratón: mirar  |  Mantén clic izquierdo: excavar  |  ESC: liberar ratón,WASD: move  |  Mouse: look  |  Hold left mouse button: mine  |  ESC: release mouse
+ITEM_STONE_NAME,Piedra,Stone
+ITEM_COAL_NAME,Carbón,Coal
+ITEM_COPPER_ORE_NAME,Mineral de cobre,Copper ore
+ITEM_IRON_ORE_NAME,Mineral de hierro,Iron ore
+BLOCK_STONE_NAME,Roca común,Common rock
+BLOCK_DIRT_NAME,Tierra,Dirt
+BLOCK_GRAVEL_NAME,Grava,Gravel
+ORE_COAL_NAME,Carbón,Coal
+ORE_COPPER_NAME,Mineral de cobre,Copper ore
+ORE_IRON_NAME,Mineral de hierro,Iron ore
+BLOCK_UNKNOWN_NAME,Bloque {id},Block {id}
+MODULE_ROBOT_MINING_NAME,Módulo de minería,Mining module
+MODULE_ROBOT_WOODCUTTING_NAME,Módulo de tala,Woodcutting module
+MACHINE_MINING_DRILL_COMBUSTION_NAME,Perforadora minera de combustión,Combustion mining drill
+MACHINE_MINING_DRILL_ELECTRIC_NAME,Perforadora minera eléctrica,Electric mining drill
+MACHINE_FURNACE_STONE_NAME,Horno de piedra,Stone furnace
+UI_FUEL,Combustible,Fuel
+UI_FUEL_ENERGY_REMAINING,Energía restante,Fuel energy remaining
+UI_MINING_PROGRESS,Progreso de extracción,Mining progress
+UI_OUTPUT_PRODUCTS,Productos de salida,Output products
+UI_ACCESSIBLE_RESOURCES,Recursos accesibles,Accessible resources
+STATUS_NO_FUEL,Sin combustible,No fuel
+STATUS_NO_ACCESSIBLE_RESOURCES,Sin recursos accesibles,No accessible resources
+STATUS_MATERIAL_TOO_HARD,Material demasiado duro,Material too hard
+STATUS_OUTPUT_BLOCKED,Salida bloqueada,Output blocked
+STATUS_WORKING,Trabajando,Working
+STATUS_IDLE,En espera,Idle
+DBG_FPS_READOUT,FPS: {fps} | Fotograma: {frame} ms | VRAM: {vram} | RAM de la app: {ram},FPS: {fps} | Frame: {frame} ms | VRAM: {vram} | App RAM: {ram}
+DBG_BENCHMARK_DIALOG_TITLE,Guardar resultados de Deepstar Foundry,Save Deepstar Foundry results
+DBG_ZIP_FILTER,Paquete ZIP,ZIP package
+DBG_DEVICE_INFO_REPORT,"Dispositivo: {model}
+Sistema: {os} {os_version}
+CPU: {cpu} ({cpu_cores} núcleos lógicos)
+GPU: {gpu}
+Render: {render_method} / {render_driver}
+Suavizado 3D: {aa}
+Pantalla: {screen} | {dpi} DPI | {refresh_rate} Hz
+FPS: {fps} | Fotograma: {frame_ms} ms | Física: {physics_ms} ms
+RAM del juego: {ram} | Pico: {peak}
+Memoria gráfica: {vram}
+Posición del jugador: {position}
+Sesión: {uptime} s | Eventos: {events}","Device: {model}
+System: {os} {os_version}
+CPU: {cpu} ({cpu_cores} logical cores)
+GPU: {gpu}
+Render: {render_method} / {render_driver}
+3D anti-aliasing: {aa}
+Display: {screen} | {dpi} DPI | {refresh_rate} Hz
+FPS: {fps} | Frame: {frame_ms} ms | Physics: {physics_ms} ms
+Game RAM: {ram} | Peak: {peak}
+Video memory: {vram}
+Player position: {position}
+Session: {uptime} s | Events: {events}"
+DBG_NOT_AVAILABLE,no disponible,not available

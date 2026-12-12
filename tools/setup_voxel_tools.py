@@ -2,8 +2,9 @@
 """Install the pinned Voxel Tools GDExtension release into the prototype project.
 
 The release is resolved through GitHub's API so the script does not guess or
-hard-code an asset download URL. It validates the native libraries needed by
-the Linux CI smoke test and the Android ARM64 export.
+hard-code an asset download URL. It checks the official release digest against
+a pinned SHA-256 and independently hashes the downloaded bytes before
+installing the native libraries needed by Linux CI and Android ARM64 export.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from pathlib import Path, PurePosixPath
 
 REPOSITORY = "Zylann/godot_voxel"
 RELEASE_TAG = "v1.7x"
+EXPECTED_ARCHIVE_SHA256 = "600737572a5e25541ba6f503e842a3717ba19afafa5474510a6ceff995a1d2d8"
 USER_AGENT = "DeepstarFoundry-Prototype-Setup/1.0"
 PLUGIN_RELATIVE_PATH = PurePosixPath("addons/zylann.voxel")
 MARKER_NAME = ".deepstar_voxel_tools_version"
@@ -70,6 +72,13 @@ def resolve_release_asset() -> tuple[str, str]:
         )
 
     asset = candidates[0]
+    expected_release_digest = f"sha256:{EXPECTED_ARCHIVE_SHA256}"
+    advertised_digest = str(asset.get("digest", "")).lower()
+    if advertised_digest != expected_release_digest:
+        raise RuntimeError(
+            "Voxel Tools release metadata digest does not match the pinned official digest. "
+            f"Expected {expected_release_digest}, received {advertised_digest or '(missing)' }."
+        )
     return str(asset["name"]), str(asset["browser_download_url"])
 
 
@@ -166,7 +175,7 @@ def install_plugin(archive_path: Path, project_directory: Path) -> None:
         )
 
     (target_directory / MARKER_NAME).write_text(
-        f"{REPOSITORY}@{RELEASE_TAG}\n",
+        f"{REPOSITORY}@{RELEASE_TAG} sha256={EXPECTED_ARCHIVE_SHA256}\n",
         encoding="utf-8",
     )
 
@@ -193,7 +202,7 @@ def main() -> int:
 
     plugin_directory = project_directory / PLUGIN_RELATIVE_PATH
     marker = plugin_directory / MARKER_NAME
-    expected_marker = f"{REPOSITORY}@{RELEASE_TAG}\n"
+    expected_marker = f"{REPOSITORY}@{RELEASE_TAG} sha256={EXPECTED_ARCHIVE_SHA256}\n"
 
     if not arguments.force and marker.is_file() and marker.read_text(encoding="utf-8") == expected_marker:
         print(f"Voxel Tools {RELEASE_TAG} is already installed at {plugin_directory}")
@@ -206,6 +215,11 @@ def main() -> int:
             archive_path = Path(temporary_directory) / asset_name
             checksum = download_asset(asset_url, archive_path)
             print(f"Downloaded archive SHA-256: {checksum}")
+            if checksum.lower() != EXPECTED_ARCHIVE_SHA256:
+                raise RuntimeError(
+                    "Voxel Tools archive SHA-256 does not match the pinned official release digest. "
+                    f"Expected {EXPECTED_ARCHIVE_SHA256}, received {checksum}."
+                )
             install_plugin(archive_path, project_directory)
 
         print(f"Installed Voxel Tools {RELEASE_TAG} into {plugin_directory}")

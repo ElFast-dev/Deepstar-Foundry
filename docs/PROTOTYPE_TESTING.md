@@ -93,14 +93,14 @@ El joystick se conserva porque el propietario lo considera funcional, pero no se
 
 | ID | Perfil | Tiempo base provisional |
 |---:|---|---:|
-| 1 | Piedra | 1,6 s |
+| 1 | Roca común (produce Piedra) | 1,6 s |
 | 2 | Tierra | 0,55 s |
 | 3 | Grava | 0,9 s |
-| 4 | Mena de carbón | 2,0 s |
-| 5 | Mena de cobre | 2,2 s |
-| 6 | Mena de hierro | 2,6 s |
+| 4 | Carbón | 2,0 s |
+| 5 | Mineral de cobre | 2,2 s |
+| 6 | Mineral de hierro | 2,6 s |
 
-La escena sigue generando únicamente piedra ID 1. Los demás perfiles son datos preparados, no materiales ya disponibles en el mundo. Drops, inventario, herramientas, mejoras y modificadores todavía no están implementados.
+La escena sigue generando únicamente **Roca común** (ID 1); el objeto que produce al agotarse se denomina **Piedra**. Los demás perfiles son datos preparados, no materiales ya disponibles en el mundo. Drops, inventario, herramientas, mejoras y modificadores todavía no están implementados.
 
 ## 5. Panel DBG
 
@@ -434,3 +434,80 @@ Las pruebas UI comprueban que los botones de salida/navegación/restauración/co
 El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien. Se da por aceptada la corrección de la barra fija de acciones del menú y se cierra este entregable. Esta anotación conserva el alcance de la confirmación recibida; no agrega métricas de rendimiento ni resultados detallados que no se hayan comunicado.
 
 **La versión 0.3.7 está exportada, ha superado CI Linux/Android ARM64 y ha sido aceptada físicamente por el propietario.**
+
+
+## 17. Primera rebanada visual — APK 0.4.0
+
+**Estado y aceptación:** la primera rebanada visual 0.4.0 y la localización inicial superaron CI Linux y Android ARM64 en la ejecución `48918284273`, asociada al commit `0e238e11732016a06e21b2e93096de9acfee79a0`. La sincronización documental posterior también pasó en el run `48918537768`, sobre el HEAD `6679eb82b326bfa6432a16fde5f20fc49d7d0966`. El propietario confirmó el 11 de diciembre de 2026 que la versión 0.4.0 está bien; el hito se considera **aceptado y cerrado**. No se debe volver a solicitar esta validación ni repetir el checklist como condición para avanzar. Esta anotación no inventa métricas ni resultados detallados no comunicados.
+
+- Versión propuesta: `0.4.0`, versionCode `11`; se conserva el package ID y la firma de depuración de CI para permitir la actualización sin borrar preferencias o partidas.
+- Escala del jugador: cápsula de colisión de 1,85 m, centro a 0,925 m y cámara a 1,68 m. La altura de cámara es un parámetro inicial del prototipo, no una decisión definitiva sobre la anatomía del robot.
+- Biblioteca voxel: IDs 1–6 corresponden a piedra, tierra, grava, carbón, cobre e hierro. La generación base sigue siendo plana y determinista.
+- Al entrar por primera vez al mundo en una sesión, se espera a que la región cercana esté editable. Se añade una muestra pequeña de tierra, grava, un afloramiento de roca y cobre reemplazando únicamente piedra base intacta o aire; después se guarda por el flujo SQLite existente. Si el jugador ya excavó o cambió esas posiciones, no se restaura ni se sobrescribe su trabajo.
+- Referencias visuales decorativas y provisionales: formación rocosa/cobre, árbol estilizado, robot procedural de 1,85 m y silueta industrial. Son meshes de muestra sin colisión ni gameplay; no son los assets finales ni el modelo 3D que controla al jugador.
+- CI Linux pasó la prueba de composición visual, midió el robot procedural en 1,85 m (50 meshes) y comprobó la cápsula del jugador, su centro y la cámara. También pasaron los tests existentes de menú/controles, DBG/JSON, benchmark y generación/excavación/persistencia SQLite.
+- El afloramiento solo se siembra cuando todos sus bloques de soporte siguen siendo piedra base intacta; si el jugador ya modificó esa huella en un mundo anterior, se omite para no colocar roca sobre terreno excavado.
+- CI Android ARM64 exportó el APK y verificó que contiene la biblioteca nativa Voxel Tools.
+- Artefacto Android ARM64 asociado a la versión aceptada: [APK 0.4.0 bilingüe del run `48918284273`](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48918284273/artifacts/16592347461), artefacto ID `16592347461`, tamaño 31.665.642 bytes, SHA-256 `3f095dec02649c649ca8155ea1f60efe28f25805b8d7c081d3d5d37516e3e5e6`. Creado el 11 de diciembre de 2026 a las 21:19:18 y caduca el 25 de diciembre de 2026 a las 21:19:16, hora de Panamá. La ejecución terminó con éxito en Linux y Android ARM64.
+
+
+### Localización bilingüe incluida en 0.4.0
+
+- La build incorpora `translations/game.csv` con 118 claves y dos columnas de traducción (`es` para español latinoamericano y `en` para inglés).
+- La preferencia del juego conserva `auto`, `es-419` o `en` en `user://deepstar_settings.cfg`. Godot 4.7.2 carga los recursos internos `es` y `en`; la preferencia semántica `es-419` se mapea al locale interno `es` sin cambiar el contenido, que está redactado en español latinoamericano neutral.
+- El selector de idioma está en Ajustes y permite cambiar entre Automático, Español (Latinoamérica) e English sin reiniciar la partida.
+- Están localizados el menú, ajustes, controles, gráficos, HUD, panel DBG, estados de benchmark, informes y nombres de bloques minables. D-068 mantiene localizados los nombres de módulo/máquina; D-070 alinea las etiquetas existentes de los bloques Roca común, Carbón, Mineral de cobre y Mineral de hierro. «Piedra / Stone» y «Madera / Wood» son nombres aprobados, pero sus claves de inventario se incorporarán cuando exista esa interfaz.
+- CI importó el CSV en Linux y en la preparación Android; la prueba verificó 118 entradas únicas, ausencia de claves duplicadas/vacías, recursos de traducción cargados, nombres de D-068 y etiquetas de recursos de D-070 en ambos idiomas, selector de Ajustes, cambio de idioma y persistencia de `es-419`.
+- La cobertura no representa todavía la localización completa de todos los sistemas futuros: máquinas, inventario, recetas, tecnologías, tutoriales y lore deberán incorporar claves cuando se implementen.
+
+### Checklist preparado antes de la aceptación (referencia histórica)
+
+El siguiente checklist se preparó para la prueba de 0.4.0. El propietario ya confirmó que la versión está bien y el hito se cierra; no se mantiene como tarea pendiente ni se debe pedir repetirlo. Se conserva como historial de los aspectos que se consideraron al evaluar esta versión. No se atribuye a cada punto un resultado individual que no haya sido comunicado.
+
+1. **Actualización e instalación:** instalar la APK 0.4.0 sobre la 0.3.7. Android debe reconocerla como actualización de la misma aplicación, no como una aplicación paralela. Confirmar que se instala, inicia y muestra el menú sin errores.
+2. **Conservación de datos anteriores:** entrar al mundo existente y comprobar que se conservan la partida, el terreno previamente modificado, los ajustes gráficos, la sensibilidad y el tamaño/posición de los controles. No aceptar como válida una prueba en la que haya sido necesario borrar los datos para instalar.
+3. **Escala y control del personaje:** entrar al mundo y comprobar que la cápsula ya no corresponde a los antiguos 2 m; revisar movimiento, colisión contra el terreno, salto, cámara y altura visual. La cámara de 1,68 m es provisional, por lo que se evalúa su comodidad y lectura, no se declara definitiva por esta prueba.
+4. **Composición visual:** localizar el afloramiento, la muestra de cobre, el parche de suelo, el árbol, el robot de referencia y la silueta industrial. Evaluar sus proporciones, contraste y lectura desde primera persona, a corta y media distancia. Recordar que son placeholders de validación, no assets finales ni objetos con gameplay.
+5. **Cambio de idioma en la sesión:** desde Ajustes, seleccionar Español (Latinoamérica), después English y finalmente Automático. Comprobar que el cambio se aplica sin reiniciar y que menú, ajustes, HUD, DBG y nombres de bloques visibles cambian de forma coherente. En Automático debe utilizarse el idioma del dispositivo.
+6. **Persistencia del idioma:** cerrar completamente la aplicación y abrirla de nuevo. Confirmar que la preferencia explícita elegida (Español o English) permanece. Probar también Automático y verificar que respeta el idioma configurado en Android.
+7. **Minería y persistencia SQLite:** extraer algunos bloques del área de muestra, salir del mundo y volver a entrar. Confirmar que las modificaciones se conservan y que la generación inicial no vuelve a colocar tierra, grava o afloramiento sobre posiciones que el jugador ya excavó o modificó.
+8. **Rendimiento y estabilidad:** utilizar DBG para registrar FPS, tiempos de CPU/GPU y memoria; observar tirones, cierres, artefactos visuales o calentamiento anormal durante la prueba. No fijar todavía un preset gráfico ni declarar aceptado el benchmark con esta pequeña escena.
+9. **Evidencia de fallos:** si algo no coincide, anotar el paso, el resultado esperado y el observado; adjuntar una captura o el informe DBG cuando sea posible. No borrar datos ni reinstalar desde cero como primer intento de resolver un fallo de actualización.
+
+El checklist queda archivado como referencia del hito 0.4.0. La aceptación comunicada por el propietario prevalece sobre el estado pendiente que tenía este checklist antes de la confirmación.
+
+
+## 18. Endurecimiento de repositorio y CI — 0.4.0
+
+La base de mantenimiento se probó en el commit `831cfb9f62332cde4fd7970e6deef58d87863a20` (run `48914465769`). La corrección posterior para respetar la caché de Voxel Tools se incluyó en el workflow mediante el commit `915f8e49ec09918bfa5ee39906c0aee7ad593f08` y pasó los dos trabajos en el run `48917909636`; la sincronización documental completa también volvió a superar Linux y Android ARM64 en el run `48918284273` (HEAD `0e238e11732016a06e21b2e93096de9acfee79a0`).
+
+- Los disparadores `push` y `pull_request` incluyen el importador de traducciones, las claves de depuración CI y el workflow.
+- La concurrencia se agrupa por rama; cuando `push` y `pull_request` disparan ejecuciones equivalentes, se cancelan las obsoletas y se conserva una comprobación actual.
+- Se actualizaron las acciones oficiales: checkout v7, cache v6, setup-python v7, setup-java v6, setup-android v4.0.4 y upload-artifact v7.
+- El instalador de Voxel Tools v1.7x compara el digest SHA-256 publicado en la metadata oficial de la release y el hash calculado sobre los bytes descargados antes de instalar. Linux y Android utilizan la caché con una clave que identifica versión y hash esperado; si el marcador de la caché no coincide con el SHA completo fijado, el instalador vuelve a resolver y verificar la release. En una caché válida evita repetir el acceso a la API pública y la descarga. Se elimina `--force` del paso Linux: la ejecución `48917455034` demostró que forzar una descarga en cada job podía fallar con HTTP 403 por límite de solicitudes de GitHub aun cuando la caché correcta ya estaba restaurada. El fallo ocurrió antes de instalar Godot y no ejecutó las pruebas; Android quedó omitido por dependencia. La validación íntegra de la descarga se conserva en cada cache miss o marcador incorrecto.
+- `.gitignore` excluye `prototypes/godot_android/addons/zylann.voxel/`; CI ejecuta `git check-ignore` sobre el descriptor de la extensión para confirmar que el plugin descargado no se versiona.
+- La prueba de localización recorre todos los archivos GDScript dentro de `res://scripts`, incluidas subcarpetas, en vez de limitarse a `main.gd`. En la ejecución final verificó las 118 claves, los recursos `es`/`en` y los nombres aprobados.
+- Los logs finales ya no muestran el aviso de deprecación de Node 20 para las acciones migradas.
+
+### Observaciones no bloqueantes que permanecen
+
+- Godot informó que no hay un icono de aplicación configurado. El APK se exportó correctamente, pero no se añadirá un icono improvisado: debe diseñarse y aprobarse como asset del juego.
+- La documentación oficial de Android marca `sdkmanager` como deprecado y recomienda usar Android CLI (`android sdk`). Las notas de versión de Android CLI 1.0.15498356 (mayo de 2026) confirman que las licencias aceptadas por `android sdk` se guardan en un formato compatible con las herramientas antiguas del SDK y los complementos de Gradle. Sin embargo, la página oficial consultada para CI sin interfaz sigue indicando `sdkmanager --licenses`, y la referencia del subcomando `android sdk install` no especifica una forma no interactiva de aceptar licencias. Por tanto, no se debe sustituir el flujo actual hasta fijar una versión de CLI y probar en un job aislado la instalación completa, la aceptación de licencias y la exportación Godot sin interacción. Fuentes: [Android Developers — sdkmanager](https://developer.android.com/tools/sdkmanager), [Android CLI — sdk install](https://developer.android.com/tools/agents/android-cli/commands/sdk_install) y [Android CLI — notas de versión](https://developer.android.com/tools/agents/android-cli/release-notes).
+- Las pruebas de interfaz todavía muestran un aviso de Godot sobre anclas opuestas no equivalentes en `_layout_hud`. No ha hecho fallar CI; debe revisarse sin alterar la geometría que ya se validó físicamente en 0.3.7.
+
+Estas observaciones no invalidan la exportación ni la aceptación de 0.4.0. Los puntos no bloqueantes (icono de aplicación, posible migración de Android CLI y aviso de anclas HUD) se mantienen en el backlog y solo se abordarán cuando tengan prioridad y criterios propios. La PR #1 permanece en borrador hasta recibir autorización explícita para cambiar su estado o integrarla.
+
+
+---
+
+## CI de infraestructura M1 — 12 de diciembre de 2026
+
+**Run:** [48935906661 — SUCCESS](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48935906661)  
+**HEAD probado:** `13abacc5fabbba3c2a2816aba8fc194fcac53b20`.
+
+- Linux: todos los pasos pasaron, incluidas metadata voxel en aire, snapshots y recuperación, catálogo, inventario, ciclos de reserva, planificación de recompensa y diario transaccional. La prueba del diario verifica preparación, recuperación, serialización de una operación pendiente, confirmación una sola vez y estado de voxel agotado.
+- Android ARM64: exportación de APK completada; se comprobó que el paquete contiene la biblioteca nativa Voxel Tools.
+- El workflow aplica un timeout individual de **60 segundos** a cada comando headless de prueba de Godot, con 5 segundos de gracia para terminar el proceso. El timeout por test evita que una regresión de script deje el job esperando su límite global.
+- Esta ejecución valida infraestructura, modelos y exportación. **No es una nueva versión de juego aceptada ni una prueba física Android**. La 0.4.0 sigue siendo el último hito visual aceptado.
+
+La capa de minería real permanece fuera del alcance de esta validación: el diario todavía no llama a `VoxelTerrain.save_modified_blocks()`, no espera el tracker desde un servicio del juego y no instancia recogibles físicos ni muestra el inventario.
