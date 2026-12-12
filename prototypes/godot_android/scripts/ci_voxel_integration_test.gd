@@ -696,6 +696,17 @@ func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dict
 	var second_local_position := Vector3i(1, 0, 1)
 	source_buffer.call("set_voxel_metadata", first_local_position, {"deepstar": first_state})
 	source_buffer.call("set_voxel_metadata", second_local_position, {"deepstar": second_state})
+	var source_first: Variant = source_buffer.call("get_voxel_metadata", first_local_position)
+	var source_second: Variant = source_buffer.call("get_voxel_metadata", second_local_position)
+	if (
+		not _metadata_matches(source_first, {"deepstar": first_state})
+		or not _metadata_matches(source_second, {"deepstar": second_state})
+	):
+		push_error(
+			"VoxelBuffer lost sibling metadata before serialization. First=%s Second=%s"
+			% [str(source_first), str(source_second)]
+		)
+		return false
 	var compression_none_name: String = "compression_none".to_upper()
 	var compression_lz4_name: String = "compression_lz4".to_upper()
 	var lz4_label: String = "lz4".to_upper()
