@@ -310,7 +310,7 @@ D-070 aprueba los nombres Mineral de hierro / Iron ore, Mineral de cobre / Coppe
 
 El Servicio Geológico Mexicano distingue recursos metálicos, rocas/minerales industriales y combustibles fósiles; define la mena como el mineral del que se extrae un elemento útil y clasifica el carbón dentro de combustibles fósiles. La RAE/ASALE también define «mena» como el mineral del que se extrae un metal tal y como aparece en el yacimiento. Por claridad de interfaz, la propuesta prefiere «Mineral de hierro/cobre» y reserva «mena» para texto técnico. «Carbón» no debe llamarse «mineral de carbón» en contenido nuevo.
 
-R-020 propone utilizar «Depósito mineral / Mineral deposit» como término general para un cuerpo geológico que contiene mineralización; reservar «Veta / Vein» para una geometría alargada relacionada con fracturas; utilizar «Manto / Seam» para una formación tabular de carbón; y «Afloramiento / Outcrop» para la parte expuesta en superficie. D-046 usa actualmente «veta» como término amplio para el cuerpo 3D de recursos. No se reemplaza ese término aprobado ni se cambia la generación de depósitos hasta que el propietario confirme cómo desea reconciliar la nomenclatura.
+R-020 propone utilizar «Depósito mineral / Mineral deposit» como término general para un cuerpo geológico que contiene mineralización; reservar «Veta / Vein» para una geometría alargada relacionada con fracturas; utilizar «Manto / Seam» para una formación tabular de carbón; y «Afloramiento / Outcrop» para la parte expuesta en superficie. La redacción de D-046 ya utiliza «depósito mineral» como término general; D-019, D-038, D-047 y parte del texto explicativo del GDD usan «veta» con un alcance más amplio. La propuesta busca armonizar la terminología futura con D-046, sin cambiar sus reglas de generación, tamaño o riqueza. Esta aclaración sigue pendiente de confirmación del propietario.
 
 También deben mantenerse diferenciados:
 - Roca común / piedra extraída.
@@ -330,12 +330,12 @@ El propietario ha aprobado el modelo D-046: depósitos tridimensionales pequeño
 
 **Modelo de depósito tridimensional**
 
-- Una veta es un cuerpo geológico tridimensional formado por bloques mineralizados y, cuando corresponda, roca normal o material de relleno. Puede ramificarse, estrecharse, cambiar de grosor o quedar parcialmente enterrado.
+- Un depósito mineral es un cuerpo geológico tridimensional formado por bloques mineralizados y, cuando corresponda, roca normal o material de relleno. Puede ramificarse, estrecharse, cambiar de grosor o quedar parcialmente enterrado. Su morfología se describirá con un término específico cuando se defina (por ejemplo, veta, estratiforme, masiva o diseminada).
 - Cada bloque mineralizado conserva su propia reserva interna, como ya establecen D-019 y D-021.
 - La reserva total del depósito es la suma de las reservas de todos sus bloques mineralizados. No se crea una segunda reserva abstracta desconectada del terreno.
 - Las categorías **pequeña, mediana y grande** se clasifican por la reserva total recuperable del cuerpo geológico, no por el área que se ve en la superficie.
 - El **afloramiento** es únicamente la parte del depósito que queda expuesta. Su tamaño visible puede ofrecer una pista sobre la formación, pero no garantiza por sí solo cuánto mineral continúa bajo tierra.
-- La profundidad de la cobertura de roca, la forma del depósito y su continuidad deben ser características independientes del tamaño. Una veta grande y profunda puede requerir más trabajo de acceso que una veta mediana y superficial.
+- La profundidad de la cobertura de roca, la forma del depósito y su continuidad deben ser características independientes del tamaño. Un depósito grande y profundo puede requerir más trabajo de acceso que uno mediano y superficial.
 
 La razón para separar afloramiento y reserva es importante para D-045: la perforadora puede retirar roca común antes de alcanzar mena. Por tanto, un depósito enterrado puede ser explotable aunque no se vea mineral en la superficie, siempre que el jugador tenga indicios suficientes para elegir dónde perforar o pueda realizar una prospección.
 
