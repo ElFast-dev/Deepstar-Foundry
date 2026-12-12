@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.65.0  
+> **Versión:** 1.66.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -37,6 +37,37 @@ El protagonista es uno de esos Hijos. En la galaxia donde se desarrolla la parti
 Deepstar Foundry **no es un juego centrado en la historia**. El lore aporta contexto, identidad y motivación para los objetivos, pero la experiencia principal es la exploración, minería, construcción, automatización, investigación y gestión de la fábrica.
 
 La premisa no debe convertirse automáticamente en una campaña de misiones narrativas, diálogos constantes, personajes secundarios o cinemáticas frecuentes. La cinemática inicial está definida; el resto de la narrativa debe mantenerse al servicio del gameplay y no competir con él.
+
+### 2.3 Principio rector: calidad antes que cantidad — decisión D-072
+
+**Deepstar Foundry prioriza poco contenido bien diseñado, integrado y terminado por encima de una gran cantidad de contenido superficial, repetitivo o incompleto.** La calidad es un criterio de selección y producción para todo el juego: sistemas, mecánicas, recursos, materiales, recetas, máquinas, construcciones, exploración, interfaz, arte, audio y progresión.
+
+Este principio no impone un número máximo de elementos ni reduce la ambición a largo plazo. Significa que cada incorporación debe merecer su complejidad y alcanzar el nivel de calidad apropiado para su etapa.
+
+#### Qué significa calidad en este proyecto
+
+Un elemento que forme parte del juego debe:
+1. **Tener un propósito claro:** resolver una necesidad del jugador, crear una decisión interesante o ampliar una capacidad importante.
+2. **Aportar identidad o profundidad:** no ser una copia redundante de algo que ya existe ni un paso añadido solo para aumentar el catálogo.
+3. **Integrarse con coherencia:** respetar el mundo, la progresión, los sistemas relacionados, las reglas y la nomenclatura bilingüe.
+4. **Ser comprensible y satisfactorio:** comunicar su función, ofrecer respuesta visual/sonora adecuada y resultar cómodo de utilizar, especialmente en pantalla táctil.
+5. **Alcanzar calidad de presentación apropiada:** silueta, proporción, lectura, animación, materiales, interfaz y feedback deben funcionar como conjunto; el microdetalle no sustituye un diseño débil.
+6. **Ser técnicamente fiable:** funcionar de forma consistente, guardar y recuperar su estado cuando corresponda, integrarse con otros sistemas y respetar los objetivos de rendimiento, memoria, temperatura y batería de Android.
+7. **Poder verificarse:** tener criterios de aceptación y pruebas proporcionales al riesgo y a su importancia.
+
+#### Regla para decidir qué contenido entra
+
+Antes de añadir un recurso, material, componente, receta, máquina, mecánica o sistema, se debe explicar qué valor nuevo ofrece, por qué no basta lo existente, qué dependencias introduce y qué coste supone en diseño, arte, programación, interfaz, localización, pruebas, balance y mantenimiento. Si no justifica ese coste, se debe fusionar con otra cosa, simplificar, posponer o descartar.
+
+Cuando una idea nueva amenaza la calidad del entregable activo, la estabilidad, el rendimiento o la coherencia, se priorizará reducir o aplazar alcance antes que rebajar indiscriminadamente la calidad del conjunto. Las incorporaciones que amplíen el alcance de forma considerable deben evaluarse como un intercambio explícito de prioridades.
+
+#### Calidad por etapa, no perfeccionismo
+
+- **Prototipo:** puede usar arte provisional, sistemas simples o elementos incompletos cuando eso permita probar una hipótesis concreta con rapidez. Debe quedar claro qué se está probando y qué no representa el resultado final.
+- **Rebanada representativa:** debe demostrar una pequeña porción integrada con un nivel de calidad creíble para el juego, de modo que establezca un estándar visual, técnico y de experiencia sostenible.
+- **Producción:** el contenido debe cumplir sus criterios de aceptación, integrarse con los sistemas existentes y superar las pruebas correspondientes antes de considerarse terminado.
+
+La calidad no significa pulir indefinidamente una parte ni impedir que el proyecto avance. Significa probar pronto, aprender, corregir los problemas importantes y ampliar el contenido cuando podamos mantener un estándar coherente. No se fijan cuotas arbitrarias de máquinas, recursos, recetas o biomas; se fijan criterios para que cada elemento merezca estar en el juego.
 
 ## 3. Pilares de diseño
 
@@ -1040,6 +1071,12 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.66.0 — 11 de diciembre de 2026
+
+- Se registra D-072: calidad antes que cantidad como principio rector del diseño y de la producción.
+- Se definen criterios para aceptar contenido, reducir redundancias, comprobar integración y calidad técnica, y distinguir prototipos de entregables representativos.
+- Se establece que el alcance se reduce o aplaza antes de rebajar el estándar del conjunto cuando una incorporación amenaza la calidad, el rendimiento o la coherencia.
 
 ### Revisión 1.65.0 — 11 de diciembre de 2026
 
