@@ -438,7 +438,7 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 
 ## 17. Primera rebanada visual — APK 0.4.0
 
-**Estado actual:** la primera rebanada visual 0.4.0 y la localización inicial han superado CI Linux y Android ARM64 en la última ejecución `48914465769`, asociada al commit `831cfb9f62332cde4fd7970e6deef58d87863a20`. Linux comprobó la instalación íntegra de Voxel Tools, el nuevo escaneo de claves y las pruebas de escena/UI/DBG/benchmark/SQLite; Android exportó el APK ARM64 y verificó la biblioteca nativa. La validación física en el Samsung SM-A035M sigue pendiente; no se considera todavía una versión aceptada por el propietario.
+**Estado actual:** la primera rebanada visual 0.4.0 y la localización inicial han superado CI Linux y Android ARM64 en la ejecución `48917909636`, asociada al commit `4ceeeffbe37cdf72b93729b334e0f5687d68b847`. Linux reutilizó la caché validada de Voxel Tools sin repetir la consulta a GitHub y pasó el arranque, las 118 claves, la escena visual de 1,85 m, UI/controles, DBG/JSON, benchmark y generación/excavación/persistencia SQLite. Android exportó el APK ARM64 y verificó la biblioteca nativa. La validación física en el Samsung SM-A035M sigue pendiente; no se considera todavía una versión aceptada por el propietario.
 
 - Versión propuesta: `0.4.0`, versionCode `11`; se conserva el package ID y la firma de depuración de CI para permitir la actualización sin borrar preferencias o partidas.
 - Escala del jugador: cápsula de colisión de 1,85 m, centro a 0,925 m y cámara a 1,68 m. La altura de cámara es un parámetro inicial del prototipo, no una decisión definitiva sobre la anatomía del robot.
@@ -448,7 +448,7 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 - CI Linux pasó la prueba de composición visual, midió el robot procedural en 1,85 m (50 meshes) y comprobó la cápsula del jugador, su centro y la cámara. También pasaron los tests existentes de menú/controles, DBG/JSON, benchmark y generación/excavación/persistencia SQLite.
 - El afloramiento solo se siembra cuando todos sus bloques de soporte siguen siendo piedra base intacta; si el jugador ya modificó esa huella en un mundo anterior, se omite para no colocar roca sobre terreno excavado.
 - CI Android ARM64 exportó el APK y verificó que contiene la biblioteca nativa Voxel Tools.
-- Artefacto Android ARM64 más reciente: [APK 0.4.0 bilingüe del run `48914465769`](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48914465769/artifacts/16589498643), artefacto ID `16589498643`, tamaño 31.665.634 bytes, SHA-256 `6e68eee06d0102732d3abf90d02f91631abe32eac221e0e2ad74b919b6b63b84`. Creado el 11 de diciembre de 2026 a las 20:43:26 y caduca el 25 de diciembre de 2026 a las 20:43:24, hora de Panamá. La ejecución terminó con éxito en Linux y Android ARM64.
+- Artefacto Android ARM64 más reciente: [APK 0.4.0 bilingüe del run `48917909636`](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48917909636/artifacts/16591686664), artefacto ID `16591686664`, tamaño 31.665.644 bytes, SHA-256 `7a976e5f075cb61fe270fe6e5a159ab5176599352d5ee18cd80e3967337fb2bb`. Creado el 11 de diciembre de 2026 a las 21:15:40 y caduca el 25 de diciembre de 2026 a las 21:15:39, hora de Panamá. La ejecución terminó con éxito en Linux y Android ARM64.
 
 
 ### Localización bilingüe incluida en 0.4.0
@@ -479,7 +479,7 @@ La prueba física solo se considerará completa cuando se hayan revisado tambié
 
 ## 18. Endurecimiento de repositorio y CI — 0.4.0
 
-La última ronda de mantenimiento está incluida en el commit `831cfb9f62332cde4fd7970e6deef58d87863a20` y validada en el run `48914465769`.
+La base de mantenimiento se probó en el commit `831cfb9f62332cde4fd7970e6deef58d87863a20` (run `48914465769`). La corrección posterior para respetar la caché de Voxel Tools se incluyó en el workflow mediante el commit `915f8e49ec09918bfa5ee39906c0aee7ad593f08` y quedó validada junto con la rama en el run `48917909636` (commit `4ceeeffbe37cdf72b93729b334e0f5687d68b847`).
 
 - Los disparadores `push` y `pull_request` incluyen el importador de traducciones, las claves de depuración CI y el workflow.
 - La concurrencia se agrupa por rama; cuando `push` y `pull_request` disparan ejecuciones equivalentes, se cancelan las obsoletas y se conserva una comprobación actual.
