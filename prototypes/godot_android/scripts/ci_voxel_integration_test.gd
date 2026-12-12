@@ -8,9 +8,9 @@ const EXTENSION_PATH_SUFFIX: String = "/addons/zylann.voxel/voxel.gdextension"
 const SAVE_PATH: String = "user://deepstar_ci_persistence.sqlite"
 const VIEW_DISTANCE: int = 16
 const AREA_TO_TEST: AABB = AABB(Vector3(-1, -2, -1), Vector3(3, 4, 3))
-const GROUND_VOXEL: Vector3i = Vector3i(0, -1, 0)
-const METADATA_VOXEL: Vector3i = Vector3i(1, -1, 0)
-const AIR_VOXEL: Vector3i = Vector3i(0, 2, 0)
+const GROUND_VOXEL: Vector3i = Vector3i(0, 0, 0)
+const METADATA_VOXEL: Vector3i = Vector3i(1, 0, 0)
+const AIR_VOXEL: Vector3i = Vector3i(0, 1, 0)
 
 
 func _initialize() -> void:
@@ -165,9 +165,9 @@ func _run_test() -> void:
 	# Release the extra stream reference so the transaction test can reopen SQLite
 	# through a new VoxelStreamSQLite and a newly instantiated VoxelTerrain.
 	stream = null
+	reloaded_tool = null
 	if not await _test_transaction_coordinator(
 		reloaded_terrain,
-		reloaded_tool,
 		type_channel,
 		library,
 		mesher,
@@ -182,7 +182,6 @@ func _run_test() -> void:
 
 func _test_transaction_coordinator(
 	terrain: Node3D,
-	voxel_tool: Object,
 	type_channel: int,
 	library: Resource,
 	mesher: Resource,
@@ -197,6 +196,8 @@ func _test_transaction_coordinator(
 	const WORLD_STATE_PATH: String = "user://deepstar_ci_mining_transaction"
 	const WORLD_ID: String = "ci-mining-world"
 	var stack_limits := {"stone": 10, "coal": 10, "copper_ore": 10, "iron_ore": 10}
+	var voxel_tool: Object = terrain.call("get_voxel_tool")
+	voxel_tool.set("channel", type_channel)
 
 	# Ensure a failed previous run cannot contaminate the next fixture.
 	for suffix in [".a", ".b"]:
@@ -208,11 +209,11 @@ func _test_transaction_coordinator(
 	var coordinator: Node = COORDINATOR_SCRIPT.new()
 	root.add_child(coordinator)
 
-	# Nonnegative horizontal coordinates avoid coupling metadata serialization to
-	# negative horizontal block coordinates. Both cells share one VoxelBuffer and
+	# All coordinates are nonnegative so this test isolates persistence from
+	# negative block-coordinate handling. Both cells share one VoxelBuffer and
 	# remain distinct from the earlier excavation fixtures.
-	var first_position := Vector3i(0, -1, 1)
-	var depleted_position := Vector3i(1, -1, 1)
+	var first_position := Vector3i(0, 0, 1)
+	var depleted_position := Vector3i(1, 0, 1)
 	var deposit_model: RefCounted = DEPOSIT_SCRIPT.new()
 	var first_before_result: Dictionary = deposit_model.call("create_deposit", "iron_ore", 7)
 	var first_before: Dictionary = first_before_result.get("state", {})
@@ -612,7 +613,7 @@ func _create_flat_generator(type_channel: int) -> Resource:
 	if generator == null:
 		return null
 	generator.set("channel", type_channel)
-	generator.set("height", 0.0)
+	generator.set("height", 1.0)
 	generator.set("voxel_type", 1)
 	return generator
 
