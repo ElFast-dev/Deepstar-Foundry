@@ -43,12 +43,11 @@ func prepare_operation(world_state_value: Variant, operation_value: Variant) -> 
 		return _failure("invalid_voxel_position", "A voxel position with three integer coordinates is required.")
 	var voxel_position: Array = position_value
 	for coordinate in voxel_position:
-		if _to_integer(coordinate) < 0 and float(coordinate) >= 0.0:
-			return _failure("invalid_voxel_position", "Voxel coordinates must be whole numbers.")
 		if typeof(coordinate) != TYPE_INT and typeof(coordinate) != TYPE_FLOAT:
 			return _failure("invalid_voxel_position", "Voxel coordinates must be numeric.")
-		if not is_equal_approx(float(coordinate), roundf(float(coordinate))):
-			return _failure("invalid_voxel_position", "Voxel coordinates must be whole numbers.")
+		var coordinate_value: float = float(coordinate)
+		if not is_finite(coordinate_value) or not is_equal_approx(coordinate_value, roundf(coordinate_value)):
+			return _failure("invalid_voxel_position", "Voxel coordinates must be finite whole numbers.")
 	var voxel_id: int = _to_positive_integer(operation.get("voxel_id", null))
 	if voxel_id < 1:
 		return _failure("invalid_voxel_id", "The source voxel ID must be positive.")
@@ -295,11 +294,6 @@ func _to_non_negative_integer(value: Variant) -> int:
 	if not is_finite(number) or number < 0.0 or not is_equal_approx(number, roundf(number)):
 		return -1
 	return int(roundf(number))
-
-
-func _to_integer(value: Variant) -> int:
-	var positive_or_zero: int = _to_non_negative_integer(value)
-	return positive_or_zero
 
 
 func _values_match(actual: Variant, expected: Variant) -> bool:

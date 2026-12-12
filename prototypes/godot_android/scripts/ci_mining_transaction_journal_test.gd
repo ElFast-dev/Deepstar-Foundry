@@ -25,8 +25,9 @@ func _run_test() -> void:
 		_fail("Could not configure the transaction test inventory.")
 		return
 	var starter_items: Dictionary = inventory.call("try_add_batch", "iron_ore", 8)
-	if not bool(starter_items.get("ok", false)):
-		_fail("Could not seed the transaction test inventory.")
+	var second_item: Dictionary = inventory.call("try_add_batch", "stone", 10)
+	if not bool(starter_items.get("ok", false)) or not bool(second_item.get("ok", false)):
+		_fail("Could not seed the partially occupied transaction test inventory.")
 		return
 
 	var deposit_model: RefCounted = DEPOSIT_MODEL_SCRIPT.new()
@@ -149,7 +150,7 @@ func _run_test() -> void:
 		or not bool(restore_inventory.get("ok", false))
 		or int(final_inventory.call("get_total_count", "iron_ore")) != 10
 	):
-		_fail("Finalized inventory did not contain the accepted reward.")
+		_fail("Finalized inventory did not contain the accepted reward. Config=%s Restore=%s IronCount=%d" % [str(final_config), str(restore_inventory), int(final_inventory.call("get_total_count", "iron_ore"))])
 		return
 	var pickups: Array = final_state.get("pickups", [])
 	if pickups.size() != 1 or int(pickups[0].get("quantity", -1)) != 1:
