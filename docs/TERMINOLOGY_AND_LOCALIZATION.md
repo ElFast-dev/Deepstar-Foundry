@@ -121,7 +121,7 @@ Esta sección propone una separación terminológica para que el mundo voxel, la
 **Reglas que se desprenden de este modelo:**
 
 1. El bloque del mundo y el objeto que deja caer pueden tener nombres distintos. Si en el futuro se fabrica un bloque comprimido con carbón, debe llamarse «Bloque compacto de carbón / Compressed coal block» para no confundirlo con la celda natural del depósito. Por ejemplo, «Bloque de mineral de hierro» deja caer «Mineral de hierro».
-2. Se propone «Depósito mineral» como término general para la formación geológica completa. «Veta» se reservaría para una morfología de veta y «manto» para una formación tabular. Esta convención aún no está aprobada porque D-046 utiliza «veta» con un alcance amplio.
+2. Se propone «Depósito mineral» como término general para la formación geológica completa. «Veta» se reservaría para una morfología alargada asociada a fracturas y «manto» para una formación tabular, como una capa de carbón. Esta convención aún no está aprobada: D-046 ya usa «depósito mineral» como término general, mientras que D-019, D-038, D-047 y parte del texto explicativo anterior del GDD emplearon «veta» con un alcance amplio.
 3. «Afloramiento» nombra únicamente la parte visible del depósito, no la reserva subterránea completa.
 4. «Carbón / Coal» es el nombre aprobado del recurso y combustible. Si una celda voxel futura muestra una matriz de roca con inclusiones, puede describirse como «Roca carbonífera / Coal-bearing rock»; el objeto extraído continúa llamándose Carbón. Una forma fabricada y comprimida debe llamarse «Bloque compacto de carbón / Compressed coal block».
 5. D-070 aprueba la distinción: «Roca común / Common rock» es el bloque del terreno; «Piedra / Stone» es el producto que se obtiene al extraerla, de acuerdo con D-045.
@@ -195,7 +195,7 @@ Para evitar que el catálogo se convierta en una lista plana, cada recurso deber
 
 ### 4.7 Depósito, veta, manto, reserva y recurso
 
-El GDD ya utiliza «veta» en D-046 para describir cuerpos geológicos tridimensionales que pueden ramificarse, estrecharse y mezclarse con roca normal. No se debe reescribir esa decisión histórica silenciosamente.
+D-046 utiliza «depósito mineral» como término general para los cuerpos geológicos pequeños, medianos y grandes, cuya reserva se calcula sumando las reservas de sus bloques. Otras decisiones históricas (D-019, D-038 y D-047) y parte del texto explicativo anterior del GDD usaron «veta» con un alcance más amplio. R-020 propone armonizar la terminología futura con la redacción operativa de D-046, sin cambiar las mecánicas de generación, prospección ni extracción.
 
 La recomendación de terminología futura es:
 
@@ -206,7 +206,7 @@ La recomendación de terminología futura es:
 - **Recurso / Resource:** cantidad geológica conocida o estimada, incluso si no toda es recuperable.
 - **Reserva / Reserve:** cantidad recuperable según las condiciones y tecnología definidas. Dentro de Deepstar Foundry, D-021 usa «reserva interna» como contador de cada bloque; mantener ese significado funcional aunque sea una abstracción de juego.
 
-Esta recomendación requiere una aclaración del propietario porque D-046 ya emplea «veta» con un alcance general para el depósito 3D del juego. Hasta que se apruebe, las decisiones D-019, D-021, D-038 y D-046 conservan sus términos originales.
+Esta recomendación requiere una aclaración del propietario porque parte del vocabulario histórico (D-019, D-038, D-047 y texto explicativo anterior del GDD) usa «veta» de manera amplia, aunque D-046 utiliza «depósito mineral» como término general. Hasta que se apruebe, las decisiones D-019, D-021, D-038, D-046 y D-047 conservan sus términos originales.
 
 ## 5. Distinciones importantes: taladro, perforadora y minería
 
@@ -373,7 +373,7 @@ La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste
 
 ## 9.1 Convención aprobada y propuesta para recursos, bloques, geología y objetos
 
-D-070 fija los nombres de recursos iniciales; R-020 mantiene pendiente la terminología geológica general porque D-046 utiliza «veta» con un alcance más amplio.
+D-070 fija los seis nombres de recursos iniciales; R-020 mantiene pendiente la terminología geológica general porque D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» ampliamente, mientras que D-046 utiliza «depósito mineral» como término general.
 
 ### 9.1.1 Nombres de recursos aprobados por D-070
 
@@ -408,7 +408,7 @@ Ejemplo: un depósito de hierro contiene bloques de mineral de hierro; cada bloq
 | Concentración geológica conocida o estimada | Recurso mineral | Mineral resource | Material natural cuya ubicación, cantidad o calidad se conoce o estima con distintos grados de certeza. |
 | Cantidad recuperable bajo criterios definidos | Reserva mineral | Mineral reserve | Parte del recurso que puede recuperarse según las condiciones técnicas y económicas establecidas. |
 
-**Compatibilidad con D-046:** el GDD aprobado usa actualmente «veta» para el cuerpo geológico tridimensional completo, incluso si se ramifica, cambia de grosor o contiene roca de relleno. La propuesta R-020 recomienda cambiar el término general a «depósito mineral» y reservar «veta» para una morfología concreta. No se debe cambiar D-046, el texto visible, el generador de mundo ni el escáner hasta que el propietario confirme esta aclaración.
+**Compatibilidad con D-046:** la decisión aprobada ya utiliza «depósito mineral» como término general para los cuerpos geológicos tridimensionales y suma las reservas de sus bloques mineralizados. La confusión procede de otras decisiones y de texto explicativo anterior que usaron «veta» en sentido amplio. R-020 recomienda armonizar los textos futuros con D-046, reservando «veta» para una morfología específica y «manto» para formaciones tabulares. No se cambia la nomenclatura histórica de D-019, D-038 o D-047 ni se altera la generación, el escáner o la extracción sin confirmación del propietario.
 
 ### 9.1.4 Recurso, reserva y cantidad accesible en Deepstar Foundry
 
