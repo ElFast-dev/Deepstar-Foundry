@@ -1074,6 +1074,14 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
+### Revisión 1.67.0 — 11 de diciembre de 2026
+
+- Se registra que el propietario aceptó la APK 0.4.0 y la primera rebanada visual/bilingüe inicial; deja de figurar como trabajo pendiente.
+- Se establece M1 — recolección manual e inventario persistente — como siguiente hito activo, conforme a `docs/DEVELOPMENT_ROADMAP.md`.
+- Se documenta que el prototipo actual elimina y persiste el bloque, pero todavía no concede objetos al inventario; esta dependencia debe cerrarse antes de fabricación, fundición y maquinaria.
+- Se enlaza la propuesta técnica de inventario y recogida; sus alternativas y recomendaciones no modifican las decisiones aprobadas ni fijan cantidades, ranuras o tamaños de pila.
+- Se conserva la separación entre la visión completa del juego, las decisiones aprobadas y el trabajo que debe ejecutarse ahora.
+
 ### Revisión 1.66.0 — 11 de diciembre de 2026
 
 - Se registra D-072: calidad antes que cantidad como principio rector del diseño y de la producción.
