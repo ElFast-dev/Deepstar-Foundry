@@ -25,12 +25,12 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 Archivos principales verificados en esta rama:
 
 - `README.md`: estado del proyecto y enlace al mapa maestro.
-- `docs/GDD.md`: versión 1.67.0.
+- `docs/GDD.md`: versión 1.68.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.40.0; las descripciones operativas nuevas usan Yacimiento mineral según D-071 y los nombres de recursos de D-070. Las secciones históricas conservan sus términos anteriores cuando documentan alternativas y decisiones pasadas.
-- `docs/DECISIONS.md`: decisiones confirmadas hasta D-072; D-072 establece calidad antes que cantidad; R-021 recibió una evaluación técnica preliminar y sigue pendiente de aprobación.
+- `docs/DECISIONS.md`: decisiones confirmadas hasta D-073; D-072 establece calidad antes que cantidad; D-073 aprueba el inventario por ranuras/pilas y recogida parcial; R-021 sigue pendiente de aprobación.
 - `docs/WORKFLOW.md`: reglas para ejecutar un único hito activo; remite el orden y los criterios al mapa maestro.
 - `docs/DEVELOPMENT_ROADMAP.md`: mapa rector de hitos, prioridades, Definition of Ready/Done, alcance y secuencia de implementación.
-- `docs/INVENTORY_DESIGN_PROPOSAL.md`: propuesta para el inventario, recogida parcial, IDs, persistencia y criterios de prueba; aún no es una decisión aprobada.
+- `docs/INVENTORY_DESIGN_PROPOSAL.md`: especificación del inventario aprobado por D-073, con límites numéricos y persistencia técnica todavía pendientes de prueba.
 - `docs/RESOURCE_AND_MATERIAL_CATALOG.md`: catálogo de trabajo para R-021, con evaluación técnica preliminar de siete familias funcionales, prioridad de recursos, cadenas de cemento/sílice/aluminio/níquel, comprobación de dependencias del primer ciclo y evaluación D-072 de componentes mínimos para Horno de piedra y Perforadora minera de combustión. Placa de hierro, Engranaje y Circuito electrónico siguen siendo candidatos; no hay recetas ni cantidades aprobadas.
 - `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con catorce nombres canónicos aprobados por D-068, D-069 y D-070; R-019 se aprobó en nomenclatura con D-070 y D-071: Mineral de hierro / Iron ore, Mineral de cobre / Copper ore, Carbón / Coal, Roca común / Common rock, Piedra / Stone y Madera / Wood. Las claves existentes `BLOCK_STONE_NAME` y `ORE_COAL_NAME` muestran Roca común y Carbón; las 118 claves y sus IDs se mantienen. D-071 aprueba «Yacimiento mineral / Mineral deposit» como nombre visible general (con «depósito mineral» como sinónimo técnico/histórico), «veta» para una morfología alargada, «manto de carbón» para capas tabulares, «afloramiento» para la parte expuesta, «indicio geológico» para pistas superficiales y «anomalía de prospección» para la señal indirecta del escáner. D-046 usa «depósito mineral» como término general; D-019, D-038 y D-047 y textos explicativos anteriores usan «veta» de forma amplia. La anomalía no confirma por sí sola un yacimiento ni debe revelar coordenadas, profundidad o reserva con el primer sensor. D-071 aprueba «Contenido restante / Remaining contents» como etiqueta UI del contador por bloque, dejando «reserva interna» como término técnico. D-071 aprueba esta convención y no cambia las decisiones históricas.
 - `docs/ASSET_PRODUCTION_PIPELINE.md`: flujo profesional de producción de assets.
@@ -356,7 +356,7 @@ Ampliar generación geológica, profundidad, biomas, energía, tecnologías, esc
 
 1. Consultar primero `README.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/DECISIONS.md`, `docs/GDD.md`, `docs/WORKFLOW.md`, `docs/GAMEPLAY_LOOP.md`, `docs/PROTOTYPE_TESTING.md` y la especificación del sistema que se vaya a tocar.
 2. No repetir la aceptación de 0.3.7 ni de 0.4.0. Ambas versiones están aceptadas por el propietario.
-3. Continuar directamente con M1-A: especificar IDs estables, reglas de apilamiento/capacidad, desbordamiento y persistencia del inventario.
+3. Continuar con M1-A2: probar el contrato de guardado/recuperación; el modelo por ranuras, pilas y recogida parcial ya está aprobado en D-073. Mantener pendientes las cantidades y capacidades hasta que existan pruebas de balance.
 4. No adelantar horno, recetas, perforadora, cintas, insertadores ni recursos candidatos mientras M1 siga activo.
 5. Mantener los nombres canónicos D-068/D-069/D-070/D-071 y ambos idiomas. No convertir tierra/grava de la escena de muestra en recursos jugables sin justificación.
 6. Mantener PR #1 abierta en borrador y `main` intacta hasta recibir autorización expresa para cambiar el estado o fusionar.

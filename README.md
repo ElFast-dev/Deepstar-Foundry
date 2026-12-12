@@ -11,7 +11,7 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 - [Arquitectura logística](docs/LOGISTICS_ARCHITECTURE.md) — cintas, insertadores, divisores, conexiones y reglas de transporte.
 - [Gameplay loop](docs/GAMEPLAY_LOOP.md) — progresión general y primer ciclo industrial.
 - [Mapa maestro de desarrollo](docs/DEVELOPMENT_ROADMAP.md) — hitos, orden, prioridades y criterios de entrada/salida.
-- [Propuesta de inventario y recogida](docs/INVENTORY_DESIGN_PROPOSAL.md) — alternativas, datos, recogida, persistencia y pruebas para M1-A.
+- [Diseño del inventario y recogida](docs/INVENTORY_DESIGN_PROPOSAL.md) — modelo aprobado D-073, IDs, recogida, persistencia y pruebas para M1-A.
 - [Reglas de trabajo](docs/WORKFLOW.md) — cómo mantenemos el foco y cerramos cada entregable.
 - [Evaluación del motor](docs/ENGINE_EVALUATION.md) — decisión técnica, riesgos y criterios de validación del primer prototipo.
 - [Prueba del primer APK](docs/PROTOTYPE_TESTING.md) — artefacto Android ARM64 y resultados de la prueba física.
@@ -26,12 +26,12 @@ El jugador explora y modifica un mundo tridimensional, construye fábricas y des
 ## Estado del proyecto
 
 **Fase:** hito 0.4.0 (rebanada visual y base bilingüe inicial) aceptado por el propietario el 11 de diciembre de 2026.  
-**Versión del GDD:** 1.67.0.  
+**Versión del GDD:** 1.68.0.  
 **Motor base del prototipo:** Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`); Unity 6.7 LTS queda como respaldo (D-056).  
 **Dirección visual:** voxel industrial estilizado, aprobada por D-063. Las reglas están en docs/ART_DIRECTION.md; los tonos exactos y los assets finales se ajustarán con pruebas.
 **Entregable activo:** M1 — recolección manual e inventario persistente. El orden y sus criterios están en [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
 
-D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable; D-062 fija la altura de referencia del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 establece la cuadrícula universal de colocación de 1 m; D-065 la rotación normal en pasos de 90 grados; D-066 el reparto rotativo de extracción de la perforadora; D-067 los idiomas español latinoamericano e inglés; D-068 los tres primeros nombres canónicos bilingües; D-069 cinco nombres canónicos de logística; D-070 seis nombres canónicos de recursos y materiales; R-019 registra la nomenclatura por capas, D-071 aprueba la convención geológica; D-072 establece la calidad antes que la cantidad como principio rector; R-021, aún pendiente de aprobación, organiza la taxonomía industrial de materiales y componentes.
+D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la base tecnológica; D-057 la minería táctil con retención por bloque; D-058 la selección bajo el dedo; D-059 el laboratorio automático; D-060 el menú provisional y la personalización de controles; D-061 las acciones fijas fuera del área desplazable; D-062 fija la altura de referencia del robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 establece la cuadrícula universal de colocación de 1 m; D-065 la rotación normal en pasos de 90 grados; D-066 el reparto rotativo de extracción de la perforadora; D-067 los idiomas español latinoamericano e inglés; D-068 los tres primeros nombres canónicos bilingües; D-069 cinco nombres canónicos de logística; D-070 seis nombres canónicos de recursos y materiales; R-019 registra la nomenclatura por capas, D-071 aprueba la convención geológica; D-072 establece la calidad antes que la cantidad como principio rector; D-073 aprueba el inventario inicial por ranuras y pilas, con recogida parcial y sobrantes en el mundo; R-021, aún pendiente de aprobación, organiza la taxonomía industrial de materiales y componentes.
 
 **Localización inicial:** Español (Latinoamérica) / English, 118 claves CSV, selector en Ajustes y preferencia persistente; cobertura actual de menú, controles, gráficos, HUD, DBG/benchmark/informes y nombres de bloques minables. D-070 actualiza las etiquetas Roca común y Carbón sin modificar las 118 claves ni sus IDs. Los catorce nombres iniciales de D-068/D-069/D-070 y los términos geológicos aprobados por D-071 están en el glosario; las claves de logística se incorporarán cuando sus máquinas e interfaces entren en el juego.
 

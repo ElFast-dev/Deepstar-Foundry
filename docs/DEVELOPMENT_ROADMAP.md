@@ -66,7 +66,7 @@ No se asignan números de versión a M1–M6 todavía. El número de una APK se 
 
 ### M1 — Recolección manual e inventario persistente (hito activo)
 
-La propuesta técnica que analiza opciones y riesgos está en [INVENTORY_DESIGN_PROPOSAL.md](INVENTORY_DESIGN_PROPOSAL.md). Sus recomendaciones no se consideran decisiones aprobadas hasta que el propietario las acepte.
+La especificación técnica está en [INVENTORY_DESIGN_PROPOSAL.md](INVENTORY_DESIGN_PROPOSAL.md). D-073 ya aprobó el modelo base de inventario; los números de capacidad y la arquitectura de guardado siguen abiertos a pruebas y balance.
 
 **Objetivo:** cerrar el primer ciclo real entre el terreno y los recursos del jugador:
 
@@ -81,10 +81,10 @@ No se trata de crear de una vez la mochila definitiva con todos sus menús y mej
    - Mineral de hierro → Mineral de hierro.
    - Mineral de cobre → Mineral de cobre.
    - Carbón → Carbón.
-3. Definir e implementar las reglas de capacidad, apilamiento y desbordamiento del inventario sin fijar cifras de balance por conveniencia técnica.
+3. Implementar D-073: ranuras con pilas; cada ranura contiene un tipo de objeto; completar primero pilas existentes y después ranuras vacías; aceptar lo que quepa y dejar el sobrante como recogible. No usar peso/volumen inicial.
 4. Implementar las reservas internas y la extracción manual por ciclos/lotes de D-021 para bloques mineralizados. Cada ciclo reduce el contenido restante; el voxel se retira solo cuando se agota. La cantidad por ciclo y los valores de reserva siguen pendientes de balance.
 5. Integrar el lote obtenido con el inventario, manteniendo la retención de progreso parcial de D-057 y sin conceder dos veces una misma extracción.
-6. Guardar y cargar contenido restante, inventario, recogibles y terreno de forma coherente, evitando duplicar o perder recursos.
+6. Guardar y cargar contenido restante, inventario y recogibles en un estado de partida versionado; reconciliar la geometría de Voxel Tools con dicho estado para evitar duplicaciones o pérdidas.
 7. Mostrar el inventario con nombres y mensajes en español latinoamericano e inglés.
 8. Añadir pruebas automatizadas para reservas, ciclos, extracción, cantidades, límites, persistencia, errores y traducciones; exportar y comprobar en Android.
 
@@ -99,10 +99,11 @@ No se trata de crear de una vez la mochila definitiva con todos sus menús y mej
 - No cambiar el funcionamiento aprobado de D-057 ni la persistencia de terreno validada para introducir el inventario.
 
 **Subentregas internas, en este orden:**
-- **M1-A — Contrato de recursos, objetos e inventario:** IDs estables, mapeo bloque→producto, significado del contenido restante, ciclos/lotes de D-021, cantidad de Piedra según D-045, apilamiento/capacidad y comportamiento D-023. No fijar cifras sin aprobación.
+- **M1-A — Contrato de recursos, objetos e inventario:** IDs estables, mapeo bloque→producto, contenido restante y ciclos/lotes D-021, cantidad de Piedra según D-045 y aplicación D-073. Modelo de ranuras/pilas y recogida parcial ya aprobado; cantidades y capacidad siguen abiertas.
+- **M1-A2 — Contrato de guardado y recuperación:** estado de partida separado, fuentes de verdad, reconciliación de terreno, instantáneas y protección frente a interrupciones.
 - **M1-B — Modelo de datos:** catálogo de objetos e inventario independientes de la interfaz; API para añadir, retirar y consultar lotes.
 - **M1-C — Integración de minería:** extracción repetible por ciclos, consumo del contenido restante, bloque agotado, concesión idempotente y recogibles del mundo.
-- **M1-D — Persistencia:** prueba técnica y guardado/carga coherente de reservas, inventario, recogibles y terreno; recuperación ante interrupciones.
+- **M1-D — Persistencia:** implementar el contrato aprobado en M1-A2 y validar guardado/carga coherente de reservas, inventario, recogibles y terreno; recuperación ante interrupciones.
 - **M1-E — Interfaz y localización:** visualización mínima utilizable, textos bilingües y estados claros.
 - **M1-F — Verificación:** pruebas CI, exportación Android y aceptación de las interacciones en el dispositivo objetivo.
 
@@ -302,13 +303,7 @@ Al cerrar cada hito:
 
 ## 7. Próximo paso concreto
 
-El trabajo activo es **M1-A — contrato de objetos e inventario**.
-
-La primera decisión de diseño que debe resolverse es el modelo de capacidad y apilamiento: ranuras y límites, qué ocurre cuando se llena y cómo se representa el excedente. El GDD ya establece la dirección general de recoger automáticamente cuando haya espacio y dejar objetos recogibles cuando no lo haya; siguen abiertos los valores y la presentación exacta.
-
-La recomendación de producción es un inventario por ranuras con objetos apilables, IDs estables y límites configurables, dejando que los objetos que no quepan permanezcan como recogibles en el mundo. Es comprensible en móvil, compatible con recursos industriales y evita inventar un sistema de peso. No se fijan todavía número de ranuras, tamaños de pila ni cantidades de extracción.
-
-Una vez resuelta esa regla, se implementa M1 de extremo a extremo. No se adelanta el horno ni la perforadora.
+El modelo de capacidad ya está resuelto por D-073. El próximo trabajo técnico es **M1-A2 — contrato de guardado y recuperación**: probar cómo conservar en una misma instantánea lógica el inventario, contenido restante de bloques y recogibles, mientras Voxel Tools persiste la geometría de forma asíncrona. No se adelanta el horno ni la perforadora.
 
 ---
 

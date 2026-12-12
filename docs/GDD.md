@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.67.0  
+> **Versión:** 1.68.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -237,15 +237,17 @@ Las máquinas mineras disponen de un **depósito interno de salida**. Pueden ope
 
 Si la salida está bloqueada o no existe transporte y el depósito interno se llena, la máquina deja de producir y comunica el motivo de forma visible. Las capacidades, velocidades, conectores y tipos de transporte concretos todavía deben diseñarse.
 
-### 7.6 Recogida manual e inventario — decisión D-023
+### 7.6 Recogida manual e inventario — decisiones D-023 y D-073
 
 Cuando el jugador extrae manualmente recursos:
 - Si tiene espacio en el inventario, los recursos se incorporan directamente.
-- Si no tiene espacio, los recursos extraídos quedan como objetos sueltos en el mundo.
-- Cuando el robot se acerca a esos objetos y vuelve a tener espacio, los recoge automáticamente.
+- Cada ranura contiene un solo tipo de objeto y una cantidad apilada de ese objeto.
+- Primero se completa una pila existente del mismo objeto; después se utilizan ranuras vacías.
+- Si solo cabe una parte del lote, esa cantidad se incorpora y el sobrante permanece como objeto recogible en el mundo.
+- Cuando el robot se acerca a los objetos y vuelve a tener espacio, los recoge automáticamente; si solo cabe una parte, conserva el resto.
 - Los objetos que no puedan recogerse por falta de espacio permanecen en el mundo hasta que puedan recogerse.
 
-La división de cantidades cuando solo queda espacio para una parte del lote y las reglas de apilamiento se detallarán durante el diseño del inventario.
+El inventario inicial no utiliza peso ni volumen como límite. El número de ranuras, el máximo de pila por objeto y las mejoras de capacidad quedan pendientes de prueba y balance (D-073).
 
 ### 7.7 Procesamiento de minerales — decisión D-027
 
@@ -1073,6 +1075,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.68.0 — 11 de diciembre de 2026
+
+- Se registra D-073: inventario inicial por ranuras y pilas, inserción parcial de lotes, sobrantes recogibles y ausencia de peso/volumen inicial.
+- Se actualiza D-023 para definir qué ocurre cuando solo cabe una parte del lote.
+- Se mantiene abierto el balance del número de ranuras, máximos de pila y cantidades de extracción.
+- Se refina M1 para separar el modelo aprobado del inventario de la prueba técnica de guardado y recuperación.
 
 ### Revisión 1.67.0 — 11 de diciembre de 2026
 

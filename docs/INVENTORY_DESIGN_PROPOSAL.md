@@ -1,9 +1,9 @@
 # Propuesta de diseño — inventario y recogida de recursos
 
-> **Estado:** propuesta técnica para M1-A; recomendación presentada, no aprobada como decisión de juego.  
+> **Estado:** el modelo base de ranuras, pilas, recogida parcial y ausencia de peso/volumen está aprobado por D-073. La especificación técnica de persistencia, los números de balance y la interfaz siguen en desarrollo.  
 > **Fecha:** 11 de diciembre de 2026 (hora de Panamá).  
 > **Hito:** M1 — recolección manual e inventario persistente.  
-> **Decisiones que gobiernan el diseño:** D-021, D-023, D-035, D-039, D-068, D-070 y D-072.
+> **Decisiones que gobiernan el diseño:** D-021, D-023, D-035, D-039, D-068, D-070, D-072 y D-073.
 
 ## 1. Propósito y límites
 
@@ -23,16 +23,17 @@ El inventario debe servir primero para recoger recursos y, después, como fuente
 - D-039: el Módulo de minería inicial puede extraer Mineral de hierro, Mineral de cobre, Carbón y Roca común.
 - D-070: Roca común es el bloque natural y produce Piedra; los minerales metálicos y el carbón conservan sus nombres canónicos.
 - D-072: el inventario no debe introducir objetos, pantallas o reglas que no aporten una función real.
+- D-073: inventario inicial por ranuras y pilas; inserción parcial de lotes; sobrantes recogibles; sin peso ni volumen.
 
 ### Lo que todavía no está decidido
 
-Número de ranuras, tamaño máximo de cada pila, mejoras de capacidad, división exacta de lotes, interfaz definitiva, clasificación de objetos, categorías, si habrá peso/volumen, persistencia de los objetos sueltos y estrategia final de almacenamiento unificado.
+Número de ranuras, tamaño máximo de cada pila, mejoras de capacidad, división exacta de lotes, interfaz definitiva, clasificación de objetos, persistencia de los objetos sueltos y formato final del guardado. El peso/volumen no forma parte del inventario inicial aprobado por D-073; solo podría reconsiderarse con una justificación jugable y una nueva decisión.
 
 ---
 
 ## 2. Alternativas de capacidad
 
-### A. Inventario por ranuras con pilas — recomendado
+### A. Inventario por ranuras con pilas — modelo aprobado (D-073)
 
 Cada ranura contiene un solo tipo de objeto y una cantidad. Los objetos compatibles ocupan primero el espacio libre en pilas existentes; si no queda ninguna, utilizan una ranura vacía. Cada tipo de objeto declara su máximo de pila.
 
@@ -48,7 +49,7 @@ Cada ranura contiene un solo tipo de objeto y una cantidad. Los objetos compatib
 - La interfaz debe mostrar con claridad pilas parciales y espacio restante.
 - Si se añaden muchas categorías demasiado pronto, el inventario puede llenarse de objetos que no sirven al ciclo actual.
 
-### B. Inventario por peso o volumen
+### B. Inventario por peso o volumen — descartado para el inventario inicial
 
 Cada objeto añade peso o volumen y la capacidad total limita lo que el robot puede cargar.
 
@@ -62,9 +63,9 @@ Cada objeto añade peso o volumen y la capacidad total limita lo que el robot pu
 - Se superpone con el problema de ordenar y encontrar recursos.
 - No existe ahora mismo una decisión de diseño que haga necesario simular peso o volumen.
 
-No recomiendo esta alternativa para el primer inventario. Solo tendría sentido si más adelante el peso del robot se convierte en una decisión jugable central.
+No se utilizará en el inventario inicial. Solo se podría reconsiderar para un sistema futuro si el peso del robot se convierte en una decisión jugable central y el propietario aprueba expresamente una nueva regla.
 
-### C. Almacenamiento prácticamente ilimitado
+### C. Almacenamiento prácticamente ilimitado — descartado para el inventario inicial
 
 Los recursos se guardan sin un límite práctico o se separan de la mochila en una reserva abstracta.
 
@@ -79,9 +80,9 @@ Los recursos se guardan sin un límite práctico o se separan de la mochila en u
 
 No recomiendo esta alternativa para el inventario principal. Puede existir en el futuro un sistema especial de almacenamiento remoto o de red, pero debe ser una tecnología independiente y no reemplazar el inventario inicial.
 
-### Recomendación
+### Modelo aprobado y parámetros pendientes
 
-Adoptar un **inventario por ranuras con pilas**, sin peso ni volumen en el primer ciclo. Mantener configurables los límites para que el balance se decida después de probar el primer arco. Esta es una recomendación, no una decisión aprobada del propietario.
+D-073 confirma el modelo por ranuras con pilas, inserción parcial y sobrantes recogibles en el mundo, sin peso ni volumen en el inventario inicial. Se implementará este modelo como base, manteniendo configurables los límites. La decisión no establece el número de ranuras, los máximos de pila, las mejoras de capacidad ni los valores de producción de minería.
 
 La elección sigue el patrón habitual de los juegos de construcción y automatización: Factorio modela cada ranura como una pila; Minecraft mantiene un inventario principal y pilas por objeto; Satisfactory usa ranuras apilables y amplía su capacidad mediante progresión. Estos referentes prueban que el patrón es familiar, no que debamos copiar sus cantidades o interfaz:
 - [Factorio Wiki — Stack](https://wiki.factorio.com/Stack)
@@ -177,30 +178,40 @@ Esta es la mayor incertidumbre técnica de M1 y debe tratarse como una tarea esp
 - Ese archivo es de preferencias del dispositivo, no un guardado de inventario por partida.
 - La documentación de Voxel Tools indica que `VoxelStreamSQLite` administra un archivo SQLite para datos voxel e instanciación. Los bloques modificados se guardan al descargarse o cuando se invoca `save_modified_blocks()`.
 - La API pública documentada de `VoxelStreamSQLite` expone la ruta de base de datos y parámetros del stream, no una interfaz general para añadir tablas personalizadas.
+- Voxel Tools también ofrece `VoxelTool.get_voxel_metadata()` y `set_voxel_metadata()`: metadatos serializables asociados a un voxel. La documentación indica que se guardan junto a los datos voxel cuando el stream permite persistencia. Es una capacidad técnicamente interesante para el contenido restante de minerales, pero no resuelve por sí sola la operación conjunta con el inventario, y todavía debe comprobarse en la versión fijada `v1.7x`.
+- `VoxelTerrain.save_modified_blocks()` realiza el guardado en segundo plano y devuelve un `VoxelSaveCompletionTracker`; hay que comprobar `is_complete()` y `is_aborted()` antes de considerar durable una modificación del terreno.
 
 Referencias:
 - [Voxel Tools — Streams](https://voxel-tools.readthedocs.io/en/latest/streams/)
 - [Voxel Tools — VoxelStreamSQLite API](https://voxel-tools.readthedocs.io/en/latest/api/VoxelStreamSQLite/)
+- [Voxel Tools — VoxelTool metadata](https://voxel-tools.readthedocs.io/en/latest/api/VoxelTool/)
+- [Voxel Tools — VoxelSaveCompletionTracker](https://voxel-tools.readthedocs.io/en/latest/api/VoxelSaveCompletionTracker/)
 - [Godot — Guardar partidas](https://docs.godotengine.org/es/4.x/tutorials/io/saving_games.html)
 
 ### Recomendaciones de seguridad
 
 1. No guardar el inventario en `deepstar_settings.cfg`: las preferencias y el progreso de partida tienen ciclos de vida distintos.
-2. No escribir tablas propias directamente en `deepstar_prototype_world.sqlite` desde una segunda conexión hasta comprobar el esquema, el modo de acceso y la compatibilidad con Voxel Tools. No debemos arriesgar el terreno persistente por compartir archivo sin contrato público.
-3. No guardar solo en memoria ni confiar únicamente en el temporizador de 20 segundos.
-4. Todo guardado debe incluir un número de versión de esquema y validación de datos al cargar.
-5. El guardado debe pertenecer a un mundo/partida, no a una única mochila global del dispositivo.
-6. La implementación debe comprobar interrupciones durante la operación de minería, guardado, salida y carga.
+2. No escribir tablas propias directamente en `deepstar_prototype_world.sqlite`: la base pertenece a `VoxelStreamSQLite`, cuyo esquema y conexiones son administrados por Voxel Tools.
+3. Mantener un archivo de estado de partida separado y versionado, asociado al mismo mundo/slot. Debe incluir inventario, contenido restante de bloques minados y recogibles del mundo en una misma instantánea lógica.
+4. La instantánea de partida será la fuente de verdad para el estado lógico de minería e inventario. La geometría del terreno persistida por Voxel Tools se reconciliará con ese estado al cargar regiones. Así, una interrupción después de guardar la partida pero antes de guardar el cambio visual del voxel no restaura un recurso ya agotado ni duplica su lote.
+5. Evaluar dos copias alternas de guardado con número de generación y verificación de integridad; escribir y verificar la copia nueva antes de reemplazar la antigua. No asumir que `FileAccess.flush()` o un renombrado proporcionan atomicidad universal sin prueba en Android.
+6. Todo guardado debe incluir versión de esquema, validación y una política de recuperación si una copia está truncada o corrupta.
+7. No guardar solo en memoria ni confiar únicamente en el temporizador de 20 segundos.
+8. La implementación debe comprobar interrupciones durante la operación de minería, guardado, salida y carga.
 
 ### Prueba técnica obligatoria antes de fijar el formato final
 
 La extracción modifica el terreno y añade recursos al inventario. Si se guardan en sistemas distintos, una interrupción entre ambas escrituras podría hacer desaparecer el bloque sin entregar el objeto, o entregar el objeto y conservar el bloque.
 
-Antes de aprobar la arquitectura de guardado se debe probar una de estas estrategias:
-- Un repositorio de partida unificado que guarde terreno y estado del jugador bajo una coordinación transaccional compatible.
-- Un archivo de estado auxiliar versionado, más un registro de operaciones de minería idempotentes y un proceso de recuperación, validando cortes entre cada etapa.
+La recomendación actual es un archivo de estado auxiliar versionado, separado del SQLite de Voxel Tools, que sea fuente de verdad para inventario, reservas y recogibles. La operación de minería se confirma primero en una instantánea íntegra de ese estado; después se actualiza la geometría voxel. Si la aplicación se interrumpe entre ambas cosas, el sistema reconstruirá la geometría del terreno desde el estado guardado al cargar la región. El guardado deberá usar copias alternas, número de generación y verificación de integridad, y comprobar en Android qué garantías reales ofrece el sistema de archivos.
 
-No seleccionar una estrategia solo por comodidad. Se debe construir una prueba acotada que demuestre que cerrar o interrumpir la aplicación en cada punto no duplica ni pierde recursos y que el mundo carga correctamente.
+La implementación aún debe demostrar mediante pruebas de interrupción que:
+- Un ciclo que se guardó en el estado de partida no vuelve a concederse.
+- Un ciclo cuyo estado no llegó a guardarse no modifica de forma permanente el terreno ni concede objetos.
+- Los bloques agotados vuelven a mostrarse como aire aunque el stream SQLite conserve una geometría anterior por un cierre inesperado.
+- Inventario y recogibles se restauran exactamente una vez.
+
+No escribir en el archivo SQLite de Voxel Tools ni confiar en que dos archivos independientes se actualicen de manera atómica.
 
 Godot documenta JSON como una opción legible para estados sencillos y serialización binaria mediante `FileAccess.store_var/get_var` para estructuras más complejas; ello no resuelve por sí solo la consistencia con el archivo de terreno. La elección del formato debe seguir la prueba técnica, no precederla.
 
@@ -270,20 +281,20 @@ La interfaz se refinará con la prueba Android, con áreas táctiles suficientem
 
 | Tema | Recomendación | Estado |
 |---|---|---|
-| Modelo de capacidad | Ranuras con pilas; no peso/volumen | Recomendado; pendiente de aprobación |
+| Modelo de capacidad | Ranuras con pilas; no peso/volumen en el inventario inicial | **Aprobado por D-073** |
 | Número de ranuras | Determinar con una prueba del primer arco y espacio real de UI | Abierto |
 | Máximo de pila | Configurable por objeto; no fijar valores antes de probar | Abierto |
 | Contenido restante y lote manual | Ciclos/lotes D-021; desaparición del bloque al agotarse; valores pendientes | Abierto |
 | Piedra de roca común | Definir cantidad conforme a D-045, sin extrapolar sin más D-021 | Abierto |
-| Inventario parcialmente lleno | Añadir lo que cabe y dejar el resto en el mundo | Recomendado |
+| Inventario parcialmente lleno | Añadir lo que cabe y dejar el resto en el mundo | **Aprobado por D-073** |
 | Recogibles cercanos | Una pila lógica por tipo/cantidad, con fusión controlada | Recomendado |
-| Persistencia | Prueba técnica de consistencia entre terreno y estado de partida antes de elegir formato | Bloqueador técnico de M1-C |
+| Persistencia | Estado de partida lateral versionado, copias alternas verificadas y reconciliación de terreno; probar fallos en CI/Android | **Recomendación técnica pendiente de prueba** |
 | Interfaz | Pantalla mínima con icono, nombre y cantidad; sin drag/drop avanzado todavía | Recomendado |
 
 ## 9. Conclusión
 
-La recomendación es comenzar con una estructura de inventario por ranuras, pilas, IDs estables y recogida parcial con sobrantes en el mundo. Mantiene la mecánica ya aprobada, es familiar para un juego de construcción/automatización y puede reutilizarse en recetas, cofres y buffers sin introducir peso o sistemas artificiales.
+El modelo por ranuras con pilas y recogida parcial ya está aprobado por D-073. Se implementará con IDs estables y sin peso/volumen inicial; los límites se configurarán tras pruebas del primer arco. El modelo puede reutilizarse más adelante en recetas, cofres y buffers, manteniendo las reglas específicas de capacidad de cada contenedor.
 
 La parte que no debe improvisarse es la persistencia: el terreno ya tiene su propio stream SQLite y la extracción no puede producir un estado donde el bloque y el inventario se contradigan. M1 debe demostrar primero esa consistencia antes de considerarse terminado.
 
-Esta propuesta no aprueba valores numéricos, cantidad de ranuras, recetas, componentes nuevos ni ningún otro contenido del catálogo.
+Esta decisión no aprueba valores numéricos, cantidad de ranuras, máximos de pila, recetas, componentes nuevos ni ningún otro contenido del catálogo.
