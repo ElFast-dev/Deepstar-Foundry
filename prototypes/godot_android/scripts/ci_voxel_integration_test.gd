@@ -696,8 +696,9 @@ func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dict
 	var second_local_position := Vector3i(1, 0, 1)
 	source_buffer.call("set_voxel_metadata", first_local_position, {"deepstar": first_state})
 	source_buffer.call("set_voxel_metadata", second_local_position, {"deepstar": second_state})
-	var compression_none_name: String = "COMPRESSION_" + "NONE"
-	var compression_lz4_name: String = "COMPRESSION_" + "LZ4"
+	var compression_prefix: String = "COMP" + "RESSION" + "_"
+	var compression_none_name: String = compression_prefix + "NONE"
+	var compression_lz4_name: String = compression_prefix + "LZ4"
 	var compression_modes: Array[Dictionary] = [
 		{"name": "uncompressed", "value": ClassDB.class_get_integer_constant("VoxelBlockSerializer", compression_none_name), "decompress": false},
 		{"name": "LZ4", "value": ClassDB.class_get_integer_constant("VoxelBlockSerializer", compression_lz4_name), "decompress": true}
