@@ -137,6 +137,7 @@ func _run_test() -> void:
 		return
 
 	var invalid_id: Dictionary = planner.call(
+		"plan_reward",
 		"",
 		"stone",
 		1,
