@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.62.0  
+> **Versión:** 1.63.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -314,7 +314,7 @@ R-020 propone usar **Yacimiento mineral / Mineral deposit** como nombre visible 
 
 R-020 también propone distinguir **Indicio geológico / Geological clue** para las pistas visibles del terreno y **Anomalía de prospección / Prospecting anomaly** para la señal indirecta del escáner. De acuerdo con D-047, la primera señal solo indica una zona/dirección probable e intensidad aproximada; no debe presentarse como «Yacimiento encontrado» ni revelar coordenadas exactas, profundidad o reserva. Una anomalía puede orientar la búsqueda, pero no confirma por sí sola la presencia, composición ni cantidad de un depósito.
 
-La propuesta distingue ocurrencia mineral, yacimiento, recurso mineral, reserva mineral en sentido económico, reserva interna del bloque (contador de juego según D-021) y cantidad accesible. La reserva interna por bloque es una abstracción de jugabilidad y no una certificación minera profesional. Para la interfaz se recomienda «Contenido restante / Remaining contents» al mostrar el contador de un bloque, evitando que el jugador confunda ese valor con una reserva minera económicamente recuperable. D-046 ya utiliza «depósito mineral» como término general. D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» con un alcance más amplio. R-020 busca armonizar la nomenclatura visible futura sin cambiar las mecánicas de D-046/D-047 ni reescribir decisiones históricas. Sigue pendiente de confirmación del propietario.
+La propuesta distingue ocurrencia mineral, yacimiento, recurso mineral, reserva mineral en sentido económico, reserva interna del bloque (contador de juego según D-021) y cantidad accesible. La reserva interna por bloque es una abstracción de jugabilidad y no una certificación minera profesional. Para la interfaz se recomienda «Contenido restante / Remaining contents» al mostrar el contador de un bloque, evitando que el jugador confunda ese valor con una reserva minera económicamente recuperable. D-046 ya utiliza «depósito mineral» como término general. D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» con un alcance más amplio. D-071 aprueba esta convención visible y armoniza la nomenclatura futura sin cambiar las mecánicas de D-046/D-047 ni reescribir decisiones históricas.
 
 También deben mantenerse diferenciados:
 - Roca común / piedra extraída.
@@ -325,7 +325,7 @@ También deben mantenerse diferenciados:
 - Caliza / cal / cemento / concreto.
 - Recurso / reserva / veta / depósito / afloramiento.
 
-La nomenclatura aprobada está documentada en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. El CSV conserva sus 118 claves e IDs; D-070 solo modifica las etiquetas visibles existentes de la celda de roca común y la celda de carbón, y las pruebas de localización comprueban esos nombres. R-020 permanece como propuesta y no modifica D-046.
+La nomenclatura aprobada está documentada en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. El CSV conserva sus 118 claves e IDs; D-070 solo modifica las etiquetas visibles existentes de la celda de roca común y la celda de carbón, y las pruebas de localización comprueban esos nombres. R-020 queda aprobada por D-071 y no modifica las mecánicas de D-046/D-047.
 
 
 #### Tamaño de los depósitos y progresión por distancia — decisión D-046
@@ -402,6 +402,24 @@ No se aprobarán placas, barras, engranajes ni otras recetas hasta saber qué m�
 - Minecraft: las vetas minerales se generan como agrupaciones de bloques durante la generación del terreno: https://minecraft.wiki/w/Ore_(feature)
 - USGS: usos del cobre, caliza y sílice en aplicaciones eléctricas, cemento y vidrio: https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/ ; https://www.usgs.gov/programs/mineral-resources-program/do-we-take-minerals-granted
 
+
+
+### 7.13.1 Taxonomía de materiales y cadenas industriales — R-021, propuesta
+
+R-021 propone ordenar el catálogo de objetos y materiales por su estado y función industrial, sin convertir cada etapa de procesamiento en un recurso nuevo:
+
+1. **Recursos naturales extraídos:** Mineral de hierro, Mineral de cobre, Carbón, Piedra, Madera y, cuando se incorporen, recursos minerales, rocas industriales y fluidos.
+2. **Productos de preparación o beneficio:** materiales separados, triturados, lavados o concentrados. Solo incorporarlos cuando una decisión de juego justifique esa etapa; no añadir concentrado de hierro/cobre por realismo si no crea una decisión útil.
+3. **Materiales primarios transformados:** Lingote de hierro, Lingote de cobre y otros productos de fundición, refinado o tratamiento térmico.
+4. **Materiales industriales normalizados:** placas, barras, láminas, perfiles, alambres, vidrio, cemento u otros semielaborados. Cada uno debe tener propiedades o usos diferenciados y no ser solo una receta intermedia obligatoria.
+5. **Componentes fabricados:** engranajes, cables, bobinas, circuitos, motores, carcasas, mecanismos y piezas especializadas.
+6. **Conjuntos y sistemas:** módulos, unidades de control, equipos, máquinas e infraestructura terminada.
+
+Esta taxonomía es una propuesta de organización, no un catálogo aprobado. R-021 debe evaluar cada candidato por: función concreta, recetas que habilita, máquinas necesarias, etapa de progresión, alternativas, demanda logística, identidad visual, nombre bilingüe y coste de complejidad. No introducir un material si no tiene al menos un uso real y una razón para existir. Tampoco se exige que todas las cadenas atraviesen las seis etapas.
+
+Las distinciones químicas y metalúrgicas deben mantenerse: carbón, carbón vegetal, coque y carbono no son sinónimos; cuarzo, sílice y silicio tampoco; bauxita, alúmina y aluminio son materiales diferentes; caliza, cal, cemento y concreto son etapas/materiales distintos. Las cadenas concretas, composiciones, recetas, cantidades, tiempos y tecnologías siguen pendientes de evaluación.
+
+**Referencias de diseño:** Factorio presenta una progresión legible desde la extracción a la fundición y fabricación; Satisfactory documenta cadenas como minero → fundición → constructor y muestra tasas de entrada/salida, ciclos y proporciones. En metalurgia real, el beneficio mineral separa minerales valiosos de ganga para obtener concentrado antes de procesos posteriores; esa etapa no es universalmente necesaria como mecánica de juego. R-021 debe tomar la claridad de las cadenas, no copiar complejidad industrial sin función jugable.
 
 ### 7.14 Dimensiones del mundo y sistema de coordenadas — decisión D-041
 
