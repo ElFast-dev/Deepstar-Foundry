@@ -298,3 +298,18 @@ El modelo por ranuras con pilas y recogida parcial ya está aprobado por D-073. 
 La parte que no debe improvisarse es la persistencia: el terreno ya tiene su propio stream SQLite y la extracción no puede producir un estado donde el bloque y el inventario se contradigan. M1 debe demostrar primero esa consistencia antes de considerarse terminado.
 
 Esta decisión no aprueba valores numéricos, cantidad de ranuras, máximos de pila, recetas, componentes nuevos ni ningún otro contenido del catálogo.
+
+
+### Prueba técnica ya incorporada a CI
+
+Se incorpora `scripts/world_state_store.gd` como una primera base reutilizable para guardar el estado por mundo en dos copias alternas. Cada copia contiene una instantánea JSON con versión de esquema, generación, ID del mundo y estado, dentro de una envoltura SHA-256.
+
+La prueba `scripts/ci_world_state_store_test.gd` comprueba:
+- primera y segunda generación;
+- lectura del estado más reciente;
+- detección de una copia truncada;
+- recuperación de la otra copia válida;
+- posibilidad de guardar una nueva generación tras recuperar;
+- rechazo de un archivo perteneciente a otro mundo.
+
+La prueba no demuestra todavía la consistencia completa entre la minería, Voxel Tools y el inventario, ni sustituye los ensayos en Android. Es únicamente la base del almacenamiento auxiliar; la integración y la recuperación de geometría siguen pendientes.

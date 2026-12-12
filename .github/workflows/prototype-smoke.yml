@@ -101,6 +101,9 @@ jobs:
       - name: Verify voxel generation, excavation and SQLite persistence
         run: godot --headless --path prototypes/godot_android --script res://scripts/ci_voxel_integration_test.gd
 
+      - name: Verify versioned world-state snapshots and backup recovery
+        run: godot --headless --path prototypes/godot_android --script res://scripts/ci_world_state_store_test.gd
+
   android-arm64-export:
     name: Android ARM64 debug APK
     runs-on: ubuntu-24.04
