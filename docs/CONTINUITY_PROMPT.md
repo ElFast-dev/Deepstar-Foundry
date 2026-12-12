@@ -20,7 +20,7 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 ## 2. Estado documental y técnico verificado al 11 de diciembre de 2026 (hora de Panamá)
 
-**Rama de trabajo de este estado:** `feature/visual-slice-040`, HEAD `831cfb9f62332cde4fd7970e6deef58d87863a20`. No asumir que estos cambios ya están integrados en `main`; comprobar la rama y el estado de la PR antes de continuar.
+**Rama de trabajo de este estado:** `feature/visual-slice-040`. El commit de código y workflow validado por CI es `831cfb9f62332cde4fd7970e6deef58d87863a20`; los commits posteriores solo han modificado documentación. Consultar el HEAD real de la rama antes de continuar, porque no coincide necesariamente con el commit probado por CI. No asumir que estos cambios ya están integrados en `main`; comprobar también la PR antes de continuar.
 
 Archivos principales verificados en esta rama:
 
@@ -37,7 +37,7 @@ Archivos principales verificados en esta rama:
 - `docs/WORKFLOW.md`: desarrollo incremental; primera rebanada visual jugable como entregable activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.7, CI 0.4.0 bilingüe y prueba física 0.4.0 pendiente.
+- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.7, CI 0.4.0 bilingüe y checklist físico 0.4.0 ampliado para verificar actualización sobre 0.3.7, conservación de partidas/preferencias, cambio de idioma tras reiniciar, minería SQLite y rendimiento.
 - `docs/ART_DIRECTION.md`: guía aprobada de dirección voxel industrial estilizada D-063.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
