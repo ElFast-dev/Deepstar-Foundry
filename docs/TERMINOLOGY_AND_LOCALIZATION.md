@@ -373,7 +373,7 @@ La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste
 
 ## 9.1 Convención aprobada y propuesta para recursos, bloques, geología y objetos
 
-D-070 fija los seis nombres de recursos iniciales; D-071 resuelve la convención de R-020 la terminología geológica general y recomienda «Yacimiento mineral» como nombre visible, porque D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» ampliamente, mientras que D-046 utiliza «depósitos minerales» como término general.
+D-070 fija los seis nombres de recursos iniciales; D-071 aprueba la terminología geológica general y establece «Yacimiento mineral» como nombre visible, porque D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» ampliamente, mientras que D-046 utiliza «depósitos minerales» como término general.
 
 ### 9.1.1 Nombres de recursos aprobados por D-070
 
@@ -397,7 +397,7 @@ Las etiquetas visibles del CSV actual siguen sus IDs técnicos: `BLOCK_STONE_NAM
 
 Ejemplo: un depósito de hierro contiene bloques de mineral de hierro; cada bloque tiene una reserva interna; al extraerlo, genera Mineral de hierro; la fundición produce Lingote de hierro; una receta posterior puede convertirlo en Placa de hierro.
 
-### 9.1.3 Terminología geológica propuesta por R-020 — pendiente
+### 9.1.3 Terminología geológica aprobada por D-071
 
 | Concepto | Español propuesto | English propuesto | Alcance |
 |---|---|---|---|
@@ -411,7 +411,7 @@ Ejemplo: un depósito de hierro contiene bloques de mineral de hierro; cada bloq
 | Concentración natural conocida o estimada | Recurso mineral | Mineral resource | Material natural cuya localización, cantidad o calidad se conoce o estima con distintos grados de certeza. |
 | Cantidad económicamente recuperable | Reserva mineral | Mineral reserve | Parte de un recurso que puede recuperarse bajo condiciones técnicas y económicas definidas; no es sinónimo de todo el material geológico existente. |
 
-**Compatibilidad con D-046 y D-047:** D-046 utiliza «depósito mineral» como categoría general; D-019, D-038, D-047 y parte de textos explicativos anteriores emplearon «veta» de forma amplia. R-020 propone que los textos nuevos del juego utilicen **«Yacimiento mineral / Mineral deposit»** como nombre visible general, «veta mineral» y «manto de carbón» como morfologías específicas, «indicio geológico» para las pistas superficiales y «anomalía de prospección» para la señal indirecta del escáner. Esto no cambia la generación, las reservas por bloque ni el funcionamiento de prospección aprobado en D-046/D-047. La terminología visible solo se actualizará después de la aprobación del propietario.
+**Compatibilidad con D-046 y D-047:** D-046 utiliza «depósito mineral» como categoría general; D-019, D-038, D-047 y parte de textos explicativos anteriores emplearon «veta» de forma amplia. D-071 establece que los textos nuevos del juego utilicen **«Yacimiento mineral / Mineral deposit»** como nombre visible general, «veta mineral» y «manto de carbón» como morfologías específicas, «indicio geológico» para las pistas superficiales y «anomalía de prospección» para la señal indirecta del escáner. Esto no cambia la generación, las reservas por bloque ni el funcionamiento de prospección aprobado en D-046/D-047. La terminología visible nueva debe seguir D-071; las referencias históricas mantienen su redacción original.
 
 ### 9.1.4 Recurso, reserva y cantidad accesible en Deepstar Foundry
 
@@ -467,7 +467,7 @@ Confirmado por el proyecto:
 - El proyecto tiene horno de piedra como candidato inicial de máquina de fundición.
 
 Todavía no aprobado:
-- La convención propuesta por R-020: «Yacimiento mineral / Mineral deposit» como nombre visible general, «veta» y «manto de carbón» como morfologías específicas, y la separación entre indicios, anomalías, recurso, reserva y cantidad accesible.
+- La convención aprobada por D-071: «Yacimiento mineral / Mineral deposit» como nombre visible general, «veta» y «manto de carbón» como morfologías específicas, y la separación entre indicios, anomalías, recurso, reserva y cantidad accesible.
 - Los términos concretos del resto del catálogo.
 - Si «Módulo de tala / Woodcutting module» será el nombre final visible de la capacidad de tala del robot.
 - El nombre y la traducción de todas las máquinas y recursos futuros.
