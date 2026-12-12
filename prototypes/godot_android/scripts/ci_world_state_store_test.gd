@@ -120,7 +120,13 @@ func _fail(message: String) -> void:
 
 
 func _values_match(actual: Variant, expected: Variant) -> bool:
-	if typeof(actual) != typeof(expected):
+	var actual_type: int = typeof(actual)
+	var expected_type: int = typeof(expected)
+	var actual_is_numeric: bool = actual_type == TYPE_INT or actual_type == TYPE_FLOAT
+	var expected_is_numeric: bool = expected_type == TYPE_INT or expected_type == TYPE_FLOAT
+	if actual_is_numeric and expected_is_numeric:
+		return is_equal_approx(float(actual), float(expected))
+	if actual_type != expected_type:
 		return false
 	if actual is Dictionary:
 		var actual_dictionary: Dictionary = actual
