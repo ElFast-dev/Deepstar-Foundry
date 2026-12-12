@@ -20,24 +20,25 @@ El propietario no programa y no quiere recibir tareas de programación. El asist
 
 ## 2. Estado documental y técnico verificado al 11 de diciembre de 2026 (hora de Panamá)
 
-**Rama de trabajo de este estado:** `feature/visual-slice-040`. El proyecto, el workflow corregido y la sincronización documental completa fueron validados juntos en CI en el commit `0e238e11732016a06e21b2e93096de9acfee79a0`, run `48918284273`. Consultar el HEAD real y comparar los archivos antes de continuar; la validación física del APK es independiente. No asumir que estos cambios ya están integrados en `main`; comprobar también la PR antes de continuar.
+**Rama de trabajo de este estado:** `feature/visual-slice-040`. La versión 0.4.0 fue aceptada por el propietario el 11 de diciembre de 2026; ya no está pendiente de validación. CI Linux y Android ARM64 pasaron en los runs `48918284273` y `48918537768`; el segundo verifica la sincronización documental sobre el HEAD anterior a este mapa. Consultar el HEAD real antes de continuar. No asumir que los cambios están integrados en `main`: la PR #1 permanece abierta en borrador y no se debe fusionar sin autorización.
 
 Archivos principales verificados en esta rama:
 
-- `README.md`: GDD 1.66.0.
-- `docs/GDD.md`: versión 1.66.0.
+- `README.md`: estado del proyecto y enlace al mapa maestro.
+- `docs/GDD.md`: versión 1.67.0.
 - `docs/GAMEPLAY_LOOP.md`: versión 1.40.0; las descripciones operativas nuevas usan Yacimiento mineral según D-071 y los nombres de recursos de D-070. Las secciones históricas conservan sus términos anteriores cuando documentan alternativas y decisiones pasadas.
 - `docs/DECISIONS.md`: decisiones confirmadas hasta D-072; D-072 establece calidad antes que cantidad; R-021 recibió una evaluación técnica preliminar y sigue pendiente de aprobación.
-- `docs/WORKFLOW.md`: incorpora D-072 al criterio de entregables, al control del alcance y a la distinción entre prototipos provisionales y rebanadas representativas con calidad objetivo.
+- `docs/WORKFLOW.md`: reglas para ejecutar un único hito activo; remite el orden y los criterios al mapa maestro.
+- `docs/DEVELOPMENT_ROADMAP.md`: mapa rector de hitos, prioridades, Definition of Ready/Done, alcance y secuencia de implementación.
 - `docs/RESOURCE_AND_MATERIAL_CATALOG.md`: catálogo de trabajo para R-021, con evaluación técnica preliminar de siete familias funcionales, prioridad de recursos, cadenas de cemento/sílice/aluminio/níquel, comprobación de dependencias del primer ciclo y evaluación D-072 de componentes mínimos para Horno de piedra y Perforadora minera de combustión. Placa de hierro, Engranaje y Circuito electrónico siguen siendo candidatos; no hay recetas ni cantidades aprobadas.
 - `docs/TERMINOLOGY_AND_LOCALIZATION.md`: glosario bilingüe con catorce nombres canónicos aprobados por D-068, D-069 y D-070; R-019 se aprobó en nomenclatura con D-070 y D-071: Mineral de hierro / Iron ore, Mineral de cobre / Copper ore, Carbón / Coal, Roca común / Common rock, Piedra / Stone y Madera / Wood. Las claves existentes `BLOCK_STONE_NAME` y `ORE_COAL_NAME` muestran Roca común y Carbón; las 118 claves y sus IDs se mantienen. D-071 aprueba «Yacimiento mineral / Mineral deposit» como nombre visible general (con «depósito mineral» como sinónimo técnico/histórico), «veta» para una morfología alargada, «manto de carbón» para capas tabulares, «afloramiento» para la parte expuesta, «indicio geológico» para pistas superficiales y «anomalía de prospección» para la señal indirecta del escáner. D-046 usa «depósito mineral» como término general; D-019, D-038 y D-047 y textos explicativos anteriores usan «veta» de forma amplia. La anomalía no confirma por sí sola un yacimiento ni debe revelar coordenadas, profundidad o reserva con el primer sensor. D-071 aprueba «Contenido restante / Remaining contents» como etiqueta UI del contador por bloque, dejando «reserva interna» como término técnico. D-071 aprueba esta convención y no cambia las decisiones históricas.
 - `docs/ASSET_PRODUCTION_PIPELINE.md`: flujo profesional de producción de assets.
 - `docs/FIRST_MINING_DRILL_PROPOSAL.md`: propuesta de la primera perforadora; el reparto rotativo de cuatro columnas está confirmado por D-066.
-- `docs/GAMEPLAY_LOOP.md`: ciclo de juego y progresión; revisar su versión actual al iniciar.
-- `docs/WORKFLOW.md`: desarrollo incremental; primera rebanada visual jugable como entregable activo.
+- `docs/GAMEPLAY_LOOP.md`: versión 1.41.0; ciclo de juego y primer arco industrial. El hito activo se consulta en `DEVELOPMENT_ROADMAP.md`.
+- `docs/WORKFLOW.md`: desarrollo incremental; rebanada visual 0.4.0 cerrada; M1 (inventario persistente) como hito activo.
 - `docs/LOGISTICS_ARCHITECTURE.md`: arquitectura logística y reglas aprobadas D-048 a D-054.
 - `docs/ENGINE_EVALUATION.md`: motor elegido para el prototipo, riesgos y criterios técnicos.
-- `docs/PROTOTYPE_TESTING.md`: validaciones físicas 0.1.0–0.3.7, CI 0.4.0 bilingüe y checklist físico 0.4.0 ampliado para verificar actualización sobre 0.3.7, conservación de partidas/preferencias, cambio de idioma tras reiniciar, minería SQLite y rendimiento.
+- `docs/PROTOTYPE_TESTING.md`: historial de pruebas 0.1.0–0.4.0; el hito 0.4.0 está aceptado y su checklist se conserva como referencia histórica, no como pendiente.
 - `docs/ART_DIRECTION.md`: guía aprobada de dirección voxel industrial estilizada D-063.
 - `docs/ANDROID_CONTROLS_AND_DEBUG.md`: esquema de controles, perfiles de minería y límites del informe técnico.
 - `prototypes/godot_android/`: proyecto Godot inicial y scripts del prototipo.
@@ -59,7 +60,7 @@ Enlaces principales:
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/ASSET_PRODUCTION_PIPELINE.md
 - https://github.com/ElFast-dev/Deepstar-Foundry/blob/feature/visual-slice-040/docs/FIRST_MINING_DRILL_PROPOSAL.md
 
-**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.7 fue aceptada físicamente por el propietario el 11 de diciembre de 2026. D-062 fija el robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 y D-065 establecen la cuadrícula universal de 1 m y rotación en pasos de 90°; D-066 confirma extracción rotativa en cuatro columnas; D-067 define español latinoamericano e inglés; D-068 aprueba Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace; D-069 aprueba Cinta transportadora / Conveyor belt, Insertador / Inserter, Divisor de cintas / Conveyor splitter, Carril / Lane e Insertador a combustión / Burner inserter. D-070 aprueba Mineral de hierro, Mineral de cobre, Carbón, Roca común, Piedra y Madera; D-071 aprueba Yacimiento mineral, Veta, Manto de carbón, Afloramiento, Indicio geológico, Anomalía de prospección y Contenido restante. D-072 establece la prioridad de calidad sobre cantidad para todo el contenido y sistemas del juego. Las etiquetas de Roca común y Carbón están en el CSV y CI las verifica. R-021 recibió una evaluación técnica preliminar que refina familias funcionales, prioridades de recursos, rutas minerales y nombres candidatos; también verifica el primer ciclo para evitar prerequisitos circulares. Sigue pendiente de aprobación y no añade materiales, máquinas ni recetas. D-072 exige que cada candidato aporte valor distintivo y alcance el estándar de calidad antes de ampliar el catálogo. La evaluación inicial de componentes recomienda no convertir cada pieza visible en un ítem y mantener reducida la lista de candidatos hasta verificar usos compartidos. La rama `feature/visual-slice-040` contiene la primera rebanada visual 0.4.0 y una base de localización de 118 claves. La ejecución CI `48917909636` pasó ambos trabajos después de corregir la caché; la ejecución de sincronización final `48918284273`, asociada al HEAD `0e238e11732016a06e21b2e93096de9acfee79a0`, también terminó con éxito en Linux y Android ARM64. La ejecución intermedia `48917455034` falló antes de instalar Godot porque el instalador forzó una consulta a la API pública de GitHub y recibió HTTP 403 por límite de solicitudes, a pesar de que la caché se había restaurado. Se eliminó `--force` del job Linux: ahora el instalador reutiliza la caché solo cuando el marcador coincide con el SHA completo fijado; una caché ausente o con marcador distinto sigue obligando a consultar la metadata oficial y verificar el SHA-256 de los bytes descargados. Los dos runs posteriores confirmaron el cache hit y pasaron los tests de escena, UI, localización, DBG, benchmark y SQLite; Android exportó el APK y comprobó la biblioteca nativa. Artefacto [APK 0.4.0 bilingüe seleccionado para la prueba física](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48918284273/artifacts/16592347461), ID `16592347461`, 31.665.642 bytes, SHA-256 `3f095dec02649c649ca8155ea1f60efe28f25805b8d7c081d3d5d37516e3e5e6`, creado el 11 de diciembre de 2026 a las 21:19:18 y caduca el 25 de diciembre de 2026 a las 21:19:16, hora de Panamá. La prueba física en Samsung SM-A035M sigue pendiente. PR #1 permanece abierta en borrador y `main` sigue intacta.
+**Estado real:** D-056 mantiene Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension (`v1.7x`) como base del prototipo; Unity 6.7 LTS + URP queda como respaldo. La APK 0.3.7 fue aceptada físicamente por el propietario el 11 de diciembre de 2026. D-062 fija el robot en 1,85 m; D-063 aprueba la dirección voxel industrial estilizada; D-064 y D-065 establecen la cuadrícula universal de 1 m y rotación en pasos de 90°; D-066 confirma extracción rotativa en cuatro columnas; D-067 define español latinoamericano e inglés; D-068 aprueba Módulo de minería / Mining module, Perforadora minera de combustión / Combustion mining drill y Horno de piedra / Stone furnace; D-069 aprueba Cinta transportadora / Conveyor belt, Insertador / Inserter, Divisor de cintas / Conveyor splitter, Carril / Lane e Insertador a combustión / Burner inserter. D-070 aprueba Mineral de hierro, Mineral de cobre, Carbón, Roca común, Piedra y Madera; D-071 aprueba Yacimiento mineral, Veta, Manto de carbón, Afloramiento, Indicio geológico, Anomalía de prospección y Contenido restante. D-072 establece la prioridad de calidad sobre cantidad para todo el contenido y sistemas del juego. Las etiquetas de Roca común y Carbón están en el CSV y CI las verifica. R-021 recibió una evaluación técnica preliminar que refina familias funcionales, prioridades de recursos, rutas minerales y nombres candidatos; también verifica el primer ciclo para evitar prerequisitos circulares. Sigue pendiente de aprobación y no añade materiales, máquinas ni recetas. D-072 exige que cada candidato aporte valor distintivo y alcance el estándar de calidad antes de ampliar el catálogo. La evaluación inicial de componentes recomienda no convertir cada pieza visible en un ítem y mantener reducida la lista de candidatos hasta verificar usos compartidos. La rama `feature/visual-slice-040` contiene la primera rebanada visual 0.4.0 y una base de localización de 118 claves. La ejecución CI `48917909636` pasó ambos trabajos después de corregir la caché; la ejecución de sincronización final `48918284273`, asociada al HEAD `0e238e11732016a06e21b2e93096de9acfee79a0`, también terminó con éxito en Linux y Android ARM64. La ejecución intermedia `48917455034` falló antes de instalar Godot porque el instalador forzó una consulta a la API pública de GitHub y recibió HTTP 403 por límite de solicitudes, a pesar de que la caché se había restaurado. Se eliminó `--force` del job Linux: ahora el instalador reutiliza la caché solo cuando el marcador coincide con el SHA completo fijado; una caché ausente o con marcador distinto sigue obligando a consultar la metadata oficial y verificar el SHA-256 de los bytes descargados. Los dos runs posteriores confirmaron el cache hit y pasaron los tests de escena, UI, localización, DBG, benchmark y SQLite; Android exportó el APK y comprobó la biblioteca nativa. Artefacto [APK 0.4.0 bilingüe asociado a la versión aceptada](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48918284273/artifacts/16592347461), ID `16592347461`, 31.665.642 bytes, SHA-256 `3f095dec02649c649ca8155ea1f60efe28f25805b8d7c081d3d5d37516e3e5e6`, creado el 11 de diciembre de 2026 a las 21:19:18 y caduca el 25 de diciembre de 2026 a las 21:19:16, hora de Panamá. El propietario confirmó que 0.4.0 está bien; el hito está aceptado y cerrado. PR #1 permanece abierta en borrador y `main` sigue intacta.
 
 Al iniciar el nuevo chat, consulta primero README, GDD 1.66.0, DECISIONS, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, GAMEPLAY_LOOP, WORKFLOW, LOGISTICS_ARCHITECTURE, ENGINE_EVALUATION, ART_DIRECTION, ASSET_PRODUCTION_PIPELINE, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama de trabajo vigente. Comprueba sus versiones, decisiones y posibles contradicciones. No asumas que el contexto de este prompt sustituye la revisión de los archivos actuales.
 
@@ -272,32 +273,32 @@ Las cintas sin energía ya están aprobadas (D-048), y el combustible de inserta
 
 ## 10. Preguntas y trabajo pendiente
 
-El proyecto no debe paralizarse mientras se resuelven todas las preguntas de diseño. Las cuestiones de arquitectura se mantienen visibles y se cierran cuando toque construirlas o cuando un prototipo pueda aportar evidencia.
+El proyecto no debe paralizarse mientras se resuelven todas las preguntas del juego. El orden vinculante y el estado de cada hito están en `docs/DEVELOPMENT_ROADMAP.md`.
 
-### Entregable activo: primera rebanada visual jugable
+### Estado de 0.4.0: aceptado y cerrado
 
-La dirección visual ya fue elegida por el propietario y está registrada en D-063: **voxel industrial estilizado**, con terreno voxel claramente reconocible y elementos construidos de formas más elaboradas, limpias y robustas. Se incorpora una influencia de ciencia ficción industrial moderada, sin perseguir el semi-realismo completo.
+El propietario confirmó el 11 de diciembre de 2026 que la versión 0.4.0 está bien. La primera rebanada visual y la base bilingüe inicial se consideran aceptadas. No volver a solicitar pruebas ni tratar la aceptación como pendiente.
 
-La guía de trabajo es **docs/ART_DIRECTION.md**. La hoja de ocho vistas del robot aportada por el propietario sigue siendo una referencia conceptual, no un modelo definitivo. La paleta amarilla/naranja, grafito, grises y azul/cian es provisional.
+Los meshes procedurales del robot, árbol y máquina son referencias provisionales, no assets finales ni sistemas con gameplay. La localización de 118 claves es una base inicial que se ampliará al implementar sistemas.
 
-El protagonista mide **1,85 m** (D-062); el terreno conserva bloques de 1 × 1 × 1 m. La primera escena debe comprobar conjuntamente terreno, roca/mineral, vegetación, robot, módulos de taladro/tala y un objeto industrial sencillo. La escena inicial será pequeña, aproximadamente 16 × 16 m, y se evaluará en el SM-A035M.
+### Hito activo: M1 — recolección manual e inventario persistente
 
-#### Criterios de aceptación
+El prototipo elimina los bloques minados y guarda el terreno, pero todavía no entrega objetos al jugador ni dispone de un inventario persistente. Esta es la siguiente dependencia real del primer arco industrial.
 
-- Terreno voxel legible, excavable y con bloques de 1 m³.
-- Robot de 1,85 m con silueta industrial clara y módulos iniciales comprensibles.
-- Contraste coherente entre mundo natural y tecnología construida.
-- Lectura correcta de rocas/recursos y vegetación en la pantalla del teléfono.
-- Revisión de materiales, luces, efectos y rendimiento con geometría representativa. El 70 % + MSAA 2× permanece como referencia, no como ajuste definitivo.
+Objetivo de M1:
+`bloque extraíble → operación de minería → recurso obtenido → inventario → guardado → carga`
 
-No se debe producir un planeta completo ni una colección grande de assets antes de comprobar esta primera rebanada.
+El alcance se limita a recursos y nombres aprobados. Roca común produce Piedra; Mineral de hierro, Mineral de cobre y Carbón producen sus respectivos objetos. Tierra y grava de la escena 0.4.0 continúan como muestras visuales/técnicas hasta que exista una decisión que les asigne un papel. La Madera se implementará con la tala en M2.
 
-### Tecnología aprobada
+D-021 exige reservas por bloque y extracción por ciclos/lotes: no asumir cantidades finales ni convertir automáticamente cada bloque en una unidad. Los límites, apilamiento y comportamiento de inventario lleno deben quedar definidos antes de codificar el modelo final.
+
+### Tecnología y arquitectura
 
 - Godot 4.7.2-stable + Voxel Tools 1.7 GDExtension `v1.7x` (D-056).
-- Unity 6.7 LTS + URP como alternativa de respaldo.
-- GDScript inicial, generación voxel por CPU y renderizador Mobile.
-- No actualizar dependencias automáticamente ni usar builds de desarrollo sin prueba de regresión.
+- No reescribir todo `main.gd`; los sistemas nuevos deben vivir en componentes propios y conectarse con una integración pequeña.
+- Separar datos/IDs de objetos, simulación, persistencia y presentación.
+- Mantener español latinoamericano e inglés desde el comienzo de cada interfaz.
+- Probar lógica aislada, persistencia SQLite, CI y Android; no afirmar que una prueba automatizada sustituye la evaluación táctil real.
 
 ## 11. ¿Cuándo comenzó el desarrollo y cuál es el estado?
 
@@ -331,28 +332,34 @@ El desarrollo técnico ya está iniciado con proyecto, escenas, scripts y APKs A
 
 ### Hito 7 — Primera rebanada visual del planeta y el robot
 
-Dirección visual aprobada en D-063. Crear la primera rebanada jugable con una pequeña región de superficie y el robot humanoide de 1,85 m, manteniendo minería/controles táctiles y módulos preinstalados de taladro y tala. Empezar con greybox y assets iterables; validar coherencia visual y rendimiento antes de ampliar el contenido.
+**Aceptado y cerrado en 0.4.0** el 11 de diciembre de 2026. La build CI y la base bilingüe inicial están documentadas en `docs/PROTOTYPE_TESTING.md`. No repetir la validación de este hito.
 
-### Hito 8 — Primera cadena industrial
+### Hito 8 — Primer ciclo industrial
 
-Integrar gradualmente la perforadora, horno de piedra, cintas y el Insertador a combustión inicial, respetando las decisiones logísticas aprobadas.
+Se divide por dependencias, siguiendo el mapa maestro:
+- M1: recolección manual e inventario persistente.
+- M2: tala, fabricación básica y Horno de piedra.
+- M3: Perforadora minera de combustión y yacimiento mínimo para probarla.
+- M4: logística inicial, cuando la integración de R-007 esté aprobada.
+- M5: electrónica temprana y prospección.
 
-### Hito 9 — Producción incremental
+No implementar todos los sistemas como una sola entrega.
 
-Ampliar el juego mediante entregas jugables verificables. Cambiar de motor o integración voxel solo ante bloqueos reproducibles que justifiquen el coste.
+### Hito 9 — Expansión incremental
 
+Ampliar generación geológica, profundidad, biomas, energía, tecnologías, escáner, mapa y objetivos cuando la base de extracción/fabricación/automatización lo justifique. No construir de golpe el planeta completo ni todo el catálogo de recursos.
 
-**Estado honesto:** la APK 0.3.6 fue validada físicamente en el SM-A035M y el propietario confirmó que la APK 0.3.7 está bien el 11 de diciembre de 2026; la validación física de la barra fija se considera cerrada.
+**Estado honesto:** 0.3.7 y 0.4.0 están aceptadas por el propietario. M1 es el único hito activo; todavía no existe inventario real implementado.
 
 ## 12. Primera acción en el nuevo chat
 
-1. Consulta README, GDD 1.66.0, DECISIONS hasta D-072, TERMINOLOGY_AND_LOCALIZATION, FIRST_MINING_DRILL_PROPOSAL, ASSET_PRODUCTION_PIPELINE, LOGISTICS_ARCHITECTURE, RESOURCE_AND_MATERIAL_CATALOG, GAMEPLAY_LOOP, WORKFLOW, ART_DIRECTION, ANDROID_CONTROLS_AND_DEBUG y PROTOTYPE_TESTING en la rama activa.
-2. No repitas la prueba física de APK 0.3.7: ya fue aceptada por el propietario.
-3. La rebanada visual 0.4.0 y la base bilingüe inicial están implementadas. Confirmar la ejecución CI más reciente asociada al HEAD antes de distribuir una APK; no presentarlas como probadas físicamente.
-4. Próximo paso: instalar como actualización sobre 0.3.7 el artefacto Android ARM64 de la ejecución CI más reciente asociada al HEAD de la PR, en Samsung SM-A035M y sin borrar datos; comprobar inicio, cambio de idioma, reinicio, guardado, legibilidad y controles a 1600×720.
-5. Mantén los límites documentados: robot/árbol/máquina son placeholders y la cobertura de localización es parcial; no afirmar que todos los sistemas futuros están traducidos.
-6. Mantén PR #1 en borrador hasta recibir validación física. No fusionar a `main` sin autorización.
-7. Distingue siempre qué está validado por CI y qué se ha probado físicamente.
+1. Consultar primero `README.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/DECISIONS.md`, `docs/GDD.md`, `docs/WORKFLOW.md`, `docs/GAMEPLAY_LOOP.md`, `docs/PROTOTYPE_TESTING.md` y la especificación del sistema que se vaya a tocar.
+2. No repetir la aceptación de 0.3.7 ni de 0.4.0. Ambas versiones están aceptadas por el propietario.
+3. Continuar directamente con M1-A: especificar IDs estables, reglas de apilamiento/capacidad, desbordamiento y persistencia del inventario.
+4. No adelantar horno, recetas, perforadora, cintas, insertadores ni recursos candidatos mientras M1 siga activo.
+5. Mantener los nombres canónicos D-068/D-069/D-070/D-071 y ambos idiomas. No convertir tierra/grava de la escena de muestra en recursos jugables sin justificación.
+6. Mantener PR #1 abierta en borrador y `main` intacta hasta recibir autorización expresa para cambiar el estado o fusionar.
+7. Distinguir siempre diseño, implementación, CI, prueba Android y aceptación del propietario.
 
 ## 13. Estado Android, minería, benchmark y comienzo del mundo/personaje
 
@@ -392,8 +399,6 @@ CI Linux y Android ARM64 superada en run `48839651406`; artefacto [APK 0.3.6](ht
 
 CI Linux y Android ARM64 superada en run `48860585793`; artefacto [APK 0.3.7](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48860585793/artifacts/16560684865). Versión `0.3.7`, versionCode `10`, mismo package ID. El propietario aceptó físicamente la barra fija de acciones el 11 de diciembre de 2026.
 
-### Próximo entregable: primera rebanada visual del planeta y robot humanoide
+### Próximo entregable: M1 — recolección manual e inventario persistente
 
-Construir una primera región de superficie reconocible, con voxel de terreno 1×1×1 m, y el primer robot humanoide de 1,85 m siguiendo la dirección visual aprobada en D-063. Comenzar con un greybox pequeño; mantener módulos preinstalados de taladro/tala y despliegue automático de extremidades. No abarcar todavía múltiples biomas, sistema solar, todo el subsuelo, inventario/drops completos o fábrica avanzada.
-
-Usar 70 % + MSAA 2× como referencia inicial de rendimiento, sin bloquear el ajuste ni fijar preset final. Repetir benchmark solo cuando la geometría y carga visual cambien de forma sustancial.
+La rebanada visual 0.4.0 está aceptada. El siguiente resultado jugable es que la minería manual entregue los objetos correctos y que estos se conserven en un inventario al guardar y cargar. Primero se cierra M1-A (reglas de IDs, apilamiento, capacidad, desbordamiento y persistencia); después se implementa el modelo y su interfaz. No empezar fabricación ni el Horno de piedra antes de cerrar este hito.

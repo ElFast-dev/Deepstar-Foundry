@@ -1,9 +1,9 @@
 # Gameplay loop — Deepstar Foundry
 
-> **Versión:** 1.40.0
+> **Versión:** 1.41.0
 > **Estado:** documento de diseño del ciclo de juego y progresión; el estado de las builds y la tarea técnica activa se rastrean en `docs/WORKFLOW.md`.  
 > **Fecha:** 11 de diciembre de 2026  
-> **Entregable activo:** consultar `docs/WORKFLOW.md`; la dirección visual D-063 está aprobada y la primera rebanada jugable es la prioridad actual.
+> **Entregable activo:** M1 — recolección manual e inventario persistente; consultar `docs/DEVELOPMENT_ROADMAP.md`. La rebanada visual 0.4.0 está aceptada y cerrada.
 > **Convención terminológica vigente — D-071:** en el texto de diseño nuevo, **Yacimiento mineral / Mineral deposit** es el término general; **Veta / Vein** se reserva para una morfología alargada asociada a fracturas. Se utilizan también **Manto de carbón / Coal seam**, **Afloramiento / Outcrop**, **Indicio geológico / Geological clue** y **Anomalía de prospección / Prospecting anomaly** con los alcances del glosario. Algunas secciones históricas de alternativas conservan «veta» en su sentido amplio original para no reescribir el registro de diseño; no deben copiarse como nomenclatura nueva de interfaz.
 
 ## 1. Objetivo

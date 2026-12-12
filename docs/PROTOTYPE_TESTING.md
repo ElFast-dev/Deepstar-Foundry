@@ -438,7 +438,7 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 
 ## 17. Primera rebanada visual — APK 0.4.0
 
-**Estado actual:** la primera rebanada visual 0.4.0 y la localización inicial han superado CI Linux y Android ARM64 en la ejecución `48918284273`, asociada al commit `0e238e11732016a06e21b2e93096de9acfee79a0`. Linux reutilizó la caché validada de Voxel Tools sin repetir la consulta a GitHub y pasó el arranque, las 118 claves, la escena visual de 1,85 m, UI/controles, DBG/JSON, benchmark y generación/excavación/persistencia SQLite. Android exportó el APK ARM64 y verificó la biblioteca nativa. La validación física en el Samsung SM-A035M sigue pendiente; no se considera todavía una versión aceptada por el propietario.
+**Estado y aceptación:** la primera rebanada visual 0.4.0 y la localización inicial superaron CI Linux y Android ARM64 en la ejecución `48918284273`, asociada al commit `0e238e11732016a06e21b2e93096de9acfee79a0`. La sincronización documental posterior también pasó en el run `48918537768`, sobre el HEAD `6679eb82b326bfa6432a16fde5f20fc49d7d0966`. El propietario confirmó el 11 de diciembre de 2026 que la versión 0.4.0 está bien; el hito se considera **aceptado y cerrado**. No se debe volver a solicitar esta validación ni repetir el checklist como condición para avanzar. Esta anotación no inventa métricas ni resultados detallados no comunicados.
 
 - Versión propuesta: `0.4.0`, versionCode `11`; se conserva el package ID y la firma de depuración de CI para permitir la actualización sin borrar preferencias o partidas.
 - Escala del jugador: cápsula de colisión de 1,85 m, centro a 0,925 m y cámara a 1,68 m. La altura de cámara es un parámetro inicial del prototipo, no una decisión definitiva sobre la anatomía del robot.
@@ -448,7 +448,7 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 - CI Linux pasó la prueba de composición visual, midió el robot procedural en 1,85 m (50 meshes) y comprobó la cápsula del jugador, su centro y la cámara. También pasaron los tests existentes de menú/controles, DBG/JSON, benchmark y generación/excavación/persistencia SQLite.
 - El afloramiento solo se siembra cuando todos sus bloques de soporte siguen siendo piedra base intacta; si el jugador ya modificó esa huella en un mundo anterior, se omite para no colocar roca sobre terreno excavado.
 - CI Android ARM64 exportó el APK y verificó que contiene la biblioteca nativa Voxel Tools.
-- Artefacto Android ARM64 seleccionado para la prueba física: [APK 0.4.0 bilingüe del run `48918284273`](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48918284273/artifacts/16592347461), artefacto ID `16592347461`, tamaño 31.665.642 bytes, SHA-256 `3f095dec02649c649ca8155ea1f60efe28f25805b8d7c081d3d5d37516e3e5e6`. Creado el 11 de diciembre de 2026 a las 21:19:18 y caduca el 25 de diciembre de 2026 a las 21:19:16, hora de Panamá. La ejecución terminó con éxito en Linux y Android ARM64.
+- Artefacto Android ARM64 asociado a la versión aceptada: [APK 0.4.0 bilingüe del run `48918284273`](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48918284273/artifacts/16592347461), artefacto ID `16592347461`, tamaño 31.665.642 bytes, SHA-256 `3f095dec02649c649ca8155ea1f60efe28f25805b8d7c081d3d5d37516e3e5e6`. Creado el 11 de diciembre de 2026 a las 21:19:18 y caduca el 25 de diciembre de 2026 a las 21:19:16, hora de Panamá. La ejecución terminó con éxito en Linux y Android ARM64.
 
 
 ### Localización bilingüe incluida en 0.4.0
@@ -460,9 +460,9 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 - CI importó el CSV en Linux y en la preparación Android; la prueba verificó 118 entradas únicas, ausencia de claves duplicadas/vacías, recursos de traducción cargados, nombres de D-068 y etiquetas de recursos de D-070 en ambos idiomas, selector de Ajustes, cambio de idioma y persistencia de `es-419`.
 - La cobertura no representa todavía la localización completa de todos los sistemas futuros: máquinas, inventario, recetas, tecnologías, tutoriales y lore deberán incorporar claves cuando se implementen.
 
-### Validación física requerida para 0.4.0
+### Checklist preparado antes de la aceptación (referencia histórica)
 
-La prueba debe hacerse en el Samsung SM-A035M, con Android 13 y pantalla de 1600 × 720, instalando la APK como actualización sobre la 0.3.7 ya aceptada. **No desinstalar la aplicación ni borrar sus datos.** Antes de actualizar, comprobar que existe una partida utilizable y anotar las preferencias actuales de idioma, gráficos, sensibilidad y controles.
+El siguiente checklist se preparó para la prueba de 0.4.0. El propietario ya confirmó que la versión está bien y el hito se cierra; no se mantiene como tarea pendiente ni se debe pedir repetirlo. Se conserva como historial de los aspectos que se consideraron al evaluar esta versión. No se atribuye a cada punto un resultado individual que no haya sido comunicado.
 
 1. **Actualización e instalación:** instalar la APK 0.4.0 sobre la 0.3.7. Android debe reconocerla como actualización de la misma aplicación, no como una aplicación paralela. Confirmar que se instala, inicia y muestra el menú sin errores.
 2. **Conservación de datos anteriores:** entrar al mundo existente y comprobar que se conservan la partida, el terreno previamente modificado, los ajustes gráficos, la sensibilidad y el tamaño/posición de los controles. No aceptar como válida una prueba en la que haya sido necesario borrar los datos para instalar.
@@ -474,7 +474,7 @@ La prueba debe hacerse en el Samsung SM-A035M, con Android 13 y pantalla de 1600
 8. **Rendimiento y estabilidad:** utilizar DBG para registrar FPS, tiempos de CPU/GPU y memoria; observar tirones, cierres, artefactos visuales o calentamiento anormal durante la prueba. No fijar todavía un preset gráfico ni declarar aceptado el benchmark con esta pequeña escena.
 9. **Evidencia de fallos:** si algo no coincide, anotar el paso, el resultado esperado y el observado; adjuntar una captura o el informe DBG cuando sea posible. No borrar datos ni reinstalar desde cero como primer intento de resolver un fallo de actualización.
 
-La prueba física solo se considerará completa cuando se hayan revisado también la actualización sobre 0.3.7, la conservación de partidas/preferencias y el cambio de idioma después de reiniciar.
+El checklist queda archivado como referencia del hito 0.4.0. La aceptación comunicada por el propietario prevalece sobre el estado pendiente que tenía este checklist antes de la confirmación.
 
 
 ## 18. Endurecimiento de repositorio y CI — 0.4.0
@@ -495,4 +495,4 @@ La base de mantenimiento se probó en el commit `831cfb9f62332cde4fd7970e6deef58
 - La documentación oficial de Android marca `sdkmanager` como deprecado y recomienda usar Android CLI (`android sdk`). Las notas de versión de Android CLI 1.0.15498356 (mayo de 2026) confirman que las licencias aceptadas por `android sdk` se guardan en un formato compatible con las herramientas antiguas del SDK y los complementos de Gradle. Sin embargo, la página oficial consultada para CI sin interfaz sigue indicando `sdkmanager --licenses`, y la referencia del subcomando `android sdk install` no especifica una forma no interactiva de aceptar licencias. Por tanto, no se debe sustituir el flujo actual hasta fijar una versión de CLI y probar en un job aislado la instalación completa, la aceptación de licencias y la exportación Godot sin interacción. Fuentes: [Android Developers — sdkmanager](https://developer.android.com/tools/sdkmanager), [Android CLI — sdk install](https://developer.android.com/tools/agents/android-cli/commands/sdk_install) y [Android CLI — notas de versión](https://developer.android.com/tools/agents/android-cli/release-notes).
 - Las pruebas de interfaz todavía muestran un aviso de Godot sobre anclas opuestas no equivalentes en `_layout_hud`. No ha hecho fallar CI; debe revisarse sin alterar la geometría que ya se validó físicamente en 0.3.7.
 
-Estas observaciones no invalidan la exportación 0.4.0. La aceptación física en el SM-A035M sigue siendo independiente y obligatoria antes de cerrar la PR.
+Estas observaciones no invalidan la exportación ni la aceptación de 0.4.0. Los puntos no bloqueantes (icono de aplicación, posible migración de Android CLI y aviso de anclas HUD) se mantienen en el backlog y solo se abordarán cuando tengan prioridad y criterios propios. La PR #1 permanece en borrador hasta recibir autorización explícita para cambiar su estado o integrarla.

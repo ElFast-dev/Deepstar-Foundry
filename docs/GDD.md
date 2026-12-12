@@ -1,11 +1,11 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.66.0  
+> **Versión:** 1.67.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
 > **Última actualización:** 11 de diciembre de 2026  
-> **Entregable activo:** completar y validar la primera rebanada visual 0.4.0, incluida su primera base de localización español latinoamericano/inglés, antes de ampliar los assets y sistemas. La APK 0.3.7 ya fue aceptada y el robot tendrá 1,85 m. La hoja de referencia aportada por el propietario sigue siendo conceptual, no un diseño definitivo.
+> **Entregable activo:** M1 — recolección manual e inventario persistente. La rebanada visual y la base bilingüe inicial 0.4.0 ya fueron aceptadas; el orden de los siguientes hitos está en `docs/DEVELOPMENT_ROADMAP.md`.
 
 ## 1. Visión del juego
 
