@@ -342,3 +342,16 @@ La implementación de datos se separa deliberadamente del balance:
 La prueba automatizada ci_inventory_model_test.gd se incorpora a CI para comprobar el catálogo, el mapeo voxel→objeto, la exclusión de Tierra/Grava, apilamiento, inserción parcial, retirada atómica, normalización de números enteros procedentes de JSON y rechazo de datos corruptos. Su aprobación no implica todavía que el inventario esté conectado a la minería, a la interfaz ni al guardado real de una partida.
 
 **Estado:** catálogo e inventario base implementados y probados en CI, run `48930868336` (Linux y Android ARM64 SUCCESS). La prueba cubre también rechazo de valores fraccionarios, IDs no registrados y pilas por encima del límite. Los valores de balance, la conexión al juego y la persistencia de partida integrada siguen pendientes.
+
+
+### M1-A — modelo aislado de reservas por voxel (12 de diciembre de 2026)
+
+Se añade el modelo mineral_deposit_state.gd como modelo de datos independiente de la minería visible. El estado versionado contiene resource_id, remaining y cycle_index. Solo admite los recursos mineralizados registrados para esta fase: coal, copper_ore e iron_ore; la Piedra de roca común no utiliza este sistema.
+
+La operación consume_cycle(state, reserve_cost) recibe el coste de reserva como parámetro, consume el menor valor entre el coste y el remanente, incrementa el índice del ciclo y marca el depósito agotado cuando llega a cero. No decide cuánto producto recibe el jugador: esa equivalencia requiere reglas de extracción aprobadas y se resolverá en el coordinador transaccional. La unidad de reserva no se presupone igual a la unidad de objeto.
+
+El estado puede convertirse en metadata bajo el namespace deepstar y restaurarse después de pasar por JSON. El formato conserva incluso un depósito agotado (remaining = 0) para que su metadata pueda acompañar al voxel en aire y evitar regenerar reservas.
+
+La prueba ci_mineral_deposit_state_test.gd usa cantidades ficticias únicamente como fixtures y comprueba ciclos sucesivos, ciclo final parcial, agotamiento, rechazo de una extracción posterior, round-trip de metadata, normalización de números integrales desde JSON y rechazo de reservas/costes fraccionarios o recursos no admitidos.
+
+**No implementado todavía:** asignación de reservas en generación del mundo, tiempos/progreso de ciclos D-057, fórmula de producto por ciclo, transacción con el inventario, persistencia real por coordenada ni integración a la interfaz. No se ha fijado ningún valor de balance.

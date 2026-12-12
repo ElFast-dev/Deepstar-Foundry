@@ -317,6 +317,8 @@ Estas prácticas se adaptan de referencias establecidas; no se impone Scrum ni u
 
 ### Avance técnico de M1 (12 de diciembre de 2026)
 
+- **M1-A — estado de yacimiento:** añadido un modelo de datos que guarda `resource_id`, `remaining` y `cycle_index`; cada ciclo consume la reserva indicada por configuración y el último consume solo el remanente. La salida de objetos queda separada y no se deriva automáticamente del consumo, porque el rendimiento reserva→producto sigue sin aprobarse. El estado agotado conserva `remaining = 0` para que el voxel en aire no regenere contenido.
+
 - **M1-A2 — guardado y recuperación:** prueba de metadata por voxel incluso cuando el voxel está agotado (tipo aire) y prueba del almacén auxiliar de dos copias superadas en CI, run `48929551977` (Linux y Android ARM64 SUCCESS). Esto valida las piezas aisladas; todavía no demuestra la transacción completa entre terreno e inventario.
 - **M1-B — modelo de datos:** catálogo e inventario base implementados y probados en CI, run `48930868336` (Linux y Android ARM64 SUCCESS). Los IDs estables están separados de los IDs voxel y de los nombres traducidos. La capacidad y los máximos de pila se reciben por configuración; los valores usados por las pruebas no son balance jugable. La conexión a minería y guardado por partida sigue pendiente.
 - **M1-C/M1-D — integración y persistencia de minería:** bloqueadas hasta definir ciclos/lotes, reservas y cantidades de producto conforme a D-021/D-045, y diseñar las pruebas de interrupción de la operación completa.
