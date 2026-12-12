@@ -1,7 +1,7 @@
 # Catálogo de recursos y materiales — Deepstar Foundry
 
 > Estado: documento de trabajo para R-021; propuesta, no catálogo definitivo.
-> GDD de referencia: 1.65.0. Decisiones base: D-036, D-037, D-045, D-070 y D-071.
+> GDD de referencia: 1.65.0. Decisiones base: D-036, D-037, D-045, D-070, D-071 y D-072.
 > Idiomas: español latinoamericano (es-419) e inglés (en).
 
 ## 1. Propósito
@@ -222,8 +222,90 @@ La taxonomía y los materiales candidatos deben respetar el ciclo inicial ya est
 
 **Recomendación de progresión:** salvo que una decisión posterior justifique lo contrario, el sensor de prospección y sus componentes electrónicos deberían ser una rama temprana paralela a la construcción de la primera perforadora, no un requisito circular para fabricar o activar esa misma máquina. Los indicios geológicos visibles siguen teniendo valor desde el principio (D-047). La señal del sensor debe conservar el grado de incertidumbre aprobado: zona/dirección probable e intensidad aproximada, no confirmación ni lectura de reservas.
 
-## 8. Referencias y alcance
+## 8. Evaluación preliminar de componentes del primer ciclo — D-072/R-021
 
+Esta evaluación aplica «calidad antes que cantidad» al Horno de piedra y a la primera Perforadora minera de combustión. **No aprueba recetas, cantidades ni materiales nuevos.** Su objetivo es identificar el mínimo contenido que podría ofrecer una experiencia industrial clara sin crear una cadena de objetos innecesaria.
+
+### 8.1 Una pieza visible no tiene que ser un objeto de inventario
+
+En una máquina se pueden distinguir tres niveles:
+
+1. **Materiales e ingredientes:** recursos que el jugador extrae, procesa o utiliza en una receta.
+2. **Componentes de inventario:** piezas fabricadas que el jugador puede producir, transportar y reutilizar en diferentes recetas; necesitan un valor jugable propio.
+3. **Subconjuntos visuales integrados:** carcasa, soportes, ejes, tornillos, placas, conductos, cabezal, quemador y otros elementos que forman parte del modelo de una máquina, pero no tienen que existir como objetos separados.
+
+No convertir cada engranaje visible, placa, tornillo, bisagra o pieza interna en un objeto de inventario. El modelo puede mostrar una máquina detallada y creíble aunque su receta utilice únicamente unos pocos materiales o componentes. El coste de fabricación representa la capacidad industrial necesaria para producir el equipo, no necesariamente cada pieza física que se ve en el modelo.
+
+### 8.2 Horno de piedra
+
+**Recomendación:** mantenerlo como la primera máquina de procesamiento más sencilla y evitar que necesite una cadena industrial previa.
+
+- Su materia principal de construcción debe ser **Piedra / Stone**, obtenida al extraer Roca común.
+- No debe requerir lingotes de hierro o cobre, placas, engranajes, electricidad, carbón ni combustibles procesados para poder construirse.
+- La madera cruda puede alimentar directamente el horno después de colocarlo, conforme a D-033 y D-034.
+- No crear «Ladrillo de piedra / Stone brick» únicamente como paso para fabricar el horno. Ese producto solo merece existir si después tiene una función propia en construcción, arquitectura o procesos industriales.
+- La carcasa, cámara de combustión, parrilla, apertura de carga, salida de calor y soportes son partes del modelo y no requieren convertirse en ingredientes independientes.
+
+La identidad de la máquina debe leerse de inmediato: una instalación compacta de mampostería industrial refractaria, con una cámara donde se procesa el mineral y una zona de combustión alimentada por el jugador. Su interfaz inicial debe concentrarse en el combustible, la receta activa, el progreso y el producto disponible, sin paneles o submenús que no aporten información útil.
+
+### 8.3 Primera Perforadora minera de combustión
+
+**Recomendación:** priorizar una receta corta basada en materiales que el jugador ya puede obtener o fabricar antes de que la máquina esté operativa. La máquina debe ser mecánicamente convincente, pero no necesita una cadena de componentes extensa.
+
+- El cuerpo estructural y el cabezal deben poder construirse con materiales metálicos que ya existan tras la primera fundición.
+- La Piedra puede utilizarse en cimentación, contrapesos o anclaje si esas piezas forman parte del diseño y tienen una función clara.
+- La Madera es el combustible inicial de operación, no un requisito para fabricar combustible procesado.
+- No debe exigir carbón, electricidad, acero, cobre electrónico, cables, un escáner terminado ni piezas que solo se fabriquen usando la propia perforadora.
+- No debe requerir el Horno de piedra como ingrediente ni integrar su cámara de fundición como un subconjunto ficticio: ambos son máquinas distintas.
+- El cabezal de perforación, el sistema de transmisión, el motor de combustión, la estructura portante, el conducto de gases y el puerto de salida pueden ser subconjuntos integrados del modelo. Solo se convertirán en componentes de inventario si otras recetas también los utilizan o si ofrecen una decisión de fabricación propia.
+
+La identidad visual debe comunicar tres funciones sin explicaciones extensas: **combustión**, **transmisión mecánica** y **perforación vertical**. La columna estructural, el cabezal, la cámara/motor y el escape deben ser reconocibles desde la distancia y mantenerse legibles en el dispositivo Android de referencia. El puerto de salida y el acceso al combustible deben ser comprensibles desde la vista del jugador.
+
+### 8.4 Componentes que merecen evaluación, no aprobación automática
+
+| Candidato | Función que lo justificaría | Recomendación bajo D-072 |
+|---|---|---|
+| **Placa de hierro / Iron plate** | Forma plana y repetible para carcasas, soportes, bastidores, cubiertas y componentes estructurales de varias máquinas. | Candidato prioritario si las primeras máquinas y construcciones realmente reutilizan esa forma. No crearla solo para sustituir una cantidad de lingotes en una única receta. |
+| **Engranaje / Gear** | Transmisión de movimiento en mecanismos giratorios, insertadores y otros dispositivos mecánicos. | Candidato prioritario si aparece de forma coherente en más de una máquina temprana. Un engranaje visible puede ser parte integrada del taladro sin ser un ítem independiente. |
+| **Circuito electrónico / Electronic circuit** | Componente funcional de sensores del escáner y módulos del robot, dando al cobre una función temprana diferenciada (D-040 y D-047). | Candidato importante para la rama electrónica. Debe aportar una función comprensible; no necesita una cadena previa obligatoria de alambre, cable, bobina y placa de circuito. |
+| **Alambre de cobre / Copper wire** | Conductor fino que alimenta bobinas o circuitos cuando la forma del conductor importa en recetas o montaje. | Posponer como objeto independiente hasta que haya más de un uso o una interacción que lo requiera. |
+| **Cable de cobre / Copper cable** | Conductor preparado/aislado para conexiones o distribución eléctrica. | Posponer hasta que exista una diferencia real frente al alambre y un sistema de cableado o instalación que lo utilice. |
+| **Barra o varilla de hierro / Iron bar or rod** | Pieza alargada con función mecánica/estructural propia. | Posponer salvo que el diseño físico y las recetas necesiten esa forma, distinta de una placa o un lingote. |
+| **Placa de circuito impreso / Printed circuit board** | Soporte físico de componentes electrónicos. | Posponer: no es necesaria como objeto separado si el circuito electrónico representa el conjunto funcional. |
+| **Acero / Steel** | Metal con propiedades mecánicas/térmicas claramente superiores para máquinas más exigentes. | No incorporar al primer ciclo. Reservarlo para una progresión donde resistencia, temperatura o carga tengan consecuencias de juego. |
+| **Ladrillo de piedra / Stone brick** | Pieza de construcción normalizada con usos de edificación o arquitectura. | No incorporarlo solo para construir el Horno de piedra; mantener Piedra como material directo hasta que exista una función constructiva diferenciada. |
+
+**Regla práctica para componentes:** un componente reutilizado en varios sistemas tiene una justificación más sólida, pero no se exige que todo componente tenga un mínimo rígido de consumidores. Una pieza de uso único puede existir cuando su función sea verdaderamente distintiva y cree una decisión que valga su coste. Si solo cambia el nombre o añade un paso, debe fusionarse o eliminarse.
+
+### 8.5 Lista mínima recomendada para seguir diseñando
+
+Para el primer ciclo recomiendo mantener activos únicamente estos grupos:
+
+- **Materiales base ya aprobados:** Piedra, Mineral de hierro, Mineral de cobre, Madera y Carbón, con la disponibilidad y el momento de descubrimiento que establecen D-033, D-038 y D-039.
+- **Procesados ya previstos:** Lingote de hierro y Lingote de cobre, obtenidos mediante fundición sencilla.
+- **Componentes candidatos que merecen una prueba de reutilización:** Placa de hierro, Engranaje y Circuito electrónico.
+- **Máquinas que requieren diseño propio:** Horno de piedra y Perforadora minera de combustión; las cintas e Insertador a combustión se revisan en conjunto si R-007 entra en el primer ciclo.
+- **Elementos que no deben abrirse todavía:** varillas, alambre y cable como ítems separados, placas de circuito, acero, tubos, motores genéricos, aleaciones, baterías y procesos de beneficio obligatorios.
+
+Esta lista es un foco de diseño, no una aprobación de los tres componentes candidatos. Las recetas solo se definirán después de comprobar qué componentes necesitan realmente el Horno, la perforadora y, si se aprueba su integración temprana, la Cinta transportadora y el Insertador a combustión.
+
+### 8.6 Puerta de calidad para cada componente
+
+Antes de aprobar un componente, responder:
+1. ¿Qué función física o lógica cumple y cómo la reconoce el jugador?
+2. ¿En qué máquinas, módulos o recetas se utiliza?
+3. ¿Por qué no basta con el material base o con un componente que ya existe?
+4. ¿Tiene una silueta, icono y nombre bilingüe claros?
+5. ¿La receta evita dependencias circulares y no bloquea la primera automatización?
+6. ¿El valor añadido justifica el espacio de inventario, la interfaz, el modelo, las traducciones, el balance y las pruebas que exige?
+
+Si no mejora de forma reconocible la jugabilidad, la comprensión o la progresión, no se incorpora.
+
+## 9. Referencias y alcance
+
+- Factorio, **Burner mining drill**: referente de máquina de extracción inicial a combustión; su receta usa engranajes, Horno de piedra y placas de hierro. Se estudia como ejemplo de componentes reutilizados, no como receta que se deba copiar: https://wiki.factorio.com/Burner_mining_drill
+- Factorio, **Stone furnace**: referente de una primera máquina de fundición sencilla: https://wiki.factorio.com/Stone_furnace
+- Satisfactory, **Portable Miner**: ejemplo alternativo de un equipo temprano construido con placas y varillas, con uso semi-automatizado y almacenamiento limitado; no se toma su receta como requisito para Deepstar Foundry: https://satisfactory.wiki.gg/wiki/Miner
 - GDD 7.7 y D-027: el procesamiento comienza con procesos fáciles de entender; una etapa adicional debe aportar decisión, función o resultado útil.
 - D-036 y D-040: hierro y cobre son los metales principales; el cobre tiene uso temprano en sensores y electrónica antes de la red eléctrica.
 - D-037: catálogo equilibrado y progresivo; los candidatos no son todos obligatorios para 1.0.0.
@@ -238,7 +320,7 @@ La taxonomía y los materiales candidatos deben respetar el ciclo inicial ya est
 - Satisfactory Wiki, **Tutorial: Production line**: referencia práctica de tasas, división de ingredientes, buffers y cuellos de botella; es un referente de legibilidad y planificación, no una receta que deba copiarse: https://satisfactory.wiki.gg/wiki/Tutorial:Production_line
 - Factorio: referencia de claridad para rutas extracción → procesamiento → fabricación, no una fuente que determine el contenido de Deepstar Foundry: https://www.factorio.com/game/content
 
-## 9. Estado y resultado de la evaluación preliminar
+## 10. Estado y resultado de la evaluación preliminar
 
 R-021 ha recibido una **evaluación técnica preliminar**, pero sigue pendiente de aprobación del propietario. La evaluación y cualquier propuesta posterior deberán respetar D-072: no se añadirán materiales o componentes para aumentar el tamaño del catálogo; cada uno debe mejorar de manera reconocible el juego y sostener el estándar de calidad previsto. La recomendación es conservar su enfoque general y refinarlo con estas reglas:
 
