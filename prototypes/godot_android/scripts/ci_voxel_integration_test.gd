@@ -709,11 +709,22 @@ func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dict
 			push_error("Could not instantiate the restored buffer for the metadata codec test.")
 			return false
 		restored_buffer.call("create", 16, 16, 16)
-		var encoded: PackedByteArray = VoxelBlockSerializer.serialize_to_byte_array(source_buffer, int(mode["value"]))
+		var encoded: PackedByteArray = ClassDB.class_call_static(
+			"VoxelBlockSerializer",
+			"serialize_to_byte_array",
+			source_buffer,
+			int(mode["value"])
+		)
 		if encoded.is_empty():
 			push_error("VoxelBlockSerializer returned an empty %s metadata payload." % str(mode["name"]))
 			return false
-		VoxelBlockSerializer.deserialize_from_byte_array(encoded, restored_buffer, bool(mode["decompress"]))
+		ClassDB.class_call_static(
+			"VoxelBlockSerializer",
+			"deserialize_from_byte_array",
+			encoded,
+			restored_buffer,
+			bool(mode["decompress"])
+		)
 		var restored_first: Variant = restored_buffer.call("get_voxel_metadata", first_local_position)
 		var restored_second: Variant = restored_buffer.call("get_voxel_metadata", second_local_position)
 		if (
