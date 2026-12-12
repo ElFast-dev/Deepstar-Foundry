@@ -208,10 +208,11 @@ func _test_transaction_coordinator(
 	var coordinator: Node = COORDINATOR_SCRIPT.new()
 	root.add_child(coordinator)
 
-	# Positive coordinates avoid coupling metadata serialization to negative
-	# block-coordinate handling; both cells remain inside the same VoxelBuffer.
-	var first_position := Vector3i(1, 0, 0)
-	var depleted_position := Vector3i(1, 0, 1)
+	# Nonnegative horizontal coordinates avoid coupling metadata serialization to
+	# negative horizontal block coordinates. Both cells share one VoxelBuffer and
+	# remain distinct from the earlier excavation fixtures.
+	var first_position := Vector3i(0, -1, 1)
+	var depleted_position := Vector3i(1, -1, 1)
 	var deposit_model: RefCounted = DEPOSIT_SCRIPT.new()
 	var first_before_result: Dictionary = deposit_model.call("create_deposit", "iron_ore", 7)
 	var first_before: Dictionary = first_before_result.get("state", {})
@@ -232,8 +233,13 @@ func _test_transaction_coordinator(
 		return false
 
 	# Seed two real iron-ore voxels and save their before-state metadata to SQLite.
-	if int(voxel_tool.call("get_voxel", first_position)) != 1 or int(voxel_tool.call("get_voxel", depleted_position)) != 1:
-		push_error("The transaction test coordinates are not unmodified ground voxels.")
+	var first_source_voxel: int = int(voxel_tool.call("get_voxel", first_position))
+	var depleted_source_voxel: int = int(voxel_tool.call("get_voxel", depleted_position))
+	if first_source_voxel != 1 or depleted_source_voxel != 1:
+		push_error(
+			"The transaction fixture cells must be unmodified ground voxels. First=%d at %s; depleted=%d at %s."
+			% [first_source_voxel, str(first_position), depleted_source_voxel, str(depleted_position)]
+		)
 		coordinator.free()
 		return false
 	voxel_tool.call("set_voxel", first_position, 6)
