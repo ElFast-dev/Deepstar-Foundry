@@ -162,8 +162,253 @@ func _run_test() -> void:
 		quit(1)
 		return
 
-	print("Deepstar Foundry voxel integration test passed: generation, excavation, SQLite persistence and metadata on air voxels.")
+	if not await _test_transaction_coordinator(reloaded_terrain, reloaded_tool, type_channel):
+		quit(1)
+		return
+
+	print("Deepstar Foundry voxel integration test passed: generation, excavation, metadata on air voxels, transactional mining, SQLite and crash recovery.")
 	quit(0)
+
+
+func _test_transaction_coordinator(terrain: Node3D, voxel_tool: Object, type_channel: int) -> bool:
+	const COORDINATOR_SCRIPT: Script = preload("res://scripts/mining_transaction_coordinator.gd")
+	const INVENTORY_SCRIPT: Script = preload("res://scripts/inventory_model.gd")
+	const DEPOSIT_SCRIPT: Script = preload("res://scripts/mineral_deposit_state.gd")
+	const JOURNAL_SCRIPT: Script = preload("res://scripts/mining_transaction_journal.gd")
+	const PLANNER_SCRIPT: Script = preload("res://scripts/mining_reward_planner.gd")
+	const STORE_SCRIPT: Script = preload("res://scripts/world_state_store.gd")
+	const WORLD_STATE_PATH: String = "user://deepstar_ci_mining_transaction"
+	const WORLD_ID: String = "ci-mining-world"
+	var stack_limits := {"stone": 10, "coal": 10, "copper_ore": 10, "iron_ore": 10}
+
+	# Ensure a failed previous run cannot contaminate the next fixture.
+	for suffix in [".a", ".b"]:
+		var stale_path: String = WORLD_STATE_PATH + suffix
+		if FileAccess.file_exists(stale_path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(stale_path))
+
+	voxel_tool.set("channel", type_channel)
+	var coordinator: Node = COORDINATOR_SCRIPT.new()
+	root.add_child(coordinator)
+
+	var first_position := Vector3i(-1, -1, 0)
+	var depleted_position := Vector3i(-1, -1, 1)
+	var deposit_model: RefCounted = DEPOSIT_SCRIPT.new()
+	var first_before_result: Dictionary = deposit_model.call("create_deposit", "iron_ore", 7)
+	var first_before: Dictionary = first_before_result.get("state", {})
+	var first_after_result: Dictionary = deposit_model.call("consume_cycle", first_before, 3)
+	var first_after: Dictionary = first_after_result.get("state", {})
+	var depleted_before_result: Dictionary = deposit_model.call("create_deposit", "iron_ore", 2)
+	var depleted_before: Dictionary = depleted_before_result.get("state", {})
+	var depleted_after_result: Dictionary = deposit_model.call("consume_cycle", depleted_before, 3)
+	var depleted_after: Dictionary = depleted_after_result.get("state", {})
+	if (
+		not bool(first_before_result.get("ok", false))
+		or not bool(first_after_result.get("ok", false))
+		or not bool(depleted_before_result.get("ok", false))
+		or not bool(depleted_after_result.get("ok", false))
+	):
+		push_error("Could not create deterministic test deposit states.")
+		coordinator.free()
+		return false
+
+	# Seed two real iron-ore voxels and save their before-state metadata to SQLite.
+	if int(voxel_tool.call("get_voxel", first_position)) != 1 or int(voxel_tool.call("get_voxel", depleted_position)) != 1:
+		push_error("The transaction test coordinates are not unmodified ground voxels.")
+		coordinator.free()
+		return false
+	voxel_tool.call("set_voxel", first_position, 6)
+	voxel_tool.call("set_voxel_metadata", first_position, {"deepstar": first_before})
+	voxel_tool.call("set_voxel", depleted_position, 6)
+	voxel_tool.call("set_voxel_metadata", depleted_position, {"deepstar": depleted_before})
+	var seed_tracker: Object = terrain.call("save_modified_blocks")
+	if seed_tracker == null or not await _wait_for_save(seed_tracker, 600):
+		push_error("Could not save the initial real iron-ore voxel fixtures.")
+		coordinator.free()
+		return false
+
+	var inventory: RefCounted = INVENTORY_SCRIPT.new()
+	var inventory_config: Dictionary = inventory.call("configure", 2, stack_limits)
+	if not bool(inventory_config.get("ok", false)):
+		push_error("Could not configure the transaction test inventory.")
+		coordinator.free()
+		return false
+	inventory.call("try_add_batch", "iron_ore", 8)
+	inventory.call("try_add_batch", "stone", 10)
+	var initial_world := {
+		"world_id": WORLD_ID,
+		"inventory": inventory.call("to_snapshot"),
+		"pickups": [],
+		"pending_mining_operation": {},
+		"completed_mining_operations": []
+	}
+	var store: RefCounted = STORE_SCRIPT.new()
+	var initial_saved: Dictionary = store.call("save_snapshot", WORLD_STATE_PATH, WORLD_ID, initial_world)
+	if not bool(initial_saved.get("ok", false)):
+		push_error("Could not persist the initial world state: " + str(initial_saved))
+		coordinator.free()
+		return false
+
+	var journal: RefCounted = JOURNAL_SCRIPT.new()
+	var planner: RefCounted = PLANNER_SCRIPT.new()
+	var first_position_array := [first_position.x, first_position.y, first_position.z]
+	var first_operation_id: String = journal.call(
+		"build_operation_id",
+		WORLD_ID,
+		first_position_array,
+		int(first_after.get("cycle_index", 1))
+	)
+	var first_reward: Dictionary = planner.call(
+		"plan_reward",
+		first_operation_id,
+		"iron_ore",
+		3,
+		inventory.call("to_snapshot"),
+		2,
+		stack_limits,
+		first_position
+	)
+	if not bool(first_reward.get("ok", false)):
+		push_error("Could not plan the first real-voxel reward: " + str(first_reward))
+		coordinator.free()
+		return false
+	var first_operation := {
+		"world_id": WORLD_ID,
+		"operation_id": first_operation_id,
+		"voxel_position": first_position_array,
+		"voxel_id": 6,
+		"item_id": "iron_ore",
+		"deposit_before": first_before,
+		"deposit_after": first_after,
+		"reward_plan": first_reward
+	}
+
+	# Simulate a crash after the terrain has been durably saved but before reward commit.
+	var prepared: Dictionary = coordinator.call("prepare_pending_operation", WORLD_STATE_PATH, WORLD_ID, first_operation)
+	if not bool(prepared.get("ok", false)) or str(prepared.get("status", "")) != "prepared":
+		push_error("The coordinator did not persist the mining intent: " + str(prepared))
+		coordinator.free()
+		return false
+	var applied: Dictionary = await coordinator.call("apply_pending_operation", prepared["state"], terrain)
+	if not bool(applied.get("ok", false)):
+		push_error("The coordinator did not persist the voxel update: " + str(applied))
+		coordinator.free()
+		return false
+
+	coordinator.free()
+	await process_frame
+	coordinator = COORDINATOR_SCRIPT.new()
+	root.add_child(coordinator)
+	var recovered: Dictionary = await coordinator.call("recover_pending_operation", WORLD_STATE_PATH, WORLD_ID, terrain)
+	if not bool(recovered.get("ok", false)) or str(recovered.get("status", "")) != "completed":
+		push_error("Recovery did not finalize the pending mining operation: " + str(recovered))
+		coordinator.free()
+		return false
+
+	var latest: Dictionary = store.call("load_snapshot", WORLD_STATE_PATH, WORLD_ID)
+	if not bool(latest.get("ok", false)) or str(latest.get("status", "")) != "ok":
+		push_error("Could not load the finalized world state.")
+		coordinator.free()
+		return false
+	var world_state: Dictionary = latest.get("state", {})
+	if not (world_state.get("pending_mining_operation", {}) as Dictionary).is_empty():
+		push_error("Recovery left an unresolved mining operation.")
+		coordinator.free()
+		return false
+	var saved_inventory: RefCounted = INVENTORY_SCRIPT.new()
+	var saved_inventory_config: Dictionary = saved_inventory.call("configure", 2, stack_limits)
+	var saved_inventory_restore: Dictionary = saved_inventory.call("restore_snapshot", world_state.get("inventory", {}))
+	if (
+		not bool(saved_inventory_config.get("ok", false))
+		or not bool(saved_inventory_restore.get("ok", false))
+		or int(saved_inventory.call("get_total_count", "iron_ore")) != 10
+	):
+		push_error("The recovered inventory does not contain exactly the accepted reward amount.")
+		coordinator.free()
+		return false
+	var pickups: Array = world_state.get("pickups", [])
+	if pickups.size() != 1 or int(pickups[0].get("quantity", -1)) != 1:
+		push_error("Recovery did not persist exactly one overflow pickup.")
+		coordinator.free()
+		return false
+
+	var first_voxel_id: int = int(voxel_tool.call("get_voxel", first_position))
+	var first_metadata: Dictionary = deposit_model.call("from_voxel_metadata", voxel_tool.call("get_voxel_metadata", first_position))
+	if (
+		first_voxel_id != 6
+		or not bool(first_metadata.get("ok", false))
+		or int(first_metadata.get("state", {}).get("remaining", -1)) != 4
+	):
+		push_error("Updated reserve did not survive on the real iron voxel.")
+		coordinator.free()
+		return false
+
+	var second_recovery: Dictionary = await coordinator.call("recover_pending_operation", WORLD_STATE_PATH, WORLD_ID, terrain)
+	if str(second_recovery.get("status", "")) != "no_pending_operation":
+		push_error("A second recovery unexpectedly repeated an already finalized reward.")
+		coordinator.free()
+		return false
+
+	# The last partial cycle depletes the real voxel and preserves zero-reserve metadata.
+	var depleted_position_array := [depleted_position.x, depleted_position.y, depleted_position.z]
+	var depleted_operation_id: String = journal.call(
+		"build_operation_id",
+		WORLD_ID,
+		depleted_position_array,
+		int(depleted_after.get("cycle_index", 1))
+	)
+	var depleted_reward: Dictionary = planner.call(
+		"plan_reward",
+		depleted_operation_id,
+		"iron_ore",
+		1,
+		world_state.get("inventory", {}),
+		2,
+		stack_limits,
+		depleted_position
+	)
+	if not bool(depleted_reward.get("ok", false)):
+		push_error("Could not plan the depleted-cycle reward: " + str(depleted_reward))
+		coordinator.free()
+		return false
+	var depleted_operation := {
+		"world_id": WORLD_ID,
+		"operation_id": depleted_operation_id,
+		"voxel_position": depleted_position_array,
+		"voxel_id": 6,
+		"item_id": "iron_ore",
+		"deposit_before": depleted_before,
+		"deposit_after": depleted_after,
+		"reward_plan": depleted_reward
+	}
+	var depleted_result: Dictionary = await coordinator.call(
+		"execute_operation",
+		WORLD_STATE_PATH,
+		WORLD_ID,
+		depleted_operation,
+		terrain
+	)
+	if not bool(depleted_result.get("ok", false)) or str(depleted_result.get("status", "")) != "completed":
+		push_error("The coordinator failed the final depleted cycle: " + str(depleted_result))
+		coordinator.free()
+		return false
+
+	var zero_metadata: Dictionary = deposit_model.call("from_voxel_metadata", voxel_tool.call("get_voxel_metadata", depleted_position))
+	var final_snapshot: Dictionary = store.call("load_snapshot", WORLD_STATE_PATH, WORLD_ID)
+	var final_state: Dictionary = final_snapshot.get("state", {})
+	var final_pickups: Array = final_state.get("pickups", [])
+	if (
+		int(voxel_tool.call("get_voxel", depleted_position)) != 0
+		or not bool(zero_metadata.get("ok", false))
+		or int(zero_metadata.get("state", {}).get("remaining", -1)) != 0
+		or final_pickups.size() != 2
+	):
+		push_error("Final depletion did not persist air, zero reserve and the second overflow pickup.")
+		coordinator.free()
+		return false
+
+	coordinator.free()
+	return true
 
 
 func _ensure_voxel_extension() -> bool:
@@ -205,6 +450,13 @@ func _create_block_library() -> Resource:
 	library.call("add_model", air)
 	cube.set("collision_aabbs", [AABB(Vector3.ZERO, Vector3.ONE)])
 	library.call("add_model", cube)
+	# Add the registered block IDs used by the gameplay item catalogue, including iron ore (6).
+	for _voxel_id in range(2, 7):
+		var additional_cube: Resource = ClassDB.instantiate("VoxelBlockyModelCube") as Resource
+		if additional_cube == null:
+			return null
+		additional_cube.set("collision_aabbs", [AABB(Vector3.ZERO, Vector3.ONE)])
+		library.call("add_model", additional_cube)
 	library.call("bake")
 	return library
 
