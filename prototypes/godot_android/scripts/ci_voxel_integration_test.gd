@@ -162,15 +162,32 @@ func _run_test() -> void:
 		quit(1)
 		return
 
-	if not await _test_transaction_coordinator(reloaded_terrain, reloaded_tool, type_channel):
+	# Release the extra stream reference so the transaction test can reopen SQLite
+	# through a new VoxelStreamSQLite and a newly instantiated VoxelTerrain.
+	stream = null
+	if not await _test_transaction_coordinator(
+		reloaded_terrain,
+		reloaded_tool,
+		type_channel,
+		library,
+		mesher,
+		generator
+	):
 		quit(1)
 		return
 
-	print("Deepstar Foundry voxel integration test passed: generation, excavation, metadata on air voxels, transactional mining, SQLite and crash recovery.")
+	print("Deepstar Foundry voxel integration test passed: generation, excavation, metadata on air voxels, transactional mining, SQLite reopen and recovery.")
 	quit(0)
 
 
-func _test_transaction_coordinator(terrain: Node3D, voxel_tool: Object, type_channel: int) -> bool:
+func _test_transaction_coordinator(
+	terrain: Node3D,
+	voxel_tool: Object,
+	type_channel: int,
+	library: Resource,
+	mesher: Resource,
+	generator: Resource
+) -> bool:
 	const COORDINATOR_SCRIPT: Script = preload("res://scripts/mining_transaction_coordinator.gd")
 	const INVENTORY_SCRIPT: Script = preload("res://scripts/inventory_model.gd")
 	const DEPOSIT_SCRIPT: Script = preload("res://scripts/mineral_deposit_state.gd")
@@ -283,7 +300,7 @@ func _test_transaction_coordinator(terrain: Node3D, voxel_tool: Object, type_cha
 		"reward_plan": first_reward
 	}
 
-	# Simulate a crash after the terrain has been durably saved but before reward commit.
+	# Simulate interruption after durable terrain save but before reward commit; a fresh terrain/SQLite stream is opened below.
 	var prepared: Dictionary = coordinator.call("prepare_pending_operation", WORLD_STATE_PATH, WORLD_ID, first_operation)
 	if not bool(prepared.get("ok", false)) or str(prepared.get("status", "")) != "prepared":
 		push_error("The coordinator did not persist the mining intent: " + str(prepared))
@@ -292,6 +309,45 @@ func _test_transaction_coordinator(terrain: Node3D, voxel_tool: Object, type_cha
 	var applied: Dictionary = await coordinator.call("apply_pending_operation", prepared["state"], terrain)
 	if not bool(applied.get("ok", false)):
 		push_error("The coordinator did not persist the voxel update: " + str(applied))
+		coordinator.free()
+		return false
+
+	# Recreate the actual VoxelTerrain and VoxelStreamSQLite after the terrain phase
+	# was saved. The pending intent remains in the separate world-state snapshot.
+	terrain.free()
+	voxel_tool = null
+	await process_frame
+	await process_frame
+	var reopened_stream: Resource = _create_sqlite_stream()
+	if reopened_stream == null:
+		push_error("Could not reopen the SQLite stream after the simulated interruption.")
+		coordinator.free()
+		return false
+	var reopened_terrain: Node3D = _create_terrain(library, mesher, generator, reopened_stream)
+	if reopened_terrain == null:
+		push_error("Could not recreate VoxelTerrain after the simulated interruption.")
+		coordinator.free()
+		return false
+	root.add_child(reopened_terrain)
+	terrain = reopened_terrain
+	voxel_tool = terrain.call("get_voxel_tool")
+	voxel_tool.set("channel", type_channel)
+	if not await _wait_until_area_is_editable(voxel_tool, AREA_TO_TEST, 360):
+		push_error("The reopened VoxelTerrain did not load the transaction fixture area.")
+		coordinator.free()
+		return false
+
+	var disk_voxel_id: int = int(voxel_tool.call("get_voxel", first_position))
+	var disk_metadata: Dictionary = deposit_model.call(
+		"from_voxel_metadata",
+		voxel_tool.call("get_voxel_metadata", first_position)
+	)
+	if (
+		disk_voxel_id != 6
+		or not bool(disk_metadata.get("ok", false))
+		or int(disk_metadata.get("state", {}).get("remaining", -1)) != 4
+	):
+		push_error("The new VoxelTerrain did not restore the saved mining metadata from SQLite.")
 		coordinator.free()
 		return false
 
