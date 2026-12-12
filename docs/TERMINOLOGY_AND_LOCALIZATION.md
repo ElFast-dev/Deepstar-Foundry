@@ -136,6 +136,12 @@ Esta sección propone una separación terminológica para que el mundo voxel, la
 
 **Fundamento externo:** el USGS distingue mineral, roca y depósito mineral, y reserva «veta» para una forma geológica específica; Factorio en español usa «Carbón», «Mena de hierro» y «Mena de cobre», mientras que el GDD de Deepstar Foundry debe priorizar su propio español latinoamericano neutral y mantener consistencia interna. Las fuentes son referencias terminológicas, no reglas que obliguen a copiar el vocabulario de otro juego.
 
+### 4.4 Reglas para términos históricos
+
+Las decisiones aprobadas antiguas pueden conservar la terminología utilizada cuando se escribieron. No se reescribirán para simular que siempre usaron los nombres nuevos. En cambio, los documentos descriptivos vigentes, las fichas nuevas, las recetas y la interfaz deben usar los nombres canónicos aprobados.
+
+Cuando una expresión histórica sea necesaria para rastrear una decisión, se puede indicar una sola vez la equivalencia, por ejemplo: «el antiguo “módulo de picar” se denomina ahora **Módulo de minería** según D-068».
+
 ### 4.5 Distinciones terminológicas adicionales para el catálogo futuro
 
 Estos nombres son recomendaciones de vocabulario; no aprueban la incorporación de nuevos recursos, recetas ni tecnologías.
@@ -201,12 +207,6 @@ La recomendación de terminología futura es:
 - **Reserva / Reserve:** cantidad recuperable según las condiciones y tecnología definidas. Dentro de Deepstar Foundry, D-021 usa «reserva interna» como contador de cada bloque; mantener ese significado funcional aunque sea una abstracción de juego.
 
 Esta recomendación requiere una aclaración del propietario porque D-046 ya emplea «veta» con un alcance general para el depósito 3D del juego. Hasta que se apruebe, las decisiones D-019, D-021, D-038 y D-046 conservan sus términos originales.
-
-### 4.4 Reglas para términos históricos
-
-Las decisiones aprobadas antiguas pueden conservar la terminología utilizada cuando se escribieron. No se reescribirán para simular que siempre usaron los nombres nuevos. En cambio, los documentos descriptivos vigentes, las fichas nuevas, las recetas y la interfaz deben usar los nombres canónicos aprobados.
-
-Cuando una expresión histórica sea necesaria para rastrear una decisión, se puede indicar una sola vez la equivalencia, por ejemplo: «el antiguo “módulo de picar” se denomina ahora **Módulo de minería** según D-068».
 
 ## 5. Distinciones importantes: taladro, perforadora y minería
 
@@ -371,35 +371,58 @@ Etiquetas recomendadas para la interfaz; todavía son candidatas:
 
 La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste de una unidad de combustible» en la interfaz. La máquina no está desgastando el combustible mecánicamente; está consumiendo la energía que contiene.
 
-## 9.1 Convención propuesta para recursos, bloques y objetos
+## 9.1 Convención aprobada y propuesta para recursos, bloques, geología y objetos
 
-Antes de ampliar el catálogo se debe mantener separada la identidad geológica, el bloque voxel del mundo y el objeto que entra al inventario:
+D-070 fija los nombres de recursos iniciales; R-020 mantiene pendiente la terminología geológica general porque D-046 utiliza «veta» con un alcance más amplio.
 
-- **Depósito mineral / Mineral deposit:** cuerpo o zona geológica que agrupa recursos; usar «veta / vein» solo para una morfología específica.
-- **Veta de mineral de hierro / Iron ore vein:** formación geológica de hierro; mantener «veta» para la formación, no para cada unidad.
-- **Bloque de mineral de hierro / Iron ore block:** celda voxel que el jugador puede excavar.
-- **Mineral de hierro / Iron ore:** objeto extraído que puede transportarse y procesarse.
-- **Roca común / Common rock:** material de los bloques no mineralizados del mundo.
-- **Piedra / Stone:** objeto de inventario que resulta de extraer roca común, según D-045. No usar este nombre para el bloque del mundo en el catálogo definitivo.
+### 9.1.1 Nombres de recursos aprobados por D-070
 
-### Aplicación de D-070 al carbón
+| Concepto | Español latinoamericano | English | Uso |
+|---|---|---|---|
+| Recurso metálico de hierro | **Mineral de hierro** | **Iron ore** | Producto sin procesar que se extrae y transporta. |
+| Recurso metálico de cobre | **Mineral de cobre** | **Copper ore** | Producto sin procesar que se extrae y transporta. |
+| Combustible fósil | **Carbón** | **Coal** | Recurso energético; no llamarlo «Mineral de carbón». |
+| Bloque del terreno no mineralizado | **Roca común** | **Common rock** | Bloque voxel del que se obtiene Piedra. |
+| Producto al extraer roca común | **Piedra** | **Stone** | Recurso apilable/transportable; no es el nombre del bloque no excavado. |
+| Recurso vegetal obtenido de árboles | **Madera** | **Wood** | Materia prima biológica y combustible inicial. |
 
-La clave actual `ORE_COAL_NAME` conserva su ID estable y ahora muestra **Carbón / Coal**. El carbón es un recurso fósil combustible, no una mena metálica; el USGS lo describe como un depósito sedimentario compuesto predominantemente por carbono, y la EIA denomina «coal seam» a una capa o estrato de carbón. La elección entre «Carbón» y «Roca carbonífera» para una celda futura dependerá del material que represente su modelo voxel.
+Las etiquetas visibles del CSV actual siguen sus IDs técnicos: `BLOCK_STONE_NAME` muestra Roca común y `ORE_COAL_NAME` muestra Carbón. Las etiquetas de hierro y cobre ya correspondían a los nombres aprobados. La localización continúa teniendo 118 claves únicas; no se añaden nombres de inventario para Piedra y Madera hasta que exista una interfaz de inventario que los utilice.
 
-La nomenclatura de inventario aprobada para los recursos iniciales es:
+### 9.1.2 Cuatro niveles que no deben confundirse
 
-| Recurso | Español latinoamericano recomendado | English recomendado |
-|---|---|---|
-| Carbón | Carbón | Coal |
-| Mineral de cobre | Mineral de cobre | Copper ore |
-| Mineral de hierro | Mineral de hierro | Iron ore |
-| Piedra | Piedra | Stone |
+1. **Depósito geológico:** formación o zona del subsuelo en la que se concentra uno o varios materiales.
+2. **Bloque voxel:** celda individual del mundo que representa roca o material mineralizado y conserva su reserva interna según D-021.
+3. **Recurso extraído:** material que sale del bloque y entra al inventario, al almacenamiento de salida o a una cinta.
+4. **Material procesado o componente:** resultado de fundición, refinado o fabricación, por ejemplo lingote o placa.
 
-Los seis nombres de recursos de D-070 están aprobados. Otros nombres y materiales de la tabla ampliada siguen siendo candidatos. El nombre de la celda voxel y el del objeto extraído deben poder diferenciarse en descripciones, documentación e IDs aunque la UI use un nombre corto cuando el contexto sea inequívoco.
+Ejemplo: un depósito de hierro contiene bloques de mineral de hierro; cada bloque tiene una reserva interna; al extraerlo, genera Mineral de hierro; la fundición produce Lingote de hierro; una receta posterior puede convertirlo en Placa de hierro.
 
-### Estado de R-019
+### 9.1.3 Terminología geológica propuesta por R-020 — pendiente
 
-R-019 está **aprobada parcialmente por D-070**: se aceptaron los nombres Mineral de hierro, Mineral de cobre, Carbón, Roca común, Piedra y Madera. También se corrigieron las etiquetas visibles actuales de las celdas de roca común y carbón, conservando sus claves técnicas. La parte geológica de R-019 sigue pendiente: D-046 mantiene «veta» con el alcance histórico que aprobó el propietario. La propuesta de usar «Depósito mineral» como término general y reservar «veta» y «manto» para morfologías concretas requiere una decisión posterior.
+| Concepto | Español propuesto | English propuesto | Alcance |
+|---|---|---|---|
+| Término general | Depósito mineral | Mineral deposit | Cuerpo/zona geológica que contiene mineralización; puede ser masivo, diseminado, lenticular, estratiforme o una veta. |
+| Morfología alargada relacionada con fracturas | Veta mineral | Mineral vein | Un subtipo de depósito, no un sinónimo de todos los depósitos. |
+| Formación tabular o estratiforme de carbón | Manto de carbón | Coal seam / coal bed | Capa de carbón alojada entre estratos; no se llamará veta si su geometría es estratiforme. |
+| Parte expuesta en la superficie | Afloramiento | Outcrop | Porción de una unidad o cuerpo geológico que aparece en superficie. |
+| Concentración geológica conocida o estimada | Recurso mineral | Mineral resource | Material natural cuya ubicación, cantidad o calidad se conoce o estima con distintos grados de certeza. |
+| Cantidad recuperable bajo criterios definidos | Reserva mineral | Mineral reserve | Parte del recurso que puede recuperarse según las condiciones técnicas y económicas establecidas. |
+
+**Compatibilidad con D-046:** el GDD aprobado usa actualmente «veta» para el cuerpo geológico tridimensional completo, incluso si se ramifica, cambia de grosor o contiene roca de relleno. La propuesta R-020 recomienda cambiar el término general a «depósito mineral» y reservar «veta» para una morfología concreta. No se debe cambiar D-046, el texto visible, el generador de mundo ni el escáner hasta que el propietario confirme esta aclaración.
+
+### 9.1.4 Recurso, reserva y cantidad accesible en Deepstar Foundry
+
+La terminología profesional distingue recurso mineral y reserva mineral según la certeza geológica y la posibilidad de recuperación. El USGS define las reservas como la parte del recurso que puede extraerse económicamente en el momento de la evaluación; el Servicio Geológico Mexicano también diferencia recursos identificados y reservas recuperables. Estas definiciones no deben copiarse literalmente como un modelo económico en el juego.
+
+Para evitar confusiones, se propone:
+
+- **Recurso:** material geológico presente o estimado en una zona, descubierto o todavía no descubierto.
+- **Reserva interna del bloque:** contador de unidades de material que conserva cada voxel, según D-021. Es una abstracción funcional de juego, no una certificación minera profesional.
+- **Reserva del depósito:** suma de las reservas internas de todos sus bloques mineralizados.
+- **Cantidad accesible:** parte que una máquina concreta puede extraer ahora, teniendo en cuenta profundidad, bloques de cobertura, dureza compatible y alcance.
+- **Cantidad descubierta/estimada:** información que el escáner ha revelado con su nivel de precisión. No equivale necesariamente a la reserva total real.
+
+Esta separación permite que el mundo tenga recursos enterrados, que el escáner revele información gradual y que una perforadora no pueda minar un material demasiado duro aunque todavía exista reserva en ese bloque.
 
 ## 10. Alcance y decisiones pendientes
 
@@ -455,6 +478,8 @@ Todavía no aprobado:
 - U.S. Geological Survey, Silicon Statistics and Information: distingue el elemento silicio del material sílice (SiO₂), que puede existir como cuarzo o cuarcita y sirve de materia prima industrial: https://www.usgs.gov/centers/national-minerals-information-center/silicon-statistics-and-information
 - U.S. Geological Survey, Silica Statistics and Information: clasifica arena/grava silícea, cuarzo de alta pureza y otras formas de sílice industrial: https://www.usgs.gov/centers/national-minerals-information-center/silica-statistics-and-information
 - U.S. Energy Information Administration, «Crude oil, petroleum products, and petroleum»: el petróleo crudo es una mezcla líquida de hidrocarburos; los productos petrolíferos resultan de su procesamiento: https://www.eia.gov/tools/faqs/faq.php?id=40&t=9
+- U.S. Geological Survey, From Maybe to Mineable: terms to describe mineral resources and reserves (agosto de 2026): distingue recursos no descubiertos, recursos identificados con distintos grados de certeza y reservas recuperables: https://www.usgs.gov/media/images/maybe-mineable-terms-describe-mineral-resources-and-reserves
+- U.S. Geological Survey, Glossary of Geologic Terms — Outcrop: parte de una roca que aparece en superficie: https://pubs.usgs.gov/bul/0614/report.pdf
 - U.S. Energy Information Administration, Glossary — Coal: «coal bed» también se denomina «coal seam», base para «manto de carbón» cuando la geometría sea tabular: https://www.eia.gov/TOOLS/GLOSSARY/index.php?id=coal
 - U.S. Geological Survey, Limestone — A Crucial and Versatile Industrial Mineral Commodity: la caliza es roca compuesta principalmente por carbonato de calcio y se usa como materia prima para cemento: https://pubs.usgs.gov/publication/fs20083089
 - National Lime Association, Frequently Asked Questions: la caliza es materia prima; la cal (quicklime/hydrated lime) es un producto manufacturado, no la roca natural: https://www.lime.org/frequently-asked-questions/
