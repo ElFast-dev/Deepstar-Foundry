@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.60.0  
+> **Versión:** 1.61.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -66,7 +66,7 @@ El protagonista es un robot humanoide de **1,85 metros de altura**. Esta dimensi
 
 La partida comienza con una cinemática breve: una cápsula aterriza en el planeta, se abre y el robot humanoide sale de ella. Cuando el robot termina de salir, el control pasa al jugador y comienza la experiencia interactiva. Esta secuencia introduce la premisa sin transformar el juego en una experiencia narrativa.
 
-Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: el **Módulo de minería**, que despliega un taladro compacto al minar, y un módulo para la tala de árboles (D-030, D-032 y D-068). El jugador puede extraer hierro, cobre, carbón y piedra, además de talar árboles, desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
+Al comenzar la partida, el robot ya tiene instalados **dos módulos básicos** en extremidades compatibles: el **Módulo de minería**, que despliega un taladro compacto al minar, y un módulo para la tala de árboles (D-030, D-032 y D-068). El jugador puede extraer Mineral de hierro, Mineral de cobre, Carbón y Roca común, además de talar árboles, desde el primer momento de control; no necesita encontrar, fabricar ni instalar previamente estas primeras capacidades. La mano o extremidad correspondiente se transforma automáticamente al iniciar la tarea compatible y vuelve a su forma humanoide normal al terminar. La asignación exacta de cada módulo a la extremidad izquierda o derecha, su diseño físico y sus mejoras se definirán más adelante.
 
 ### 4.3 Dirección visual — D-063
 
@@ -288,29 +288,29 @@ El cobre tendrá dos usos tempranos complementarios antes de desbloquear la red 
 
 | Etapa de descubrimiento/uso | Recursos | Función propuesta |
 |---|---|---|
-| Base inicial | Mena de hierro, mena de cobre, madera y roca/piedra común | Construcción, mecánica, electrónica básica y combustible inicial. |
+| Base inicial | Mineral de hierro, Mineral de cobre, Madera y Roca común (produce Piedra al extraerse) | Construcción, mecánica, electrónica básica y combustible inicial. |
 | Primera expansión industrial | Carbón, caliza y agua | Combustible y carbono metalúrgico; cemento/concreto; lavado, refrigeración y otros procesos. |
 | Intermedia | Cuarzo/sílice y azufre | Vidrio, óptica, sensores y química industrial. |
 | Avanzada | Hidrocarburos/petróleo, bauxita/aluminio, níquel y otros materiales especiales | Polímeros, lubricantes, combustibles procesados, estructuras ligeras y aleaciones especiales. |
 
 Esta tabla establece una dirección de catálogo, no obliga a implementar todos los candidatos en la versión 1.0.0. Cada recurso debe justificar su lugar mediante una función industrial, una mecánica o una necesidad de progresión.
 
-Los términos «mena de hierro» y «mena de cobre» de la tabla describen la clasificación geológica de los recursos metálicos en este apartado. R-019 propone que la interfaz utilice «Mineral de hierro / Iron ore» y «Mineral de cobre / Copper ore» para mejorar la comprensión general en español latinoamericano; los nombres visibles aún no se han aprobado. El término «Carbón / Coal» se recomienda para el combustible fósil. Esta normalización no modifica las decisiones históricas ni el CSV de 118 claves.
+D-070 aprueba los nombres visibles Mineral de hierro / Iron ore, Mineral de cobre / Copper ore, Carbón / Coal, Roca común / Common rock, Piedra / Stone y Madera / Wood. La distinción es funcional: el bloque del terreno Roca común produce el objeto Piedra; los bloques metálicos entregan Mineral de hierro o Mineral de cobre; el carbón natural entrega Carbón; y los árboles producen Madera. La palabra técnica «mena» puede aparecer en documentación geológica, pero no sustituye los nombres de interfaz aprobados.
 
-#### Nomenclatura de recursos, bloques y materiales — propuesta R-019
+#### Nomenclatura de recursos, bloques y materiales — R-019, aprobada parcialmente por D-070
 
-El catálogo debe distinguir cuatro niveles:
+El catálogo distingue cuatro niveles:
 
 1. **Depósito geológico:** formación tridimensional que contiene recursos y reservas.
 2. **Bloque voxel:** celda del mundo que representa roca común o material mineralizado y conserva la reserva interna prevista por D-021.
-3. **Objeto extraído:** recurso que entra al inventario, buffer o cinta.
+3. **Objeto extraído:** recurso que entra al inventario, almacenamiento de salida o cinta.
 4. **Material procesado o componente:** resultado de fundición, refinado o fabricación.
 
-La propuesta R-019 recomienda «Mineral de hierro / Iron ore» y «Mineral de cobre / Copper ore» como nombres de inventario accesibles; «Carbón / Coal» para el combustible fósil; «Roca común / Common rock» para el bloque de terreno que produce «Piedra / Stone»; y «Madera / Wood» como recurso obtenido de los árboles. Estos términos no se convierten en nombres definitivos hasta que el propietario los apruebe y se actualicen de forma coordinada el glosario, el GDD y las traducciones.
+D-070 aprueba los nombres Mineral de hierro / Iron ore, Mineral de cobre / Copper ore, Carbón / Coal, Roca común / Common rock, Piedra / Stone y Madera / Wood. La Roca común es el bloque de terreno no mineralizado y produce Piedra al extraerse. Mineral de hierro y Mineral de cobre son los recursos metálicos sin procesar. El carbón es un combustible fósil, no una mena metálica. Madera es el recurso vegetal obtenido al talar árboles. Las claves de inventario que aún no tienen una interfaz no se añaden anticipadamente al CSV.
 
 El Servicio Geológico Mexicano distingue recursos metálicos, rocas/minerales industriales y combustibles fósiles; define la mena como el mineral del que se extrae un elemento útil y clasifica el carbón dentro de combustibles fósiles. La RAE/ASALE también define «mena» como el mineral del que se extrae un metal tal y como aparece en el yacimiento. Por claridad de interfaz, la propuesta prefiere «Mineral de hierro/cobre» y reserva «mena» para texto técnico. «Carbón» no debe llamarse «mineral de carbón» en contenido nuevo.
 
-El GDD y D-046 utilizan actualmente «veta» de manera amplia para cuerpos mineralizados tridimensionales. La investigación sugiere usar «depósito mineral» como término general y reservar «veta» para una morfología específica; «manto de carbón» sería más preciso para una formación tabular. Este ajuste no se aplica a la decisión D-046 hasta recibir aprobación expresa.
+R-020 propone utilizar «Depósito mineral / Mineral deposit» como término general para un cuerpo geológico que contiene mineralización; reservar «Veta / Vein» para una geometría alargada relacionada con fracturas; utilizar «Manto / Seam» para una formación tabular de carbón; y «Afloramiento / Outcrop» para la parte expuesta en superficie. D-046 usa actualmente «veta» como término amplio para el cuerpo 3D de recursos. No se reemplaza ese término aprobado ni se cambia la generación de depósitos hasta que el propietario confirme cómo desea reconciliar la nomenclatura.
 
 También deben mantenerse diferenciados:
 - Roca común / piedra extraída.
@@ -321,7 +321,7 @@ También deben mantenerse diferenciados:
 - Caliza / cal / cemento / concreto.
 - Recurso / reserva / veta / depósito / afloramiento.
 
-La propuesta está documentada con fuentes y ejemplos en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. El CSV de 118 claves y las traducciones importadas no se modifican hasta aprobar los nombres y preparar un cambio coordinado con sus pruebas.
+La nomenclatura aprobada está documentada en `docs/TERMINOLOGY_AND_LOCALIZATION.md`. El CSV conserva sus 118 claves e IDs; D-070 solo modifica las etiquetas visibles existentes de la celda de roca común y la celda de carbón, y las pruebas de localización comprueban esos nombres. R-020 permanece como propuesta y no modifica D-046.
 
 
 #### Tamaño de los depósitos y progresión por distancia — decisión D-046
@@ -949,6 +949,14 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.61.0 — 11 de diciembre de 2026
+
+- Se registra D-070 y se aprueban seis nombres de recursos y materiales en español latinoamericano e inglés.
+- Se distingue el bloque Roca común del producto extraído Piedra, y el recurso combustible Carbón de las menas metálicas.
+- Se actualiza el catálogo inicial y la nomenclatura vigente para reflejar D-070.
+- El CSV conserva sus 118 claves e IDs técnicos; se corrigen las etiquetas existentes de roca común y carbón y se amplía su prueba de localización.
+- Se incorpora R-020 como propuesta pendiente para precisar depósito mineral, veta, manto y afloramiento, sin reescribir D-046.
 
 ### Revisión 1.60.0 — 11 de diciembre de 2026
 
