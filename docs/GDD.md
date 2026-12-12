@@ -406,9 +406,9 @@ No se aprobarán placas, barras, engranajes ni otras recetas hasta saber qué m�
 
 ### 7.13.1 Taxonomía de materiales y cadenas industriales — R-021, propuesta
 
-R-021 propone ordenar el catálogo de objetos y materiales por su estado y función industrial. Las categorías son una taxonomía, **no una secuencia obligatoria**: una cadena puede saltarse etapas cuando no aporten una decisión útil.
+R-021 propone ordenar el catálogo en familias funcionales que describen la procedencia y el papel de cada objeto o material. Las familias son una clasificación, **no una secuencia obligatoria**: una cadena puede saltarse etapas cuando no aporten una decisión útil.
 
-| Familia funcional | Categoría | Ejemplos actuales o candidatos | Propósito |
+| Grupo | Familia funcional | Ejemplos actuales o candidatos | Función |
 |---|---|---|---|
 | 1 | Fuentes naturales del mundo | Yacimientos minerales, vetas, mantos, árboles, cuerpos de agua y depósitos de fluidos | Entidades y formaciones que existen en el planeta antes de ser extraídas o recolectadas. No son necesariamente objetos de inventario. |
 | 2 | Recursos extraídos o recolectados | Mineral de hierro, Mineral de cobre, Carbón, Piedra, Madera y, si se incorpora, Agua | Productos que el jugador obtiene del mundo y puede almacenar, transportar o consumir. Los nombres iniciales aprobados se rigen por D-070. |
@@ -1034,6 +1034,13 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.65.0 — 11 de diciembre de 2026
+
+- Se refina la taxonomía R-021 para distinguir fuente natural del mundo, recurso extraído/recolectado, preparación/beneficio opcional, materiales procesados, semielaborados, componentes y equipos.
+- Se aclara que el estado físico, la logística, la energía y los subproductos son atributos o salidas transversales, no etapas obligatorias.
+- Se corrige la propuesta de cemento: la cal es una ruta independiente y el clínker puede quedar abstraído dentro del proceso de cemento.
+- Se afinan candidatos bilingües para cobre, circuitos electrónicos, alambres/cables, barras/varillas, perfiles y níquel. R-021 sigue pendiente de aprobación; no se aprueban materiales ni recetas nuevas.
 
 ### Revisión 1.64.0 — 11 de diciembre de 2026
 
