@@ -384,7 +384,11 @@ func _test_transaction_coordinator(
 	# Recreate the actual VoxelTerrain and VoxelStreamSQLite after the terrain phase
 	# was saved. The pending intent remains in the separate world-state snapshot.
 	terrain.free()
+	seed_reload_terrain = null
 	voxel_tool = null
+	# Release the last explicit reference so the previous SQLite stream closes
+	# before a distinct VoxelStreamSQLite instance opens the same database file.
+	seed_reload_stream = null
 	await process_frame
 	await process_frame
 	var reopened_stream: Resource = _create_sqlite_stream()
