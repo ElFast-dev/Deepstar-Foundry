@@ -191,7 +191,7 @@ Para evitar que el catálogo se convierta en una lista plana, cada recurso deber
 **Reglas adicionales:**
 
 1. No crear un recurso solo para añadir variedad visual. Debe tener una función de progresión, receta, construcción, combustible o exploración.
-2. Separar recurso bruto, producto procesado y componente fabricado. Ejemplo: mena de hierro → lingote de hierro → placa de hierro.
+2. Separar recurso bruto, producto procesado y componente fabricado. Ejemplo: Mineral de hierro → Lingote de hierro → Placa de hierro.
 3. No tratar «cuarzo», «sílice» y «silicio» como nombres alternativos del mismo objeto.
 4. No tratar «bauxita» y «aluminio» como la misma materia: uno es la materia prima y el otro el metal obtenido tras procesos.
 5. No tratar «carbón», «carbón vegetal», «coque» y «carbono» como sinónimos.
