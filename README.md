@@ -34,7 +34,7 @@ D-054 define el arbitraje de carriles; D-055 el desarrollo incremental; D-056 la
 
 **Estado real:** la APK 0.3.4 completó el benchmark físico en SM-A035M (17/17 muestras, deriva +1,02 %, tiempos CPU/GPU disponibles). La 0.3.5 incorporó el menú y los controles personalizables. La 0.3.6 fue probada físicamente: menú, pausa/reanudación, tamaños, posiciones, sensibilidad, restablecimiento, pantalla completa 1600×720 y sistemas principales funcionaron; se identificó que algunos botones importantes quedaban debajo del área desplazable. La 0.3.7 mueve salir, volver, restablecer y TERMINAR Y GUARDAR a una barra inferior fija, dejando desplazable únicamente el contenido. CI Linux y Android ARM64 superadas en run 48860585793; el propietario confirmó que la versión está bien y se cierra su validación física.
 
-**APK Android ARM64 0.4.0 bilingüe:** [Descargar artefacto de GitHub Actions](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48897520489/artifacts/16580512451). Incluye la primera base de localización (118 claves); CI Linux y Android ARM64 superadas. La APK 0.3.7 sigue siendo la última versión aceptada físicamente; la 0.4.0 aún requiere validación en el SM-A035M.
+**APK Android ARM64 0.4.0 bilingüe:** [Descargar artefacto más reciente (D-070)](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48904108942/artifacts/16585885532). Incluye 118 claves, las etiquetas Roca común y Carbón aprobadas por D-070 y pruebas de ambos idiomas. CI Linux y Android ARM64 superadas en run `48904108942`. La APK 0.3.7 sigue siendo la última versión aceptada físicamente; la 0.4.0 aún requiere validación en el SM-A035M.
 
 ## Regla central de desarrollo
 
