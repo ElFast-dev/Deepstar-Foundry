@@ -47,6 +47,27 @@ D-037 aprueba la organización general del catálogo, no la inclusión obligator
 
 No confundir que un recurso exista geológicamente con que el jugador pueda localizarlo, extraerlo, procesarlo o conocerlo desde el comienzo. D-038 establece que los recursos incluidos existen desde la generación. «Primera expansión» describe aquí el ritmo de descubrimiento/experiencia, no un bloqueo tecnológico: el Carbón ya existe en el mundo y el Módulo de minería inicial puede extraerlo si el jugador lo encuentra (D-033, D-038 y D-039).
 
+### 3.1 Evaluación preliminar de prioridad y función
+
+La siguiente evaluación no incorpora recursos al juego ni modifica D-037. Sirve para decidir qué candidatos merecen ocupar espacio en la progresión cuando se diseñen las primeras máquinas y recetas.
+
+| Recurso candidato | Prioridad recomendada | Función exclusiva que debe aportar | Riesgo que debe evitarse |
+|---|---|---|---|
+| Mineral de hierro / Iron ore | Esencial, ciclo inicial | Metal base para estructuras y maquinaria mecánica. | Exigir demasiados semielaborados antes de fabricar la primera máquina. |
+| Mineral de cobre / Copper ore | Esencial, ciclo inicial | Electrónica y sensores tempranos antes de la red eléctrica; posteriormente cableado, motores y redes. | Convertirlo en otro metal estructural intercambiable con hierro o exigir una red eléctrica demasiado pronto. |
+| Madera / Wood | Esencial, ciclo inicial | Recurso vegetal, combustible inicial y material recolectable desde el comienzo. | Forzar carbonización o tablones antes de que exista una ventaja funcional. |
+| Piedra / Stone | Esencial como salida básica; función por cerrar | Recurso abundante de la excavación que puede sostener construcción, obra o recetas minerales simples. | Que el jugador acumule grandes excedentes sin almacenamiento, uso o salida razonable. |
+| Carbón / Coal | Expansión temprana por descubrimiento | Combustible fósil y posible insumo para metalurgia posterior; existe desde generación y puede extraerse con el módulo inicial al localizarlo. | Bloquearlo por tecnología o convertirlo en sinónimo de carbón vegetal, coque o carbono. |
+| Caliza / Limestone | Condicional, primera expansión | Materia prima para materiales de construcción o procesos concretos. | Añadir cal, clínker y cemento como tres ítems obligatorios si uno o dos productos bastan para el gameplay. |
+| Agua / Water | Condicional, primera expansión | Fluido de proceso, refrigeración, mezcla o tratamiento cuando se implemente una cadena que lo necesite. | Tratar el agua como un objeto sólido normal en cintas sin decidir contenedores o tuberías. |
+| Cuarzo / Quartz | Condicional, etapa intermedia | Materia prima para vidrio u otras aplicaciones silíceas. | Confundirlo con sílice genérica o exigir producción de silicio para fabricar vidrio. |
+| Azufre / Sulfur | Posponer hasta definir química | Reactivo con función concreta en tratamiento, productos químicos o baterías, si esas ramas entran en el juego. | Añadir ácido, recipientes y reacciones sin consumidores identificados. |
+| Petróleo crudo / Crude oil | Avanzada | Familia de productos líquidos/gaseosos: combustibles preparados, lubricantes o polímeros, con decisiones reales de refinado. | Crear una refinería compleja si no existe aún transporte de fluidos ni demanda para varios productos. |
+| Bauxita / Bauxite | Avanzada y condicional | Fuente de aluminio si el juego diferencia masa, resistencia, conductividad, corrosión o coste de estructuras ligeras. | Añadir una cadena larga de alúmina/aluminio sin que el material resuelva algo que el hierro no pueda. |
+| Mineral de níquel / Nickel ore | Posponer hasta existir un uso exclusivo | Níquel metálico para aleaciones resistentes a calor/corrosión o una aplicación especializada. | Duplicar el rol del hierro o del aluminio sin una propiedad o receta que lo justifique. |
+
+**Lectura de la matriz:** el núcleo firme es hierro, cobre, madera y piedra; el carbón es un recurso de expansión por descubrimiento, no por aparición tardía en el mundo. Caliza y agua pueden justificar la primera ampliación si el jugador necesita materiales de construcción o fluidos. Cuarzo, azufre, petróleo, bauxita y níquel deben entrar únicamente cuando exista una función tecnológica o industrial demostrable. Esta priorización es una recomendación de diseño dentro de R-021, no una nueva aprobación de contenido.
+
 ## 4. Cadenas industriales candidatas
 
 Son rutas para evaluar la utilidad de cada material, no recetas aprobadas ni cantidades/tiempos definitivos. En cada cadena, los nombres de ítems que todavía no figuran en D-068, D-069 o D-070 son candidatos bilingües, no términos canónicos aprobados.
