@@ -423,8 +423,9 @@ Para evitar confusiones, se propone:
 - **Yacimiento mineral:** cuerpo geológico generado en el mundo que contiene una o varias zonas mineralizadas.
 - **Recurso mineral:** cantidad natural identificada o estimada dentro de un yacimiento; el grado de certeza depende de la información geológica disponible.
 - **Reserva mineral (uso geológico/económico):** parte de un recurso recuperable bajo condiciones técnicas y económicas definidas. No se debe presentar como equivalente a todo el contenido geológico.
-- **Reserva interna del bloque (uso de juego):** contador de unidades que conserva cada voxel según D-021. Es una abstracción de jugabilidad, no una certificación minera ni una reserva económica profesional.
-- **Cantidad accesible:** parte que una máquina concreta puede extraer ahora, teniendo en cuenta profundidad, bloques de cobertura, dureza compatible y alcance.
+- **Reserva interna del bloque (uso técnico del juego):** contador de unidades que conserva cada voxel según D-021. Es una abstracción de jugabilidad, no una certificación minera ni una reserva económica profesional.
+- **Contenido restante (etiqueta de interfaz propuesta):** nombre sencillo para mostrar al inspeccionar un bloque cuántas unidades quedan dentro. English: **Remaining contents**. Mantener «reserva interna» para documentación y datos del sistema, no como etiqueta obligatoria para el jugador.
+- **Cantidad accesible:** parte que una máquina concreta puede extraer ahora, teniendo en cuenta profundidad, bloques de cobertura, dureza compatible y alcance. No es lo mismo que el contenido restante de un solo bloque ni que la reserva total del yacimiento.
 - **Cantidad estimada o señalada:** información que el escáner ha revelado con su nivel de precisión. D-047 no permite que el primer sensor muestre coordenadas exactas, profundidad ni reserva; solo una zona/dirección probable e intensidad aproximada de anomalía.
 
 La primera señal del escáner debe llamarse «Anomalía detectada» o «Señal de prospección», no «Yacimiento encontrado». Esto evita afirmar que una señal indirecta confirma un depósito o revela su posición exacta. Las pistas visuales de la superficie se pueden denominar «Indicios geológicos».
