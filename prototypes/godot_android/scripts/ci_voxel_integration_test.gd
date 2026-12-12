@@ -8,6 +8,7 @@ const SAVE_PATH: String = "user://deepstar_ci_persistence.sqlite"
 const VIEW_DISTANCE: int = 16
 const AREA_TO_TEST: AABB = AABB(Vector3(-1, -2, -1), Vector3(3, 4, 3))
 const GROUND_VOXEL: Vector3i = Vector3i(0, -1, 0)
+const METADATA_VOXEL: Vector3i = Vector3i(1, -1, 0)
 const AIR_VOXEL: Vector3i = Vector3i(0, 2, 0)
 
 
@@ -70,7 +71,23 @@ func _run_test() -> void:
 		quit(1)
 		return
 
+	var expected_metadata := {
+		"deepstar": {
+			"resource_id": "iron_ore",
+			"remaining": 17,
+			"cycle_index": 2
+		}
+	}
+	voxel_tool.call("set_voxel_metadata", METADATA_VOXEL, expected_metadata)
+	var metadata_before_save: Variant = voxel_tool.call("get_voxel_metadata", METADATA_VOXEL)
+	if not _metadata_matches(metadata_before_save, expected_metadata):
+		push_error("VoxelTool did not return the metadata immediately after setting it: " + str(metadata_before_save))
+		quit(1)
+		return
+
 	voxel_tool.call("set_voxel", GROUND_VOXEL, 0)
+	# Depleted mineral blocks retain explicit metadata even when their visual voxel is air.
+	voxel_tool.call("set_voxel", METADATA_VOXEL, 0)
 	var edited_value: int = int(voxel_tool.call("get_voxel", GROUND_VOXEL))
 	if edited_value != 0:
 		push_error("VoxelTool failed to excavate the test voxel. Received: " + str(edited_value))
@@ -124,7 +141,16 @@ func _run_test() -> void:
 		quit(1)
 		return
 
-	print("Deepstar Foundry voxel integration test passed: generation, excavation and SQLite persistence.")
+	var reloaded_metadata: Variant = reloaded_tool.call("get_voxel_metadata", METADATA_VOXEL)
+	if not _metadata_matches(reloaded_metadata, expected_metadata):
+		push_error(
+			"Per-voxel metadata did not survive SQLite save/reload after the voxel became air. Received: "
+			+ str(reloaded_metadata)
+		)
+		quit(1)
+		return
+
+	print("Deepstar Foundry voxel integration test passed: generation, excavation, SQLite persistence and metadata on air voxels.")
 	quit(0)
 
 
@@ -249,3 +275,16 @@ func _remove_previous_test_database() -> void:
 	for path in paths:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
+
+
+func _metadata_matches(actual: Variant, expected: Dictionary) -> bool:
+	if typeof(actual) != TYPE_DICTIONARY:
+		return false
+	var actual_dictionary: Dictionary = actual
+	var actual_deepstar: Dictionary = actual_dictionary.get("deepstar", {})
+	var expected_deepstar: Dictionary = expected.get("deepstar", {})
+	return (
+		str(actual_deepstar.get("resource_id", "")) == str(expected_deepstar.get("resource_id", ""))
+		and int(actual_deepstar.get("remaining", -1)) == int(expected_deepstar.get("remaining", -2))
+		and int(actual_deepstar.get("cycle_index", -1)) == int(expected_deepstar.get("cycle_index", -2))
+	)

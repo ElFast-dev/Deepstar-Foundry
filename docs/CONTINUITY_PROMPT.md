@@ -26,7 +26,7 @@ Archivos principales verificados en esta rama:
 
 - `README.md`: estado del proyecto y enlace al mapa maestro.
 - `docs/GDD.md`: versión 1.68.0.
-- `docs/GAMEPLAY_LOOP.md`: versión 1.40.0; las descripciones operativas nuevas usan Yacimiento mineral según D-071 y los nombres de recursos de D-070. Las secciones históricas conservan sus términos anteriores cuando documentan alternativas y decisiones pasadas.
+- `docs/GAMEPLAY_LOOP.md`: versión 1.41.0; las descripciones operativas nuevas usan Yacimiento mineral según D-071 y los nombres de recursos de D-070. Las secciones históricas conservan sus términos anteriores cuando documentan alternativas y decisiones pasadas.
 - `docs/DECISIONS.md`: decisiones confirmadas hasta D-073; D-072 establece calidad antes que cantidad; D-073 aprueba el inventario por ranuras/pilas y recogida parcial; R-021 sigue pendiente de aprobación.
 - `docs/WORKFLOW.md`: reglas para ejecutar un único hito activo; remite el orden y los criterios al mapa maestro.
 - `docs/DEVELOPMENT_ROADMAP.md`: mapa rector de hitos, prioridades, Definition of Ready/Done, alcance y secuencia de implementación.
@@ -214,7 +214,7 @@ Siguen pendientes dispositivo físico, receta, alcance, interfaz, resolución, t
 
 ---
 
-## 8. Decisiones aprobadas y registro canónico — D-001 a D-072
+## 8. Decisiones aprobadas y registro canónico — D-001 a D-073
 
 La fuente completa y autoritativa de las decisiones es `docs/DECISIONS.md`. No mantener aquí una copia abreviada de D-001 a D-059 que pueda quedar desactualizada; consultar ese registro antes de proponer cambios y respetar las decisiones confirmadas.
 
@@ -233,6 +233,7 @@ Decisiones recientes que condicionan directamente el trabajo actual:
 - **D-070:** nombres canónicos de Mineral de hierro / Iron ore, Mineral de cobre / Copper ore, Carbón / Coal, Roca común / Common rock, Piedra / Stone y Madera / Wood.
 - **D-071:** convención geológica y de prospección: Yacimiento mineral, Veta, Manto de carbón, Afloramiento, Indicio geológico, Anomalía de prospección y Contenido restante, con sus nombres ingleses en el glosario.
 - **D-072:** calidad antes que cantidad: cada sistema o contenido debe justificar su valor, complejidad, integración y nivel de calidad.
+- **D-073:** inventario inicial por ranuras y pilas; inserción parcial de lotes y sobrantes recogibles; sin peso ni volumen inicial.
 
 R-021 continúa pendiente de aprobación. Su evaluación preliminar no aprueba recursos, materiales, componentes, máquinas, recetas ni cantidades. D-072 se aplica al evaluar todos esos candidatos.
 
@@ -284,7 +285,7 @@ Los meshes procedurales del robot, árbol y máquina son referencias provisional
 
 ### Hito activo: M1 — recolección manual e inventario persistente
 
-El prototipo elimina el voxel al completar una única barra de progreso y guarda el terreno, pero no entrega objetos al jugador ni dispone de un inventario persistente. También falta aplicar D-021: contenido restante por bloque mineralizado y extracción manual por ciclos/lotes. M1 debe corregir ese comportamiento aprobado, no limitarse a añadir una mochila.
+El prototipo elimina el voxel al completar una única barra de progreso y guarda el terreno, pero no entrega objetos al jugador ni dispone de un inventario persistente. También falta aplicar D-021: contenido restante por bloque mineralizado y extracción manual por ciclos/lotes. M1 debe corregir ese comportamiento aprobado, no limitarse a añadir una mochila. La investigación sobre Voxel Tools `v1.7x` confirma metadata por voxel en el `VoxelBuffer`; CI está probando su persistencia incluso al agotar un bloque y convertirlo en aire.
 
 Objetivo de M1:
 `bloque extraíble → operación de minería → recurso obtenido → inventario → guardado → carga`

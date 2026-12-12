@@ -178,13 +178,18 @@ Esta es la mayor incertidumbre técnica de M1 y debe tratarse como una tarea esp
 - Ese archivo es de preferencias del dispositivo, no un guardado de inventario por partida.
 - La documentación de Voxel Tools indica que `VoxelStreamSQLite` administra un archivo SQLite para datos voxel e instanciación. Los bloques modificados se guardan al descargarse o cuando se invoca `save_modified_blocks()`.
 - La API pública documentada de `VoxelStreamSQLite` expone la ruta de base de datos y parámetros del stream, no una interfaz general para añadir tablas personalizadas.
-- Voxel Tools también ofrece `VoxelTool.get_voxel_metadata()` y `set_voxel_metadata()`: metadatos serializables asociados a un voxel. La documentación indica que se guardan junto a los datos voxel cuando el stream permite persistencia. Es una capacidad técnicamente interesante para el contenido restante de minerales, pero no resuelve por sí sola la operación conjunta con el inventario, y todavía debe comprobarse en la versión fijada `v1.7x`.
+- La versión exacta fijada en el proyecto (`v1.7x`, commit oficial `75d3c6d996ed2331c80edcd8c3ebc947afc0f041`) implementa `get_voxel_metadata()` y `set_voxel_metadata()` en `VoxelToolTerrain`. El código del tag llama al almacenamiento del terreno, marca el área como editada y guarda metadatos `Variant` dentro de `VoxelBuffer`.
+- El `VoxelBlockSerializer` del mismo tag serializa los metadatos por voxel junto con los canales del bloque; `VoxelStreamSQLite` usa ese serializador al guardar los bloques voxel. Esto permite asociar el contenido restante de un mineral al propio voxel y mantener esa información incluso si el tipo del voxel cambia a aire, siempre que la prueba de integración lo confirme.
+- La CI se amplía para escribir metadatos con `resource_id`, `remaining` y `cycle_index`, convertir el voxel a aire, guardar, recargar y verificar que la metadata continúa intacta. Hasta que esa prueba pase, se trata como una capacidad confirmada en el código fuente, pero no como una integración probada en el juego.
 - `VoxelTerrain.save_modified_blocks()` realiza el guardado en segundo plano y devuelve un `VoxelSaveCompletionTracker`; hay que comprobar `is_complete()` y `is_aborted()` antes de considerar durable una modificación del terreno.
 
 Referencias:
 - [Voxel Tools — Streams](https://voxel-tools.readthedocs.io/en/latest/streams/)
 - [Voxel Tools — VoxelStreamSQLite API](https://voxel-tools.readthedocs.io/en/latest/api/VoxelStreamSQLite/)
 - [Voxel Tools — VoxelTool metadata](https://voxel-tools.readthedocs.io/en/latest/api/VoxelTool/)
+- [Voxel Tools v1.7x — implementación oficial de VoxelToolTerrain](https://github.com/Zylann/godot_voxel/blob/v1.7x/edition/voxel_tool_terrain.cpp)
+- [Voxel Tools v1.7x — serializador de bloques](https://github.com/Zylann/godot_voxel/blob/v1.7x/streams/voxel_block_serializer.cpp)
+- [Voxel Tools v1.7x — stream SQLite](https://github.com/Zylann/godot_voxel/blob/v1.7x/streams/sqlite/voxel_stream_sqlite.cpp)
 - [Voxel Tools — VoxelSaveCompletionTracker](https://voxel-tools.readthedocs.io/en/latest/api/VoxelSaveCompletionTracker/)
 - [Godot — Guardar partidas](https://docs.godotengine.org/es/4.x/tutorials/io/saving_games.html)
 
@@ -192,26 +197,33 @@ Referencias:
 
 1. No guardar el inventario en `deepstar_settings.cfg`: las preferencias y el progreso de partida tienen ciclos de vida distintos.
 2. No escribir tablas propias directamente en `deepstar_prototype_world.sqlite`: la base pertenece a `VoxelStreamSQLite`, cuyo esquema y conexiones son administrados por Voxel Tools.
-3. Mantener un archivo de estado de partida separado y versionado, asociado al mismo mundo/slot. Debe incluir inventario, contenido restante de bloques minados y recogibles del mundo en una misma instantánea lógica.
-4. La instantánea de partida será la fuente de verdad para el estado lógico de minería e inventario. La geometría del terreno persistida por Voxel Tools se reconciliará con ese estado al cargar regiones. Así, una interrupción después de guardar la partida pero antes de guardar el cambio visual del voxel no restaura un recurso ya agotado ni duplica su lote.
-5. Evaluar dos copias alternas de guardado con número de generación y verificación de integridad; escribir y verificar la copia nueva antes de reemplazar la antigua. No asumir que `FileAccess.flush()` o un renombrado proporcionan atomicidad universal sin prueba en Android.
-6. Todo guardado debe incluir versión de esquema, validación y una política de recuperación si una copia está truncada o corrupta.
-7. No guardar solo en memoria ni confiar únicamente en el temporizador de 20 segundos.
-8. La implementación debe comprobar interrupciones durante la operación de minería, guardado, salida y carga.
+3. Mantener un archivo de estado de partida separado y versionado, asociado al mismo mundo/slot. Debe incluir inventario, objetos recogibles y una operación de minería pendiente cuando exista. No copiar el contenido restante de cada voxel al archivo auxiliar si puede guardarse de forma fiable como metadato del propio voxel.
+4. Utilizar metadatos `VoxelToolTerrain` para guardar por voxel `resource_id`, `remaining`, `cycle_index` y versión del formato. La metadata se guarda con el bloque SQLite; el tipo visual del voxel puede convertirse en aire al agotarse, conservando un registro de agotamiento. Su uso en producción depende de que pase la prueba de CI que verifica metadata tras guardar y recargar un voxel de aire.
+5. Mantener un archivo auxiliar como fuente de verdad de inventario, recogibles y transacciones de extracción pendientes. Para evitar perder el recurso o duplicar el lote entre dos archivos no atómicos, utilizar un protocolo write-ahead:
+   - **Preparar:** escribir y verificar en el estado auxiliar una intención con ID único, coordenada, ID del recurso, ciclo, nuevo contenido restante, objeto/lote resultante y destino provisional (inventario o recogible). Todavía no cambiar el terreno ni conceder el lote.
+   - **Aplicar terreno:** escribir la nueva metadata del voxel y ponerlo en aire si su contenido llega a cero; llamar a `save_modified_blocks()` y esperar a que su `VoxelSaveCompletionTracker` termine sin aborto.
+   - **Confirmar recompensa:** guardar una nueva generación auxiliar que aplica exactamente una vez el lote al inventario o crea/actualiza el recogible, y elimina la intención pendiente en la misma instantánea.
+   - **Recuperar:** si se cierra la aplicación entre preparación y confirmación, la intención sigue en el estado anterior. Al cargar, aplicar de forma idempotente el mismo valor final de metadata/voxel y después confirmar la recompensa una sola vez.
+6. Utilizar dos copias alternas de estado auxiliar con versión de esquema, número de generación y SHA-256. Escribir y verificar la copia nueva antes de considerar confirmada la instantánea; conservar siempre la última copia válida. No asumir que `FileAccess.flush()` o un renombrado proporcionan atomicidad universal sin prueba en Android.
+7. No escribir tablas propias directamente en `deepstar_prototype_world.sqlite`: su esquema y conexiones pertenecen a `VoxelStreamSQLite`.
+8. No guardar solo en memoria ni confiar únicamente en el temporizador de 20 segundos. Toda transacción debe soportar cierre durante extracción, guardado, salida y carga.
 
 ### Prueba técnica obligatoria antes de fijar el formato final
 
 La extracción modifica el terreno y añade recursos al inventario. Si se guardan en sistemas distintos, una interrupción entre ambas escrituras podría hacer desaparecer el bloque sin entregar el objeto, o entregar el objeto y conservar el bloque.
 
-La recomendación actual es un archivo de estado auxiliar versionado, separado del SQLite de Voxel Tools, que sea fuente de verdad para inventario, reservas y recogibles. La operación de minería se confirma primero en una instantánea íntegra de ese estado; después se actualiza la geometría voxel. Si la aplicación se interrumpe entre ambas cosas, el sistema reconstruirá la geometría del terreno desde el estado guardado al cargar la región. El guardado deberá usar copias alternas, número de generación y verificación de integridad, y comprobar en Android qué garantías reales ofrece el sistema de archivos.
+La recomendación es usar **metadata del propio voxel para el contenido restante** y un estado auxiliar versionado para inventario, recogibles y transacciones pendientes. Un ciclo se confirma mediante el protocolo write-ahead anterior: primero se guarda una intención durable, después se aplica y guarda el nuevo estado voxel, finalmente se actualiza el inventario/recogible y se elimina la intención en una misma nueva instantánea auxiliar. Al recuperar, repetir la operación de terreno debe ser idempotente y la recompensa debe finalizarse exactamente una vez.
 
-La implementación aún debe demostrar mediante pruebas de interrupción que:
-- Un ciclo que se guardó en el estado de partida no vuelve a concederse.
-- Un ciclo cuyo estado no llegó a guardarse no modifica de forma permanente el terreno ni concede objetos.
-- Los bloques agotados vuelven a mostrarse como aire aunque el stream SQLite conserve una geometría anterior por un cierre inesperado.
-- Inventario y recogibles se restauran exactamente una vez.
+La CI está extendiéndose para probar por separado que Voxel Tools `v1.7x` guarda metadata con `resource_id`, `remaining` y `cycle_index` incluso después de convertir el tipo de voxel en aire. La prueba técnica de copias alternas del archivo auxiliar está en `world_state_store.gd`; su integración con el protocolo de minería todavía no está implementada.
 
-No escribir en el archivo SQLite de Voxel Tools ni confiar en que dos archivos independientes se actualicen de manera atómica.
+Antes de conectar este diseño al juego real, se debe comprobar:
+- La metadata del voxel sobrevive a guardar, descargar y recargar el bloque, incluso cuando el tipo es aire.
+- Un guardado abortado no permite conceder la recompensa.
+- Un cierre entre cada fase recupera la misma cantidad y no duplica ni pierde objetos.
+- Dos o más guardados consecutivos no sobrescriben una copia válida con una incompleta.
+- Los recogibles que forman parte del progreso del mundo persisten de forma coherente.
+
+No escribir tablas propias ni datos arbitrarios directamente en el SQLite de Voxel Tools.
 
 Godot documenta JSON como una opción legible para estados sencillos y serialización binaria mediante `FileAccess.store_var/get_var` para estructuras más complejas; ello no resuelve por sí solo la consistencia con el archivo de terreno. La elección del formato debe seguir la prueba técnica, no precederla.
 
@@ -300,7 +312,7 @@ La parte que no debe improvisarse es la persistencia: el terreno ya tiene su pro
 Esta decisión no aprueba valores numéricos, cantidad de ranuras, máximos de pila, recetas, componentes nuevos ni ningún otro contenido del catálogo.
 
 
-### Prueba técnica ya incorporada a CI
+### Pruebas técnicas incorporadas a CI
 
 Se incorpora `scripts/world_state_store.gd` como una primera base reutilizable para guardar el estado por mundo en dos copias alternas. Cada copia contiene una instantánea JSON con versión de esquema, generación, ID del mundo y estado, dentro de una envoltura SHA-256.
 
@@ -312,4 +324,4 @@ La prueba `scripts/ci_world_state_store_test.gd` comprueba:
 - posibilidad de guardar una nueva generación tras recuperar;
 - rechazo de un archivo perteneciente a otro mundo.
 
-La prueba no demuestra todavía la consistencia completa entre la minería, Voxel Tools y el inventario, ni sustituye los ensayos en Android. Es únicamente la base del almacenamiento auxiliar; la integración y la recuperación de geometría siguen pendientes.
+La prueba del almacén auxiliar no demuestra todavía la consistencia completa entre la minería, Voxel Tools y el inventario, ni sustituye los ensayos en Android. La prueba de integración voxel/SQLite se amplía para verificar metadata en un bloque agotado. Ambas son pruebas de infraestructura; la integración transaccional de M1 sigue pendiente.

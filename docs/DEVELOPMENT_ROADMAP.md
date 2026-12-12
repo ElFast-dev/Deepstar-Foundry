@@ -100,10 +100,10 @@ No se trata de crear de una vez la mochila definitiva con todos sus menús y mej
 
 **Subentregas internas, en este orden:**
 - **M1-A — Contrato de recursos, objetos e inventario:** IDs estables, mapeo bloque→producto, contenido restante y ciclos/lotes D-021, cantidad de Piedra según D-045 y aplicación D-073. Modelo de ranuras/pilas y recogida parcial ya aprobado; cantidades y capacidad siguen abiertas.
-- **M1-A2 — Contrato de guardado y recuperación:** estado de partida separado, fuentes de verdad, reconciliación de terreno, instantáneas y protección frente a interrupciones.
+- **M1-A2 — Contrato de guardado y recuperación:** metadata por voxel para reservas (si pasa la prueba SQLite), archivo auxiliar para inventario/recogibles y protocolo write-ahead para cada ciclo de extracción.
 - **M1-B — Modelo de datos:** catálogo de objetos e inventario independientes de la interfaz; API para añadir, retirar y consultar lotes.
 - **M1-C — Integración de minería:** extracción repetible por ciclos, consumo del contenido restante, bloque agotado, concesión idempotente y recogibles del mundo.
-- **M1-D — Persistencia:** implementar el contrato aprobado en M1-A2 y validar guardado/carga coherente de reservas, inventario, recogibles y terreno; recuperación ante interrupciones.
+- **M1-D — Persistencia:** implementar el contrato de M1-A2 y validar metadata por voxel, inventario, recogibles, journal de extracción y recuperación frente a interrupciones en cada fase.
 - **M1-E — Interfaz y localización:** visualización mínima utilizable, textos bilingües y estados claros.
 - **M1-F — Verificación:** pruebas CI, exportación Android y aceptación de las interacciones en el dispositivo objetivo.
 
