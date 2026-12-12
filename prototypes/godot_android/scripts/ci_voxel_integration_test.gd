@@ -330,6 +330,13 @@ func _test_transaction_coordinator(
 		coordinator.free()
 		return false
 
+	# Distinguish an in-memory sibling metadata loss from a SQLite reload loss.
+	var sibling_metadata_after_apply: Variant = voxel_tool.call("get_voxel_metadata", depleted_position)
+	if not _metadata_matches(sibling_metadata_after_apply, {"deepstar": depleted_before}):
+		push_error("Updating the first voxel removed sibling metadata in the live VoxelBuffer before closing Terrain. Metadata=%s" % str(sibling_metadata_after_apply))
+		coordinator.free()
+		return false
+
 	# Recreate the actual VoxelTerrain and VoxelStreamSQLite after the terrain phase
 	# was saved. The pending intent remains in the separate world-state snapshot.
 	terrain.free()
