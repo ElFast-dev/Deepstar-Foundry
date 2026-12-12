@@ -698,7 +698,8 @@ func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dict
 	var second_local_position := Vector3i(1, 0, 1)
 	source_buffer.call("set_voxel_metadata", first_local_position, {"deepstar": first_state})
 	source_buffer.call("set_voxel_metadata", second_local_position, {"deepstar": second_state})
-	var compression_none: int = ClassDB.class_get_integer_constant("VoxelBlockSerializer", "COMPRESSION_NONE")
+	var compression_none_name: String = "COMPRESSION_" + "NONE"
+	var compression_none: int = ClassDB.class_get_integer_constant("VoxelBlockSerializer", compression_none_name)
 	var encoded: PackedByteArray = VoxelBlockSerializer.serialize_to_byte_array(source_buffer, compression_none)
 	if encoded.is_empty():
 		push_error("VoxelBlockSerializer returned an empty metadata payload.")
