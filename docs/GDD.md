@@ -1,6 +1,6 @@
 # Deepstar Foundry — Game Design Document
 
-> **Versión:** 1.63.0  
+> **Versión:** 1.64.0  
 > **Estado:** GDD vivo; visión global y sistemas principales definidos progresivamente mediante prototipos y pruebas  
 > **Plataforma de lanzamiento:** Android  
 > **Nombre del proyecto:** Deepstar Foundry  
@@ -183,16 +183,16 @@ El escáner debe integrarse en esta progresión y convertirse gradualmente en un
 
 ### 7.4 Modelo combinado de minerales y minería — decisiones D-018 a D-021
 
-Los minerales aparecen físicamente como bloques voxel que forman vetas o agrupaciones dentro de la roca. Cada bloque mineral posee una reserva interna. La cantidad de 100 unidades se ha utilizado como ejemplo conceptual, pero no es un valor de balance aprobado.
+Los recursos minerales aparecen físicamente como bloques voxel que forman parte de yacimientos minerales dentro de la roca. Cada bloque mineralizado posee una reserva interna. La morfología concreta puede ser una veta, una formación estratiforme u otra geometría geológica. La cantidad de 100 unidades se ha utilizado como ejemplo conceptual, pero no es un valor de balance aprobado.
 
 - **Extracción manual:** el jugador extrae recursos por ciclos o lotes mientras mantiene la acción de minería. No se exige que cada toque extraiga exactamente una unidad.
 - **Extracción industrial:** las perforadoras y máquinas mineras trabajan continuamente y extraen a una tasa superior, pudiendo procesar bloques sucesivos o varios bloques según su diseño.
 - **Agotamiento:** cuando la reserva de un bloque llega a cero, el bloque mineral desaparece y deja espacio excavado (aire); no se convierte automáticamente en roca normal.
 - **Permanencia:** el bloque agotado no reaparece ni regenera su reserva. El cambio debe conservarse al guardar/cargar la partida y al descargar/recargar regiones.
-- **Veta:** la reserva agregada de una veta es la suma de las reservas de sus bloques; al agotarse los bloques, disminuye la reserva disponible.
+- **Yacimiento mineral:** su reserva agregada es la suma de las reservas internas de sus bloques mineralizados; al agotarse los bloques, disminuye la cantidad disponible. Una veta es una posible morfología específica del yacimiento.
 - **Excavación industrial:** las máquinas modifican físicamente el terreno voxel por etapas, agrupando modificaciones para limitar el coste de actualizar mallas y colisiones. El rendimiento debe validarse en Android.
 
-La reserva por bloque, la reserva agregada de la veta y el rendimiento de la mina son escalas relacionadas, pero distintas. La unidad de presentación de reservas grandes (unidades abstractas, kg o toneladas), las cantidades, las tasas, la pureza y el balance quedan pendientes.
+El contenido restante por bloque, la reserva agregada del yacimiento y el rendimiento de la mina son escalas relacionadas, pero distintas. La unidad de presentación de reservas grandes (unidades abstractas, kg o toneladas), las cantidades, las tasas, la pureza y el balance quedan pendientes.
 
 Fuentes de referencia:
 - Minecraft — https://minecraft.wiki/w/Ores
@@ -349,8 +349,8 @@ D-046 establece un gradiente radial **probabilístico y gradual** medido horizon
 
 - La zona inicial debe contener suficientes recursos pequeños y medianos de hierro y cobre, además de piedra y madera disponibles, para que el jugador pueda completar la primera fundición y perforadora sin emprender una expedición extensa.
 - A mayor distancia, aumenta la reserva total esperada y la probabilidad de encontrar formaciones grandes.
-- No se garantiza que cada veta más lejana sea mayor que la anterior. Seguirán apareciendo depósitos pequeños en regiones remotas y, ocasionalmente, depósitos grandes relativamente cerca.
-- Los depósitos siguen una distribución determinista basada en la semilla y las coordenadas del mundo (D-038). El gradiente se aplica desde la generación; no hace aparecer vetas nuevas por progreso.
+- No se garantiza que cada yacimiento más lejano sea mayor que el anterior. Seguirán apareciendo depósitos pequeños en regiones remotas y, ocasionalmente, depósitos grandes relativamente cerca.
+- Los depósitos siguen una distribución determinista basada en la semilla y las coordenadas del mundo (D-038). El gradiente se aplica desde la generación; no genera yacimientos minerales nuevos por progreso.
 - La frecuencia de depósitos, el volumen del cuerpo y la reserva de cada bloque son parámetros de generación distintos. No deben crecer todos automáticamente al mismo ritmo.
 
 **Qué aporta cada referente**
@@ -371,10 +371,10 @@ Referencias:
 
 **Los recursos no aparecen cuando el jugador desbloquea una tecnología.** Los depósitos minerales y recursos aprobados para el planeta forman parte de su distribución geológica determinada desde la generación de la partida (D-038).
 
-- Las vetas de hierro, cobre, carbón y otros minerales tienen ubicaciones establecidas por las reglas de generación del planeta.
+- Los yacimientos de hierro, cobre, carbón y otros recursos tienen ubicaciones establecidas por las reglas de generación del planeta.
 - Un recurso puede estar enterrado, cubierto por roca, en otra región, en una capa profunda o en una zona difícil de alcanzar. Que el jugador no lo haya descubierto no significa que no exista.
 - El recurso se vuelve visible cuando el jugador expone el depósito mediante exploración o excavación, o cuando un sistema de información/escáner permite localizarlo.
-- Los desbloqueos tecnológicos pueden mejorar la información del escáner, revelar datos de composición o pureza, aumentar el alcance, permitir llegar a nuevas zonas o hacer viable el procesamiento industrial. **Nunca crean una veta que antes no existía.**
+- Los desbloqueos tecnológicos pueden mejorar la información del escáner, revelar datos de composición o pureza, aumentar el alcance, permitir llegar a nuevas zonas o hacer viable el procesamiento industrial. **Nunca crean un yacimiento que antes no existía.**
 - Si el mundo utiliza generación de regiones bajo demanda para ahorrar memoria, la ubicación de sus recursos debe derivarse de forma determinista de los parámetros y la semilla del mundo. Al visitar una región por primera vez se calcula su contenido previsto; no se genera un depósito como recompensa de una tecnología.
 - Los cambios que realice el jugador —bloques agotados, túneles y excavaciones— deben persistir, de acuerdo con la decisión D-021.
 
@@ -382,7 +382,7 @@ Por tanto, “descubrimiento progresivo” significa que el jugador conoce, loca
 
 #### Distribución espacial y acceso
 
-La propuesta es que hierro, cobre, madera y piedra sean localizables en la región inicial o en sus alrededores. El carbón y otros recursos también existirán desde el principio, pero podrán encontrarse en zonas más alejadas, vetas enterradas o capas geológicas diferentes. La geografía debe ofrecer indicios físicos —formaciones rocosas, afloramientos, coloración, cuevas y otros— para que la exploración tenga valor además del escáner.
+La propuesta es que hierro, cobre, madera y piedra sean localizables en la región inicial o en sus alrededores. El carbón y otros recursos también existirán desde el principio, pero podrán encontrarse en zonas más alejadas, yacimientos enterrados o mantos/capas geológicas diferentes. La geografía debe ofrecer indicios físicos —formaciones rocosas, afloramientos, coloración, cuevas y otros— para que la exploración tenga valor además del escáner.
 
 No se debe garantizar que el jugador vea todos los recursos al salir de la cápsula: los depósitos enterrados o lejanos no son visibles desde la superficie. Pero su presencia y ubicación potencial ya forman parte de la geología del planeta.
 
@@ -406,20 +406,82 @@ No se aprobarán placas, barras, engranajes ni otras recetas hasta saber qué m�
 
 ### 7.13.1 Taxonomía de materiales y cadenas industriales — R-021, propuesta
 
-R-021 propone ordenar el catálogo de objetos y materiales por su estado y función industrial, sin convertir cada etapa de procesamiento en un recurso nuevo:
+R-021 propone ordenar el catálogo de objetos y materiales por su estado y función industrial. Las categorías son una taxonomía, **no una secuencia obligatoria**: una cadena puede saltarse etapas cuando no aporten una decisión útil.
 
-1. **Recursos naturales extraídos:** Mineral de hierro, Mineral de cobre, Carbón, Piedra, Madera y, cuando se incorporen, recursos minerales, rocas industriales y fluidos.
-2. **Productos de preparación o beneficio:** materiales separados, triturados, lavados o concentrados. Solo incorporarlos cuando una decisión de juego justifique esa etapa; no añadir concentrado de hierro/cobre por realismo si no crea una decisión útil.
-3. **Materiales primarios transformados:** Lingote de hierro, Lingote de cobre y otros productos de fundición, refinado o tratamiento térmico.
-4. **Materiales industriales normalizados:** placas, barras, láminas, perfiles, alambres, vidrio, cemento u otros semielaborados. Cada uno debe tener propiedades o usos diferenciados y no ser solo una receta intermedia obligatoria.
-5. **Componentes fabricados:** engranajes, cables, bobinas, circuitos, motores, carcasas, mecanismos y piezas especializadas.
-6. **Conjuntos y sistemas:** módulos, unidades de control, equipos, máquinas e infraestructura terminada.
+| Nivel funcional | Categoría | Ejemplos actuales o candidatos | Propósito |
+|---|---|---|---|
+| 1 | Recursos naturales extraídos | Mineral de hierro, Mineral de cobre, Carbón, Piedra, Madera; más adelante rocas industriales y fluidos | Material que el jugador obtiene del planeta. Los seis nombres iniciales están definidos por D-070. |
+| 2 | Productos de preparación o beneficio (opcional) | Material triturado, lavado, separado o concentrado | Mejorar ley/rendimiento, separar ganga o habilitar una ruta alternativa. No se exige por realismo ni para cada mineral. |
+| 3 | Materiales primarios transformados | Lingote de hierro, Lingote de cobre; futuros metales refinados y aleaciones | Salida de fundición, refinado o tratamiento industrial. |
+| 4 | Materiales industriales normalizados | Placas, barras/varillas, alambres/cables, tubos, perfiles, vidrio, cemento | Semielaborados con una forma y función reconocibles. Cada forma debe justificar un uso distinto. |
+| 5 | Componentes fabricados | Engranajes, bobinas, circuitos, motores, carcasas, mecanismos y piezas especializadas | Componentes que combinan materiales normalizados y habilitan máquinas, módulos y dispositivos. |
+| 6 | Conjuntos y sistemas | Módulos del robot, unidades de control, equipos, máquinas e infraestructura | Productos finales que integran componentes y desbloquean capacidades. |
 
-Esta taxonomía es una propuesta de organización, no un catálogo aprobado. R-021 debe evaluar cada candidato por: función concreta, recetas que habilita, máquinas necesarias, etapa de progresión, alternativas, demanda logística, identidad visual, nombre bilingüe y coste de complejidad. No introducir un material si no tiene al menos un uso real y una razón para existir. Tampoco se exige que todas las cadenas atraviesen las seis etapas.
+Los **fluidos y productos químicos** son una familia transversal, no una etapa fija: agua, petróleo crudo, ácidos, soluciones y otros materiales podrán entrar en distintas fases solo cuando exista una necesidad de proceso concreta.
 
-Las distinciones químicas y metalúrgicas deben mantenerse: carbón, carbón vegetal, coque y carbono no son sinónimos; cuarzo, sílice y silicio tampoco; bauxita, alúmina y aluminio son materiales diferentes; caliza, cal, cemento y concreto son etapas/materiales distintos. Las cadenas concretas, composiciones, recetas, cantidades, tiempos y tecnologías siguen pendientes de evaluación.
+#### Convenciones para distinguir objeto, material, bloque y máquina
 
-**Referencias de diseño:** Factorio presenta una progresión legible desde la extracción a la fundición y fabricación; Satisfactory documenta cadenas como minero → fundición → constructor y muestra tasas de entrada/salida, ciclos y proporciones. En metalurgia real, el beneficio mineral separa minerales valiosos de ganga para obtener concentrado antes de procesos posteriores; esa etapa no es universalmente necesaria como mecánica de juego. R-021 debe tomar la claridad de las cadenas, no copiar complejidad industrial sin función jugable.
+- **Bloque voxel:** celda espacial del mundo que ocupa una posición de la cuadrícula de 1 m y puede ser parte del terreno o de una construcción.
+- **Objeto de inventario:** unidad transportable, apilable o consumible en inventario, cinta o almacenamiento. Un lingote, una placa, un alambre o un engranaje son objetos, no bloques voxel por defecto.
+- **Material:** sustancia representada por un objeto o empleada como ingrediente de una receta; puede ser sólido, fluido o combustible.
+- **Componente:** pieza fabricada que cumple una función mecánica, eléctrica, electrónica o estructural.
+- **Máquina o construcción:** entidad colocada en el mundo con una huella definida por la cuadrícula y una geometría visual que puede ocupar uno o varios bloques de altura/anchura. Su aspecto no tiene que ser un cubo perfecto. No se debe convertir cada placa, lingote o componente en una construcción voxel.
+
+Esta separación conserva la lógica del mundo voxel y evita que los nombres de los ítems determinen automáticamente la forma física de las máquinas.
+
+#### Primera cadena industrial: qué está fijado y qué sigue siendo candidato
+
+El GDD ya establece que la primera fundición convierte mineral metálico en lingotes (D-027), que el Horno de piedra utiliza madera como combustible inicial (D-031/D-033/D-034), y que hierro y cobre tienen funciones principales diferentes (D-036/D-040).
+
+| Cadena | Estructura de diseño | Estado |
+|---|---|---|
+| Hierro | Mineral de hierro → fundición → Lingote de hierro → materiales/componentes mecánicos | El paso a lingote está previsto en D-027. Placa, barra/varilla y engranaje son candidatos de R-021; recetas y orden no aprobados. |
+| Cobre | Mineral de cobre → fundición → Lingote de cobre → conductor/componente electrónico → sensor y módulos del robot | El cobre tiene función temprana en sensores y módulos (D-040). Placa, alambre, cable, bobina y circuito son candidatos, no una lista obligatoria. |
+| Madera | Madera → combustible directo de la primera fundición y perforadora | Uso directo inicial aprobado por D-034. Tablones, carbón vegetal o biomasa quedan para etapas posteriores si aportan ventajas reales. |
+| Piedra | Roca común → Piedra → material de construcción o componente | La salida Roca común → Piedra está aprobada por D-045/D-070. Bloques/ladrillos de piedra solo se añadirán si existe una función de construcción específica. |
+| Carbón | Carbón → combustible de expansión; futuros productos de carbono solo si desbloquean una función | El carbón es extraíble desde el comienzo, pero su aprovechamiento industrial es posterior (D-033/D-039). Coque, carbón vegetal y carbono no son equivalentes y no están aprobados como cadena. |
+
+La primera perforadora debe poder construirse antes de que la minería industrial esté operativa y sin recetas circulares. Ningún material candidato de R-021 se debe introducir como requisito del primer ciclo hasta verificar que el jugador puede obtenerlo antes de necesitarlo.
+
+#### Formas de materiales y nomenclatura candidata
+
+- **Placa / Plate:** pieza metálica plana fabricada. «Placa de hierro / Iron plate» y «Placa de cobre / Copper plate» son candidatos para construcción y fabricación; son objetos de inventario, no bloques.
+- **Barra / Bar o varilla / Rod:** pieza sólida alargada. Elegir el nombre según la geometría del modelo. No crear una barra y una varilla como ítems distintos si solo cambia la palabra.
+- **Alambre / Wire:** conductor metálico fino. **Cable / Cable:** conjunto de conductores preparado o aislado. Si el juego no necesita distinguirlos por aspecto, función o receta, usar un solo producto y evitar un paso artificial.
+- **Tubo / Pipe:** pieza hueca para conducir fluidos; no es una barra sólida. Solo incorporarla cuando exista un sistema de fluidos.
+- **Engranaje / Gear:** pieza dentada de transmisión, no sinónimo de mecanismo completo.
+- **Circuito electrónico / Electronic circuit:** componente funcional. «Placa de circuito / Circuit board» será otro término solo si el soporte físico se representa como objeto separado.
+- **Fundición / Smelting:** proceso de extraer/transformar el metal por calor. **Refinado / Refining**, **aleación / Alloying**, **fabricación / Fabrication** y **ensamblaje / Assembly** son procesos diferentes. «Horno» nombra una máquina; «fundición» nombra el proceso o, si el contexto lo requiere, la instalación industrial.
+
+#### Criterio para admitir un nuevo material o componente
+
+Cada candidato debe justificar su presencia en todos estos aspectos antes de aprobarse:
+1. **Función:** qué problema resuelve o qué capacidad habilita.
+2. **Recetas:** qué entradas y salidas utiliza y por qué no puede resolverse con un objeto existente.
+3. **Progresión:** en qué etapa aparece y qué desbloqueo justifica.
+4. **Máquinas:** qué equipo lo produce o consume y por qué necesita una máquina nueva o un proceso distinto.
+5. **Logística:** volumen, apilamiento, almacenamiento, flujo y transporte que introduce.
+6. **Visual:** silueta, materialidad e icono reconocibles respecto a otros ítems.
+7. **Localización:** nombre natural y consistente en español latinoamericano e inglés.
+8. **Complejidad:** coste adicional de inventario, recetas, traducción, pruebas y balance comparado con el beneficio jugable.
+
+Un candidato debe descartarse o fusionarse con otro si su única función es añadir un paso a una receta. Las etapas de trituración, lavado, concentración, refinado, aleación o moldeo solo se incorporarán si crean una elección significativa, una alternativa de rendimiento/consumo, un subproducto útil o un requisito tecnológico justificable.
+
+#### Referentes y alcance
+
+Factorio presenta cadenas básicas legibles como mineral → lingote/placa → componente, y Satisfactory muestra la importancia de tasas de entrada/salida y proporciones entre máquinas. Son precedentes de claridad, no recetas para copiar. La metalurgia real incluye preparación/beneficio para separar mineral útil de ganga, pero no todos los minerales ni todas las rutas necesitan el mismo tratamiento.
+
+Referencias de consulta:
+- Factorio — Iron plate: https://wiki.factorio.com/Iron_plate
+- Factorio — Copper plate: https://wiki.factorio.com/Copper_plate
+- Factorio — Electronic circuit: https://wiki.factorio.com/Electronic_circuit
+- Satisfactory — Production line: https://satisfactory.wiki.gg/wiki/Production_line
+- Satisfactory — Iron Rod (localización española «Barra de hierro»): https://satisfactory.wiki.gg/wiki/Iron_Rod/es
+- Satisfactory — Wire: https://satisfactory.wiki.gg/wiki/Wire
+- Copper Development Association — Product Forms (plate, rod, sheet, tube, wire): https://www.copper.org/resources/suppliers/product_forms.php
+
+**Estado de R-021:** propuesta de taxonomía y criterios de aprobación. No aprueba nuevos minerales, materiales, componentes, recetas, cantidades, tiempos, máquinas ni tecnologías.
+
 
 ### 7.14 Dimensiones del mundo y sistema de coordenadas — decisión D-041
 
@@ -495,7 +557,7 @@ La base natural del primer ciclo se mantiene deliberadamente pequeña:
 - **Piedra común:** se extrae desde el comienzo y puede servir como material de construcción inicial.
 - **Carbón:** el Módulo de minería también puede extraerlo (D-039), pero no es requisito para arrancar la primera cadena; su uso como combustible de expansión llegará después de su descubrimiento y aprovechamiento.
 
-No se añaden nuevos minerales al primer ciclo. Las vetas existen desde la generación del mundo (D-038), aunque el jugador tenga que encontrarlas o exponerlas.
+No se añaden nuevos minerales al primer ciclo. Los yacimientos existen desde la generación del mundo (D-038), aunque el jugador tenga que encontrarlos o exponerlos.
 
 #### Cadena de progresión propuesta
 
@@ -511,14 +573,14 @@ Esta cadena es la estructura de diseño del primer ciclo, no una afirmación de 
 
 #### Geometría de la primera perforadora — decisiones D-044 y D-045
 
-La primera perforadora trabaja en **vertical descendente**. Se instala sobre la vertical de una zona geológica objetivo; la veta puede estar enterrada bajo roca normal y no necesita estar completamente expuesta en la superficie. La cabeza de perforación avanza hacia abajo y modifica físicamente el terreno. Si el objetivo no contiene mena dentro de la profundidad operativa, la perforadora solo habrá extraído roca común; la profundidad máxima y la señal de final de perforación todavía deben especificarse.
+La primera perforadora trabaja en **vertical descendente**. Se instala sobre la vertical de una zona geológica objetivo; el yacimiento puede estar enterrado bajo roca normal y no necesita estar completamente expuesta en la superficie. La cabeza de perforación avanza hacia abajo y modifica físicamente el terreno. Si el objetivo no contiene mena dentro de la profundidad operativa, la perforadora solo habrá extraído roca común; la profundidad máxima y la señal de final de perforación todavía deben especificarse.
 
 
 Consecuencias de diseño:
 
 - La colocación se realiza sobre la vertical de una zona objetivo. Esa zona puede estar indicada por un afloramiento, señales geológicas o el sensor de prospección inicial (D-047), que comunica dirección/zona probable e intensidad aproximada de una anomalía. No se exige que la mena esté expuesta ni se muestran coordenadas, profundidad o reserva exactas; el jugador interpreta la señal y confirma el objetivo mediante la perforación.
 - La máquina no crea un depósito ni convierte roca común en mineral.
-- **Perforación de roca normal — D-045:** la máquina puede retirar roca común/estéril para alcanzar depósitos enterrados. La roca normal extraída produce piedra; los bloques de mena producen el mineral correspondiente. Ambas salidas van al buffer interno. La máquina no convierte roca en mineral ni crea vetas.
+- **Perforación de roca normal — D-045:** la máquina puede retirar roca común/estéril para alcanzar depósitos enterrados. La roca normal extraída produce piedra; los bloques de mena producen el mineral correspondiente. Ambas salidas van al buffer interno. La máquina no convierte roca en mineral ni crea yacimientos.
 - **Objetivo geológico — D-047:** el jugador debe tener un motivo para instalar la perforadora en un punto concreto. Desde el inicio puede interpretar indicios físicos; el primer sensor de cobre añade orientación hacia anomalías probables, sin garantizar que el depósito esté justo en el centro de la señal.
 - Cada bloque mineral agotado desaparece y se convierte en espacio excavado, conservando D-020 y D-021.
 - La excavación forma un pozo vertical cuyo diámetro/huella todavía no está decidido.
@@ -557,7 +619,7 @@ La especificación de estos detalles debe continuar dentro del mismo entregable.
 
 ### 7.16 Prospección y selección de objetivos de perforación — decisión D-047
 
-D-044 y D-045 permiten que la primera perforadora alcance una veta enterrada bajo roca común. Para que esta capacidad sea jugable, el jugador necesita motivos para escoger un punto de perforación; no debe colocar máquinas al azar ni recibir coordenadas perfectas de todos los depósitos desde el comienzo.
+D-044 y D-045 permiten que la primera perforadora alcance un yacimiento enterrado bajo roca común. Para que esta capacidad sea jugable, el jugador necesita motivos para escoger un punto de perforación; no debe colocar máquinas al azar ni recibir coordenadas perfectas de todos los depósitos desde el comienzo.
 
 **Hechos y precedentes de investigación**
 
@@ -578,7 +640,7 @@ La alternativa 3 queda aprobada como D-047. Encaja con D-005, D-006 y D-040: el 
 
 La señal representa una anomalía geológica, no una identificación infalible de mena. En la prospección real, los métodos geofísicos miden propiedades físicas —por ejemplo, magnetismo, conductividad, polarizabilidad o densidad— que pueden señalar contrastes en el subsuelo, pero una anomalía no identifica por sí sola qué roca o mineral la produce. Deepstar Foundry simplificará esos datos para ofrecer una lectura jugable; el tipo de señal y los materiales detectables deberán tener coherencia interna.
 
-El primer sensor no debería garantizar que exista una veta justo en el centro de la anomalía. Podría señalar una zona geológica probable; el jugador tendría que interpretar la señal, elegir dónde perforar y confirmar el hallazgo al excavar. La señal debe derivarse de los datos geológicos generados desde el inicio del mundo (D-038 y D-046), no de vetas creadas al activar el escáner.
+El primer sensor no debe garantizar que exista un yacimiento mineral justo en el centro de la anomalía. Podría señalar una zona geológica probable; el jugador tendría que interpretar la señal, elegir dónde perforar y confirmar el hallazgo al excavar. La señal debe derivarse de los datos geológicos generados desde el inicio del mundo (D-038 y D-046), no de vetas creadas al activar el escáner.
 
 **Estado:** decisión D-047 aprobada por el propietario (opción C) el 10 de diciembre de 2026. La dirección de diseño está cerrada; siguen pendientes el dispositivo físico, su receta, alcance, interfaz, resolución, tipos de señal, precisión cuantitativa y capacidades concretas de las mejoras. Estos detalles se definirán dentro del primer ciclo industrial y no deberán revelar coordenadas, profundidad ni reserva exacta en la etapa inicial.
 
@@ -971,6 +1033,14 @@ Los siguientes juegos son referencias para estudiar decisiones de diseño, forta
 El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, identidad ni implementación.
 
 ## 13. Control de cambios del GDD
+
+### Revisión 1.64.0 — 11 de diciembre de 2026
+
+- Se armonizan los textos descriptivos actuales con D-071: «Yacimiento mineral» es el término general y «Veta» se reserva para una morfología concreta.
+- Se actualiza R-021 con una taxonomía operativa: recursos naturales, preparación opcional, materiales primarios, formas industriales, componentes y conjuntos/sistemas.
+- Se añaden criterios para aceptar materiales nuevos y se distinguen placa, barra/varilla, alambre/cable, tubo, componente y máquina.
+- Se documentan cadenas candidatas del primer ciclo sin aprobar todavía recetas ni cantidades; se protege la ausencia de etapas artificiales y de recetas circulares.
+- Se añaden referencias de Factorio, Satisfactory y Copper Development Association. R-021 sigue pendiente de aprobación.
 
 ### Revisión 1.63.0 — 11 de diciembre de 2026
 
