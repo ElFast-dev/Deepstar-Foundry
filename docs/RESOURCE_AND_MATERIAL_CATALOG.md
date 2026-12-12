@@ -178,17 +178,26 @@ Antes de aprobarlo, documentar: nombre canónico español/inglés; entidad natur
 - GDD 7.7 y D-027: el procesamiento comienza con procesos fáciles de entender; una etapa adicional debe aportar decisión, función o resultado útil.
 - D-036 y D-040: hierro y cobre son los metales principales; el cobre tiene uso temprano en sensores y electrónica antes de la red eléctrica.
 - D-037: catálogo equilibrado y progresivo; los candidatos no son todos obligatorios para 1.0.0.
-- D-070: nombres iniciales aprobados.
-- D-071: convención geológica, prospección y contador de contenido restante.
-- Factorio: referencia de claridad de progresión extracción → fundición → fabricación.
-- Satisfactory: referencia de cadenas y lectura de tasas/ciclos, por ejemplo minero → fundición → constructor.
-- European Commission JRC RMIS: el beneficio mineral puede separar minerales valiosos de ganga y producir concentrado y relaves; es una explicación técnica, no una obligación de añadir esas etapas al juego.
+- D-070 y D-071: nombres iniciales y convención geológica aprobados; R-021 no puede reabrirlos sin una razón y una revisión explícita.
+- Servicio Geológico Mexicano (SGM), **Beneficio y transformación de minerales**: distingue operaciones de preparación y concentración (lavado, trituración, molienda, clasificación y separación de mena/ganga) de los procesos de transformación metalúrgica: https://www.sgm.gob.mx/Web/MuseoVirtual/Aplicaciones_geologicas/Beneficio-y-transformacion--minerales.html
+- SGM, **Yacimientos minerales**: define mena, ganga, cuerpo mineralizado, reservas, recursos y estéril; útil para mantener separadas esas entidades: https://www.sgm.gob.mx/Web/MuseoVirtual/Aplicaciones_geologicas/Yacimientos-minerales.html
+- U.S. Geological Survey (USGS), **Copper Statistics and Information**: describe la ruta habitual de concentración de minerales sulfurados de cobre, fundición y refinación electrolítica, y sus principales usos eléctricos: https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/
+- USGS, **Cement Statistics and Information** y **Bauxite and Alumina Statistics and Information**: respaldan la distinción clínker/cemento y bauxita/alúmina: https://www.usgs.gov/centers/national-minerals-information-center/cement-statistics-and-information ; https://www.usgs.gov/centers/national-minerals-information-center/bauxite-and-alumina-statistics-and-information
+- American Cement Association, **How Cement Is Made** y **Cement & Concrete FAQ**: explica el clínker, su molienda con yeso y la composición del concreto con agua y agregados: https://www.cement.org/cement-concrete/how-cement-is-made/ ; https://www.cement.org/cement-concrete/cement-concrete-faq/
+- USGS, **Silica Statistics and Information** y **Silicon Statistics and Information**: distinguen sílice de silicio metálico y sus diferentes aplicaciones: https://www.usgs.gov/centers/national-minerals-information-center/silica-statistics-and-information ; https://www.usgs.gov/centers/national-minerals-information-center/silicon-statistics-and-information
+- USGS, **Nickel Statistics and Information**: usos del níquel en acero inoxidable, superaleaciones, baterías y otras aplicaciones: https://www.usgs.gov/centers/national-minerals-information-center/nickel-statistics-and-information
+- Satisfactory Wiki, **Tutorial: Production line**: referencia práctica de tasas, división de ingredientes, buffers y cuellos de botella; es un referente de legibilidad y planificación, no una receta que deba copiarse: https://satisfactory.wiki.gg/wiki/Tutorial:Production_line
+- Factorio: referencia de claridad para rutas extracción → procesamiento → fabricación, no una fuente que determine el contenido de Deepstar Foundry: https://www.factorio.com/game/content
 
-Fuentes:
-- https://www.factorio.com/game/content
-- https://satisfactory.wiki.gg/wiki/Tutorial:Production_line
-- https://rmis.jrc.ec.europa.eu/uploads/H-I-L-M_Glossary_2020_09_08.pdf
+## 8. Estado y resultado de la evaluación preliminar
 
-## 8. Estado
+R-021 ha recibido una **evaluación técnica preliminar**, pero sigue pendiente de aprobación del propietario. La recomendación es conservar su enfoque general y refinarlo con estas reglas:
 
-R-021 sigue pendiente de evaluación y aprobación del propietario. Este documento organiza la investigación y los candidatos; no modifica D-037 ni convierte las cadenas de ejemplo en contenido confirmado.
+- Usar las siete familias funcionales de la sección 2, sin convertirlas en una escalera obligatoria.
+- Tratar los estados físicos, los tipos de transporte y la energía como atributos transversales.
+- Mantener preparación/beneficio como ruta opcional y no convertir operaciones intermedias en ítems si no crean una decisión.
+- Corregir la cadena de cemento: la cal no es un paso obligatorio entre caliza y cemento; el clínker es el intermediario propio del cemento Portland y puede quedar abstraído dentro de una máquina.
+- Mantener separados circuito electrónico y placa de circuito impreso; alambre y cable; barra y varilla; mineral de níquel y níquel procesado.
+- Tratar subproductos y residuos como salidas laterales que solo se vuelven objetos cuando tengan una función real.
+
+Esta evaluación **no aprueba** materiales nuevos, recursos, máquinas, recetas, cantidades, tiempos, tecnologías, ni el contenido del catálogo para la versión 1.0.0. No modifica D-037, D-045, D-070 ni D-071.
