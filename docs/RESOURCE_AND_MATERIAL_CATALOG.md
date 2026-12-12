@@ -39,29 +39,29 @@ D-037 aprueba la organización general del catálogo, no la inclusión obligator
 | Primera expansión | Carbón | Coal | Combustible y posible insumo metalúrgico avanzado. |
 | Primera expansión | Caliza | Limestone | Candidata para cal, cemento y materiales de construcción. |
 | Primera expansión | Agua | Water | Fluido de proceso: lavado, refrigeración, vapor u otras funciones justificadas. |
-| Intermedia | Cuarzo | Quartz | Fuente mineral para vidrio/sílice y, si se justifica, química de silicio. |
+| Intermedia | Cuarzo | Quartz | Recurso mineral candidato para materiales silíceos y vidrio; una ruta de silicio elemental sería distinta y más avanzada. |
 | Intermedia | Azufre | Sulfur | Insumo de química industrial si existen procesos que lo necesiten. |
-| Avanzada | Hidrocarburos / petróleo | Hydrocarbons / crude oil | Combustibles procesados, lubricantes y polímeros. |
+| Avanzada | Petróleo crudo | Crude oil | Fluido natural para rutas de combustibles, lubricantes y materias primas petroquímicas. |
 | Avanzada | Bauxita | Bauxite | Fuente mineral para producir alúmina y aluminio. |
-| Avanzada | Níquel | Nickel | Aleaciones o componentes especializados, si existe una necesidad concreta. |
+| Avanzada | Mineral de níquel | Nickel ore | Recurso natural candidato para producir níquel metálico y, si se justifica, aleaciones o componentes especializados. |
 
-No confundir que un recurso exista geológicamente con que el jugador pueda extraerlo, procesarlo o conocerlo desde el comienzo. D-038 establece que los recursos incluidos existen desde la generación; la progresión desbloquea conocimiento, acceso, extracción, procesamiento y transporte.
+No confundir que un recurso exista geológicamente con que el jugador pueda localizarlo, extraerlo, procesarlo o conocerlo desde el comienzo. D-038 establece que los recursos incluidos existen desde la generación. «Primera expansión» describe aquí el ritmo de descubrimiento/experiencia, no un bloqueo tecnológico: el Carbón ya existe en el mundo y el Módulo de minería inicial puede extraerlo si el jugador lo encuentra (D-033, D-038 y D-039).
 
 ## 4. Cadenas industriales candidatas
 
-Son rutas para evaluar la utilidad de cada material, no recetas aprobadas ni cantidades/tiempos definitivos.
+Son rutas para evaluar la utilidad de cada material, no recetas aprobadas ni cantidades/tiempos definitivos. En cada cadena, los nombres de ítems que todavía no figuran en D-068, D-069 o D-070 son candidatos bilingües, no términos canónicos aprobados.
 
 ### 4.1 Hierro
 **Mineral de hierro → Lingote de hierro → formas industriales → componentes mecánicos/estructurales.**
 
-Candidatos: Placa de hierro / Iron plate; Barra de hierro / Iron rod; Perfil de hierro / Iron beam; Engranaje / Gear; Bastidor / Frame.
+Candidatos: Placa de hierro / Iron plate; Barra de hierro / Iron rod; Perfil estructural / Structural profile; Engranaje / Gear; Bastidor / Frame. «Barra de hierro / Iron rod» sigue siendo un solo candidato, no dos formas distintas; su geometría final decidirá si «barra» o «varilla» sería más natural.
 
 Las formas de placa y barra deben habilitar geometrías o funciones diferentes. No crear ambas si todas las recetas las aceptan indistintamente y ninguna decisión depende de su forma.
 
 ### 4.2 Cobre
 **Mineral de cobre → Lingote de cobre → alambre/cable o lámina → componentes eléctricos y electrónicos.**
 
-Candidatos: Alambre de cobre / Copper wire; Cable de cobre / Copper cable; Bobina de cobre / Copper coil; Circuito / Circuit board; Sensor / Sensor.
+Candidatos: Alambre de cobre / Copper wire; Cable de cobre / Copper cable; Bobina / Coil; Circuito electrónico / Electronic circuit; Sensor / Sensor. La Placa de circuito impreso / Printed circuit board (PCB) sería un objeto diferente solo si el juego representa el soporte físico de manera independiente.
 
 El cobre debe tener usos tempranos antes de la red eléctrica, de acuerdo con D-040: el escáner y los módulos del robot justifican esa primera demanda. No convertir automáticamente cada alambre en cable y luego en bobina si la cadena solo añade pasos.
 
@@ -138,7 +138,7 @@ Estas convenciones refinan los nombres candidatos de R-021; no aprueban objetos 
 | Concepto | Español recomendado | English recomendado | Criterio de uso |
 |---|---|---|---|
 | Pieza metálica plana | Placa de hierro / Placa de cobre | Iron plate / Copper plate | Mantener «placa» si es una pieza plana y relativamente rígida; no confundir con una lámina muy delgada. |
-| Pieza metálica alargada | Barra o varilla de hierro | Iron bar / Iron rod | Elegir una sola forma según la geometría del modelo. «Barra» puede ser prismática; «varilla» suele leerse como más delgada o cilíndrica. No crear ambas sin una función distinta. |
+| Pieza metálica alargada | Barra de hierro (provisional) | Iron rod | Nombre de candidato utilizado en el glosario industrial; ajustar a «varilla» si el modelo resulta fino/cilíndrico. No crear ambos objetos sin una función distinta. |
 | Conductor metálico simple | Alambre de cobre | Copper wire | Conductor individual, normalmente sin la protección/aislamiento que caracterizaría un cable terminado. |
 | Conductor preparado | Cable de cobre | Copper cable | Usarlo como objeto separado solo si incorpora aislamiento, cubierta, varios conductores o una función de instalación que el alambre no cumple. |
 | Componente inductivo | Bobina | Coil | La bobina es un devanado de conductor; nombrarla «de cobre» solo si la composición importa al jugador. |
