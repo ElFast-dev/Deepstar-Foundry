@@ -2,8 +2,9 @@
 """Install the pinned Voxel Tools GDExtension release into the prototype project.
 
 The release is resolved through GitHub's API so the script does not guess or
-hard-code an asset download URL. It validates the native libraries needed by
-the Linux CI smoke test and the Android ARM64 export.
+hard-code an asset download URL. It checks the official release digest against
+a pinned SHA-256 and independently hashes the downloaded bytes before
+installing the native libraries needed by Linux CI and Android ARM64 export.
 """
 from __future__ import annotations
 
@@ -71,6 +72,13 @@ def resolve_release_asset() -> tuple[str, str]:
         )
 
     asset = candidates[0]
+    expected_release_digest = f"sha256:{EXPECTED_ARCHIVE_SHA256}"
+    advertised_digest = str(asset.get("digest", "")).lower()
+    if advertised_digest != expected_release_digest:
+        raise RuntimeError(
+            "Voxel Tools release metadata digest does not match the pinned official digest. "
+            f"Expected {expected_release_digest}, received {advertised_digest or '(missing)' }."
+        )
     return str(asset["name"]), str(asset["browser_download_url"])
 
 
