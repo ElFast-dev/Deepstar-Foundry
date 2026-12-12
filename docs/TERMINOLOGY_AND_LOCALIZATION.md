@@ -1,10 +1,10 @@
 # Nomenclatura y localización — Deepstar Foundry
 
-> **Estado:** requisito bilingüe confirmado; ocho términos canónicos aprobados por D-068 y D-069; R-019 documenta una propuesta investigada de nomenclatura de recursos todavía pendiente de aprobación. La base CSV de 118 claves permanece sin cambios.
+> **Estado:** requisito bilingüe confirmado; catorce nombres canónicos iniciales aprobados por D-068, D-069 y D-070. R-019 queda aprobado parcialmente: los seis nombres de recursos están aceptados, mientras que la terminología de morfologías geológicas sigue pendiente. El CSV conserva 118 claves y los IDs técnicos.
 > **Idiomas iniciales:** español latinoamericano y English.
 > **Locales recomendados:** `es-419` y `en`.
 > **Motor:** Godot 4.7.2-stable.
-> **Decisiones relacionadas:** D-066, D-067, D-068 y D-069; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
+> **Decisiones relacionadas:** D-066, D-067, D-068, D-069 y D-070; dirección del proyecto y vocabulario actual en `docs/GDD.md`, `docs/DECISIONS.md` y `docs/LOGISTICS_ARCHITECTURE.md`.
 
 ## 1. Objetivo
 
@@ -67,7 +67,7 @@ La aprobación de un nombre no aprueba automáticamente recetas, dimensiones, ve
 
 ### 4.2 Candidatos recomendados, todavía no aprobados
 
-Los términos de esta tabla son propuestas para mantener una dirección coherente. No deben presentarse como nombres definitivos hasta que el propietario los confirme.
+Los términos no marcados como aprobados son propuestas para mantener una dirección coherente. No deben presentarse como nombres definitivos hasta que el propietario los confirme.
 
 | Concepto | Español latinoamericano propuesto | English propuesto | Observaciones |
 |---|---|---|---|
@@ -75,19 +75,19 @@ Los términos de esta tabla son propuestas para mantener una dirección coherent
 | Versión eléctrica futura de la perforadora | Perforadora minera eléctrica | Electric mining drill | Mantiene la raíz de la familia y cambia la tecnología. |
 | Proceso de convertir minerales metálicos en metal | Fundición | Smelting | Nombre del proceso, no de la máquina. |
 | Categoría general de máquina que realiza fundición | Horno de fundición | Smelter | El nombre de cada horno concreto dependerá de su familia y método. |
-| Recurso de inventario obtenido de bloques de hierro | Mineral de hierro | Iron ore | Recomendación principal para español latinoamericano claro. «Mena de hierro» es una alternativa técnica válida, pero no conviene alternar ambas. Pendiente de aprobación. |
-| Recurso de inventario obtenido de bloques de cobre | Mineral de cobre | Copper ore | Mantener el paralelismo con Mineral de hierro. Pendiente de aprobación. |
-| Recurso geológico y combustible | Carbón | Coal | Recomendación firme: no usar «Mineral de carbón / Coal ore». En el juego el objeto es carbón y puede servir como combustible; no necesita llamarse mineral. Pendiente de aprobación y de actualización coordinada de la clave CSV. |
+| Recurso de inventario obtenido de bloques de hierro | **Mineral de hierro** | **Iron ore** | **Aprobado por D-070.** Usar este término en la interfaz; reservar «mena» para documentación geológica cuando aporte precisión. |
+| Recurso de inventario obtenido de bloques de cobre | **Mineral de cobre** | **Copper ore** | **Aprobado por D-070.** Mantener el paralelismo con Mineral de hierro. |
+| Recurso geológico y combustible | **Carbón** | **Coal** | **Aprobado por D-070.** Recurso fósil combustible; no usar «Mineral de carbón / Coal ore». La etiqueta visible de la celda actual se ha corregido manteniendo el ID técnico. |
 | Bloque voxel mineralizado de hierro | Bloque de mineral de hierro | Iron ore block | Nombre del bloque del mundo. El objeto extraído se llama Mineral de hierro / Iron ore. |
 | Bloque voxel mineralizado de cobre | Bloque de mineral de cobre | Copper ore block | Nombre del bloque del mundo. El objeto extraído se llama Mineral de cobre / Copper ore. |
 | Bloque voxel mineralizado de carbón | Bloque de carbón | Coal block | Nombre provisional del bloque del mundo; el objeto extraído es Carbón / Coal. La forma geológica del depósito no tiene por qué ser un bloque cúbico. |
 | Cuerpo geológico con concentración aprovechable de recursos | Depósito mineral | Mineral deposit | Término general recomendado para el cuerpo 3D que contiene bloques mineralizados y roca encajante. No implica que su forma sea una veta. |
 | Formación tabular o alargada que ocupa fracturas de la roca | Veta mineral / Veta de hierro / Veta de cobre | Mineral vein / Iron vein / Copper vein | Reservar «veta» para esa morfología concreta. No llamar veta a todo depósito 3D ramificado o masivo. |
-| Material rocoso no mineralizado del terreno | Roca común | Common rock | Nombre de material/bloque del mundo; el producto extraído puede ser Piedra / Stone según D-045. |
-| Objeto de inventario obtenido al extraer roca común | Piedra | Stone | Producto de minería según D-045; no debe confundirse con el bloque voxel que se extrae. |
+| Material rocoso no mineralizado del terreno | **Roca común** | **Common rock** | **Aprobado por D-070.** Nombre del bloque del mundo; su extracción produce Piedra / Stone según D-045. |
+| Objeto de inventario obtenido al extraer roca común | **Piedra** | **Stone** | **Aprobado por D-070.** Producto de minería; no confundir con el bloque Roca común / Common rock. La clave de inventario se añadirá cuando exista esa interfaz. |
 | Metal procesado de hierro | Lingote de hierro | Iron ingot | Producto de fundición. |
 | Metal procesado de cobre | Lingote de cobre | Copper ingot | Producto de fundición. |
-| Recurso vegetal que puede servir como combustible | Madera | Wood | Reservar «Tronco de madera / Log» para un objeto que represente un tronco completo, si el juego lo incorpora. |
+| Recurso vegetal que puede servir como combustible | **Madera** | **Wood** | **Aprobado por D-070.** Reservar «Tronco de madera / Log» para un objeto que represente un tronco completo, si el juego lo incorpora. |
 | Pieza modular de una ruta de cinta | Segmento de cinta | Belt segment | Distinguir la pieza construible de la ruta logística completa. |
 | Inventario lógico de productos de una máquina | Almacenamiento de salida | Output storage | En documentación técnica puede llamarse «buffer de salida»; en la interfaz usar el nombre claro para el jugador. |
 | Fuente que alimenta máquinas eléctricas | Red eléctrica | Power grid | No confundir con la red logística o de cintas. |
@@ -99,7 +99,7 @@ Los términos de esta tabla son propuestas para mantener una dirección coherent
 
 ### 4.3 Modelo de nombres para geología, bloques y objetos
 
-Esta sección propone una separación terminológica para que el mundo voxel, la geología y la logística no utilicen la misma palabra para entidades distintas. **Es una recomendación de diseño, no una decisión aprobada ni una autorización para cambiar las traducciones actuales.**
+Esta sección propone una separación terminológica para que el mundo voxel, la geología y la logística no utilicen la misma palabra para entidades distintas. **D-070 aprueba los seis nombres del recurso/objeto que aparecen en su decisión.** Las propuestas «Depósito mineral», «Veta mineral» y «Manto de carbón» siguen siendo propuestas de morfología geológica; no modifican D-046 ni las etiquetas visibles hasta una decisión posterior.
 
 | Capa del juego | Concepto | Español recomendado | English recomendado | Qué identifica |
 |---|---|---|---|---|
@@ -121,18 +121,18 @@ Esta sección propone una separación terminológica para que el mundo voxel, la
 **Reglas que se desprenden de este modelo:**
 
 1. El bloque del mundo y el objeto que deja caer pueden tener nombres distintos. Si en el futuro se fabrica un bloque comprimido con carbón, debe llamarse «Bloque compacto de carbón / Compressed coal block» para no confundirlo con la celda natural del depósito. Por ejemplo, «Bloque de mineral de hierro» deja caer «Mineral de hierro».
-2. «Depósito mineral» es el término general para la formación geológica completa. «Veta» solo se utiliza si la forma geológica corresponde a una veta; la geometría de los depósitos de Deepstar Foundry puede ser más variada.
+2. Se propone «Depósito mineral» como término general para la formación geológica completa. «Veta» se reservaría para una morfología de veta y «manto» para una formación tabular. Esta convención aún no está aprobada porque D-046 utiliza «veta» con un alcance amplio.
 3. «Afloramiento» nombra únicamente la parte visible del depósito, no la reserva subterránea completa.
-4. «Carbón» es el nombre del recurso y del combustible. Si la celda voxel representa carbón sólido, su etiqueta corta puede ser «Carbón»; si muestra una matriz de roca con inclusiones, «Roca carbonífera» es más descriptivo. El objeto de inventario es «Carbón». Si en el futuro se fabrica una forma comprimida, se llamará «Bloque compacto de carbón» para distinguirla del depósito natural.
-5. «Roca común» es el material del terreno; «Piedra» es el producto que se obtiene al extraerla, de acuerdo con D-045.
-6. «Mineral de hierro/cobre» identifica el producto sin procesar; «Lingote de hierro/cobre» identifica el material obtenido después de la fundición.
+4. «Carbón / Coal» es el nombre aprobado del recurso y combustible. Si una celda voxel futura muestra una matriz de roca con inclusiones, puede describirse como «Roca carbonífera / Coal-bearing rock»; el objeto extraído continúa llamándose Carbón. Una forma fabricada y comprimida debe llamarse «Bloque compacto de carbón / Compressed coal block».
+5. D-070 aprueba la distinción: «Roca común / Common rock» es el bloque del terreno; «Piedra / Stone» es el producto que se obtiene al extraerla, de acuerdo con D-045.
+6. D-070 aprueba «Mineral de hierro/cobre» para los recursos metálicos sin procesar; «Lingote de hierro/cobre» identifica el material obtenido después de la fundición.
 7. «Mena» es una alternativa técnica válida en español para ciertos contextos mineros, pero la interfaz debe escoger una sola forma. La recomendación es «Mineral de hierro» y «Mineral de cobre» por claridad general en español latinoamericano.
 
 **Precisión sobre el carbón:** el Servicio Geológico Mexicano clasifica los combustibles fósiles (incluido el carbón) como recursos energéticos, separados de los minerales metálicos; también define la mena como el mineral del que se extrae el elemento útil y señala que el término se utiliza principalmente para minerales metálicos. El National Park Service describe el carbón como una roca sedimentaria orgánica. Por ello, «Carbón / Coal» es la recomendación para el recurso y el combustible; «Mena de carbón / Coal ore» no se recomienda para Deepstar Foundry. <https://www.sgm.gob.mx/Web/MuseoVirtual/Aplicaciones_geologicas/Yacimientos-minerales.html> <https://home.nps.gov/subjects/geology/gri-glossary-of-geologic-terms.htm>
 
 **Precisión sobre mena y mineral:** la RAE/ASALE define *mena* como el mineral del que se extrae un metal tal y como aparece en el yacimiento. Es un término técnicamente válido y usado en minería latinoamericana, pero puede ser menos inmediato para una parte del público general. La propuesta es mantener «Mineral de hierro / Iron ore» y «Mineral de cobre / Copper ore» como etiquetas de interfaz claras, y reservar «mena» para documentación técnica cuando aporte precisión. <https://temporalweb.asale.org/diccionario-estudiante/mena> <https://www.sgm.gob.mx/Web/MuseoVirtual/Aplicaciones_geologicas/Yacimientos-minerales.html>
 
-**Compatibilidad con el prototipo actual:** el CSV 0.4.0 contiene `BLOCK_STONE_NAME = Piedra`, `ORE_COAL_NAME = Mineral de carbón`, `ORE_COPPER_NAME = Mineral de cobre` y `ORE_IRON_NAME = Mineral de hierro`. Estas son etiquetas del prototipo visual/minero actual; no resuelven por sí solas el catálogo final de objetos, ni demuestran que el inventario completo esté implementado. En particular, la etiqueta de carbón es provisional y no debe propagarse a nuevos documentos o sistemas.
+**Compatibilidad con el prototipo actual (D-070):** las claves técnicas se conservan, pero las etiquetas se alinean con los nombres aprobados: `BLOCK_STONE_NAME = Roca común / Common rock`, `ORE_COAL_NAME = Carbón / Coal`, `ORE_COPPER_NAME = Mineral de cobre / Copper ore` y `ORE_IRON_NAME = Mineral de hierro / Iron ore`. La clave `BLOCK_STONE_NAME` identifica la celda que produce el perfil `stone`; no se renombra para no romper referencias. «Piedra / Stone» y «Madera / Wood» son nombres canónicos del catálogo, pero sus claves de inventario se incorporarán cuando exista una interfaz que muestre esos objetos. El CSV continúa teniendo 118 claves únicas.
 
 **Fundamento externo:** el USGS distingue mineral, roca y depósito mineral, y reserva «veta» para una forma geológica específica; Factorio en español usa «Carbón», «Mena de hierro» y «Mena de cobre», mientras que el GDD de Deepstar Foundry debe priorizar su propio español latinoamericano neutral y mantener consistencia interna. Las fuentes son referencias terminológicas, no reglas que obliguen a copiar el vocabulario de otro juego.
 
@@ -240,13 +240,12 @@ Ejemplo de identificadores técnicos estables:
 - `module.robot.woodcutting`
 - `machine.furnace.stone`
 - `machine.inserter.combustion`
-- `logistics.conveyor_belt.basic`
 - `logistics.belt_splitter.basic`
 - `resource.iron_ore`
 - `resource.copper_ore`
 - `resource.coal`
 - `resource.stone`
-- `resource.coal`
+- `resource.wood`
 - `resource.charcoal` (future candidate)
 - `resource.limestone` (future candidate)
 - `resource.quartz` (future candidate)
@@ -255,7 +254,6 @@ Ejemplo de identificadores técnicos estables:
 - `material.copper_ingot`
 - `material.alumina` (future candidate)
 - `material.aluminum_ingot` (future candidate)
-- `logistics.conveyor_belt.basic`
 - `logistics.inserter.basic`
 - `logistics.inserter.burner`
 - `logistics.conveyor_splitter.basic`
@@ -384,11 +382,11 @@ Antes de ampliar el catálogo se debe mantener separada la identidad geológica,
 - **Roca común / Common rock:** material de los bloques no mineralizados del mundo.
 - **Piedra / Stone:** objeto de inventario que resulta de extraer roca común, según D-045. No usar este nombre para el bloque del mundo en el catálogo definitivo.
 
-### Recomendación pendiente: carbón
+### Aplicación de D-070 al carbón
 
-El CSV actual muestra ORE_COAL_NAME = «Mineral de carbón». Recomiendo cambiar el nombre visible a **Carbón / Coal** cuando se apruebe la revisión de recursos. El carbón es un recurso combustible, no una mena metálica; la localización española de Factorio también lo llama «Carbón» y distingue este recurso de «Mineral de cobre» y «Mineral de hierro». No cambiar la clave ni el ID interno solo por renombrarlo.
+La clave actual `ORE_COAL_NAME` conserva su ID estable y ahora muestra **Carbón / Coal**. El carbón es un recurso fósil combustible, no una mena metálica; el USGS lo describe como un depósito sedimentario compuesto predominantemente por carbono, y la EIA denomina «coal seam» a una capa o estrato de carbón. La elección entre «Carbón» y «Roca carbonífera» para una celda futura dependerá del material que represente su modelo voxel.
 
-La nomenclatura de inventario recomendada para la primera familia es:
+La nomenclatura de inventario aprobada para los recursos iniciales es:
 
 | Recurso | Español latinoamericano recomendado | English recomendado |
 |---|---|---|
@@ -397,11 +395,11 @@ La nomenclatura de inventario recomendada para la primera familia es:
 | Mineral de hierro | Mineral de hierro | Iron ore |
 | Piedra | Piedra | Stone |
 
-Estas son propuestas editoriales, no una aprobación global de todos los nombres de recursos. El nombre de la celda voxel y el del objeto extraído deben poder diferenciarse en descripciones, documentación e IDs aunque la UI use un nombre corto cuando el contexto sea inequívoco.
+Los seis nombres de recursos de D-070 están aprobados. Otros nombres y materiales de la tabla ampliada siguen siendo candidatos. El nombre de la celda voxel y el del objeto extraído deben poder diferenciarse en descripciones, documentación e IDs aunque la UI use un nombre corto cuando el contexto sea inequívoco.
 
 ### Estado de R-019
 
-R-019 es una recomendación de nomenclatura, no una decisión aprobada. Sus propuestas no cambian la terminología de la interfaz ni el CSV actual. La decisión D-046 conserva por ahora su término histórico «veta» con el alcance que el propietario aprobó; cualquier precisión morfológica (depósito general, veta, manto) debe confirmarse antes de modificar el GDD o el contenido visible.
+R-019 está **aprobada parcialmente por D-070**: se aceptaron los nombres Mineral de hierro, Mineral de cobre, Carbón, Roca común, Piedra y Madera. También se corrigieron las etiquetas visibles actuales de las celdas de roca común y carbón, conservando sus claves técnicas. La parte geológica de R-019 sigue pendiente: D-046 mantiene «veta» con el alcance histórico que aprobó el propietario. La propuesta de usar «Depósito mineral» como término general y reservar «veta» y «manto» para morfologías concretas requiere una decisión posterior.
 
 ## 10. Alcance y decisiones pendientes
 
@@ -424,6 +422,14 @@ Confirmado por D-069:
 - Carril / Lane.
 - Insertador a combustión / Burner inserter.
 
+Confirmado por D-070:
+- Mineral de hierro / Iron ore.
+- Mineral de cobre / Copper ore.
+- Carbón / Coal.
+- Roca común / Common rock.
+- Piedra / Stone.
+- Madera / Wood.
+
 Confirmado por el proyecto:
 - El robot tiene módulos de minería y tala.
 - La primera máquina automática es una perforadora minera de combustión.
@@ -432,6 +438,7 @@ Confirmado por el proyecto:
 - El proyecto tiene horno de piedra como candidato inicial de máquina de fundición.
 
 Todavía no aprobado:
+- La convención general depósito mineral / veta / manto propuesta para aclarar D-046.
 - Los términos concretos del resto del catálogo.
 - Si «Módulo de tala / Woodcutting module» será el nombre final visible de la capacidad de tala del robot.
 - El nombre y la traducción de todas las máquinas y recursos futuros.
