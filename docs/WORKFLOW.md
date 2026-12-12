@@ -17,6 +17,22 @@ La selección del motor y las primeras pruebas del mundo, del personaje y de la 
 
 Las versiones se planificarán como etapas de una misma visión, pero el diseño detallado de los sistemas podrá continuar durante el desarrollo. Cada etapa debe conservar una experiencia coherente y producir algo que se pueda jugar, mostrar o medir.
 
+## 1.1 Calidad antes que cantidad — D-072
+
+La selección de trabajo y contenido seguirá D-072: es preferible entregar menos sistemas, mecánicas, assets o materiales, pero con una función clara, buena integración y calidad verificable, que ampliar el proyecto con elementos superficiales, repetitivos o incompletos.
+
+Antes de aceptar una ampliación relevante, el diseño debe explicar:
+- Qué experiencia, decisión o capacidad nueva aporta al jugador.
+- Por qué no basta con los sistemas u objetos que ya existen.
+- Qué dependencias añade a progresión, interfaz, recursos, arte, localización, balance, persistencia y rendimiento.
+- Cómo se comprobará que funciona y que alcanza el nivel de calidad esperado.
+
+Una propuesta que no aporte valor distintivo se fusionará, simplificará, aparcará o descartará. Si una ampliación amenaza el entregable activo o su estándar de calidad, se aplazará o se hará un intercambio explícito de prioridades; no se dispersará el esfuerzo ni se rebajará la calidad de todo.
+
+**No confundir calidad con perfeccionismo:** los prototipos pueden ser provisionales cuando su objetivo sea probar una hipótesis concreta. La rebanada representativa debe demostrar el nivel de experiencia, arte, usabilidad y rendimiento que buscamos. Una parte se considera terminada por sus criterios de aceptación y pruebas, no por seguir añadiendo microdetalle o pulido indefinidamente.
+
+No se establecen cuotas fijas de cantidad. La expansión está permitida cuando el núcleo jugable y el proceso de producción demuestren que podemos mantener una calidad coherente.
+
 ## 2. Un único entregable activo
 
 En cada momento habrá un entregable principal con objetivo, alcance y criterios de aceptación verificables. No se abrirán trabajos secundarios que desplacen ese objetivo.
@@ -116,11 +132,14 @@ No se abrirán investigaciones amplias, prototipos ni documentos secundarios por
 ## 6. Cuándo se considera terminado
 
 Un entregable solo se cierra cuando:
-- Cumple sus criterios de aceptación.
-- Se han realizado las comprobaciones apropiadas.
+- Cumple sus criterios de aceptación y el estándar de calidad acordado para su etapa.
+- Su función y comportamiento son comprensibles y coherentes con el resto del juego.
+- Se han realizado las comprobaciones apropiadas, incluidas las pruebas de integración, localización y rendimiento cuando correspondan.
 - Los problemas conocidos están corregidos o documentados.
 - Los archivos y decisiones están guardados en el repositorio.
 - El estado del proyecto está actualizado.
+
+Un prototipo no necesita arte final si está probando una hipótesis; no debe presentarse como contenido terminado. Una rebanada representativa sí debe demostrar una calidad visual, técnica y de experiencia sostenible.
 
 No se marcará como implementado o probado algo que solamente se haya propuesto o descrito.
 
