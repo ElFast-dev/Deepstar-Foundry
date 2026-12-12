@@ -147,6 +147,7 @@ func _run_test() -> void:
 		Vector3i.ZERO
 	)
 	var fractional_quantity: Dictionary = planner.call(
+		"plan_reward",
 		"invalid-quantity",
 		"stone",
 		1.5,
