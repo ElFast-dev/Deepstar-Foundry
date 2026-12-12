@@ -467,7 +467,7 @@ Confirmado por el proyecto:
 - El proyecto tiene horno de piedra como candidato inicial de máquina de fundición.
 
 Todavía no aprobado:
-- La convención general depósito mineral / veta / manto propuesta para aclarar D-046.
+- La convención propuesta por R-020: «Yacimiento mineral / Mineral deposit» como nombre visible general, «veta» y «manto de carbón» como morfologías específicas, y la separación entre indicios, anomalías, recurso, reserva y cantidad accesible.
 - Los términos concretos del resto del catálogo.
 - Si «Módulo de tala / Woodcutting module» será el nombre final visible de la capacidad de tala del robot.
 - El nombre y la traducción de todas las máquinas y recursos futuros.
