@@ -81,20 +81,29 @@ func _run_test() -> void:
 		return
 
 	var before_capacity_check: Array = inventory.call("get_slots")
-	var capacity_check: Dictionary = inventory.call("can_add_batch", "copper_ore", 3)
+	var incompatible_capacity: Dictionary = inventory.call("can_add_batch", "copper_ore", 3)
+	if (
+		not bool(incompatible_capacity.get("ok", false))
+		or bool(incompatible_capacity.get("can_add", true))
+		or int(incompatible_capacity.get("accepted", -1)) != 0
+		or int(incompatible_capacity.get("remainder", -1)) != 3
+	):
+		_fail("A free space inside an iron stack must not accept a different item type.")
+		return
+	var capacity_check: Dictionary = inventory.call("can_add_batch", "iron_ore", 3)
 	if (
 		not bool(capacity_check.get("ok", false))
 		or bool(capacity_check.get("can_add", true))
 		or int(capacity_check.get("accepted", -1)) != 1
 		or int(capacity_check.get("remainder", -1)) != 2
 	):
-		_fail("Capacity preview did not report the one available space correctly.")
+		_fail("Capacity preview did not report the one available space in the matching stack.")
 		return
 	if inventory.call("get_slots") != before_capacity_check:
 		_fail("A capacity preview must not mutate the inventory.")
 		return
 
-	var partial_add: Dictionary = inventory.call("try_add_batch", "copper_ore", 3)
+	var partial_add: Dictionary = inventory.call("try_add_batch", "iron_ore", 3)
 	if (
 		not bool(partial_add.get("ok", false))
 		or int(partial_add.get("accepted", -1)) != 1
