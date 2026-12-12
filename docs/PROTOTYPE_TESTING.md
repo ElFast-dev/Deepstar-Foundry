@@ -462,12 +462,19 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 
 ### Validación física requerida para 0.4.0
 
-1. Descargar e instalar la APK 0.4.0 como actualización sobre 0.3.7, sin desinstalar ni borrar datos.
-2. Entrar al mundo y comprobar que el personaje ya no tiene una cápsula de 2 m; revisar movimiento, colisión, salto y altura visual de cámara.
-3. Comprobar la composición de prueba: afloramiento, cobre, parche de suelo, árbol, robot de referencia y silueta industrial.
-4. Extraer algunos bloques de la muestra y salir/volver a entrar para comprobar que la modificación se conserva y que el contenido no reaparece sobre el trabajo del jugador.
-5. Evaluar la lectura desde primera persona a corta y media distancia en 1600 × 720.
-6. Registrar FPS, tiempos de CPU/GPU y memoria mediante DBG; no fijar aún preset gráfico ni aceptar el benchmark sin una escena representativa.
+La prueba debe hacerse en el Samsung SM-A035M, con Android 13 y pantalla de 1600 × 720, instalando la APK como actualización sobre la 0.3.7 ya aceptada. **No desinstalar la aplicación ni borrar sus datos.** Antes de actualizar, comprobar que existe una partida utilizable y anotar las preferencias actuales de idioma, gráficos, sensibilidad y controles.
+
+1. **Actualización e instalación:** instalar la APK 0.4.0 sobre la 0.3.7. Android debe reconocerla como actualización de la misma aplicación, no como una aplicación paralela. Confirmar que se instala, inicia y muestra el menú sin errores.
+2. **Conservación de datos anteriores:** entrar al mundo existente y comprobar que se conservan la partida, el terreno previamente modificado, los ajustes gráficos, la sensibilidad y el tamaño/posición de los controles. No aceptar como válida una prueba en la que haya sido necesario borrar los datos para instalar.
+3. **Escala y control del personaje:** entrar al mundo y comprobar que la cápsula ya no corresponde a los antiguos 2 m; revisar movimiento, colisión contra el terreno, salto, cámara y altura visual. La cámara de 1,68 m es provisional, por lo que se evalúa su comodidad y lectura, no se declara definitiva por esta prueba.
+4. **Composición visual:** localizar el afloramiento, la muestra de cobre, el parche de suelo, el árbol, el robot de referencia y la silueta industrial. Evaluar sus proporciones, contraste y lectura desde primera persona, a corta y media distancia. Recordar que son placeholders de validación, no assets finales ni objetos con gameplay.
+5. **Cambio de idioma en la sesión:** desde Ajustes, seleccionar Español (Latinoamérica), después English y finalmente Automático. Comprobar que el cambio se aplica sin reiniciar y que menú, ajustes, HUD, DBG y nombres de bloques visibles cambian de forma coherente. En Automático debe utilizarse el idioma del dispositivo.
+6. **Persistencia del idioma:** cerrar completamente la aplicación y abrirla de nuevo. Confirmar que la preferencia explícita elegida (Español o English) permanece. Probar también Automático y verificar que respeta el idioma configurado en Android.
+7. **Minería y persistencia SQLite:** extraer algunos bloques del área de muestra, salir del mundo y volver a entrar. Confirmar que las modificaciones se conservan y que la generación inicial no vuelve a colocar tierra, grava o afloramiento sobre posiciones que el jugador ya excavó o modificó.
+8. **Rendimiento y estabilidad:** utilizar DBG para registrar FPS, tiempos de CPU/GPU y memoria; observar tirones, cierres, artefactos visuales o calentamiento anormal durante la prueba. No fijar todavía un preset gráfico ni declarar aceptado el benchmark con esta pequeña escena.
+9. **Evidencia de fallos:** si algo no coincide, anotar el paso, el resultado esperado y el observado; adjuntar una captura o el informe DBG cuando sea posible. No borrar datos ni reinstalar desde cero como primer intento de resolver un fallo de actualización.
+
+La prueba física solo se considerará completa cuando se hayan revisado también la actualización sobre 0.3.7, la conservación de partidas/preferencias y el cambio de idioma después de reiniciar.
 
 
 ## 18. Endurecimiento de repositorio y CI — 0.4.0
