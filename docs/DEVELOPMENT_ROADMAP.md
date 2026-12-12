@@ -107,7 +107,7 @@ No se trata de crear de una vez la mochila definitiva con todos sus menús y mej
 - **M1-E — Interfaz y localización:** visualización mínima utilizable, textos bilingües y estados claros.
 - **M1-F — Verificación:** pruebas CI, exportación Android y aceptación de las interacciones en el dispositivo objetivo.
 
-No se comienza M1-B hasta que M1-A resuelva las reglas que afectan a la experiencia del jugador. Los detalles técnicos reversibles se resolverán durante la implementación.
+M1-B puede comenzar con el catálogo estable y el modelo abstracto de ranuras/pilas, usando límites inyectados únicamente en pruebas; esto no fija la capacidad jugable ni el balance. La integración con M1-C/M1-D y la configuración final de partida sí quedan bloqueadas hasta cerrar las reglas de extracción, la cantidad de Piedra y los límites definitivos. Los detalles técnicos reversibles se resolverán durante la implementación.
 
 **Criterios de cierre de M1:**
 - Los bloques mineralizados entregan lotes de acuerdo con sus reservas; permanecen mientras tengan contenido y desaparecen al agotarse.
@@ -313,3 +313,10 @@ Estas prácticas se adaptan de referencias establecidas; no se impone Scrum ni u
 - [Scrum Guide — Increment y Definition of Done](https://scrumguides.org/scrum-guide.html): un incremento debe ser utilizable y cumplir una definición de terminado compartida.
 - [Architecture Decision Records](https://github.com/architecture-decision-record/architecture-decision-record): registrar contexto, una decisión concreta, alternativas y consecuencias sin reescribir silenciosamente la historia.
 - [GitHub Projects — backlog, tablero y roadmap](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects): herramientas posibles para visualizar trabajo vinculado a issues y PRs. Por ahora, este documento Markdown será el único roadmap para no mantener dos tableros desincronizados.
+
+
+### Avance técnico de M1 (12 de diciembre de 2026)
+
+- **M1-A2 — guardado y recuperación:** prueba de metadata por voxel incluso cuando el voxel está agotado (tipo aire) y prueba del almacén auxiliar de dos copias superadas en CI, run `48929551977` (Linux y Android ARM64 SUCCESS). Esto valida las piezas aisladas; todavía no demuestra la transacción completa entre terreno e inventario.
+- **M1-B — modelo de datos:** en implementación. El catálogo utilizará IDs estables separados de los IDs voxel y de los nombres traducidos. El modelo de inventario recibirá la capacidad y los máximos de pila por configuración; no incorporará valores definitivos mientras sigan abiertos.
+- **M1-C/M1-D — integración y persistencia de minería:** bloqueadas hasta definir ciclos/lotes, reservas y cantidades de producto conforme a D-021/D-045, y diseñar las pruebas de interrupción de la operación completa.

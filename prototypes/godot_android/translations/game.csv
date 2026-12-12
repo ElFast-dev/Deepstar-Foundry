@@ -91,6 +91,10 @@ DBG_REPORT_SAVED,Informe guardado en el almacenamiento privado del juego.,Report
 STATUS_BLOCK_MINED,Bloque extraído: {resource},Block mined: {resource}
 STATUS_MOBILE_HELP,Joystick izquierdo: mover. Toca un bloque y mantén; arrastra para mirar o cambiar de objetivo.,Left joystick: move. Touch and hold a block; drag to look or change target.
 STATUS_DESKTOP_HELP,WASD: mover  |  Ratón: mirar  |  Mantén clic izquierdo: excavar  |  ESC: liberar ratón,WASD: move  |  Mouse: look  |  Hold left mouse button: mine  |  ESC: release mouse
+ITEM_STONE_NAME,Piedra,Stone
+ITEM_COAL_NAME,Carbón,Coal
+ITEM_COPPER_ORE_NAME,Mineral de cobre,Copper ore
+ITEM_IRON_ORE_NAME,Mineral de hierro,Iron ore
 BLOCK_STONE_NAME,Roca común,Common rock
 BLOCK_DIRT_NAME,Tierra,Dirt
 BLOCK_GRAVEL_NAME,Grava,Gravel

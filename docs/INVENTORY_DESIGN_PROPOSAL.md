@@ -325,3 +325,20 @@ La prueba `scripts/ci_world_state_store_test.gd` comprueba:
 - rechazo de un archivo perteneciente a otro mundo.
 
 La prueba del almacén auxiliar no demuestra todavía la consistencia completa entre la minería, Voxel Tools y el inventario, ni sustituye los ensayos en Android. La prueba de integración voxel/SQLite se amplía para verificar metadata en un bloque agotado. Ambas son pruebas de infraestructura; la integración transaccional de M1 sigue pendiente.
+
+
+### M1-B — catálogo estable y modelo de inventario (12 de diciembre de 2026)
+
+La implementación de datos se separa deliberadamente del balance:
+
+- El catálogo inicial contiene los IDs técnicos **stone**, **coal**, **copper_ore** e **iron_ore**, cada uno asociado a una clave de localización (ITEM_STONE_NAME, ITEM_COAL_NAME, ITEM_COPPER_ORE_NAME, ITEM_IRON_ORE_NAME).
+- El mapeo inicial permitido es voxel 1 → stone, 4 → coal, 5 → copper_ore y 6 → iron_ore. Los voxeles 2 (Tierra) y 3 (Grava) no se convierten en objetos jugables por ahora.
+- El modelo opera con ranuras y pilas, completa primero pilas del mismo objeto y ocupa después ranuras vacías. Las inserciones parciales devuelven exactamente la cantidad aceptada y el sobrante.
+- Las retiradas son atómicas: si no existe toda la cantidad solicitada, no se modifica ninguna ranura.
+- La restauración de un snapshot valida su versión, número de ranuras, IDs conocidos, cantidades enteras y máximo de pila; un snapshot inválido no puede sobrescribir parcialmente el inventario activo.
+- El modelo no elige número de ranuras ni máximos de pila. Ambos se inyectan al configurarlo; los números usados por CI son fixtures de pruebas, no balance de juego.
+- El snapshot del inventario usa una versión de modelo propia para poder evolucionar sin confundirlo con la versión de la envoltura genérica de guardado por mundo.
+
+La prueba automatizada ci_inventory_model_test.gd se incorpora a CI para comprobar el catálogo, el mapeo voxel→objeto, la exclusión de Tierra/Grava, apilamiento, inserción parcial, retirada atómica, normalización de números enteros procedentes de JSON y rechazo de datos corruptos. Su aprobación no implica todavía que el inventario esté conectado a la minería, a la interfaz ni al guardado real de una partida.
+
+**Estado:** infraestructura M1-B en desarrollo; valores de balance y conexión al juego siguen pendientes.
