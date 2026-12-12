@@ -8,7 +8,7 @@
 
 Organizar recursos, materiales procesados, componentes y sistemas industriales para evitar nombres inconsistentes y cadenas artificialmente largas. Este documento no aprueba recursos nuevos, recetas, cantidades, tiempos, máquinas ni tecnologías.
 
-**Cada material debe tener una función concreta en el juego.** No se incorpora un objeto solo porque exista en la industria real o porque otro juego lo utilice.
+**Cada material debe tener una función concreta y justificar su complejidad (D-072).** No se incorpora un objeto solo porque exista en la industria real o porque otro juego lo utilice. Se prioriza un catálogo más pequeño, legible, coherente y bien integrado frente a una lista extensa de materiales redundantes o sin función.
 
 ## 2. Familias funcionales del catálogo
 
@@ -177,6 +177,8 @@ Estas convenciones refinan los nombres candidatos de R-021; no aprueban objetos 
 
 ## 5. Reglas de diseño del catálogo
 
+**Aplicación de D-072 — calidad antes que cantidad:** la meta no es maximizar el número de recursos, objetos o pasos de fabricación. Es preferible un conjunto reducido de cadenas que los jugadores entiendan, utilicen y recuerden, con una función claramente diferenciada para cada material. Un candidato que no supere los criterios de función, diferenciación, integración, identidad visual, localización, rendimiento y prueba debe simplificarse, fusionarse, posponerse o descartarse.
+
 1. **Uso antes que realismo:** cada material debe habilitar una receta, construcción, mejora, combustible o sistema con una razón comprensible.
 2. **Una identidad jugable por objeto:** dos nombres distintos solo justifican dos ítems si cambian la forma, propiedad, función, logística, receta o progresión.
 3. **Cada etapa debe aportar algo:** trituración, beneficio, refinado o fabricación deben crear una elección, mejorar el rendimiento, separar un material útil, habilitar una tecnología o cambiar el comportamiento del producto.
@@ -238,7 +240,7 @@ La taxonomía y los materiales candidatos deben respetar el ciclo inicial ya est
 
 ## 9. Estado y resultado de la evaluación preliminar
 
-R-021 ha recibido una **evaluación técnica preliminar**, pero sigue pendiente de aprobación del propietario. La recomendación es conservar su enfoque general y refinarlo con estas reglas:
+R-021 ha recibido una **evaluación técnica preliminar**, pero sigue pendiente de aprobación del propietario. La evaluación y cualquier propuesta posterior deberán respetar D-072: no se añadirán materiales o componentes para aumentar el tamaño del catálogo; cada uno debe mejorar de manera reconocible el juego y sostener el estándar de calidad previsto. La recomendación es conservar su enfoque general y refinarlo con estas reglas:
 
 - Usar las siete familias funcionales de la sección 2, sin convertirlas en una escalera obligatoria.
 - Tratar los estados físicos, los tipos de transporte y la energía como atributos transversales.
