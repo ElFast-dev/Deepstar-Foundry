@@ -1,7 +1,7 @@
 # Catálogo de recursos y materiales — Deepstar Foundry
 
 > Estado: documento de trabajo para R-021; propuesta, no catálogo definitivo.
-> GDD de referencia: 1.63.0. Decisiones base: D-036, D-037, D-045, D-070 y D-071.
+> GDD de referencia: 1.65.0. Decisiones base: D-036, D-037, D-045, D-070 y D-071.
 > Idiomas: español latinoamericano (es-419) e inglés (en).
 
 ## 1. Propósito
@@ -10,18 +10,21 @@ Organizar recursos, materiales procesados, componentes y sistemas industriales p
 
 **Cada material debe tener una función concreta en el juego.** No se incorpora un objeto solo porque exista en la industria real o porque otro juego lo utilice.
 
-## 2. Capas del catálogo
+## 2. Familias funcionales del catálogo
 
-| Capa | Qué representa | Ejemplos candidatos |
+| Familia funcional | Qué representa | Ejemplos candidatos |
 |---|---|---|
-| Recurso natural extraído | Material obtenido del mundo: sólido, vegetal o fluido | Mineral de hierro / Iron ore; Mineral de cobre / Copper ore; Carbón / Coal; Piedra / Stone; Madera / Wood; Agua / Water |
-| Producto de preparación o beneficio | Resultado de separar, triturar, lavar, clasificar o concentrar | Mineral triturado / Crushed ore; Concentrado de cobre / Copper concentrate |
-| Material primario transformado | Producto de fundición, refinado o transformación primaria | Lingote de hierro / Iron ingot; Lingote de cobre / Copper ingot |
-| Material industrial normalizado | Semielaborado con forma o propiedad útil para varias recetas | Placa de hierro / Iron plate; Barra de hierro / Iron rod; Alambre de cobre / Copper wire; Vidrio / Glass; Concreto / Concrete |
-| Componente fabricado | Pieza con función mecánica, eléctrica o estructural | Engranaje / Gear; Bobina / Coil; Circuito / Circuit board; Motor / Motor |
-| Conjunto o sistema | Conjunto de componentes que cumple una función mayor | Módulo de control / Control module; Unidad de energía / Power unit; Máquina / Machine |
+| Fuente natural del mundo | Formación geológica, vegetal o fluida que existe antes de la extracción o recolección; no es un objeto de inventario por defecto. | Yacimiento mineral / Mineral deposit; veta / vein; manto de carbón / coal seam; árbol / tree; cuerpo de agua / body of water. |
+| Recurso extraído o recolectado | Producto que el jugador obtiene del mundo y puede almacenar, transportar o consumir. | Mineral de hierro / Iron ore; Mineral de cobre / Copper ore; Carbón / Coal; Piedra / Stone; Madera / Wood; Agua / Water si se implementa como fluido. |
+| Producto de preparación o beneficio (opcional) | Material resultante de preparar, clasificar o concentrar un recurso. | Mineral triturado / Crushed ore; material lavado / Washed ore; concentrado de cobre / Copper concentrate. |
+| Material industrial procesado | Sustancia transformada mediante procesos térmicos, químicos o físicos. | Lingote de hierro / Iron ingot; Lingote de cobre / Copper ingot; acero / steel; vidrio / glass; cemento / cement; concreto / concrete; polímero / polymer. |
+| Material semielaborado | Material procesado con una forma que facilita fabricación, montaje o construcción. | Placa de hierro / Iron plate; barra o varilla / bar or rod; alambre / wire; cable / cable; tubo / pipe; perfil estructural / structural profile. |
+| Componente fabricado | Pieza que cumple una función mecánica, eléctrica, electrónica o estructural definida. | Engranaje / Gear; bobina / Coil; circuito electrónico / Electronic circuit; carcasa / Housing; mecanismo / Mechanism. |
+| Conjunto, equipo o máquina | Producto integrado que cumple una función completa; puede ser portátil, instalable o colocable en el mundo. | Módulo del robot / Robot module; sensor ensamblado / Assembled sensor; unidad de control / Control unit; máquina / Machine. |
 
-Las capas organizan el catálogo, pero no obligan a que cada cadena pase por todas ellas. Una receta puede transformar directamente un recurso en un producto útil si ofrece una experiencia clara y equilibrada.
+Estas familias **no forman una secuencia obligatoria**. Una cadena puede saltarse etapas si no aportan una decisión útil. Los subproductos y residuos se registran como salidas laterales, no como una fase universal.
+
+El estado físico y el tipo de transporte son atributos independientes de la familia: un producto puede ser sólido, líquido o gaseoso y necesitar inventario, depósito, tubería o recipiente. La energía es un flujo o reserva cuantificada del sistema, no un objeto material que deba circular automáticamente por el inventario. El nombre de una fuente natural tampoco tiene que coincidir con el nombre del objeto extraído: D-070 ya distingue el bloque Roca común del producto Piedra.
 
 ## 3. Catálogo de recursos de referencia
 
