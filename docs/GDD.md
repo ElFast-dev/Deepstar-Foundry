@@ -442,6 +442,8 @@ El GDD ya establece que la primera fundición convierte mineral metálico en lin
 | Piedra | Roca común → Piedra → material de construcción o componente | La salida Roca común → Piedra está aprobada por D-045/D-070. Bloques/ladrillos de piedra solo se añadirán si existe una función de construcción específica. |
 | Carbón | Carbón → combustible de expansión; futuros productos de carbono solo si desbloquean una función | El carbón es extraíble desde el comienzo, pero su aprovechamiento industrial es posterior (D-033/D-039). Coque, carbón vegetal y carbono no son equivalentes y no están aprobados como cadena. |
 
+La matriz de prioridades de `docs/RESOURCE_AND_MATERIAL_CATALOG.md` recomienda mantener hierro, cobre, madera y piedra como núcleo; carbón como expansión por descubrimiento; caliza y agua como condicionales; y los recursos avanzados solo cuando una cadena los necesite. Esta es una recomendación R-021, no una nueva aprobación de recursos ni un cambio a D-037.
+
 La primera perforadora debe poder construirse antes de que la minería industrial esté operativa y sin recetas circulares. Ningún material candidato de R-021 se debe introducir como requisito del primer ciclo hasta verificar que el jugador puede obtenerlo antes de necesitarlo.
 
 **Comprobación de dependencias — propuesta R-021:** el primer ciclo debe poder comenzar con recolección manual de madera, piedra y minerales accesibles; un Horno de piedra alimentado directamente con madera; fundición inicial a lingotes; fabricación manual de los componentes estrictamente necesarios para la perforadora; y puesta en marcha de esta con combustible disponible desde el inicio. La perforadora debe mantener la extracción y el buffer mixto sin exigir una red logística para la primera demostración de automatización. Estos límites protegen D-027, D-033 a D-045 y D-035; las recetas exactas y sus cantidades siguen pendientes.
@@ -1044,6 +1046,7 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - Se refina la taxonomía R-021 para distinguir fuente natural del mundo, recurso extraído/recolectado, preparación/beneficio opcional, materiales procesados, semielaborados, componentes y equipos.
 - Se aclara que el estado físico, la logística, la energía y los subproductos son atributos o salidas transversales, no etapas obligatorias.
 - Se corrige la propuesta de cemento: la cal es una ruta independiente y el clínker puede quedar abstraído dentro del proceso de cemento.
+- Se añade una matriz preliminar de prioridades de recursos y una comprobación de dependencias con el primer ciclo industrial, sin aprobar nuevos recursos ni recetas.
 - Se afinan candidatos bilingües para cobre, circuitos electrónicos, alambres/cables, barras/varillas, perfiles y níquel. R-021 sigue pendiente de aprobación; no se aprueban materiales ni recetas nuevas.
 
 ### Revisión 1.64.0 — 11 de diciembre de 2026
