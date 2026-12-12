@@ -13,7 +13,7 @@ No actualizar el motor ni el plugin automáticamente. Los cambios de versión de
 
 ## Preparar el proyecto
 
-El plugin nativo se descarga desde el release oficial fijado en `v1.7x`. El instalador contrasta el SHA-256 publicado por GitHub y calcula de nuevo el hash del archivo descargado; no se copia su binario dentro del repositorio. CI también comprueba que Git ignore el directorio del addon.
+El plugin nativo se instala desde el release oficial fijado en `v1.7x`. Cuando no existe una instalación válida, el instalador contrasta el digest SHA-256 publicado en la metadata oficial y calcula de nuevo el hash del archivo descargado antes de extraerlo. La caché de CI conserva el plugin y un marcador con el SHA completo; si ese marcador no coincide, se descarga y verifica otra vez. Así se evita consultar la API pública en cada ejecución sin perder la comprobación criptográfica de una instalación nueva. No se versiona el binario en el repositorio; CI comprueba que Git ignore el directorio del addon.
 
 Desde la raíz del repositorio, ejecuta:
 
