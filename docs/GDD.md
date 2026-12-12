@@ -972,12 +972,18 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 
 ## 13. Control de cambios del GDD
 
+### Revisión 1.63.0 — 11 de diciembre de 2026
+
+- El propietario aprueba R-020 y se formaliza D-071 con la nomenclatura geológica, de prospección y la etiqueta «Contenido restante / Remaining contents».
+- Se separan explícitamente «Veta / Vein» (morfología alargada asociada a fracturas) y «Manto de carbón / Coal seam» (formación tabular).
+- Se incorpora R-021 como propuesta para organizar recursos naturales, materiales procesados, componentes y sistemas sin añadir etapas artificiales.
+- Se actualiza el prompt de continuidad, el glosario bilingüe y el registro de decisiones; no se modifican las mecánicas ni los datos de D-046/D-047.
+
 ### Revisión 1.62.0 — 11 de diciembre de 2026
 
 - Se amplía R-020 con «Yacimiento mineral / Mineral deposit» como nombre visible recomendado para el cuerpo geológico.
 - Se distinguen indicios geológicos visibles, anomalías indirectas de prospección y yacimientos confirmados.
 - Se aclara la diferencia entre ocurrencia mineral, recurso, reserva económica, reserva interna por bloque y cantidad accesible; se propone «Contenido restante / Remaining contents» como etiqueta clara del contador de un bloque.
-- D-071 aprueba la nomenclatura de R-020; no se modifican D-046, D-047 ni las reglas de generación/prospección.
 
 ### Revisión 1.61.0 — 11 de diciembre de 2026
 
@@ -985,7 +991,6 @@ El objetivo es aprender de sus soluciones y problemas, no copiar su contenido, i
 - Se distingue el bloque Roca común del producto extraído Piedra, y el recurso combustible Carbón de las menas metálicas.
 - Se actualiza el catálogo inicial y la nomenclatura vigente para reflejar D-070.
 - El CSV conserva sus 118 claves e IDs técnicos; se corrigen las etiquetas existentes de roca común y carbón y se amplía su prueba de localización.
-- Se formaliza R-020 mediante D-071: yacimiento mineral, veta, manto, afloramiento, indicios, anomalías y contenido restante, sin reescribir D-046.
 
 ### Revisión 1.60.0 — 11 de diciembre de 2026
 
