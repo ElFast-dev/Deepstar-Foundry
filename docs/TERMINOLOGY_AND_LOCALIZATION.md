@@ -81,7 +81,7 @@ Los términos no marcados como aprobados son propuestas para mantener una direcc
 | Bloque voxel mineralizado de hierro | Bloque de mineral de hierro | Iron ore block | Nombre del bloque del mundo. El objeto extraído se llama Mineral de hierro / Iron ore. |
 | Bloque voxel mineralizado de cobre | Bloque de mineral de cobre | Copper ore block | Nombre del bloque del mundo. El objeto extraído se llama Mineral de cobre / Copper ore. |
 | Bloque voxel mineralizado de carbón | Bloque de carbón | Coal block | Nombre provisional del bloque del mundo; el objeto extraído es Carbón / Coal. La forma geológica del depósito no tiene por qué ser un bloque cúbico. |
-| Cuerpo geológico con concentración aprovechable de recursos | Depósito mineral | Mineral deposit | Término general recomendado para el cuerpo 3D que contiene bloques mineralizados y roca encajante. No implica que su forma sea una veta. |
+| Cuerpo geológico con concentración aprovechable de recursos | Yacimiento mineral (nombre visible recomendado) | Mineral deposit | Término general recomendado para el cuerpo 3D que contiene bloques mineralizados y roca encajante. «Depósito mineral» o «depósito de minerales» se conserva como sinónimo técnico e histórico; no usar ambos como nombres alternativos en la interfaz. |
 | Formación tabular o alargada que ocupa fracturas de la roca | Veta mineral / Veta de hierro / Veta de cobre | Mineral vein / Iron vein / Copper vein | Reservar «veta» para esa morfología concreta. No llamar veta a todo depósito 3D ramificado o masivo. |
 | Material rocoso no mineralizado del terreno | **Roca común** | **Common rock** | **Aprobado por D-070.** Nombre del bloque del mundo; su extracción produce Piedra / Stone según D-045. |
 | Objeto de inventario obtenido al extraer roca común | **Piedra** | **Stone** | **Aprobado por D-070.** Producto de minería; no confundir con el bloque Roca común / Common rock. La clave de inventario se añadirá cuando exista esa interfaz. |
@@ -99,11 +99,11 @@ Los términos no marcados como aprobados son propuestas para mantener una direcc
 
 ### 4.3 Modelo de nombres para geología, bloques y objetos
 
-Esta sección propone una separación terminológica para que el mundo voxel, la geología y la logística no utilicen la misma palabra para entidades distintas. **D-070 aprueba los seis nombres del recurso/objeto que aparecen en su decisión.** Las propuestas «Depósito mineral», «Veta mineral» y «Manto de carbón» siguen siendo propuestas de morfología geológica; no modifican D-046 ni las etiquetas visibles hasta una decisión posterior.
+Esta sección propone una separación terminológica para que el mundo voxel, la geología y la logística no utilicen la misma palabra para entidades distintas. **D-070 aprueba los seis nombres del recurso/objeto que aparecen en su decisión.** Las propuestas «Yacimiento mineral», «Veta mineral» y «Manto de carbón» siguen pendientes como nomenclatura visible; no modifican D-046 ni las etiquetas actuales hasta una decisión posterior.
 
 | Capa del juego | Concepto | Español recomendado | English recomendado | Qué identifica |
 |---|---|---|---|---|
-| Geología | Cuerpo subterráneo general | Depósito mineral | Mineral deposit | Formación 3D completa que contiene recursos; puede ser ramificada, masiva, irregular o estar parcialmente enterrada. |
+| Geología | Cuerpo subterráneo general | Yacimiento mineral (nombre visible recomendado) | Mineral deposit | Formación 3D completa que contiene recursos; puede ser ramificada, masiva, irregular o estar parcialmente enterrada. «Depósito mineral» permanece como sinónimo técnico/histórico. |
 | Geología | Formación tabular/fractura | Veta mineral | Mineral vein | Morfología concreta de depósito; no es sinónimo de cualquier depósito. |
 | Geología | Parte visible en superficie | Afloramiento | Outcrop | Porción expuesta que puede dar pistas sobre lo que continúa bajo tierra. |
 | Mundo voxel | Material no mineralizado | Roca común | Common rock | Material del terreno que puede cubrir un depósito. |
@@ -121,7 +121,7 @@ Esta sección propone una separación terminológica para que el mundo voxel, la
 **Reglas que se desprenden de este modelo:**
 
 1. El bloque del mundo y el objeto que deja caer pueden tener nombres distintos. Si en el futuro se fabrica un bloque comprimido con carbón, debe llamarse «Bloque compacto de carbón / Compressed coal block» para no confundirlo con la celda natural del depósito. Por ejemplo, «Bloque de mineral de hierro» deja caer «Mineral de hierro».
-2. Se propone «Depósito mineral» como término general para la formación geológica completa. «Veta» se reservaría para una morfología alargada asociada a fracturas y «manto» para una formación tabular, como una capa de carbón. Esta convención aún no está aprobada: D-046 ya usa «depósito mineral» como término general, mientras que D-019, D-038, D-047 y parte del texto explicativo anterior del GDD emplearon «veta» con un alcance amplio.
+2. Se propone «Yacimiento mineral / Mineral deposit» como nombre visible general para la formación geológica completa. «Veta» se reservaría para una morfología alargada asociada a fracturas y «manto» para una formación tabular, como una capa de carbón. Esta convención aún no está aprobada: D-046 utiliza «depósitos minerales» como término técnico general, mientras que D-019, D-038, D-047 y parte del texto explicativo anterior del GDD emplearon «veta» con un alcance amplio.
 3. «Afloramiento» nombra únicamente la parte visible del depósito, no la reserva subterránea completa.
 4. «Carbón / Coal» es el nombre aprobado del recurso y combustible. Si una celda voxel futura muestra una matriz de roca con inclusiones, puede describirse como «Roca carbonífera / Coal-bearing rock»; el objeto extraído continúa llamándose Carbón. Una forma fabricada y comprimida debe llamarse «Bloque compacto de carbón / Compressed coal block».
 5. D-070 aprueba la distinción: «Roca común / Common rock» es el bloque del terreno; «Piedra / Stone» es el producto que se obtiene al extraerla, de acuerdo con D-045.
@@ -199,14 +199,14 @@ D-046 utiliza «depósito mineral» como término general para los cuerpos geol�
 
 La recomendación de terminología futura es:
 
-- **Depósito mineral / Mineral deposit:** término general para una concentración geológica explotable o potencialmente explotable.
+- **Yacimiento mineral / Mineral deposit:** nombre visible recomendado para una concentración geológica explotable o potencialmente explotable. «Depósito mineral / Mineral deposit» se conserva como traducción técnica e histórica de la redacción de D-046, no como una segunda etiqueta de interfaz.
 - **Veta / Vein:** subtipo cuya geometría se relaciona con una fractura o estructura alargada.
 - **Manto / Seam:** subtipo tabular o estratiforme, especialmente apropiado para una formación de carbón cuando su geometría lo justifique.
 - **Afloramiento / Outcrop:** porción visible en superficie de una formación geológica.
 - **Recurso / Resource:** cantidad geológica conocida o estimada, incluso si no toda es recuperable.
 - **Reserva / Reserve:** cantidad recuperable según las condiciones y tecnología definidas. Dentro de Deepstar Foundry, D-021 usa «reserva interna» como contador de cada bloque; mantener ese significado funcional aunque sea una abstracción de juego.
 
-Esta recomendación requiere una aclaración del propietario porque parte del vocabulario histórico (D-019, D-038, D-047 y texto explicativo anterior del GDD) usa «veta» de manera amplia, aunque D-046 utiliza «depósito mineral» como término general. Hasta que se apruebe, las decisiones D-019, D-021, D-038, D-046 y D-047 conservan sus términos originales.
+Esta recomendación requiere una aclaración del propietario porque parte del vocabulario histórico (D-019, D-038, D-047 y texto explicativo anterior del GDD) usa «veta» de manera amplia, aunque D-046 utiliza «depósitos minerales» como término general. Se propone «Yacimiento mineral» para los textos visibles nuevos, dejando «depósito mineral» en las referencias históricas/técnicas. Hasta que se apruebe, las decisiones D-019, D-021, D-038, D-046 y D-047 conservan sus términos originales.
 
 ## 5. Distinciones importantes: taladro, perforadora y minería
 
@@ -373,7 +373,7 @@ La etiqueta «Energía restante» reemplaza la frase técnica ambigua «desgaste
 
 ## 9.1 Convención aprobada y propuesta para recursos, bloques, geología y objetos
 
-D-070 fija los seis nombres de recursos iniciales; R-020 mantiene pendiente la terminología geológica general porque D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» ampliamente, mientras que D-046 utiliza «depósito mineral» como término general.
+D-070 fija los seis nombres de recursos iniciales; R-020 mantiene pendiente la terminología geológica general y recomienda «Yacimiento mineral» como nombre visible, porque D-019, D-038, D-047 y parte del texto explicativo anterior usaron «veta» ampliamente, mientras que D-046 utiliza «depósitos minerales» como término general.
 
 ### 9.1.1 Nombres de recursos aprobados por D-070
 
