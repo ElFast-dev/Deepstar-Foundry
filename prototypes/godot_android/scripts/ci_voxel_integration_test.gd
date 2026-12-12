@@ -698,9 +698,10 @@ func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dict
 	source_buffer.call("set_voxel_metadata", second_local_position, {"deepstar": second_state})
 	var compression_none_name: String = "compression_none".to_upper()
 	var compression_lz4_name: String = "compression_lz4".to_upper()
+	var lz4_label: String = "lz4".to_upper()
 	var compression_modes: Array[Dictionary] = [
 		{"name": "uncompressed", "value": ClassDB.class_get_integer_constant("VoxelBlockSerializer", compression_none_name), "decompress": false},
-		{"name": "LZ4", "value": ClassDB.class_get_integer_constant("VoxelBlockSerializer", compression_lz4_name), "decompress": true}
+		{"name": lz4_label, "value": ClassDB.class_get_integer_constant("VoxelBlockSerializer", compression_lz4_name), "decompress": true}
 	]
 	for mode in compression_modes:
 		var restored_buffer: Object = ClassDB.instantiate("VoxelBuffer")
@@ -724,7 +725,7 @@ func _test_voxel_metadata_serializer(first_state: Dictionary, second_state: Dict
 				% [str(mode["name"]), str(restored_first), str(restored_second)]
 			)
 			return false
-	print("Deepstar Foundry voxel metadata serializer test passed: sibling entries survived uncompressed and LZ4 round-trips.")
+	print("Deepstar Foundry voxel metadata serializer test passed: sibling entries survived uncompressed and %s round-trips." % lz4_label)
 	return true
 
 
