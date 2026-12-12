@@ -438,7 +438,7 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 
 ## 17. Primera rebanada visual — APK 0.4.0
 
-**Estado actual:** la base visual/bilingüe superó CI Linux y Android ARM64 en el run `48897520489`. Después de aprobar D-070, las etiquetas de roca común/carbón y las pruebas de localización se actualizaron y volvieron a superar ambos trabajos en el run `48904108942`, commit `f1d6f32df17234f08ed81ad6bd731f73b81d0210`. La validación física en el Samsung SM-A035M sigue pendiente; no se considera todavía una versión aceptada por el propietario.
+**Estado actual:** la primera rebanada visual 0.4.0 y la localización inicial han superado CI Linux y Android ARM64 en la última ejecución `48914465769`, asociada al commit `831cfb9f62332cde4fd7970e6deef58d87863a20`. Linux comprobó la instalación íntegra de Voxel Tools, el nuevo escaneo de claves y las pruebas de escena/UI/DBG/benchmark/SQLite; Android exportó el APK ARM64 y verificó la biblioteca nativa. La validación física en el Samsung SM-A035M sigue pendiente; no se considera todavía una versión aceptada por el propietario.
 
 - Versión propuesta: `0.4.0`, versionCode `11`; se conserva el package ID y la firma de depuración de CI para permitir la actualización sin borrar preferencias o partidas.
 - Escala del jugador: cápsula de colisión de 1,85 m, centro a 0,925 m y cámara a 1,68 m. La altura de cámara es un parámetro inicial del prototipo, no una decisión definitiva sobre la anatomía del robot.
@@ -448,7 +448,7 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 - CI Linux pasó la prueba de composición visual, midió el robot procedural en 1,85 m (50 meshes) y comprobó la cápsula del jugador, su centro y la cámara. También pasaron los tests existentes de menú/controles, DBG/JSON, benchmark y generación/excavación/persistencia SQLite.
 - El afloramiento solo se siembra cuando todos sus bloques de soporte siguen siendo piedra base intacta; si el jugador ya modificó esa huella en un mundo anterior, se omite para no colocar roca sobre terreno excavado.
 - CI Android ARM64 exportó el APK y verificó que contiene la biblioteca nativa Voxel Tools.
-- Artefacto Android ARM64 más reciente: [APK 0.4.0 bilingüe con D-070](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48904108942/artifacts/16585885532), artefacto ID `16585885532`, tamaño 31.664.681 bytes. Creado el 11 de diciembre de 2026 a las 19:14:50 y caduca el 25 de diciembre de 2026 a las 19:14:48, hora de Panamá. Incluye las etiquetas `Roca común / Common rock` y `Carbón / Coal` y sus comprobaciones automáticas.
+- Artefacto Android ARM64 más reciente: [APK 0.4.0 bilingüe del run `48914465769`](https://github.com/ElFast-dev/Deepstar-Foundry/actions/runs/48914465769/artifacts/16589498643), artefacto ID `16589498643`, tamaño 31.665.634 bytes, SHA-256 `6e68eee06d0102732d3abf90d02f91631abe32eac221e0e2ad74b919b6b63b84`. Creado el 11 de diciembre de 2026 a las 20:43:26 y caduca el 25 de diciembre de 2026 a las 20:43:24, hora de Panamá. La ejecución terminó con éxito en Linux y Android ARM64.
 
 
 ### Localización bilingüe incluida en 0.4.0
@@ -468,3 +468,24 @@ El propietario confirmó el 11 de diciembre de 2026 que la APK 0.3.7 está bien.
 4. Extraer algunos bloques de la muestra y salir/volver a entrar para comprobar que la modificación se conserva y que el contenido no reaparece sobre el trabajo del jugador.
 5. Evaluar la lectura desde primera persona a corta y media distancia en 1600 × 720.
 6. Registrar FPS, tiempos de CPU/GPU y memoria mediante DBG; no fijar aún preset gráfico ni aceptar el benchmark sin una escena representativa.
+
+
+## 18. Endurecimiento de repositorio y CI — 0.4.0
+
+La última ronda de mantenimiento está incluida en el commit `831cfb9f62332cde4fd7970e6deef58d87863a20` y validada en el run `48914465769`.
+
+- Los disparadores `push` y `pull_request` incluyen el importador de traducciones, las claves de depuración CI y el workflow.
+- La concurrencia se agrupa por rama; cuando `push` y `pull_request` disparan ejecuciones equivalentes, se cancelan las obsoletas y se conserva una comprobación actual.
+- Se actualizaron las acciones oficiales: checkout v7, cache v6, setup-python v7, setup-java v6, setup-android v4.0.4 y upload-artifact v7.
+- El instalador de Voxel Tools v1.7x compara el digest SHA-256 publicado en la metadata oficial de la release y el hash calculado sobre el archivo descargado. El trabajo Linux fuerza la descarga para comprobarlo en cada ejecución; Android reutiliza la caché verificada.
+- `.gitignore` excluye `prototypes/godot_android/addons/zylann.voxel/`; CI ejecuta `git check-ignore` sobre el descriptor de la extensión para confirmar que el plugin descargado no se versiona.
+- La prueba de localización recorre todos los archivos GDScript dentro de `res://scripts`, incluidas subcarpetas, en vez de limitarse a `main.gd`. En la ejecución final verificó las 118 claves, los recursos `es`/`en` y los nombres aprobados.
+- Los logs finales ya no muestran el aviso de deprecación de Node 20 para las acciones migradas.
+
+### Observaciones no bloqueantes que permanecen
+
+- Godot informó que no hay un icono de aplicación configurado. El APK se exportó correctamente, pero no se añadirá un icono improvisado: debe diseñarse y aprobarse como asset del juego.
+- El SDK Manager clásico (`sdkmanager`) anuncia su futura retirada y Android recomienda la nueva Android CLI (`android sdk`). El workflow todavía usa la herramienta clásica para instalar paquetes y aceptar licencias; la migración queda pendiente hasta fijar la versión de la CLI y comprobar su comportamiento desatendido de licencias en CI. La documentación oficial describe la sustitución en [Android Developers — sdkmanager](https://developer.android.com/tools/sdkmanager) y [Android CLI — sdk install](https://developer.android.com/tools/agents/android-cli/commands/sdk_install).
+- Las pruebas de interfaz todavía muestran un aviso de Godot sobre anclas opuestas no equivalentes en `_layout_hud`. No ha hecho fallar CI; debe revisarse sin alterar la geometría que ya se validó físicamente en 0.3.7.
+
+Estas observaciones no invalidan la exportación 0.4.0. La aceptación física en el SM-A035M sigue siendo independiente y obligatoria antes de cerrar la PR.
